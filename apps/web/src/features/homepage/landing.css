@@ -160,6 +160,14 @@
 	contain-intrinsic-size: auto 100vh;
 }
 
+/* On phones Share is a single static screen, so its style is cheaper to compute up front than at the moment it
+   scrolls in, where the deferred render showed up as a ~700 ms hitch. */
+@media (max-width: 899px) {
+	.landing [data-scene="5"] {
+		content-visibility: visible;
+	}
+}
+
 /* Reduced motion renders every scene at its end state; the pinned scenes also collapse to one screen. */
 @media (prefers-reduced-motion: reduce) {
 	.landing [data-scene] {
