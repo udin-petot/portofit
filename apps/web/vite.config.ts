@@ -58,7 +58,7 @@ function deferAppScript(html: string) {
 		.replace(
 			/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
 			(_match, src: string) =>
-				`<script>addEventListener("load",()=>{const s=document.createElement("script");s.type="module";s.src="${src}";document.head.append(s)},{once:true})</script>`,
+				`<script>addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.type="module";s.src="${src}";document.head.append(s)},400),{once:true})</script>`,
 		);
 }
 
