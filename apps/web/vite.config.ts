@@ -28,13 +28,10 @@ const escapeHtml = (value: string) =>
  * after it parses. Worded as filename prefixes because the build adds a content hash. Measured on the live site: the
  * font requests used to start ~700 ms after the HTML, because `@font-face` is only discovered once the CSS arrives.
  *
- * The italic Newsreader is not here: it is the landing page's headline face, and the dashboard and builder never paint
- * it. Marketing pages add it themselves (`marketingFontPrefixes`), so every signed-in page is spared 147 kB.
+ * The italic Newsreader is not preloaded anywhere: the landing headline paints it below the fold, and preloading
+ * 147 kB ahead of the stylesheet starves the CSS that gates first paint. It loads from the @font-face when needed.
  */
 const criticalFontPrefixes = ["hanken-grotesk-latin-wght-normal-", "newsreader-latin-opsz-normal-"];
-
-/** The marketing pages' faces on top of the shell's: the italic Newsreader the landing headline sets. */
-const marketingFontPrefixes = [...criticalFontPrefixes, "newsreader-latin-opsz-italic-"];
 
 async function preloadFonts(html: string, prefixes: readonly string[]) {
 	const fonts = await readdir(`${webRoot}dist/assets`);
@@ -43,7 +40,7 @@ async function preloadFonts(html: string, prefixes: readonly string[]) {
 		.filter((file) => file !== undefined)
 		.map(
 			(file) =>
-				`<link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin fetchpriority="high">`,
+				`<link rel="preload" as="font" type="font/woff2" href="/assets/${file}" crossorigin fetchpriority="low">`,
 		)
 		.join("\n		");
 
@@ -71,9 +68,6 @@ async function prerenderPages() {
 
 		for (const locale of locales) {
 			const page = await renderPage(name, locale);
-			// Only the homepage sets its headline in the italic face; every other marketing page preloads just the
-			// shell's two, sparing them a 147 kB font that never paints.
-			const fontPrefixes = name === "home" ? marketingFontPrefixes : criticalFontPrefixes;
 			const html = await preloadFonts(
 				rawShell
 					.replace(/<html lang="[^"]*">/, () => `<html lang="${locale}" dir="${page.dir}">`)
@@ -86,7 +80,7 @@ async function prerenderPages() {
 					// The page is readable before any script runs, so the stylesheet, fonts and images go first.
 					.replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
 					.replace('<script type="module" ', '<script type="module" fetchpriority="low" '),
-				fontPrefixes,
+				criticalFontPrefixes,
 			);
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, html);
 		}
