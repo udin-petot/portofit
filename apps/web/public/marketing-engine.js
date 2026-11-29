@@ -111,7 +111,8 @@
 		void document.fonts?.ready.then(onResize);
 	};
 
-	window.addEventListener("scroll", start, { once: true, passive: true });
 	window.addEventListener("pointerdown", start, { once: true, passive: true });
+	window.addEventListener("touchstart", start, { once: true, passive: true });
+	window.addEventListener("wheel", start, { once: true, passive: true });
 	window.addEventListener("keydown", start, { once: true });
 })();
