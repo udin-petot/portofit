@@ -58,7 +58,7 @@ function deferAppScript(html: string) {
 		.replace(
 			/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
 			(_match, src: string) =>
-				`<script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});setTimeout(load,8000)})()</script>`,
+				`<script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("touchstart",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});setTimeout(load,8000)})()</script>`,
 		);
 }
 
