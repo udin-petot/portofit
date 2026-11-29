@@ -98,9 +98,20 @@
 		schedule();
 	};
 
-	layout();
-	measure();
-	window.addEventListener("scroll", schedule, { passive: true });
-	window.addEventListener("resize", onResize);
-	void document.fonts?.ready.then(onResize);
+	// Nothing is measured until the visitor actually scrolls: laying out the whole 20k-pixel page at load was the
+	// long task that delayed first paint. The hero is already visible at --p:0, so the page paints immediately.
+	let started = false;
+	const start = () => {
+		if (started) return;
+		started = true;
+		layout();
+		measure();
+		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener("resize", onResize);
+		void document.fonts?.ready.then(onResize);
+	};
+
+	window.addEventListener("scroll", start, { once: true, passive: true });
+	window.addEventListener("pointerdown", start, { once: true, passive: true });
+	window.addEventListener("keydown", start, { once: true });
 })();
