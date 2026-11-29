@@ -105,19 +105,6 @@
 		});
 	};
 
-	const observer = new IntersectionObserver(
-		(entries) => {
-			for (const entry of entries) {
-				const scene = Number(entry.target.dataset.scene);
-				if (entry.isIntersecting) near.add(scene);
-				else near.delete(scene);
-			}
-			schedule();
-		},
-		{ rootMargin: "120% 0px 120% 0px" },
-	);
-	for (const section of sections) observer.observe(section);
-
 	const onResize = () => {
 		cache.clear();
 		writtenNight = "";
@@ -128,6 +115,18 @@
 	const start = () => {
 		if (started) return;
 		started = true;
+		const observer = new IntersectionObserver(
+			(entries) => {
+				for (const entry of entries) {
+					const scene = Number(entry.target.dataset.scene);
+					if (entry.isIntersecting) near.add(scene);
+					else near.delete(scene);
+				}
+				schedule();
+			},
+			{ rootMargin: "120% 0px 120% 0px" },
+		);
+		for (const section of sections) observer.observe(section);
 		window.addEventListener(
 			"scroll",
 			() => {
