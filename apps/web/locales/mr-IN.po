@@ -24,13 +24,6 @@ msgstr ""
 
 #. placeholder {0}: application.role
 #. placeholder {1}: application.company
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "“{0} · {1}” and its timeline are deleted permanently. This can't be undone."
-#~ msgstr "“{0} · {1}” आणि त्याची टाइमलाइन कायमची हटवली आहे. हे पूर्ववत केले जाऊ शकत नाही."
-
-#. placeholder {0}: application.role
-#. placeholder {1}: application.company
 #: src/routes/dashboard/applications/trash.tsx
 msgid "“{0} · {1}” and its timeline are removed for good. This can't be undone."
 msgstr ""
@@ -327,7 +320,7 @@ msgid "{0} interview"
 msgstr "{0} मुलाखत"
 
 #. placeholder {0}: entries.length
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
 msgstr ""
 
@@ -894,20 +887,12 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 समर्थित · 1 अंशतः · 1 गहाळ"
 
 #: src/features/billing/pricing.tsx
-msgid "3. Upload the proof in the same window. Credits land once an admin checks it."
+msgid "3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "30 days"
-#~ msgstr "30 दिवस"
 
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "40% जलद पुनरावलोकने"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "90 days"
-#~ msgstr "९० दिवस"
 
 #: src/features/homepage/remember.tsx
 msgid "A"
@@ -1091,10 +1076,6 @@ msgstr "दुसरी ऑफर स्वीकारली"
 msgid "Accepted offer"
 msgstr "स्वीकारलेली ऑफर"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Access"
-#~ msgstr "प्रवेश"
-
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
 msgstr "तुमचे दस्तऐवज आणि नोकरीचे अर्ज वाचणे, बदलणे आणि हटवणे यासह API द्वारे तुमच्या खात्यात प्रवेश करा."
@@ -1123,10 +1104,6 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "Action"
 msgstr "कृती"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Actions"
-#~ msgstr "क्रिया"
 
 #: src/features/homepage/remember.tsx
 msgid "Activation rose from 31% to 44% in one quarter, measured across new teams."
@@ -1524,10 +1501,6 @@ msgstr "तोपर्यंत उत्तर न आल्यास “आ�
 msgid "Admin"
 msgstr ""
 
-#: src/routes/dashboard/beli-kredit.tsx
-#~ msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window; anything sent after hours is checked the next morning. An order with an uploaded proof does not expire."
-#~ msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after hours is checked the next morning."
 msgstr ""
@@ -1596,19 +1569,11 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "AI & developer"
-#~ msgstr "AI आणि विकसक"
-
 #: src/features/quota/page.tsx
 #: src/features/user/dropdown-menu.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "AI allowance"
 msgstr ""
-
-#: src/routes/dashboard/akun.tsx
-#~ msgid "AI and developer"
-#~ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -1684,10 +1649,6 @@ msgstr "सर्व अर्ज"
 msgid "All applications (including closed)"
 msgstr "सर्व नोकरीचे अर्ज (बंदसह)"
 
-#: src/features/settings/account/data.tsx
-#~ msgid "All documents and applications as JSON, in one zip"
-#~ msgstr "JSON म्हणून सर्व कागदपत्रे आणि नोकरीचे अर्ज एकाच झिपमध्ये"
-
 #: src/routes/templates/$.tsx
 msgid "All templates"
 msgstr ""
@@ -1727,6 +1688,10 @@ msgstr ""
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already interviewing"
 msgstr "आधीच मुलाखत"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Already paid? Upload the proof"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -1849,14 +1814,6 @@ msgstr "या नोकरीबद्दल लक्षात ठेवण्
 #: src/features/settings/ai/web-access.tsx
 msgid "API key"
 msgstr "API की"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "API keys"
-#~ msgstr "API की"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "API Keys"
-#~ msgstr "API Keys"
 
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "App"
@@ -2493,7 +2450,7 @@ msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
 
 #: src/features/homepage/ui.tsx
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "तुमचा रेझ्युमे तयार करा"
 
@@ -2805,10 +2762,6 @@ msgstr ""
 msgid "Check your email for a link to reset your password."
 msgstr "तुमचा पासवर्ड रिसेट करण्यासाठीच्या लिंकसाठी तुमचे ईमेल तपासा."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Check your email for a link to verify your account."
-#~ msgstr "तुमचे खाते पडताळण्यासाठीच्या लिंकसाठी तुमचे ईमेल तपासा."
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Checked by hand"
 msgstr ""
@@ -2913,10 +2866,6 @@ msgstr "स्पष्ट करा"
 #: src/features/homepage/sheet.tsx
 msgid "Classic"
 msgstr "क्लासिक"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Claude Desktop"
-#~ msgstr "Claude Desktop"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
@@ -3061,6 +3010,10 @@ msgstr "स्तंभ"
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "स्तंभ क्रमाने वाचलेला मजकूर स्क्रॅम्बल करू शकतात."
+
+#: src/features/billing/payment-steps.tsx
+msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Coming up"
@@ -3208,10 +3161,6 @@ msgstr "तुमच्या सूचीच्या एंट्री वा
 #: src/features/settings/ai/providers.tsx
 msgid "Connected"
 msgstr "जोडलेले"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Connected applications"
-#~ msgstr "कनेक्ट केलेले अनुप्रयोग"
 
 #: src/features/career/shared.tsx
 msgid "Connecting the dots"
@@ -3382,10 +3331,6 @@ msgstr "नोकरीसाठी कॉपी…"
 msgid "Copy it from the employer's page, including the requirements."
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Copy it now. For your security, it won't be shown again."
-#~ msgstr "आता कॉपी करा. तुमच्या सुरक्षिततेसाठी, ते पुन्हा दाखवले जाणार नाही."
-
 #: src/features/homepage/share.tsx
 #: src/features/resume/public/public-resume.tsx
 msgid "Copy link"
@@ -3469,17 +3414,9 @@ msgstr "Markdown व्युत्पन्न करू शकलो नाह
 msgid "Could not generate the PDF. Please try again."
 msgstr "PDF तयार करता आले नाही. कृपया पुन्हा प्रयत्न करा."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not load connected applications."
-#~ msgstr "कनेक्ट केलेले अनुप्रयोग लोड करू शकलो नाही."
-
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "तुमचा रेझ्युमे छपाईसाठी तयार करता आला नाही. कृपया पुन्हा प्रयत्न करा."
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not revoke this connection. Try again."
-#~ msgstr "हे कनेक्शन मागे घेता आले नाही. पुन्हा प्रयत्न करा."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3564,10 +3501,6 @@ msgstr "क्लिपबोर्डवर कॉपी करता आले
 msgid "Couldn't create the document."
 msgstr "दस्तऐवज तयार करू शकलो नाही."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't create the key. Try again."
-#~ msgstr "की तयार करू शकलो नाही. पुन्हा प्रयत्न करा."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Couldn't create the letter."
 msgstr "पत्र तयार करू शकलो नाही."
@@ -3587,10 +3520,6 @@ msgstr "खाते हटवू शकलो नाही."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't delete the application. Try again."
 msgstr ""
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Couldn't delete the applications. Try again."
-#~ msgstr "नोकरीचे अर्ज हटवू शकलो नाही. पुन्हा प्रयत्न करा."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Couldn't delete the interview."
@@ -3734,10 +3663,6 @@ msgstr "नाव बदलता आले नाही."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't restore the application. Try again."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't revoke the key."
-#~ msgstr "की मागे घेता आली नाही."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't save that change."
@@ -3976,10 +3901,6 @@ msgstr "तुमची कागदपत्रे आणि नोकरीच
 msgid "Create and open"
 msgstr "तयार करा आणि उघडा"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Create key"
-#~ msgstr "की तयार करा"
-
 #. Call-to-action link from login page to account registration page
 #: src/features/auth/pages/login.tsx
 msgid "Create one"
@@ -4210,11 +4131,6 @@ msgstr "“{title}” हटवायचे?"
 msgid "Delete {0}"
 msgstr "{0} हटवा"
 
-#. placeholder {0}: ids.length
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Delete {0} applications?"
-#~ msgstr "{0} नोकरीचे अर्ज हटवायचे?"
-
 #: src/features/settings/account/data.tsx
 msgid "Delete account"
 msgstr "खाते हटवा"
@@ -4266,11 +4182,6 @@ msgstr "कथा हटवा"
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Delete this application permanently?"
 msgstr ""
-
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "Delete this application?"
-#~ msgstr "हा अर्ज हटवायचा?"
 
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Delete this conversation"
@@ -5052,7 +4963,7 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
 msgstr "प्रत्येक टेम्पलेट मजकूर-आधारित PDF वाचन क्रमाने शब्दांसह निर्यात करते, जे अर्जदार ट्रॅकिंग सिस्टम (ATS) ला रेझ्युमे पार्स करण्यासाठी आवश्यक आहे. इतरत्र बनवलेल्या कोणत्याही PDF ची चाचणी करण्यासाठी, विनामूल्य ATS चेकर मजकूर सॉफ्टवेअर अर्क आणि काय निराकरण करायचे ते दर्शविते."
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
 
@@ -5095,10 +5006,6 @@ msgstr "फोकस मोडमधून बाहेर पडा"
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Experience"
 msgstr "अनुभव"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Expires"
-#~ msgstr "कालबाह्य होते"
 
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
@@ -5530,10 +5437,6 @@ msgstr "उदाहरणार्थ: “{0}: मी 2024 मध्ये … 
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
-#: src/features/homepage/faq.tsx
-#~ msgid "For job seekers in Indonesia, especially final-year students, fresh graduates, and people applying for internships or first jobs."
-#~ msgstr ""
-
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "LibreOffice आणि इतर ओपन-सोर्स संपादकांसाठी. लेआउट सरलीकृत आहे."
@@ -5541,10 +5444,6 @@ msgstr "LibreOffice आणि इतर ओपन-सोर्स संपा�
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
 msgstr "पोर्टल्स किंवा रिक्रूटर्ससाठी जे Word साठी विचारतात. लेआउट सरलीकृत आहे."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
-#~ msgstr "स्क्रिप्ट, विस्तार आणि MCP क्लायंटसाठी. की तुमच्याप्रमाणे काम करतात आणि तुमचे दस्तऐवज वाचू आणि संपादित करू शकतात."
 
 #: src/features/homepage/faq.tsx
 msgid "For students and graduates from every level and field in Indonesia, from SD and SMP to SMK, SMA, D1 to S3, including people doing an internship or PKL."
@@ -5621,7 +5520,7 @@ msgstr ""
 msgid "Free to <0>start.</0>"
 msgstr ""
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Free to browse. No account needed to look around."
 msgstr ""
 
@@ -5648,10 +5547,6 @@ msgstr "आढाव्यातून"
 #: src/features/career/knowledge/facts.tsx
 msgid "From a document you attached"
 msgstr "तुम्ही जोडलेल्या दस्तऐवजातून"
-
-#: src/features/homepage/sections.tsx
-#~ msgid "from developers who back it"
-#~ msgstr "याला पाठिंबा देणाऱ्या डेव्हलपर्सकडून"
 
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
@@ -6014,6 +5909,10 @@ msgstr "किती वेळा"
 msgid "How to pay"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "How to pay: scan, upload the proof, then an admin checks it"
+msgstr ""
+
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "फाइल कशी दाखवायची"
@@ -6225,10 +6124,6 @@ msgstr "इनलाइन"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Insights"
 msgstr "अंतर्दृष्टी"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "Integrations"
-#~ msgstr "एकीकरणे"
 
 #: src/libs/resume/section-title.ts
 #: src/libs/resume/section.tsx
@@ -6595,10 +6490,6 @@ msgstr "संपादन सुरू ठेवा"
 msgid "Keep in Trash"
 msgstr "कचरापेटीत ठेवा"
 
-#: src/features/homepage/sections.tsx
-#~ msgid "Keep it <0>free.</0>"
-#~ msgstr "हे <0>मोफत</0> ठेवण्यासाठी मदत करा."
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Keep it as proof of payment. The number is issued once an admin checks the payment, and it does not change when a package price changes later."
 msgstr ""
@@ -6688,10 +6579,6 @@ msgstr "{0} मध्ये की समाप्त होते"
 msgid "Key stored encrypted"
 msgstr "की संग्रहित एनक्रिप्टेड"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Keys act as you and can read and edit your documents."
-#~ msgstr "की तुमच्याप्रमाणे काम करतात आणि तुमचे दस्तऐवज वाचू आणि संपादित करू शकतात."
-
 #: src/features/resume/editor/write/section-row.tsx
 msgid "Keyword layout"
 msgstr "कीवर्ड लेआउट"
@@ -6759,10 +6646,6 @@ msgstr "{0} मध्ये शेवटचे बदलले"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Last edited"
 msgstr "शेवटचे संपादन"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Last used"
-#~ msgstr "शेवटचे वापरले"
 
 #: src/libs/locale.ts
 msgid "Latvian"
@@ -6872,10 +6755,6 @@ msgstr "मिनिटांमध्ये कालावधी"
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
 msgstr "लांबी ही उणीव नाही, आणि सार्वत्रिक एक-पान नियम नाही. जी पाने त्यांचे स्थान पात्र आहेत ती ठेवा."
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
-#~ msgstr "Claude किंवा Cursor सारख्या AI क्लायंटना वरील API की वापरून तुमचे रेझ्युमे वाचू आणि संपादित करू द्या."
 
 #: src/features/career/coach.tsx
 msgid "Lets the coach search public pages through your web search service"
@@ -7116,10 +6995,6 @@ msgstr "कनेक्शन विनंती लोड होत आहे..
 #: src/features/settings/ai/web-access.tsx
 msgid "Loading connection…"
 msgstr "कनेक्शन लोड करत आहे..."
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Loading connections..."
-#~ msgstr "कनेक्शन लोड करत आहे..."
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading conversations…"
@@ -7410,14 +7285,6 @@ msgstr "रेझ्युमे जुळत आहे"
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "तुमची तथ्ये जुळवत आहे"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "MCP"
-#~ msgstr "MCP"
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "MCP server"
-#~ msgstr "MCP सर्व्हर"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "median to first reply"
@@ -7813,10 +7680,6 @@ msgstr "नवीन"
 msgid "New account sign-ups are currently disabled on this server."
 msgstr "या सर्व्हरवर नवीन खाते नोंदणी सध्या बंद आहे."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New API key"
-#~ msgstr "नवीन API की"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 msgid "New Application"
@@ -7842,10 +7705,6 @@ msgstr "नवीन दस्तऐवज"
 #: src/features/career/knowledge/facts.tsx
 msgid "New fact"
 msgstr "नवीन तथ्य"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New key"
-#~ msgstr "नवीन की"
 
 #: src/features/resume/editor/write/entry-card.tsx
 msgid "New page"
@@ -7952,10 +7811,6 @@ msgstr "बदलाची गरज नाही. ते आधीच {stage} �
 msgid "No commands match that search."
 msgstr "त्या शोधाशी जुळणारी कोणतीही कमांड नाही."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "No connected applications."
-#~ msgstr "कोणतेही कनेक्ट केलेले अनुप्रयोग नाहीत."
-
 #: src/features/applications/components/detail/contacts.tsx
 msgid "No contacts yet."
 msgstr "अद्याप कोणतेही संपर्क नाहीत."
@@ -8030,10 +7885,6 @@ msgstr "मुलाखती नाहीत"
 #: src/features/documents/new-document-dialog.tsx
 msgid "No job yet"
 msgstr "अजून नोकरी नाही"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "No keys yet."
-#~ msgstr "अजून कळा नाहीत."
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8492,16 +8343,8 @@ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, 
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for tech, product and consulting roles."
-#~ msgstr ""
-
-#: src/dialogs/resume/template/data.ts
 msgid "One column with compact spacing and standard headings. Built for early-career applicants applying through job portals and applicant tracking systems."
 msgstr ""
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "One column with compact spacing and standard headings. Built for fresh graduates applying through job portals and applicant tracking systems."
-#~ msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
@@ -9043,8 +8886,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "वेतन कालावधी"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Pay the exact amount down to the last three digits. Scan it with any bank or wallet app that supports QRIS."
+#: src/features/billing/payment-steps.tsx
+msgid "Pay the exact amount down to the last three digits, then save the receipt."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9233,10 +9076,6 @@ msgstr ""
 #: src/features/homepage/sections.tsx
 msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume tailored to one job and interview practice. No ads, no third-party trackers."
 msgstr ""
-
-#: src/features/homepage/header.tsx
-#~ msgid "PortoFit on GitHub"
-#~ msgstr ""
 
 #: src/libs/seo.ts
 msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
@@ -9451,7 +9290,7 @@ msgstr "सध्याचा कीवर्ड जोडण्यासाठ�
 msgid "Press <0>Enter</0> to open"
 msgstr "उघडण्यासाठी <0>Enter</0> दाबा"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Preview"
 msgstr ""
 
@@ -9583,10 +9422,6 @@ msgstr ""
 #: src/features/billing/use-proof-upload.ts
 msgid "Proof sent. An admin checks it by hand, then the credits arrive automatically."
 msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-#~ msgid "Proof sent. An admin checks it by hand, usually within one working day."
-#~ msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Proposed changes"
@@ -9775,10 +9610,6 @@ msgstr "ब्रीफिंग वाचा"
 msgid "Read it for me"
 msgstr "माझ्यासाठी वाचा"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read only"
-#~ msgstr "केवळ-वाचनीय प्रवेश"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
 msgid "Read posting"
@@ -9823,10 +9654,6 @@ msgstr "तुमचा ईमेल पत्ता वाचा."
 #: src/features/auth/pages/consent.tsx
 msgid "Read your profile information."
 msgstr "तुमची प्रोफाइल माहिती वाचा."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read, write and delete"
-#~ msgstr "वाचा, लिहा आणि हटवा"
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10254,15 +10081,6 @@ msgstr "प्रत्युत्तर"
 msgid "Reply copied"
 msgstr "प्रत्युत्तर कॉपी केले"
 
-#: src/features/homepage/sections.tsx
-#: src/routes/dashboard/settings/route.tsx
-#~ msgid "Report a bug"
-#~ msgstr "बग कळवा"
-
-#: src/features/homepage/footer.tsx
-#~ msgid "Report an issue"
-#~ msgstr "समस्या अहवाल द्या"
-
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
 msgstr "पासवर्ड आवश्यक आहे"
@@ -10482,27 +10300,6 @@ msgstr "पुनरावलोकन लेखन"
 #: src/features/career/workspace/debrief.tsx
 msgid "Reviewing needs an AI connection. <0>Add one in Settings</0>. What you write here stays in this browser until then."
 msgstr "तपासणीसाठी AI कनेक्शन आवश्यक आहे. <0>सेटिंग्जमध्ये एक जोडा</0>. तोपर्यंत तुम्ही येथे लिहिलेले या ब्राउझरमध्येच राहते."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke"
-#~ msgstr "रद्द करा"
-
-#. placeholder {0}: key.name || key.start || ""
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke {0}"
-#~ msgstr "{0} मागे घ्या"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke access"
-#~ msgstr "प्रवेश रद्द करा"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke an application's access to your account."
-#~ msgstr "तुमच्या खात्यावरील अनुप्रयोगाचा प्रवेश रद्द करा."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoked “{name}”. Apps using it stop working now."
-#~ msgstr "\"{name}\" रद्द केले. ते वापरणारे ॲप्स आता काम करणे थांबवतात."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -10863,6 +10660,10 @@ msgstr "… जतन करत आहे"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "मोठ्याने बोला"
+
+#: src/features/billing/payment-steps.tsx
+msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
@@ -11499,10 +11300,6 @@ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered h
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
-#~ msgstr "जपानी रिरेकिशो रेझ्युमेद्वारे प्रेरित सिंगल-कॉलम फॉर्म: किनारी फील्डने बनविलेले हेडर आणि प्रत्येक विभाग एक ठोस शीर्षक पट्टीसह टेबल म्हणून सादर केला आहे. कॉम्पॅक्ट आणि स्कॅन करण्यास सोपे, अभियांत्रिकी नोकऱ्या, ऑपरेशन जॉब किंवा जपानमधील नोकरीच्या अर्जांसाठी उपयुक्त."
-
-#: src/dialogs/resume/template/data.ts
 msgid "Single-column set like a magazine feature: a large display name under an uppercase kicker and the summary as a larger standfirst; refined for writers, designers, and communications roles."
 msgstr "मासिकातील फीचर लेखासारखी एक-स्तंभ मांडणी: कॅपिटल अक्षरांतील छोट्या शीर्षओळीखाली मोठे नाव आणि सारांश मोठ्या प्रस्तावना परिच्छेदाच्या रूपात; लेखक, डिझायनर आणि संवाद क्षेत्रातील भूमिकांसाठी परिष्कृत."
 
@@ -11517,10 +11314,6 @@ msgstr "एकाच स्तंभाचा साचा, डाव्या �
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a minimal top header and lots of whitespace; clean and modern for designers or content creators."
 msgstr "एकाच स्तंभाचा साचा, वर मिनिमल हेडर आणि भरपूर रिकामी जागा; डिझायनर किंवा कंटेंट क्रिएटर्ससाठी स्वच्छ आणि आधुनिक."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column with a sidebar and clean grid layout; versatile for any professional or technical role."
-#~ msgstr "एकाच स्तंभाचा साचा, साइडबार आणि स्वच्छ ग्रीड मांडणीसह; कोणत्याही व्यावसायिक किंवा टेक्निकल भूमिकेसाठी उपयुक्त."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a sidebar and clean grid layout; versatile for any professional role."
@@ -11696,10 +11489,6 @@ msgstr "तारीखानुसार क्रमवारी करा"
 msgid "Source"
 msgstr "स्त्रोत"
 
-#: src/features/homepage/footer.tsx
-#~ msgid "Source code"
-#~ msgstr "स्त्रोत कोड"
-
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -11772,26 +11561,9 @@ msgstr "टप्पे"
 msgid "Standard section headings"
 msgstr "मानक विभाग शीर्षके"
 
-#: src/features/homepage/header.tsx
-#~ msgid "Star PortoFit on GitHub, {count} stars"
-#~ msgstr ""
-
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub (opens in new tab)"
-#~ msgstr "GitHub वर आम्हाला स्टार द्या (नवीन टॅबमध्ये उघडतो)"
-
-#. placeholder {0}: starCount.toLocaleString()
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub, currently {0} stars (opens in new tab)"
-#~ msgstr "GitHub वर आम्हाला स्टार द्या, सध्या {0} स्टार आहेत (नवीन टॅबमध्ये उघडतो)"
-
 #: src/components/level/combobox.tsx
 msgid "Stars"
 msgstr ""
-
-#: src/features/homepage/sections.tsx
-#~ msgid "Stars on GitHub"
-#~ msgstr "GitHub वरील स्टार"
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Start"
@@ -12245,8 +12017,8 @@ msgstr "टेम्पलेट, प्रकार आणि रंग रे�
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
+#: src/features/templates/gallery.tsx
 #: src/routes/_home/-sections/header.tsx
-#: src/routes/templates/$.tsx
 msgid "Templates"
 msgstr "टेम्पलेट्स"
 
@@ -12520,10 +12292,6 @@ msgstr ""
 msgid "The job posting is missing"
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "the key"
-#~ msgstr "चावी"
-
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "की सर्व्हरवर एनक्रिप्ट केलेली आहे आणि पुन्हा कधीही दर्शविली जात नाही. जतन करणे कनेक्शनची चाचणी घेते."
@@ -12674,10 +12442,6 @@ msgid "The same line repeats on every page."
 msgstr "तीच ओळ प्रत्येक पानावर पुनरावृत्त होते."
 
 #: src/libs/error-message.ts
-#~ msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI & developer."
-#~ msgstr "सेव्ह केलेली प्रदाता की डिक्रिप्ट केली जाऊ शकत नाही. सेटिंग्ज → AI आणि डेव्हलपरमध्ये पुन्हा की एंटर करा."
-
-#: src/libs/error-message.ts
 msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI."
 msgstr ""
 
@@ -12753,10 +12517,6 @@ msgstr "सारांश परिच्छेद नाही."
 #: src/features/career/workspace/apply.tsx
 msgid "These are the answers saved when you applied."
 msgstr "तुम्ही अर्ज केला तेव्हा जतन केलेली ही उत्तरे आहेत."
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "They and their timelines are deleted permanently. This can't be undone."
-#~ msgstr "ते आणि त्यांच्या टाइमलाइन कायमच्या हटवल्या जातात. हे पूर्ववत केले जाऊ शकत नाही."
 
 #: src/features/applications/components/list-view.tsx
 msgid "They leave the pipeline but can be restored for 30 days."
@@ -13003,10 +12763,6 @@ msgstr "ही जतन केलेली आवृत्ती आता उ�
 msgid "This sign-in attempt expired or was already used. Please start again."
 msgstr "हा साइन-इन प्रयत्न कालबाह्य झाला किंवा आधीच वापरला गेला. कृपया पुन्हा सुरू करा."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "This step is optional, but recommended."
-#~ msgstr "हा टप्पा ऐच्छिक आहे, पण शिफारस केलेला आहे."
-
 #: src/features/career/workspace/practise.tsx
 msgid "This story is unavailable or uses facts that are switched off."
 msgstr "ही कथा उपलब्ध नाही किंवा ती बंद केलेली तथ्ये वापरते."
@@ -13238,10 +12994,6 @@ msgid "Try the ATS checker"
 msgstr "ATS चेकर वापरून पहा"
 
 #: src/features/billing/pricing.tsx
-#~ msgid "Try the free flow first: unlimited ATS checks, one resume, and the weekly AI allowance."
-#~ msgstr ""
-
-#: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
 
@@ -13296,10 +13048,6 @@ msgstr "दोन कथा"
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a bold colored sidebar and skill bars; great for creative or tech roles where visual flair is welcome."
 msgstr "दोन स्तंभांचा साचा, ठळक रंगाच्या साइडबार आणि कौशल्य पट्ट्यांसह; व्हिज्युअल फ्लेअरला प्राधान्य असणाऱ्या क्रिएटिव्ह किंवा टेक भूमिकांसाठी योग्य."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Two-column with a dark teal sidebar and skills grid; modern feel for developers, data scientists, or technical PMs."
-#~ msgstr "दोन स्तंभांचा साचा, गडद हिरवट-निळ्या साइडबार आणि कौशल्यांच्या ग्रीडसह; डेव्हलपर्स, डेटा सायंटिस्ट्स किंवा टेक्निकल PM साठी आधुनिक लुक."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a dark teal sidebar and skills grid; modern feel for technical, data, or product roles."
@@ -13838,10 +13586,6 @@ msgstr "कोडची पडताळणी करत आहे…"
 msgid "Verifying password..."
 msgstr "पासवर्ड पडताळला जात आहे..."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Verifying your email confirms that you own this address."
-#~ msgstr "तुमच्या ईमेलची पडताळणी केल्याने तुमच्या मालकीचा हा पत्ता पुष्टी होतो."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
 msgstr "आवृत्ती {date} पाठवली"
@@ -14171,10 +13915,6 @@ msgstr "तुम्ही काय पाठवले · {0}"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What you're looking for"
 msgstr "तुम्ही काय शोधत आहात"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "What's it for?"
-#~ msgstr "ते कशासाठी आहे?"
 
 #: src/features/career/bank-browse.tsx
 #: src/features/career/workspace/practise.tsx

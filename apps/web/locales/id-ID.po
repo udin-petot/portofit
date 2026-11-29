@@ -25,13 +25,6 @@ msgstr " dengan kunci Anda"
 
 #. placeholder {0}: application.role
 #. placeholder {1}: application.company
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "“{0} · {1}” and its timeline are deleted permanently. This can't be undone."
-#~ msgstr "“{0} · {1}” dan garis waktunya dihapus secara permanen. Hal ini tidak dapat dibatalkan."
-
-#. placeholder {0}: application.role
-#. placeholder {1}: application.company
 #: src/routes/dashboard/applications/trash.tsx
 msgid "“{0} · {1}” and its timeline are removed for good. This can't be undone."
 msgstr "“{0} · {1}” dan linimasa dihapus permanen. Tindakan ini tidak bisa dibatalkan."
@@ -328,7 +321,7 @@ msgid "{0} interview"
 msgstr "Wawancara {0}"
 
 #. placeholder {0}: entries.length
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
 msgstr "{0} tata letak, semuanya mengekspor PDF berbasis teks dengan urutan kata yang benar. Buka satu, lalu pilih di editor."
 
@@ -895,20 +888,12 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 didukung · 1 sebagian · 1 kurang"
 
 #: src/features/billing/pricing.tsx
-msgid "3. Upload the proof in the same window. Credits land once an admin checks it."
-msgstr "3. Unggah bukti di jendela yang sama. Kredit masuk setelah admin memeriksanya."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "30 days"
-#~ msgstr "30 hari"
+msgid "3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB."
+msgstr "3. Unggah bukti di jendela yang sama. Kredit masuk setelah admin memeriksa, 06.00–22.00 WIB."
 
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "40% lebih cepat ditinjau"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "90 days"
-#~ msgstr "90 hari"
 
 #: src/features/homepage/remember.tsx
 msgid "A"
@@ -1092,10 +1077,6 @@ msgstr "Menerima tawaran lain"
 msgid "Accepted offer"
 msgstr "Penawaran diterima"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Access"
-#~ msgstr "Akses"
-
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
 msgstr "Akses akun Anda melalui API, termasuk membaca, mengubah dan menghapus dokumen dan lamaran pekerjaan Anda."
@@ -1124,10 +1105,6 @@ msgstr "Akun dibuat. Verifikasi email bisa dilakukan dari dasbor."
 #: src/features/homepage/remember.tsx
 msgid "Action"
 msgstr "Tindakan"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Actions"
-#~ msgstr "Tindakan"
 
 #: src/features/homepage/remember.tsx
 msgid "Activation rose from 31% to 44% in one quarter, measured across new teams."
@@ -1525,10 +1502,6 @@ msgstr "Menambahkan pengingat ke Hari ini jika Anda belum mendapat balasan saat 
 msgid "Admin"
 msgstr "Admin"
 
-#: src/routes/dashboard/beli-kredit.tsx
-#~ msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window; anything sent after hours is checked the next morning. An order with an uploaded proof does not expire."
-#~ msgstr "Admin online jam 06.00–22.00 WIB. Bukti bayar dicek manual pada jam itu; bukti yang masuk di luar jam itu dicek pagi berikutnya. Pesanan yang buktinya sudah terunggah tidak hangus."
-
 #: src/features/billing/pricing.tsx
 msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after hours is checked the next morning."
 msgstr "Admin online jam 06.00–22.00 WIB. Bukti bayar dicek manual pada jam itu, bukti yang masuk di luar jam itu dicek pagi berikutnya."
@@ -1597,19 +1570,11 @@ msgstr "Setujui Syarat Layanan dan Kebijakan Privasi untuk melanjutkan."
 msgid "AI"
 msgstr "AI"
 
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "AI & developer"
-#~ msgstr "AI & pengembang"
-
 #: src/features/quota/page.tsx
 #: src/features/user/dropdown-menu.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "AI allowance"
 msgstr "Penggunaan AI"
-
-#: src/routes/dashboard/akun.tsx
-#~ msgid "AI and developer"
-#~ msgstr "AI & developer"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -1685,10 +1650,6 @@ msgstr "Semua lamaran"
 msgid "All applications (including closed)"
 msgstr "Semua lamaran pekerjaan (termasuk yang tertutup)"
 
-#: src/features/settings/account/data.tsx
-#~ msgid "All documents and applications as JSON, in one zip"
-#~ msgstr "Semua dokumen dan lamaran pekerjaan sebagai JSON, dalam satu zip"
-
 #: src/routes/templates/$.tsx
 msgid "All templates"
 msgstr "Semua templat"
@@ -1728,6 +1689,10 @@ msgstr "Sudah punya akun?"
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already interviewing"
 msgstr "Sudah wawancara"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Already paid? Upload the proof"
+msgstr "Sudah bayar? Unggah bukti"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -1850,14 +1815,6 @@ msgstr "Apa pun yang perlu diingat tentang pekerjaan ini"
 #: src/features/settings/ai/web-access.tsx
 msgid "API key"
 msgstr "Kunci API"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "API keys"
-#~ msgstr "Kunci API"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "API Keys"
-#~ msgstr "API Key"
 
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "App"
@@ -2494,7 +2451,7 @@ msgid "Build a resume, match it to a job, practise interviews"
 msgstr "Bikin resume, cocokkan ke lowongan, latihan wawancara"
 
 #: src/features/homepage/ui.tsx
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "Bangun resume Anda"
 
@@ -2806,10 +2763,6 @@ msgstr "Periksa koneksi, lalu coba lagi."
 msgid "Check your email for a link to reset your password."
 msgstr "Periksa email Anda untuk tautan mengatur ulang kata sandi."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Check your email for a link to verify your account."
-#~ msgstr "Periksa email Anda untuk tautan memverifikasi akun Anda."
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Checked by hand"
 msgstr "Diperiksa manual"
@@ -2914,10 +2867,6 @@ msgstr "Perjelas"
 #: src/features/homepage/sheet.tsx
 msgid "Classic"
 msgstr "Klasik"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Claude Desktop"
-#~ msgstr "Claude Desktop"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
@@ -3062,6 +3011,10 @@ msgstr "Kolom"
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolom dapat mengacak urutan teks dibaca."
+
+#: src/features/billing/payment-steps.tsx
+msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
+msgstr "Kembali ke halaman ini dan unggah buktinya. Admin memeriksa 06.00–22.00 WIB."
 
 #: src/features/career/today.tsx
 msgid "Coming up"
@@ -3209,10 +3162,6 @@ msgstr "Hubungkan penyedia AI Anda agar model bahasa membaca entri daftar Anda d
 #: src/features/settings/ai/providers.tsx
 msgid "Connected"
 msgstr "Terhubung"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Connected applications"
-#~ msgstr "Aplikasi yang terhubung"
 
 #: src/features/career/shared.tsx
 msgid "Connecting the dots"
@@ -3383,10 +3332,6 @@ msgstr "Salin untuk satu lowongan…"
 msgid "Copy it from the employer's page, including the requirements."
 msgstr "Salin dari halaman perusahaan, termasuk bagian persyaratannya."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Copy it now. For your security, it won't be shown again."
-#~ msgstr "Salin sekarang. Demi keamanan Anda, ini tidak akan ditampilkan lagi."
-
 #: src/features/homepage/share.tsx
 #: src/features/resume/public/public-resume.tsx
 msgid "Copy link"
@@ -3470,17 +3415,9 @@ msgstr "Tidak dapat menghasilkan Markdown. Silakan coba lagi."
 msgid "Could not generate the PDF. Please try again."
 msgstr "Tidak dapat membuat PDF. Silakan coba lagi."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not load connected applications."
-#~ msgstr "Tidak dapat memuat aplikasi yang terhubung."
-
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "Tidak dapat menyiapkan resume Anda untuk dicetak. Silakan coba lagi."
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not revoke this connection. Try again."
-#~ msgstr "Tidak dapat mencabut hubungan ini. Coba lagi."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3565,10 +3502,6 @@ msgstr "Tidak dapat menyalin ke papan klip."
 msgid "Couldn't create the document."
 msgstr "Tidak dapat membuat dokumen."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't create the key. Try again."
-#~ msgstr "Tidak dapat membuat kunci. Coba lagi."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Couldn't create the letter."
 msgstr "Tidak dapat membuat surat."
@@ -3588,10 +3521,6 @@ msgstr "Tidak dapat menghapus akun."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't delete the application. Try again."
 msgstr "Gagal menghapus lamaran. Coba lagi."
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Couldn't delete the applications. Try again."
-#~ msgstr "Tidak dapat menghapus lamaran pekerjaan. Coba lagi."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Couldn't delete the interview."
@@ -3735,10 +3664,6 @@ msgstr "Tidak dapat mengganti namanya."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't restore the application. Try again."
 msgstr "Gagal memulihkan lamaran. Coba lagi."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't revoke the key."
-#~ msgstr "Tidak dapat mencabut kuncinya."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't save that change."
@@ -3977,10 +3902,6 @@ msgstr "Buat dan ubah dokumen dan lamaran pekerjaan Anda."
 msgid "Create and open"
 msgstr "Buat dan buka"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Create key"
-#~ msgstr "Buat kunci"
-
 #. Call-to-action link from login page to account registration page
 #: src/features/auth/pages/login.tsx
 msgid "Create one"
@@ -4211,11 +4132,6 @@ msgstr "Hapus “{title}”?"
 msgid "Delete {0}"
 msgstr "Hapus {0}"
 
-#. placeholder {0}: ids.length
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Delete {0} applications?"
-#~ msgstr "Hapus lamaran kerja {0}?"
-
 #: src/features/settings/account/data.tsx
 msgid "Delete account"
 msgstr "Hapus akun"
@@ -4267,11 +4183,6 @@ msgstr "Hapus cerita"
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Delete this application permanently?"
 msgstr "Hapus lamaran ini secara permanen?"
-
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "Delete this application?"
-#~ msgstr "Hapus lamaran ini?"
 
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Delete this conversation"
@@ -5053,7 +4964,7 @@ msgstr "Semua bagian sudah ada isinya. Tinggal diganti dengan isimu sendiri."
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
 msgstr "Setiap templat mengekspor PDF berbasis teks dengan kata-kata dalam urutan bacaan, yang diperlukan oleh sistem pelacakan pelamar (ATS) untuk mengurai resume. Untuk menguji PDF apa ​​pun, termasuk yang dibuat di tempat lain, pemeriksa ATS gratis menunjukkan ekstrak perangkat lunak teks dan apa yang harus diperbaiki."
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr "Semua templat, dalam satu halaman."
 
@@ -5096,10 +5007,6 @@ msgstr "Keluar dari mode fokus"
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Experience"
 msgstr "Pengalaman"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Expires"
-#~ msgstr "Kedaluwarsa"
 
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
@@ -5531,10 +5438,6 @@ msgstr "Contoh: “{0}: Saya melakukan … di … pada 2024, dan hasilnya …”
 msgid "For example: 10% of salary when the team hits its target"
 msgstr "Contoh: 10% gaji kalau tim mencapai target"
 
-#: src/features/homepage/faq.tsx
-#~ msgid "For job seekers in Indonesia, especially final-year students, fresh graduates, and people applying for internships or first jobs."
-#~ msgstr "Untuk pencari kerja di Indonesia, terutama mahasiswa tingkat akhir, fresh graduate, dan yang sedang melamar magang atau pekerjaan pertama."
-
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "Untuk LibreOffice dan editor sumber terbuka lainnya. Tata letak disederhanakan."
@@ -5542,10 +5445,6 @@ msgstr "Untuk LibreOffice dan editor sumber terbuka lainnya. Tata letak disederh
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
 msgstr "Untuk portal atau perekrut yang meminta Word. Tata letak disederhanakan."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
-#~ msgstr "Untuk skrip, ekstensi, dan klien MCP. Kunci bertindak sebagai Anda dan dapat membaca serta mengedit dokumen Anda."
 
 #: src/features/homepage/faq.tsx
 msgid "For students and graduates from every level and field in Indonesia, from SD and SMP to SMK, SMA, D1 to S3, including people doing an internship or PKL."
@@ -5622,7 +5521,7 @@ msgstr "Pesan Coach gratis sudah habis."
 msgid "Free to <0>start.</0>"
 msgstr "Gratis untuk <0>mulai.</0>"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Free to browse. No account needed to look around."
 msgstr "Bebas dilihat. Tidak perlu akun untuk melihat."
 
@@ -5649,10 +5548,6 @@ msgstr "Dari evaluasi"
 #: src/features/career/knowledge/facts.tsx
 msgid "From a document you attached"
 msgstr "Dari dokumen yang Anda lampirkan"
-
-#: src/features/homepage/sections.tsx
-#~ msgid "from developers who back it"
-#~ msgstr "dari pengembang yang mendukungnya"
 
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
@@ -6015,6 +5910,10 @@ msgstr "Seberapa sering"
 msgid "How to pay"
 msgstr "Cara membayar"
 
+#: src/features/billing/pricing.tsx
+msgid "How to pay: scan, upload the proof, then an admin checks it"
+msgstr "Cara bayar: scan, unggah bukti, lalu diperiksa admin"
+
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "Bagaimana cara menampilkan file tersebut"
@@ -6226,10 +6125,6 @@ msgstr "sebaris"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Insights"
 msgstr "Statistik"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "Integrations"
-#~ msgstr "Integrasi"
 
 #: src/libs/resume/section-title.ts
 #: src/libs/resume/section.tsx
@@ -6596,10 +6491,6 @@ msgstr "Lanjutkan mengedit"
 msgid "Keep in Trash"
 msgstr "Simpan di Sampah"
 
-#: src/features/homepage/sections.tsx
-#~ msgid "Keep it <0>free.</0>"
-#~ msgstr "Bantu agar tetap <0>gratis.</0>"
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Keep it as proof of payment. The number is issued once an admin checks the payment, and it does not change when a package price changes later."
 msgstr "Simpan sebagai bukti pembayaran yang sah. Nomor terbit setelah admin memeriksa pembayaran, dan tidak berubah kalau harga paket disesuaikan kemudian."
@@ -6689,10 +6580,6 @@ msgstr "Kunci berakhir di {0}"
 msgid "Key stored encrypted"
 msgstr "Kunci disimpan terenkripsi"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Keys act as you and can read and edit your documents."
-#~ msgstr "Kunci bertindak sebagai Anda dan dapat membaca serta mengedit dokumen Anda."
-
 #: src/features/resume/editor/write/section-row.tsx
 msgid "Keyword layout"
 msgstr "Tata letak kata kunci"
@@ -6760,10 +6647,6 @@ msgstr "Terakhir diubah di {0}"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Last edited"
 msgstr "Terakhir diedit"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Last used"
-#~ msgstr "Terakhir digunakan"
 
 #: src/libs/locale.ts
 msgid "Latvian"
@@ -6873,10 +6756,6 @@ msgstr "Durasi dalam menit"
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
 msgstr "Panjang bukan cacat, dan tidak ada aturan satu halaman yang berlaku universal. Pertahankan halaman yang memang pantas ada."
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
-#~ msgstr "Biarkan klien AI seperti Claude atau Cursor membaca dan mengedit resume Anda, menggunakan kunci API di atas."
 
 #: src/features/career/coach.tsx
 msgid "Lets the coach search public pages through your web search service"
@@ -7117,10 +6996,6 @@ msgstr "Memuat permintaan koneksi..."
 #: src/features/settings/ai/web-access.tsx
 msgid "Loading connection…"
 msgstr "Memuat koneksi…"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Loading connections..."
-#~ msgstr "Memuat koneksi..."
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading conversations…"
@@ -7411,14 +7286,6 @@ msgstr "Cocok dengan resume"
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Mencocokkan fakta Anda"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "MCP"
-#~ msgstr "MCP"
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "MCP server"
-#~ msgstr "Server MCP"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "median to first reply"
@@ -7814,10 +7681,6 @@ msgstr "Baru"
 msgid "New account sign-ups are currently disabled on this server."
 msgstr "Pendaftaran akun baru saat ini dinonaktifkan di server ini."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New API key"
-#~ msgstr "Kunci API baru"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 msgid "New Application"
@@ -7843,10 +7706,6 @@ msgstr "Dokumen baru"
 #: src/features/career/knowledge/facts.tsx
 msgid "New fact"
 msgstr "Fakta baru"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New key"
-#~ msgstr "Kunci baru"
 
 #: src/features/resume/editor/write/entry-card.tsx
 msgid "New page"
@@ -7953,10 +7812,6 @@ msgstr "Tidak perlu perubahan. Lamaran sudah di tahap {stage}."
 msgid "No commands match that search."
 msgstr "Tidak ada perintah yang cocok dengan pencarian itu."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "No connected applications."
-#~ msgstr "Tidak ada aplikasi yang terhubung."
-
 #: src/features/applications/components/detail/contacts.tsx
 msgid "No contacts yet."
 msgstr "Belum ada kontak."
@@ -8031,10 +7886,6 @@ msgstr "Tidak ada wawancara"
 #: src/features/documents/new-document-dialog.tsx
 msgid "No job yet"
 msgstr "Belum ada pekerjaan"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "No keys yet."
-#~ msgstr "Belum ada kunci."
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8493,16 +8344,8 @@ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, 
 msgstr "Satu kolom dengan grid ketat, tanggal rata kanan, dan tanpa ikon. Pilihan tenang dan modern untuk berbagai bidang, dari operasional sampai konsultasi."
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for tech, product and consulting roles."
-#~ msgstr "Satu kolom dengan grid ketat, tanggal rata kanan, dan tanpa ikon. Pilihan tenang dan modern untuk peran teknologi, produk, dan konsultasi."
-
-#: src/dialogs/resume/template/data.ts
 msgid "One column with compact spacing and standard headings. Built for early-career applicants applying through job portals and applicant tracking systems."
 msgstr "Satu kolom dengan jarak rapat dan judul standar. Cocok untuk pencari kerja tahap awal yang melamar lewat portal lowongan dan sistem pelacakan pelamar."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "One column with compact spacing and standard headings. Built for fresh graduates applying through job portals and applicant tracking systems."
-#~ msgstr "Satu kolom dengan jarak rapat dan judul bagian standar. Dibuat untuk fresh graduate yang melamar lewat portal kerja dan sistem pelacak lamaran."
 
 #: src/dialogs/resume/template/data.ts
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
@@ -9044,9 +8887,9 @@ msgstr "Bayar per dokumen. Tanpa langganan, dan kredit tidak kedaluwarsa."
 msgid "Pay period"
 msgstr "Periode pembayaran"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Pay the exact amount down to the last three digits. Scan it with any bank or wallet app that supports QRIS."
-msgstr "Bayar tepat sampai tiga digit terakhir. Pindai dengan aplikasi bank atau dompet digital yang mendukung QRIS."
+#: src/features/billing/payment-steps.tsx
+msgid "Pay the exact amount down to the last three digits, then save the receipt."
+msgstr "Bayar pas sampai tiga digit terakhir, lalu simpan bukti bayar."
 
 #: src/features/billing/invoice-sheet.tsx
 #: src/routes/dashboard/akun.tsx
@@ -9234,10 +9077,6 @@ msgstr "PortoFit {__APP_VERSION__} · MIT"
 #: src/features/homepage/sections.tsx
 msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume tailored to one job and interview practice. No ads, no third-party trackers."
 msgstr "PortoFit dikembangkan kelompok mahasiswa sebagai proyek kewirausahaan, dengan fondasi open source berlisensi MIT. Versi dasarnya gratis, dan ada paket berbayar murah untuk resume yang disesuaikan ke satu lowongan serta latihan wawancara. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
-
-#: src/features/homepage/header.tsx
-#~ msgid "PortoFit on GitHub"
-#~ msgstr "PortoFit di GitHub"
 
 #: src/libs/seo.ts
 msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
@@ -9452,7 +9291,7 @@ msgstr "Tekan <0>{RETURN_KEY}</0> untuk menambahkan atau menyimpan kata kunci sa
 msgid "Press <0>Enter</0> to open"
 msgstr "Tekan <0>Enter</0> untuk membuka"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Preview"
 msgstr "Pratinjau"
 
@@ -9584,10 +9423,6 @@ msgstr "Bukti terkirim. Admin memeriksa manual, jam 06.00–22.00 WIB. Bukti yan
 #: src/features/billing/use-proof-upload.ts
 msgid "Proof sent. An admin checks it by hand, then the credits arrive automatically."
 msgstr "Bukti terkirim. Admin memverifikasi manual, lalu kredit masuk otomatis."
-
-#: src/features/billing/payment-dialog.tsx
-#~ msgid "Proof sent. An admin checks it by hand, usually within one working day."
-#~ msgstr "Bukti terkirim. Admin memeriksanya manual, biasanya dalam satu hari kerja."
 
 #: src/features/career/workspace/messages.tsx
 msgid "Proposed changes"
@@ -9776,10 +9611,6 @@ msgstr "Baca briefing"
 msgid "Read it for me"
 msgstr "Baca untuk saya"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read only"
-#~ msgstr "Akses hanya baca"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
 msgid "Read posting"
@@ -9824,10 +9655,6 @@ msgstr "Baca alamat email Anda."
 #: src/features/auth/pages/consent.tsx
 msgid "Read your profile information."
 msgstr "Baca informasi profil Anda."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read, write and delete"
-#~ msgstr "Membaca, menulis, dan menghapus"
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10255,15 +10082,6 @@ msgstr "Balasan"
 msgid "Reply copied"
 msgstr "Balasan disalin"
 
-#: src/features/homepage/sections.tsx
-#: src/routes/dashboard/settings/route.tsx
-#~ msgid "Report a bug"
-#~ msgstr "Laporkan bug"
-
-#: src/features/homepage/footer.tsx
-#~ msgid "Report an issue"
-#~ msgstr "Laporkan masalah"
-
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
 msgstr "Memerlukan kata sandi"
@@ -10483,27 +10301,6 @@ msgstr "Periksa tulisan"
 #: src/features/career/workspace/debrief.tsx
 msgid "Reviewing needs an AI connection. <0>Add one in Settings</0>. What you write here stays in this browser until then."
 msgstr "Peninjauan memerlukan koneksi AI. <0>Tambahkan di Pengaturan</0>. Sampai saat itu, apa yang Anda tulis di sini tetap di browser ini."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke"
-#~ msgstr "Menarik kembali"
-
-#. placeholder {0}: key.name || key.start || ""
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke {0}"
-#~ msgstr "Cabut {0}"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke access"
-#~ msgstr "Cabut akses"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke an application's access to your account."
-#~ msgstr "Cabut akses aplikasi ke akun Anda."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoked “{name}”. Apps using it stop working now."
-#~ msgstr "Mencabut “{name}”. Aplikasi yang menggunakannya berhenti berfungsi sekarang."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -10864,6 +10661,10 @@ msgstr "Menyimpan…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "Ucapkan dengan bersuara"
+
+#: src/features/billing/payment-steps.tsx
+msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+msgstr "Scan QR di bawah dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
@@ -11500,10 +11301,6 @@ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered h
 msgstr "Formulir bergaris satu kolom yang terinspirasi rirekisho Jepang, header berisi sel bidang dan setiap bagian berupa tabel dengan judul tebal, padat dan cepat dipindai untuk peran teknik, operasional, atau administrasi."
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
-#~ msgstr "Bentuk satu kolom yang terinspirasi oleh resume rirekisho Jepang: header terbuat dari bidang yang dibatasi, dan setiap bagian disajikan sebagai tabel dengan bilah judul yang solid. Ringkas dan mudah dipindai, cocok untuk pekerjaan teknik, pekerjaan operasi, atau lamaran pekerjaan di Jepang."
-
-#: src/dialogs/resume/template/data.ts
 msgid "Single-column set like a magazine feature: a large display name under an uppercase kicker and the summary as a larger standfirst; refined for writers, designers, and communications roles."
 msgstr "Satu kolom bergaya artikel majalah: nama berukuran besar di bawah baris kecil berhuruf kapital, dan ringkasan sebagai paragraf pembuka yang lebih besar; dirancang untuk penulis, desainer, dan peran komunikasi."
 
@@ -11518,10 +11315,6 @@ msgstr "Satu kolom dengan aksen garis tepi kiri magenta; ringkas dan efisien unt
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a minimal top header and lots of whitespace; clean and modern for designers or content creators."
 msgstr "Satu kolom dengan header atas minimal dan banyak ruang kosong; bersih dan modern untuk desainer atau pembuat konten."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column with a sidebar and clean grid layout; versatile for any professional or technical role."
-#~ msgstr "Satu kolom dengan bilah sisi dan tata letak grid bersih; serbaguna untuk peran profesional atau teknis apa pun."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a sidebar and clean grid layout; versatile for any professional role."
@@ -11697,10 +11490,6 @@ msgstr "Urutkan berdasarkan tanggal"
 msgid "Source"
 msgstr "Sumber"
 
-#: src/features/homepage/footer.tsx
-#~ msgid "Source code"
-#~ msgstr "Kode sumber"
-
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -11773,26 +11562,9 @@ msgstr "Tahapan"
 msgid "Standard section headings"
 msgstr "Judul bagian standar"
 
-#: src/features/homepage/header.tsx
-#~ msgid "Star PortoFit on GitHub, {count} stars"
-#~ msgstr "Beri bintang PortoFit di GitHub, {count} bintang"
-
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub (opens in new tab)"
-#~ msgstr "Beri bintang kami di GitHub (terbuka di tab baru)"
-
-#. placeholder {0}: starCount.toLocaleString()
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub, currently {0} stars (opens in new tab)"
-#~ msgstr "Beri bintang kami di GitHub, saat ini {0} bintang (terbuka di tab baru)"
-
 #: src/components/level/combobox.tsx
 msgid "Stars"
 msgstr "Bintang"
-
-#: src/features/homepage/sections.tsx
-#~ msgid "Stars on GitHub"
-#~ msgstr "Bintang di GitHub"
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Start"
@@ -12246,8 +12018,8 @@ msgstr "Template, jenis dan warna mengikuti resume, sehingga pasangannya selalu 
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
+#: src/features/templates/gallery.tsx
 #: src/routes/_home/-sections/header.tsx
-#: src/routes/templates/$.tsx
 msgid "Templates"
 msgstr "Template"
 
@@ -12521,10 +12293,6 @@ msgstr "Invoice terlampir di email yang baru kami kirim."
 msgid "The job posting is missing"
 msgstr "Deskripsi lowongan belum ada"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "the key"
-#~ msgstr "kuncinya"
-
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Kuncinya dienkripsi di server dan tidak pernah ditampilkan lagi. Menyimpan menguji koneksi."
@@ -12675,10 +12443,6 @@ msgid "The same line repeats on every page."
 msgstr "Baris yang sama berulang di setiap halaman."
 
 #: src/libs/error-message.ts
-#~ msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI & developer."
-#~ msgstr "Kunci penyedia yang disimpan tidak dapat didekripsi. Masukkan kuncinya lagi di Pengaturan → AI & pengembang."
-
-#: src/libs/error-message.ts
 msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI."
 msgstr ""
 
@@ -12754,10 +12518,6 @@ msgstr "Tidak ada paragraf ringkasan."
 #: src/features/career/workspace/apply.tsx
 msgid "These are the answers saved when you applied."
 msgstr "Ini adalah jawaban yang disimpan saat Anda melamar."
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "They and their timelines are deleted permanently. This can't be undone."
-#~ msgstr "Mereka dan garis waktunya dihapus secara permanen. Hal ini tidak dapat dibatalkan."
 
 #: src/features/applications/components/list-view.tsx
 msgid "They leave the pipeline but can be restored for 30 days."
@@ -13004,10 +12764,6 @@ msgstr "Versi tersimpan ini sudah tidak tersedia."
 msgid "This sign-in attempt expired or was already used. Please start again."
 msgstr "Upaya masuk ini kedaluwarsa atau sudah digunakan. Silakan mulai lagi."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "This step is optional, but recommended."
-#~ msgstr "Langkah ini opsional, tetapi direkomendasikan."
-
 #: src/features/career/workspace/practise.tsx
 msgid "This story is unavailable or uses facts that are switched off."
 msgstr "Cerita ini tidak tersedia atau memakai fakta yang dinonaktifkan."
@@ -13239,10 +12995,6 @@ msgid "Try the ATS checker"
 msgstr "Coba pemeriksa ATS"
 
 #: src/features/billing/pricing.tsx
-#~ msgid "Try the free flow first: unlimited ATS checks, one resume, and the weekly AI allowance."
-#~ msgstr "Coba alur gratis dulu: cek ATS tanpa batas, satu resume, dan kuota AI mingguan."
-
-#: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr "Coba alur gratisnya dulu: cek ATS tanpa batas, CV tanpa batas, dan jatah AI mingguan."
 
@@ -13297,10 +13049,6 @@ msgstr "Dua cerita"
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a bold colored sidebar and skill bars; great for creative or tech roles where visual flair is welcome."
 msgstr "Dua kolom dengan bilah sisi berwarna tebal dan bilah keahlian; bagus untuk peran kreatif atau teknologi di mana tampilan visual menarik dihargai."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Two-column with a dark teal sidebar and skills grid; modern feel for developers, data scientists, or technical PMs."
-#~ msgstr "Dua kolom dengan bilah sisi hijau tua dan grid keahlian; nuansa modern untuk pengembang, ilmuwan data, atau PM teknis."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a dark teal sidebar and skills grid; modern feel for technical, data, or product roles."
@@ -13839,10 +13587,6 @@ msgstr "Memverifikasi kode…"
 msgid "Verifying password..."
 msgstr "Memverifikasi kata sandi..."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Verifying your email confirms that you own this address."
-#~ msgstr "Memverifikasi email Anda mengonfirmasi bahwa Anda pemilik alamat ini."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
 msgstr "Versi dikirim {date}"
@@ -14172,10 +13916,6 @@ msgstr "Yang Anda kirim · {0}"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What you're looking for"
 msgstr "Yang Anda cari"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "What's it for?"
-#~ msgstr "Untuk apa?"
 
 #: src/features/career/bank-browse.tsx
 #: src/features/career/workspace/practise.tsx

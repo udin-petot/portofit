@@ -24,13 +24,6 @@ msgstr ""
 
 #. placeholder {0}: application.role
 #. placeholder {1}: application.company
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "“{0} · {1}” and its timeline are deleted permanently. This can't be undone."
-#~ msgstr "\"{0} · {1}\" dhe afati kohor i tij fshihen përgjithmonë. Kjo nuk mund të zhbëhet."
-
-#. placeholder {0}: application.role
-#. placeholder {1}: application.company
 #: src/routes/dashboard/applications/trash.tsx
 msgid "“{0} · {1}” and its timeline are removed for good. This can't be undone."
 msgstr ""
@@ -327,7 +320,7 @@ msgid "{0} interview"
 msgstr "Intervistë {0}"
 
 #. placeholder {0}: entries.length
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
 msgstr ""
 
@@ -894,20 +887,12 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 të mbështetura · 1 pjesërisht · 1 mungon"
 
 #: src/features/billing/pricing.tsx
-msgid "3. Upload the proof in the same window. Credits land once an admin checks it."
+msgid "3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "30 days"
-#~ msgstr "30 ditë"
 
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "40% komente më të shpejta"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "90 days"
-#~ msgstr "90 ditë"
 
 #: src/features/homepage/remember.tsx
 msgid "A"
@@ -1091,10 +1076,6 @@ msgstr "Pranova një ofertë tjetër"
 msgid "Accepted offer"
 msgstr "Ofertë e pranuar"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Access"
-#~ msgstr "Qasja"
-
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
 msgstr "Qasuni në llogarinë tuaj përmes API, duke përfshirë leximin, ndryshimin dhe fshirjen e dokumenteve dhe aplikimeve tuaja për punë."
@@ -1123,10 +1104,6 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "Action"
 msgstr "Veprimi"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Actions"
-#~ msgstr "Veprimet"
 
 #: src/features/homepage/remember.tsx
 msgid "Activation rose from 31% to 44% in one quarter, measured across new teams."
@@ -1524,10 +1501,6 @@ msgstr "Shton një kujtesë te Sot nëse deri atëherë nuk keni marrë përgjig
 msgid "Admin"
 msgstr ""
 
-#: src/routes/dashboard/beli-kredit.tsx
-#~ msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window; anything sent after hours is checked the next morning. An order with an uploaded proof does not expire."
-#~ msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after hours is checked the next morning."
 msgstr ""
@@ -1596,19 +1569,11 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "AI & developer"
-#~ msgstr "AI dhe zhvillues"
-
 #: src/features/quota/page.tsx
 #: src/features/user/dropdown-menu.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "AI allowance"
 msgstr ""
-
-#: src/routes/dashboard/akun.tsx
-#~ msgid "AI and developer"
-#~ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -1684,10 +1649,6 @@ msgstr "Të gjitha aplikimet"
 msgid "All applications (including closed)"
 msgstr "Të gjitha aplikimet për punë (përfshirë ato të mbyllura)"
 
-#: src/features/settings/account/data.tsx
-#~ msgid "All documents and applications as JSON, in one zip"
-#~ msgstr "Të gjitha dokumentet dhe aplikimet për punë si JSON, në një zip"
-
 #: src/routes/templates/$.tsx
 msgid "All templates"
 msgstr ""
@@ -1727,6 +1688,10 @@ msgstr ""
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already interviewing"
 msgstr "Tashmë duke intervistuar"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Already paid? Upload the proof"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -1849,14 +1814,6 @@ msgstr "Çdo gjë për të mbajtur mend për këtë punë"
 #: src/features/settings/ai/web-access.tsx
 msgid "API key"
 msgstr "Çelësi API"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "API keys"
-#~ msgstr "Çelësat API"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "API Keys"
-#~ msgstr "API Keys"
 
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "App"
@@ -2493,7 +2450,7 @@ msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
 
 #: src/features/homepage/ui.tsx
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "Ndërtoni rezymenë tuaj"
 
@@ -2805,10 +2762,6 @@ msgstr ""
 msgid "Check your email for a link to reset your password."
 msgstr "Kontrolloni emailin tuaj për një link për të rivendosur fjalëkalimin."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Check your email for a link to verify your account."
-#~ msgstr "Kontrolloni emailin tuaj për një link për të verifikuar llogarinë tuaj."
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Checked by hand"
 msgstr ""
@@ -2913,10 +2866,6 @@ msgstr "Sqaro"
 #: src/features/homepage/sheet.tsx
 msgid "Classic"
 msgstr "Klasike"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Claude Desktop"
-#~ msgstr "Claude Desktop"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
@@ -3061,6 +3010,10 @@ msgstr "Kolonat"
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolonat mund të përziejnë tekstin në të cilin lexohet."
+
+#: src/features/billing/payment-steps.tsx
+msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Coming up"
@@ -3208,10 +3161,6 @@ msgstr "Lidhni ofruesin tuaj të AI për të pasur një model gjuhe të lexojë 
 #: src/features/settings/ai/providers.tsx
 msgid "Connected"
 msgstr "I lidhur"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Connected applications"
-#~ msgstr "Aplikacionet e lidhura"
 
 #: src/features/career/shared.tsx
 msgid "Connecting the dots"
@@ -3382,10 +3331,6 @@ msgstr "Kopjo për një punë…"
 msgid "Copy it from the employer's page, including the requirements."
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Copy it now. For your security, it won't be shown again."
-#~ msgstr "Kopjojeni tani. Për sigurinë tuaj, nuk do të shfaqet më."
-
 #: src/features/homepage/share.tsx
 #: src/features/resume/public/public-resume.tsx
 msgid "Copy link"
@@ -3469,17 +3414,9 @@ msgstr "Markdown nuk mund të gjenerohej. Ju lutemi provoni përsëri."
 msgid "Could not generate the PDF. Please try again."
 msgstr "PDF-ja nuk u gjenerua dot. Ju lutemi provoni përsëri."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not load connected applications."
-#~ msgstr "Aplikacionet e lidhura nuk mund të ngarkoheshin."
-
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "CV-ja juaj nuk u përgatit dot për printim. Ju lutemi provoni përsëri."
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not revoke this connection. Try again."
-#~ msgstr "Kjo lidhje nuk mund të anulohej. Provo sërish."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3564,10 +3501,6 @@ msgstr "Nuk mund të kopjohej në kujtesën e fragmenteve."
 msgid "Couldn't create the document."
 msgstr "Dokumenti nuk mund të krijohej."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't create the key. Try again."
-#~ msgstr "Çelësi nuk mund të krijohej. Provo sërish."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Couldn't create the letter."
 msgstr "Letra nuk mund të krijohej."
@@ -3587,10 +3520,6 @@ msgstr "Llogaria nuk mund të fshihej."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't delete the application. Try again."
 msgstr ""
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Couldn't delete the applications. Try again."
-#~ msgstr "Aplikimet për punë nuk mund të fshiheshin. Provo sërish."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Couldn't delete the interview."
@@ -3734,10 +3663,6 @@ msgstr "Nuk mund të riemërtohej."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't restore the application. Try again."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't revoke the key."
-#~ msgstr "Çelësi nuk mund të revokohej."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't save that change."
@@ -3976,10 +3901,6 @@ msgstr "Krijoni dhe ndryshoni dokumentet dhe aplikimet tuaja për punë."
 msgid "Create and open"
 msgstr "Krijo dhe hap"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Create key"
-#~ msgstr "Krijo çelës"
-
 #. Call-to-action link from login page to account registration page
 #: src/features/auth/pages/login.tsx
 msgid "Create one"
@@ -4210,11 +4131,6 @@ msgstr "Të fshihet \"{title}\"?"
 msgid "Delete {0}"
 msgstr "Fshij {0}"
 
-#. placeholder {0}: ids.length
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Delete {0} applications?"
-#~ msgstr "Të fshihen {0} aplikime për punë?"
-
 #: src/features/settings/account/data.tsx
 msgid "Delete account"
 msgstr "Fshi llogarinë"
@@ -4266,11 +4182,6 @@ msgstr "Fshi historinë"
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Delete this application permanently?"
 msgstr ""
-
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "Delete this application?"
-#~ msgstr "Të fshihet ky aplikim?"
 
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Delete this conversation"
@@ -5052,7 +4963,7 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
 msgstr "Çdo shabllon eksporton një PDF të bazuar në tekst me fjalët në rend leximi, gjë që duhet të sistemeve të gjurmimit të aplikantëve (ATS) për të analizuar një rezyme. Për të testuar çdo PDF, duke përfshirë një të bërë diku tjetër, kontrolluesi falas ATS tregon ekstraktet e softuerit të tekstit dhe çfarë të rregullohet."
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
 
@@ -5095,10 +5006,6 @@ msgstr "Dil nga modaliteti i fokusit"
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Experience"
 msgstr "Eksperienca"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Expires"
-#~ msgstr "Skadon"
 
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
@@ -5530,10 +5437,6 @@ msgstr "Për shembull: “{0}: Në 2024 bëra … te …, dhe kjo çoi në …�
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
-#: src/features/homepage/faq.tsx
-#~ msgid "For job seekers in Indonesia, especially final-year students, fresh graduates, and people applying for internships or first jobs."
-#~ msgstr ""
-
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "Për LibreOffice dhe redaktues të tjerë me burim të hapur. Paraqitja është thjeshtuar."
@@ -5541,10 +5444,6 @@ msgstr "Për LibreOffice dhe redaktues të tjerë me burim të hapur. Paraqitja 
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
 msgstr "Për portalet ose rekrutuesit që kërkojnë Word. Paraqitja është thjeshtuar."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
-#~ msgstr "Për skriptet, shtesat dhe klientët MCP. Çelësat veprojnë ashtu si ju dhe mund të lexojnë dhe modifikojnë dokumentet tuaja."
 
 #: src/features/homepage/faq.tsx
 msgid "For students and graduates from every level and field in Indonesia, from SD and SMP to SMK, SMA, D1 to S3, including people doing an internship or PKL."
@@ -5621,7 +5520,7 @@ msgstr ""
 msgid "Free to <0>start.</0>"
 msgstr ""
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Free to browse. No account needed to look around."
 msgstr ""
 
@@ -5648,10 +5547,6 @@ msgstr "Nga një analizë"
 #: src/features/career/knowledge/facts.tsx
 msgid "From a document you attached"
 msgstr "Nga një dokument që bashkëngjitët"
-
-#: src/features/homepage/sections.tsx
-#~ msgid "from developers who back it"
-#~ msgstr "nga zhvillues që e mbështesin"
 
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
@@ -6014,6 +5909,10 @@ msgstr "Sa shpesh"
 msgid "How to pay"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "How to pay: scan, upload the proof, then an admin checks it"
+msgstr ""
+
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "Si të shfaqni skedarin"
@@ -6225,10 +6124,6 @@ msgstr "Në vijë"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Insights"
 msgstr "Vështrime"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "Integrations"
-#~ msgstr "Integrime"
 
 #: src/libs/resume/section-title.ts
 #: src/libs/resume/section.tsx
@@ -6595,10 +6490,6 @@ msgstr "Vazhdo modifikimin"
 msgid "Keep in Trash"
 msgstr "Mbaje në kosh"
 
-#: src/features/homepage/sections.tsx
-#~ msgid "Keep it <0>free.</0>"
-#~ msgstr "Mbajeni <0>pa pagesë.</0>"
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Keep it as proof of payment. The number is issued once an admin checks the payment, and it does not change when a package price changes later."
 msgstr ""
@@ -6688,10 +6579,6 @@ msgstr "Çelësi përfundon në {0}"
 msgid "Key stored encrypted"
 msgstr "Çelësi ruhet i koduar"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Keys act as you and can read and edit your documents."
-#~ msgstr "Çelësat veprojnë ashtu si ju dhe mund të lexojnë dhe modifikojnë dokumentet tuaja."
-
 #: src/features/resume/editor/write/section-row.tsx
 msgid "Keyword layout"
 msgstr "Paraqitja e fjalëve kyçe"
@@ -6759,10 +6646,6 @@ msgstr "Ndryshimi i fundit në {0}"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Last edited"
 msgstr "Redaktimi i fundit"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Last used"
-#~ msgstr "Përdorur për herë të fundit"
 
 #: src/libs/locale.ts
 msgid "Latvian"
@@ -6872,10 +6755,6 @@ msgstr "Kohëzgjatja në minuta"
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
 msgstr "Gjatësia nuk është defekt, dhe nuk ka rregull universal të një-faqeje. Mbani faqet që e meritojnë vendin."
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
-#~ msgstr "Lërini klientët e AI si Claude ose Cursor të lexojnë dhe modifikojnë CV-të tuaja, duke përdorur një çelës API më lart."
 
 #: src/features/career/coach.tsx
 msgid "Lets the coach search public pages through your web search service"
@@ -7116,10 +6995,6 @@ msgstr "Kërkesa për lidhje po ngarkohet..."
 #: src/features/settings/ai/web-access.tsx
 msgid "Loading connection…"
 msgstr "Po ngarkon lidhjen…"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Loading connections..."
-#~ msgstr "Po ngarkon lidhjet..."
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading conversations…"
@@ -7410,14 +7285,6 @@ msgstr "Përputhja e CV-së"
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Po përputhen faktet tuaja"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "MCP"
-#~ msgstr "MCP"
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "MCP server"
-#~ msgstr "Serveri MCP"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "median to first reply"
@@ -7813,10 +7680,6 @@ msgstr "E re"
 msgid "New account sign-ups are currently disabled on this server."
 msgstr "Regjistrimet e llogarive të reja janë aktualisht të çaktivizuara në këtë server."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New API key"
-#~ msgstr "Çelësi i ri API"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 msgid "New Application"
@@ -7842,10 +7705,6 @@ msgstr "Dokument i ri"
 #: src/features/career/knowledge/facts.tsx
 msgid "New fact"
 msgstr "Fakt i ri"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New key"
-#~ msgstr "Çelës i ri"
 
 #: src/features/resume/editor/write/entry-card.tsx
 msgid "New page"
@@ -7952,10 +7811,6 @@ msgstr "Nuk nevojitet ndryshim. Është tashmë te {stage}."
 msgid "No commands match that search."
 msgstr "Asnjë komandë nuk përputhet me këtë kërkim."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "No connected applications."
-#~ msgstr "Nuk ka aplikacione të lidhura."
-
 #: src/features/applications/components/detail/contacts.tsx
 msgid "No contacts yet."
 msgstr "Ende nuk ka kontakte."
@@ -8030,10 +7885,6 @@ msgstr "Asnjë intervistë"
 #: src/features/documents/new-document-dialog.tsx
 msgid "No job yet"
 msgstr "Ende nuk ka punë"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "No keys yet."
-#~ msgstr "Nuk ka ende çelësa."
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8492,16 +8343,8 @@ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, 
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for tech, product and consulting roles."
-#~ msgstr ""
-
-#: src/dialogs/resume/template/data.ts
 msgid "One column with compact spacing and standard headings. Built for early-career applicants applying through job portals and applicant tracking systems."
 msgstr ""
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "One column with compact spacing and standard headings. Built for fresh graduates applying through job portals and applicant tracking systems."
-#~ msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
@@ -9043,8 +8886,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "Periudha e pagesës"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Pay the exact amount down to the last three digits. Scan it with any bank or wallet app that supports QRIS."
+#: src/features/billing/payment-steps.tsx
+msgid "Pay the exact amount down to the last three digits, then save the receipt."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9233,10 +9076,6 @@ msgstr ""
 #: src/features/homepage/sections.tsx
 msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume tailored to one job and interview practice. No ads, no third-party trackers."
 msgstr ""
-
-#: src/features/homepage/header.tsx
-#~ msgid "PortoFit on GitHub"
-#~ msgstr ""
 
 #: src/libs/seo.ts
 msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
@@ -9451,7 +9290,7 @@ msgstr "Shtypni <0>{RETURN_KEY}</0> për të shtuar ose ruajtur fjalën kyçe ak
 msgid "Press <0>Enter</0> to open"
 msgstr "Shtypni <0>Enter</0> për të hapur"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Preview"
 msgstr ""
 
@@ -9583,10 +9422,6 @@ msgstr ""
 #: src/features/billing/use-proof-upload.ts
 msgid "Proof sent. An admin checks it by hand, then the credits arrive automatically."
 msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-#~ msgid "Proof sent. An admin checks it by hand, usually within one working day."
-#~ msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Proposed changes"
@@ -9775,10 +9610,6 @@ msgstr "Lexo përmbledhjen"
 msgid "Read it for me"
 msgstr "Lexoje për mua"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read only"
-#~ msgstr "Qasje vetëm për lexim"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
 msgid "Read posting"
@@ -9823,10 +9654,6 @@ msgstr "Lexoni adresën tuaj të emailit."
 #: src/features/auth/pages/consent.tsx
 msgid "Read your profile information."
 msgstr "Lexoni informacionin e profilit tuaj."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read, write and delete"
-#~ msgstr "Lexoni, shkruani dhe fshini"
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10254,15 +10081,6 @@ msgstr "Përgjigje"
 msgid "Reply copied"
 msgstr "Përgjigjja u kopjua"
 
-#: src/features/homepage/sections.tsx
-#: src/routes/dashboard/settings/route.tsx
-#~ msgid "Report a bug"
-#~ msgstr "Raporto një gabim"
-
-#: src/features/homepage/footer.tsx
-#~ msgid "Report an issue"
-#~ msgstr "Raporto një problem"
-
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
 msgstr "Kërkoni një fjalëkalim"
@@ -10482,27 +10300,6 @@ msgstr "Rishikoni shkrimin"
 #: src/features/career/workspace/debrief.tsx
 msgid "Reviewing needs an AI connection. <0>Add one in Settings</0>. What you write here stays in this browser until then."
 msgstr "Rishikimi kërkon një lidhje AI. <0>Shtoni një te Parametrat</0>. Deri atëherë, ajo që shkruani këtu mbetet në këtë shfletues."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke"
-#~ msgstr "Revoko"
-
-#. placeholder {0}: key.name || key.start || ""
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke {0}"
-#~ msgstr "Revoko {0}"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke access"
-#~ msgstr "Revoko aksesin"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke an application's access to your account."
-#~ msgstr "Revoko aksesin e një aplikacioni në llogarinë tënde."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoked “{name}”. Apps using it stop working now."
-#~ msgstr "“{name}” u anulua. Aplikacionet që e përdorin nuk punojnë tani."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -10863,6 +10660,10 @@ msgstr "Duke u ruajtur…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "Thuajeni me zë"
+
+#: src/features/billing/payment-steps.tsx
+msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
@@ -11499,10 +11300,6 @@ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered h
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
-#~ msgstr "Një formë me një kolonë e frymëzuar nga rezymeja japoneze rirekisho: një kokë e bërë nga fusha të kufizuara dhe çdo seksion i paraqitur si një tabelë me një shirit titulli të fortë. Kompakt dhe i lehtë për t'u skanuar, i përshtatshëm për punë inxhinierike, punë operacionale ose aplikime pune në Japoni."
-
-#: src/dialogs/resume/template/data.ts
 msgid "Single-column set like a magazine feature: a large display name under an uppercase kicker and the summary as a larger standfirst; refined for writers, designers, and communications roles."
 msgstr "Një kolonë e vetme e faqosur si artikull reviste: një emër i madh nën një mbititull me shkronja të mëdha dhe përmbledhja si hyrje më e madhe; e rafinuar për shkrimtarë, dizajnerë dhe role në komunikim."
 
@@ -11517,10 +11314,6 @@ msgstr "Një kolonë e vetme me një vijë anësore të majtë në ngjyrë magen
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a minimal top header and lots of whitespace; clean and modern for designers or content creators."
 msgstr "Një kolonë e vetme me një krye minimal sipër dhe shumë hapësirë bosh; e pastër dhe moderne për dizajnerë ose krijues përmbajtjeje."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column with a sidebar and clean grid layout; versatile for any professional or technical role."
-#~ msgstr "Një kolonë e vetme me një shirit anësor dhe një rrjet të pastër; e shumëanshme për çdo rol profesional ose teknik."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a sidebar and clean grid layout; versatile for any professional role."
@@ -11696,10 +11489,6 @@ msgstr "Rendit sipas datës"
 msgid "Source"
 msgstr "Burimi"
 
-#: src/features/homepage/footer.tsx
-#~ msgid "Source code"
-#~ msgstr "Kodi burimor"
-
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -11772,26 +11561,9 @@ msgstr "Fazat"
 msgid "Standard section headings"
 msgstr "Titujt standard të seksioneve"
 
-#: src/features/homepage/header.tsx
-#~ msgid "Star PortoFit on GitHub, {count} stars"
-#~ msgstr ""
-
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub (opens in new tab)"
-#~ msgstr "Jepna yll në GitHub (hapet në skedë të re)"
-
-#. placeholder {0}: starCount.toLocaleString()
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub, currently {0} stars (opens in new tab)"
-#~ msgstr "Jepna yll në GitHub, aktualisht {0} yje (hapet në skedë të re)"
-
 #: src/components/level/combobox.tsx
 msgid "Stars"
 msgstr ""
-
-#: src/features/homepage/sections.tsx
-#~ msgid "Stars on GitHub"
-#~ msgstr "Yje në GitHub"
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Start"
@@ -12245,8 +12017,8 @@ msgstr "Modeli, lloji dhe ngjyrat ndjekin rezymenë, kështu që çifti përputh
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
+#: src/features/templates/gallery.tsx
 #: src/routes/_home/-sections/header.tsx
-#: src/routes/templates/$.tsx
 msgid "Templates"
 msgstr "Shabllonet"
 
@@ -12520,10 +12292,6 @@ msgstr ""
 msgid "The job posting is missing"
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "the key"
-#~ msgstr "çelësin"
-
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Çelësi është i koduar në server dhe nuk shfaqet më kurrë. Ruajtja teston lidhjen."
@@ -12674,10 +12442,6 @@ msgid "The same line repeats on every page."
 msgstr "I njëjti rresht përsëritet në çdo faqe."
 
 #: src/libs/error-message.ts
-#~ msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI & developer."
-#~ msgstr "Çelësi i ruajtur i ofruesit nuk mund të deshifrohet. Fusni përsëri çelësin te Cilësimet → AI dhe zhvilluesi."
-
-#: src/libs/error-message.ts
 msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI."
 msgstr ""
 
@@ -12753,10 +12517,6 @@ msgstr "Nuk ka paragraf përmbledhës."
 #: src/features/career/workspace/apply.tsx
 msgid "These are the answers saved when you applied."
 msgstr "Këto janë përgjigjet e ruajtura kur aplikuat."
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "They and their timelines are deleted permanently. This can't be undone."
-#~ msgstr "Ato dhe afatet e tyre kohore fshihen përgjithmonë. Kjo nuk mund të zhbëhet."
 
 #: src/features/applications/components/list-view.tsx
 msgid "They leave the pipeline but can be restored for 30 days."
@@ -13003,10 +12763,6 @@ msgstr "Ky version i ruajtur nuk është më i disponueshëm."
 msgid "This sign-in attempt expired or was already used. Please start again."
 msgstr "Kjo përpjekje hyrjeje ka skaduar ose është përdorur tashmë. Ju lutemi filloni sërish."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "This step is optional, but recommended."
-#~ msgstr "Ky hap është opsional, por i rekomanduar."
-
 #: src/features/career/workspace/practise.tsx
 msgid "This story is unavailable or uses facts that are switched off."
 msgstr "Kjo histori nuk është e disponueshme ose përdor fakte që janë çaktivizuar."
@@ -13238,10 +12994,6 @@ msgid "Try the ATS checker"
 msgstr "Provoni kontrolluesin ATS"
 
 #: src/features/billing/pricing.tsx
-#~ msgid "Try the free flow first: unlimited ATS checks, one resume, and the weekly AI allowance."
-#~ msgstr ""
-
-#: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
 
@@ -13296,10 +13048,6 @@ msgstr "Dy histori"
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a bold colored sidebar and skill bars; great for creative or tech roles where visual flair is welcome."
 msgstr "Dy kolona me një shirit anësor me ngjyrë të theksuar dhe bare aftësish; e shkëlqyer për role kreative ose teknologjike ku mirëpriten elementët vizualë."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Two-column with a dark teal sidebar and skills grid; modern feel for developers, data scientists, or technical PMs."
-#~ msgstr "Dy kolona me një shirit anësor ngjyrë blu e errët dhe rrjet aftësish; ndjesi moderne për zhvillues, shkencëtarë të të dhënave ose PM teknikë."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a dark teal sidebar and skills grid; modern feel for technical, data, or product roles."
@@ -13838,10 +13586,6 @@ msgstr "Duke verifikuar kodin…"
 msgid "Verifying password..."
 msgstr "Po verifikohet fjalëkalimi..."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Verifying your email confirms that you own this address."
-#~ msgstr "Verifikimi i emailit tuaj konfirmon që ju zotëroni këtë adresë."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
 msgstr "Versioni i dërguar {date}"
@@ -14171,10 +13915,6 @@ msgstr "Çfarë dërguat · {0}"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What you're looking for"
 msgstr "Çfarë kërkoni"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "What's it for?"
-#~ msgstr "Për çfarë është?"
 
 #: src/features/career/bank-browse.tsx
 #: src/features/career/workspace/practise.tsx

@@ -24,13 +24,6 @@ msgstr ""
 
 #. placeholder {0}: application.role
 #. placeholder {1}: application.company
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "“{0} · {1}” and its timeline are deleted permanently. This can't be undone."
-#~ msgstr "“{0} · {1}” và dòng thời gian của nó sẽ bị xóa vĩnh viễn. Không thể hoàn tác việc này."
-
-#. placeholder {0}: application.role
-#. placeholder {1}: application.company
 #: src/routes/dashboard/applications/trash.tsx
 msgid "“{0} · {1}” and its timeline are removed for good. This can't be undone."
 msgstr ""
@@ -327,7 +320,7 @@ msgid "{0} interview"
 msgstr "Phỏng vấn {0}"
 
 #. placeholder {0}: entries.length
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
 msgstr ""
 
@@ -894,20 +887,12 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "3 có bằng chứng · 1 một phần · 1 còn thiếu"
 
 #: src/features/billing/pricing.tsx
-msgid "3. Upload the proof in the same window. Credits land once an admin checks it."
+msgid "3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "30 days"
-#~ msgstr "30 ngày"
 
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "Đánh giá nhanh hơn 40%"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "90 days"
-#~ msgstr "90 ngày"
 
 #: src/features/homepage/remember.tsx
 msgid "A"
@@ -1091,10 +1076,6 @@ msgstr "Đã chấp nhận một lời đề nghị khác"
 msgid "Accepted offer"
 msgstr "Đã nhận lời đề nghị"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Access"
-#~ msgstr "Truy cập"
-
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
 msgstr "Truy cập tài khoản của bạn thông qua API, bao gồm đọc, thay đổi và xóa tài liệu cũng như đơn xin việc của bạn."
@@ -1123,10 +1104,6 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "Action"
 msgstr "Hành động"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Actions"
-#~ msgstr "hành động"
 
 #: src/features/homepage/remember.tsx
 msgid "Activation rose from 31% to 44% in one quarter, measured across new teams."
@@ -1524,10 +1501,6 @@ msgstr "Thêm lời nhắc vào Hôm nay nếu đến lúc đó bạn vẫn chư
 msgid "Admin"
 msgstr ""
 
-#: src/routes/dashboard/beli-kredit.tsx
-#~ msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window; anything sent after hours is checked the next morning. An order with an uploaded proof does not expire."
-#~ msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after hours is checked the next morning."
 msgstr ""
@@ -1596,19 +1569,11 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "AI & developer"
-#~ msgstr "AI & nhà phát triển"
-
 #: src/features/quota/page.tsx
 #: src/features/user/dropdown-menu.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "AI allowance"
 msgstr ""
-
-#: src/routes/dashboard/akun.tsx
-#~ msgid "AI and developer"
-#~ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -1684,10 +1649,6 @@ msgstr "Tất cả hồ sơ ứng tuyển"
 msgid "All applications (including closed)"
 msgstr "Tất cả các đơn xin việc (bao gồm cả đã đóng)"
 
-#: src/features/settings/account/data.tsx
-#~ msgid "All documents and applications as JSON, in one zip"
-#~ msgstr "Tất cả các tài liệu và đơn xin việc dưới dạng JSON, trong một zip"
-
 #: src/routes/templates/$.tsx
 msgid "All templates"
 msgstr ""
@@ -1727,6 +1688,10 @@ msgstr ""
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already interviewing"
 msgstr "Đang phỏng vấn rồi"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Already paid? Upload the proof"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -1849,14 +1814,6 @@ msgstr "Có điều gì đáng nhớ về công việc này"
 #: src/features/settings/ai/web-access.tsx
 msgid "API key"
 msgstr "Phím API"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "API keys"
-#~ msgstr "Phím API"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "API Keys"
-#~ msgstr "API Key"
 
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "App"
@@ -2493,7 +2450,7 @@ msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
 
 #: src/features/homepage/ui.tsx
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "Xây dựng sơ yếu lý lịch của bạn"
 
@@ -2805,10 +2762,6 @@ msgstr ""
 msgid "Check your email for a link to reset your password."
 msgstr "Hãy kiểm tra email của bạn để lấy đường link đặt lại mật khẩu."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Check your email for a link to verify your account."
-#~ msgstr "Hãy kiểm tra email của bạn để lấy liên kết xác minh tài khoản."
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Checked by hand"
 msgstr ""
@@ -2913,10 +2866,6 @@ msgstr "Làm rõ"
 #: src/features/homepage/sheet.tsx
 msgid "Classic"
 msgstr "Cổ điển"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Claude Desktop"
-#~ msgstr "Claude Desktop"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
@@ -3061,6 +3010,10 @@ msgstr "Cột"
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "Các cột có thể xáo trộn thứ tự văn bản được đọc vào."
+
+#: src/features/billing/payment-steps.tsx
+msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Coming up"
@@ -3208,10 +3161,6 @@ msgstr "Kết nối nhà cung cấp AI của riêng bạn để mô hình ngôn 
 #: src/features/settings/ai/providers.tsx
 msgid "Connected"
 msgstr "Đã kết nối"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Connected applications"
-#~ msgstr "Ứng dụng được kết nối"
 
 #: src/features/career/shared.tsx
 msgid "Connecting the dots"
@@ -3382,10 +3331,6 @@ msgstr "Sao chép cho một công việc…"
 msgid "Copy it from the employer's page, including the requirements."
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Copy it now. For your security, it won't be shown again."
-#~ msgstr "Sao chép nó ngay bây giờ. Để bảo mật cho bạn, nó sẽ không được hiển thị lại."
-
 #: src/features/homepage/share.tsx
 #: src/features/resume/public/public-resume.tsx
 msgid "Copy link"
@@ -3469,17 +3414,9 @@ msgstr "Không thể tạo Markdown. Vui lòng thử lại."
 msgid "Could not generate the PDF. Please try again."
 msgstr "Không thể tạo tệp PDF. Vui lòng thử lại."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not load connected applications."
-#~ msgstr "Không thể tải các ứng dụng được kết nối."
-
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "Không thể chuẩn bị sơ yếu lý lịch của bạn để in. Vui lòng thử lại."
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not revoke this connection. Try again."
-#~ msgstr "Không thể thu hồi kết nối này. Hãy thử lại."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3564,10 +3501,6 @@ msgstr "Không thể sao chép vào bộ nhớ tạm."
 msgid "Couldn't create the document."
 msgstr "Không thể tạo tài liệu."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't create the key. Try again."
-#~ msgstr "Không thể tạo khóa. Hãy thử lại."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Couldn't create the letter."
 msgstr "Không thể tạo thư."
@@ -3587,10 +3520,6 @@ msgstr "Không thể xóa tài khoản."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't delete the application. Try again."
 msgstr ""
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Couldn't delete the applications. Try again."
-#~ msgstr "Không thể xóa đơn xin việc. Hãy thử lại."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Couldn't delete the interview."
@@ -3734,10 +3663,6 @@ msgstr "Không thể đổi tên."
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't restore the application. Try again."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't revoke the key."
-#~ msgstr "Không thể thu hồi chìa khóa."
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't save that change."
@@ -3976,10 +3901,6 @@ msgstr "Tạo và thay đổi tài liệu và đơn xin việc của bạn."
 msgid "Create and open"
 msgstr "Tạo và mở"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Create key"
-#~ msgstr "Tạo khóa"
-
 #. Call-to-action link from login page to account registration page
 #: src/features/auth/pages/login.tsx
 msgid "Create one"
@@ -4210,11 +4131,6 @@ msgstr "Xóa “{title}”?"
 msgid "Delete {0}"
 msgstr "Xóa {0}"
 
-#. placeholder {0}: ids.length
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Delete {0} applications?"
-#~ msgstr "Xóa {0} hồ sơ ứng tuyển?"
-
 #: src/features/settings/account/data.tsx
 msgid "Delete account"
 msgstr "Xóa tài khoản"
@@ -4266,11 +4182,6 @@ msgstr "Xóa câu chuyện"
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Delete this application permanently?"
 msgstr ""
-
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "Delete this application?"
-#~ msgstr "Xóa đơn ứng tuyển này?"
 
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Delete this conversation"
@@ -5052,7 +4963,7 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
 msgstr "Mỗi mẫu xuất một tệp dựa trên văn bản PDF với các từ theo thứ tự đọc, đó là những gì hệ thống theo dõi người nộp đơn (ATS) cần phân tích sơ yếu lý lịch. Để kiểm tra bất kỳ PDF, bao gồm cả một sản phẩm được sản xuất ở nơi khác, miễn phí ATS trình kiểm tra hiển thị các trích xuất phần mềm văn bản và những gì cần khắc phục."
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
 
@@ -5095,10 +5006,6 @@ msgstr "Thoát chế độ lấy nét"
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Experience"
 msgstr "Kinh nghiệm"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Expires"
-#~ msgstr "Hết hạn"
 
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
@@ -5530,10 +5437,6 @@ msgstr "Ví dụ: “{0}: Tôi đã làm … tại … vào năm 2024, và đi�
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
-#: src/features/homepage/faq.tsx
-#~ msgid "For job seekers in Indonesia, especially final-year students, fresh graduates, and people applying for internships or first jobs."
-#~ msgstr ""
-
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "Dành cho LibreOffice và các trình soạn thảo mã nguồn mở khác. Bố cục được đơn giản hóa."
@@ -5541,10 +5444,6 @@ msgstr "Dành cho LibreOffice và các trình soạn thảo mã nguồn mở kh�
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
 msgstr "Dành cho các cổng thông tin hoặc nhà tuyển dụng yêu cầu Word. Bố cục được đơn giản hóa."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
-#~ msgstr "Dành cho tập lệnh, tiện ích mở rộng và máy khách MCP. Các phím hoạt động như bạn và có thể đọc và chỉnh sửa tài liệu của bạn."
 
 #: src/features/homepage/faq.tsx
 msgid "For students and graduates from every level and field in Indonesia, from SD and SMP to SMK, SMA, D1 to S3, including people doing an internship or PKL."
@@ -5621,7 +5520,7 @@ msgstr ""
 msgid "Free to <0>start.</0>"
 msgstr ""
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Free to browse. No account needed to look around."
 msgstr ""
 
@@ -5648,10 +5547,6 @@ msgstr "Từ một buổi tổng kết"
 #: src/features/career/knowledge/facts.tsx
 msgid "From a document you attached"
 msgstr "Từ tài liệu bạn đã đính kèm"
-
-#: src/features/homepage/sections.tsx
-#~ msgid "from developers who back it"
-#~ msgstr "từ các nhà phát triển ủng hộ dự án"
 
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
@@ -6014,6 +5909,10 @@ msgstr "Tần suất"
 msgid "How to pay"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "How to pay: scan, upload the proof, then an admin checks it"
+msgstr ""
+
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "Cách hiển thị tập tin"
@@ -6225,10 +6124,6 @@ msgstr "Nội tuyến"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Insights"
 msgstr "Thông tin chi tiết"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "Integrations"
-#~ msgstr "Tích hợp"
 
 #: src/libs/resume/section-title.ts
 #: src/libs/resume/section.tsx
@@ -6595,10 +6490,6 @@ msgstr "Tiếp tục chỉnh sửa"
 msgid "Keep in Trash"
 msgstr "Giữ trong Thùng rác"
 
-#: src/features/homepage/sections.tsx
-#~ msgid "Keep it <0>free.</0>"
-#~ msgstr "Giúp ứng dụng tiếp tục <0>miễn phí.</0>"
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Keep it as proof of payment. The number is issued once an admin checks the payment, and it does not change when a package price changes later."
 msgstr ""
@@ -6688,10 +6579,6 @@ msgstr "Khóa kết thúc bằng {0}"
 msgid "Key stored encrypted"
 msgstr "Khóa được lưu trữ được mã hóa"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Keys act as you and can read and edit your documents."
-#~ msgstr "Các phím hoạt động như bạn và có thể đọc và chỉnh sửa tài liệu của bạn."
-
 #: src/features/resume/editor/write/section-row.tsx
 msgid "Keyword layout"
 msgstr "Bố cục từ khóa"
@@ -6759,10 +6646,6 @@ msgstr "Thay đổi lần cuối trong {0}"
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Last edited"
 msgstr "Chỉnh sửa lần cuối"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Last used"
-#~ msgstr "Lần sử dụng cuối cùng"
 
 #: src/libs/locale.ts
 msgid "Latvian"
@@ -6872,10 +6755,6 @@ msgstr "Thời lượng (phút)"
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
 msgstr "Độ dài không phải là khuyết điểm, và không có quy tắc một trang chung nào cả. Giữ lại những trang thực sự xứng đáng."
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
-#~ msgstr "Cho phép các ứng dụng khách AI như Claude hoặc Cursor đọc và chỉnh sửa sơ yếu lý lịch của bạn bằng cách sử dụng khóa API ở trên."
 
 #: src/features/career/coach.tsx
 msgid "Lets the coach search public pages through your web search service"
@@ -7116,10 +6995,6 @@ msgstr "Đang tải yêu cầu kết nối..."
 #: src/features/settings/ai/web-access.tsx
 msgid "Loading connection…"
 msgstr "Đang tải kết nối…"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Loading connections..."
-#~ msgstr "Đang tải kết nối..."
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading conversations…"
@@ -7410,14 +7285,6 @@ msgstr "Phù hợp với sơ yếu lý lịch"
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "Đang đối chiếu dữ kiện của bạn"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "MCP"
-#~ msgstr "MCP"
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "MCP server"
-#~ msgstr "Máy chủ MCP"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "median to first reply"
@@ -7813,10 +7680,6 @@ msgstr "Mới"
 msgid "New account sign-ups are currently disabled on this server."
 msgstr "Việc đăng ký tài khoản mới hiện đang bị tắt trên máy chủ này."
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New API key"
-#~ msgstr "Khóa API mới"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 msgid "New Application"
@@ -7842,10 +7705,6 @@ msgstr "Tài liệu mới"
 #: src/features/career/knowledge/facts.tsx
 msgid "New fact"
 msgstr "Dữ kiện mới"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New key"
-#~ msgstr "Chìa khóa mới"
 
 #: src/features/resume/editor/write/entry-card.tsx
 msgid "New page"
@@ -7952,10 +7811,6 @@ msgstr "Không cần thay đổi. Hồ sơ đã ở {stage}."
 msgid "No commands match that search."
 msgstr "Không có lệnh nào khớp với tìm kiếm đó."
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "No connected applications."
-#~ msgstr "Không có ứng dụng được kết nối."
-
 #: src/features/applications/components/detail/contacts.tsx
 msgid "No contacts yet."
 msgstr "Chưa có liên hệ nào."
@@ -8030,10 +7885,6 @@ msgstr "Không có cuộc phỏng vấn"
 #: src/features/documents/new-document-dialog.tsx
 msgid "No job yet"
 msgstr "Chưa có việc làm"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "No keys yet."
-#~ msgstr "Chưa có chìa khóa."
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8492,16 +8343,8 @@ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, 
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for tech, product and consulting roles."
-#~ msgstr ""
-
-#: src/dialogs/resume/template/data.ts
 msgid "One column with compact spacing and standard headings. Built for early-career applicants applying through job portals and applicant tracking systems."
 msgstr ""
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "One column with compact spacing and standard headings. Built for fresh graduates applying through job portals and applicant tracking systems."
-#~ msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
@@ -9043,8 +8886,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "Kỳ trả lương"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Pay the exact amount down to the last three digits. Scan it with any bank or wallet app that supports QRIS."
+#: src/features/billing/payment-steps.tsx
+msgid "Pay the exact amount down to the last three digits, then save the receipt."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9233,10 +9076,6 @@ msgstr ""
 #: src/features/homepage/sections.tsx
 msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume tailored to one job and interview practice. No ads, no third-party trackers."
 msgstr ""
-
-#: src/features/homepage/header.tsx
-#~ msgid "PortoFit on GitHub"
-#~ msgstr ""
 
 #: src/libs/seo.ts
 msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
@@ -9451,7 +9290,7 @@ msgstr "Nhấn <0>{RETURN_KEY}</0> để thêm hoặc lưu từ khóa hiện t�
 msgid "Press <0>Enter</0> to open"
 msgstr "Nhấn <0>phím Enter</0> để mở"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Preview"
 msgstr ""
 
@@ -9583,10 +9422,6 @@ msgstr ""
 #: src/features/billing/use-proof-upload.ts
 msgid "Proof sent. An admin checks it by hand, then the credits arrive automatically."
 msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-#~ msgid "Proof sent. An admin checks it by hand, usually within one working day."
-#~ msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Proposed changes"
@@ -9775,10 +9610,6 @@ msgstr "Đọc bản tóm tắt"
 msgid "Read it for me"
 msgstr "Đọc giúp tôi"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read only"
-#~ msgstr "Quyền truy cập chỉ đọc"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
 msgid "Read posting"
@@ -9823,10 +9654,6 @@ msgstr "Đọc địa chỉ email của bạn."
 #: src/features/auth/pages/consent.tsx
 msgid "Read your profile information."
 msgstr "Đọc thông tin hồ sơ của bạn."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read, write and delete"
-#~ msgstr "Đọc, viết và xóa"
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10254,15 +10081,6 @@ msgstr "Thư trả lời"
 msgid "Reply copied"
 msgstr "Đã sao chép thư trả lời"
 
-#: src/features/homepage/sections.tsx
-#: src/routes/dashboard/settings/route.tsx
-#~ msgid "Report a bug"
-#~ msgstr "Báo lỗi"
-
-#: src/features/homepage/footer.tsx
-#~ msgid "Report an issue"
-#~ msgstr "Báo cáo sự cố"
-
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
 msgstr "Yêu cầu mật khẩu"
@@ -10482,27 +10300,6 @@ msgstr "Đánh giá bài viết"
 #: src/features/career/workspace/debrief.tsx
 msgid "Reviewing needs an AI connection. <0>Add one in Settings</0>. What you write here stays in this browser until then."
 msgstr "Cần có kết nối AI để đánh giá. <0>Thêm kết nối trong Cài đặt</0>. Những gì bạn viết ở đây sẽ ở lại trong trình duyệt này cho đến lúc đó."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke"
-#~ msgstr "Thu hồi"
-
-#. placeholder {0}: key.name || key.start || ""
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke {0}"
-#~ msgstr "Thu hồi {0}"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke access"
-#~ msgstr "Thu hồi quyền truy cập"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke an application's access to your account."
-#~ msgstr "Thu hồi quyền truy cập của ứng dụng vào tài khoản của bạn."
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoked “{name}”. Apps using it stop working now."
-#~ msgstr "Đã thu hồi “{name}”. Các ứng dụng sử dụng nó ngừng hoạt động ngay bây giờ."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -10863,6 +10660,10 @@ msgstr "Đang lưu…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "Nói thành tiếng"
+
+#: src/features/billing/payment-steps.tsx
+msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
@@ -11499,10 +11300,6 @@ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered h
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
-#~ msgstr "Biểu mẫu một cột lấy cảm hứng từ sơ yếu lý lịch rirekisho của Nhật Bản: tiêu đề được tạo từ các trường có viền và mọi phần được trình bày dưới dạng bảng có thanh tiêu đề vững chắc. Nhỏ gọn và dễ quét, phù hợp với các công việc kỹ thuật, công việc vận hành hoặc xin việc tại Nhật Bản."
-
-#: src/dialogs/resume/template/data.ts
 msgid "Single-column set like a magazine feature: a large display name under an uppercase kicker and the summary as a larger standfirst; refined for writers, designers, and communications roles."
 msgstr "Bố cục một cột như một bài viết tạp chí: tên lớn nổi bật bên dưới dòng dẫn viết hoa, phần tóm tắt thành đoạn mở đầu cỡ lớn; tinh tế, phù hợp với người viết, nhà thiết kế và các vị trí truyền thông."
 
@@ -11517,10 +11314,6 @@ msgstr "Một cột với viền trái màu tím hồng nổi bật; gọn gàng
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a minimal top header and lots of whitespace; clean and modern for designers or content creators."
 msgstr "Một cột với đầu trang tối giản và nhiều khoảng trắng; sạch sẽ, hiện đại cho các nhà thiết kế hoặc nhà sáng tạo nội dung."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column with a sidebar and clean grid layout; versatile for any professional or technical role."
-#~ msgstr "Một cột với thanh bên và lưới bố cục sạch sẽ; linh hoạt cho mọi vai trò chuyên nghiệp hoặc kỹ thuật."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a sidebar and clean grid layout; versatile for any professional role."
@@ -11696,10 +11489,6 @@ msgstr "Sắp xếp theo ngày"
 msgid "Source"
 msgstr "Nguồn"
 
-#: src/features/homepage/footer.tsx
-#~ msgid "Source code"
-#~ msgstr "Mã nguồn"
-
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -11772,26 +11561,9 @@ msgstr "Giai đoạn"
 msgid "Standard section headings"
 msgstr "Tiêu đề phần tiêu chuẩn"
 
-#: src/features/homepage/header.tsx
-#~ msgid "Star PortoFit on GitHub, {count} stars"
-#~ msgstr ""
-
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub (opens in new tab)"
-#~ msgstr "Nhấn sao cho chúng tôi trên GitHub (mở ở tab mới)"
-
-#. placeholder {0}: starCount.toLocaleString()
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub, currently {0} stars (opens in new tab)"
-#~ msgstr "Nhấn sao cho chúng tôi trên GitHub, hiện tại có {0} lượt sao (mở ở tab mới)"
-
 #: src/components/level/combobox.tsx
 msgid "Stars"
 msgstr ""
-
-#: src/features/homepage/sections.tsx
-#~ msgid "Stars on GitHub"
-#~ msgstr "Sao trên GitHub"
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Start"
@@ -12245,8 +12017,8 @@ msgstr "Mẫu, loại và màu sắc tuân theo sơ yếu lý lịch nên luôn 
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
+#: src/features/templates/gallery.tsx
 #: src/routes/_home/-sections/header.tsx
-#: src/routes/templates/$.tsx
 msgid "Templates"
 msgstr "Mẫu"
 
@@ -12520,10 +12292,6 @@ msgstr ""
 msgid "The job posting is missing"
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "the key"
-#~ msgstr "chìa khóa"
-
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "Khóa được mã hóa trên máy chủ và không bao giờ hiển thị lại. Việc lưu sẽ kiểm tra kết nối."
@@ -12674,10 +12442,6 @@ msgid "The same line repeats on every page."
 msgstr "Cùng một dòng lặp lại trên mọi trang."
 
 #: src/libs/error-message.ts
-#~ msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI & developer."
-#~ msgstr "Không thể giải mã khóa nhà cung cấp đã lưu. Nhập lại khóa trong Cài đặt → AI & nhà phát triển."
-
-#: src/libs/error-message.ts
 msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI."
 msgstr ""
 
@@ -12753,10 +12517,6 @@ msgstr "Không có đoạn tóm tắt nào."
 #: src/features/career/workspace/apply.tsx
 msgid "These are the answers saved when you applied."
 msgstr "Đây là các câu trả lời được lưu khi bạn ứng tuyển."
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "They and their timelines are deleted permanently. This can't be undone."
-#~ msgstr "Họ và dòng thời gian của họ sẽ bị xóa vĩnh viễn. Không thể hoàn tác việc này."
 
 #: src/features/applications/components/list-view.tsx
 msgid "They leave the pipeline but can be restored for 30 days."
@@ -13003,10 +12763,6 @@ msgstr "Phiên bản đã lưu này không còn nữa."
 msgid "This sign-in attempt expired or was already used. Please start again."
 msgstr "Lần đăng nhập này đã hết hạn hoặc đã được sử dụng. Vui lòng bắt đầu lại."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "This step is optional, but recommended."
-#~ msgstr "Bước này là không bắt buộc, nhưng được khuyến nghị."
-
 #: src/features/career/workspace/practise.tsx
 msgid "This story is unavailable or uses facts that are switched off."
 msgstr "Câu chuyện này không khả dụng hoặc dùng dữ kiện đang bị tắt."
@@ -13238,10 +12994,6 @@ msgid "Try the ATS checker"
 msgstr "Hãy dùng thử trình kiểm tra ATS"
 
 #: src/features/billing/pricing.tsx
-#~ msgid "Try the free flow first: unlimited ATS checks, one resume, and the weekly AI allowance."
-#~ msgstr ""
-
-#: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
 
@@ -13296,10 +13048,6 @@ msgstr "Hai câu chuyện"
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a bold colored sidebar and skill bars; great for creative or tech roles where visual flair is welcome."
 msgstr "Hai cột với thanh bên màu nổi bật và thanh kỹ năng; tuyệt vời cho các vị trí sáng tạo hoặc kỹ thuật nơi sự nổi bật thị giác được đánh giá cao."
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Two-column with a dark teal sidebar and skills grid; modern feel for developers, data scientists, or technical PMs."
-#~ msgstr "Hai cột với thanh bên màu xanh đậm và lưới kỹ năng; hiện đại cho lập trình viên, nhà khoa học dữ liệu hoặc quản lý kỹ thuật."
 
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a dark teal sidebar and skills grid; modern feel for technical, data, or product roles."
@@ -13838,10 +13586,6 @@ msgstr "Mã xác minh…"
 msgid "Verifying password..."
 msgstr "Đang xác minh mật khẩu..."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Verifying your email confirms that you own this address."
-#~ msgstr "Việc xác minh email của bạn xác nhận rằng bạn sở hữu địa chỉ này."
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
 msgstr "Phiên bản gửi {date}"
@@ -14171,10 +13915,6 @@ msgstr "Những gì bạn đã gửi · {0}"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What you're looking for"
 msgstr "Bạn đang tìm gì"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "What's it for?"
-#~ msgstr "Nó dùng để làm gì?"
 
 #: src/features/career/bank-browse.tsx
 #: src/features/career/workspace/practise.tsx

@@ -24,13 +24,6 @@ msgstr ""
 
 #. placeholder {0}: application.role
 #. placeholder {1}: application.company
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "“{0} · {1}” and its timeline are deleted permanently. This can't be undone."
-#~ msgstr "“{0} · {1}” និងបន្ទាត់ពេលវេលារបស់វាត្រូវបានលុបជាអចិន្ត្រៃយ៍។ នេះមិនអាចត្រឡប់វិញបានទេ។"
-
-#. placeholder {0}: application.role
-#. placeholder {1}: application.company
 #: src/routes/dashboard/applications/trash.tsx
 msgid "“{0} · {1}” and its timeline are removed for good. This can't be undone."
 msgstr ""
@@ -327,7 +320,7 @@ msgid "{0} interview"
 msgstr "សំភាសន៍ {0}"
 
 #. placeholder {0}: entries.length
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
 msgstr ""
 
@@ -894,20 +887,12 @@ msgid "3 supported · 1 partly · 1 missing"
 msgstr "មានភស្តុតាង 3 · ខ្លះ 1 · ខ្វះ 1"
 
 #: src/features/billing/pricing.tsx
-msgid "3. Upload the proof in the same window. Credits land once an admin checks it."
+msgid "3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "30 days"
-#~ msgstr "30 ថ្ងៃ។"
 
 #: src/features/homepage/hero.tsx
 msgid "40% faster reviews"
 msgstr "ការវាយតម្លៃលឿនជាង 40%"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "90 days"
-#~ msgstr "90 ថ្ងៃ។"
 
 #: src/features/homepage/remember.tsx
 msgid "A"
@@ -1091,10 +1076,6 @@ msgstr "បានទទួលយកការផ្តល់ជូនផ្សេ
 msgid "Accepted offer"
 msgstr "បានទទួលយកការផ្តល់ការងារ"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Access"
-#~ msgstr "ការចូលប្រើ"
-
 #: src/features/auth/pages/consent.tsx
 msgid "Access your account through the API, including reading, changing and deleting your documents and job applications."
 msgstr "ចូលប្រើគណនីរបស់អ្នកតាមរយៈ API រួមទាំងការអាន ការផ្លាស់ប្តូរ និងលុបឯកសារ និងពាក្យសុំការងាររបស់អ្នក។"
@@ -1123,10 +1104,6 @@ msgstr ""
 #: src/features/homepage/remember.tsx
 msgid "Action"
 msgstr "សកម្មភាព"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Actions"
-#~ msgstr "សកម្មភាព"
 
 #: src/features/homepage/remember.tsx
 msgid "Activation rose from 31% to 44% in one quarter, measured across new teams."
@@ -1524,10 +1501,6 @@ msgstr "បន្ថែមការរំលឹកទៅ “ថ្ងៃនេ�
 msgid "Admin"
 msgstr ""
 
-#: src/routes/dashboard/beli-kredit.tsx
-#~ msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window; anything sent after hours is checked the next morning. An order with an uploaded proof does not expire."
-#~ msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after hours is checked the next morning."
 msgstr ""
@@ -1596,19 +1569,11 @@ msgstr ""
 msgid "AI"
 msgstr ""
 
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "AI & developer"
-#~ msgstr "AI និងអ្នកអភិវឌ្ឍន៍"
-
 #: src/features/quota/page.tsx
 #: src/features/user/dropdown-menu.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "AI allowance"
 msgstr ""
-
-#: src/routes/dashboard/akun.tsx
-#~ msgid "AI and developer"
-#~ msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
@@ -1684,10 +1649,6 @@ msgstr "ពាក្យសុំទាំងអស់"
 msgid "All applications (including closed)"
 msgstr "ពាក្យសុំការងារទាំងអស់ (រួមទាំងការបិទ)"
 
-#: src/features/settings/account/data.tsx
-#~ msgid "All documents and applications as JSON, in one zip"
-#~ msgstr "ឯកសារ និងពាក្យសុំការងារទាំងអស់ជា JSON ក្នុងមួយ zip"
-
 #: src/routes/templates/$.tsx
 msgid "All templates"
 msgstr ""
@@ -1727,6 +1688,10 @@ msgstr ""
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Already interviewing"
 msgstr "សម្ភាសរួចហើយ"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Already paid? Upload the proof"
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -1849,14 +1814,6 @@ msgstr "អ្វីដែលត្រូវចងចាំអំពីការ
 #: src/features/settings/ai/web-access.tsx
 msgid "API key"
 msgstr "គ្រាប់ចុច API"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "API keys"
-#~ msgstr "គ្រាប់ចុច API"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "API Keys"
-#~ msgstr "កូនសោ API"
 
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "App"
@@ -2493,7 +2450,7 @@ msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
 
 #: src/features/homepage/ui.tsx
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "បង្កើតប្រវត្តិរូបសង្ខេបរបស់អ្នក។"
 
@@ -2805,10 +2762,6 @@ msgstr ""
 msgid "Check your email for a link to reset your password."
 msgstr "ពិនិត្យ​អ៊ីមែល​របស់​អ្នក​សម្រាប់​តំណ​មួយ ដើម្បី​កំណត់​ពាក្យសម្ងាត់​ឡើងវិញ។"
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Check your email for a link to verify your account."
-#~ msgstr "ពិនិត្យ​អ៊ីមែល​របស់​អ្នក​សម្រាប់​តំណ​មួយ ដើម្បី​ផ្ទៀងផ្ទាត់​គណនី​របស់​អ្នក។"
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Checked by hand"
 msgstr ""
@@ -2913,10 +2866,6 @@ msgstr "បំភ្លឺ"
 #: src/features/homepage/sheet.tsx
 msgid "Classic"
 msgstr "បុរាណ"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Claude Desktop"
-#~ msgstr "Claude Desktop"
 
 #: src/features/applications/components/detail/next-step-card.tsx
 #: src/features/applications/components/list-view.tsx
@@ -3061,6 +3010,10 @@ msgstr "ជួរឈរ"
 #: src/features/resume/editor/check/issues.ts
 msgid "Columns can scramble the order text is read in."
 msgstr "ជួរឈរអាចបំបែកអត្ថបទលំដាប់ត្រូវបានអាន។"
+
+#: src/features/billing/payment-steps.tsx
+msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
+msgstr ""
 
 #: src/features/career/today.tsx
 msgid "Coming up"
@@ -3208,10 +3161,6 @@ msgstr "ភ្ជាប់អ្នកផ្តល់សេវា AI ផ្ទ�
 #: src/features/settings/ai/providers.tsx
 msgid "Connected"
 msgstr "បានភ្ជាប់"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Connected applications"
-#~ msgstr "កម្មវិធីដែលបានភ្ជាប់"
 
 #: src/features/career/shared.tsx
 msgid "Connecting the dots"
@@ -3382,10 +3331,6 @@ msgstr "ថតចម្លងសម្រាប់ការងារ…"
 msgid "Copy it from the employer's page, including the requirements."
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Copy it now. For your security, it won't be shown again."
-#~ msgstr "ចម្លងវាឥឡូវនេះ។ ដើម្បីសុវត្ថិភាពរបស់អ្នក វានឹងមិនត្រូវបានបង្ហាញម្តងទៀតទេ។"
-
 #: src/features/homepage/share.tsx
 #: src/features/resume/public/public-resume.tsx
 msgid "Copy link"
@@ -3469,17 +3414,9 @@ msgstr "មិនអាចបង្កើត Markdown បានទេ។ សូ�
 msgid "Could not generate the PDF. Please try again."
 msgstr "មិនអាចបង្កើត PDF បានទេ។ សូមព្យាយាមម្ដងទៀត។"
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not load connected applications."
-#~ msgstr "មិនអាចផ្ទុកកម្មវិធីដែលបានភ្ជាប់ទេ។"
-
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "មិនអាចរៀបចំប្រវត្តិរូបសង្ខេបរបស់អ្នកសម្រាប់បោះពុម្ពបានទេ។ សូមព្យាយាមម្ដងទៀត។"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Could not revoke this connection. Try again."
-#~ msgstr "មិនអាចដកហូតការតភ្ជាប់នេះបានទេ។ ព្យាយាមម្តងទៀត។"
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3564,10 +3501,6 @@ msgstr "មិនអាចចម្លងទៅក្ដារតម្បៀត
 msgid "Couldn't create the document."
 msgstr "មិនអាចបង្កើតឯកសារបានទេ។"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't create the key. Try again."
-#~ msgstr "មិនអាចបង្កើតសោបានទេ។ ព្យាយាមម្តងទៀត។"
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Couldn't create the letter."
 msgstr "មិនអាចបង្កើតអក្សរបានទេ។"
@@ -3587,10 +3520,6 @@ msgstr "មិនអាចលុបគណនីបានទេ។"
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't delete the application. Try again."
 msgstr ""
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Couldn't delete the applications. Try again."
-#~ msgstr "មិនអាចលុបពាក្យសុំការងារបានទេ។ ព្យាយាមម្តងទៀត។"
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Couldn't delete the interview."
@@ -3734,10 +3663,6 @@ msgstr "មិនអាចប្តូរឈ្មោះវាបានទេ។
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't restore the application. Try again."
 msgstr ""
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Couldn't revoke the key."
-#~ msgstr "មិនអាចដកហូតសោបានទេ។"
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Couldn't save that change."
@@ -3976,10 +3901,6 @@ msgstr "បង្កើត និងផ្លាស់ប្តូរឯកស�
 msgid "Create and open"
 msgstr "បង្កើតនិងបើក"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Create key"
-#~ msgstr "បង្កើតសោ"
-
 #. Call-to-action link from login page to account registration page
 #: src/features/auth/pages/login.tsx
 msgid "Create one"
@@ -4210,11 +4131,6 @@ msgstr "លុប “{title}”?"
 msgid "Delete {0}"
 msgstr "លុប {0}"
 
-#. placeholder {0}: ids.length
-#: src/features/applications/components/list-view.tsx
-#~ msgid "Delete {0} applications?"
-#~ msgstr "លុបពាក្យសុំការងារ {0}?"
-
 #: src/features/settings/account/data.tsx
 msgid "Delete account"
 msgstr "លុបគណនី"
@@ -4266,11 +4182,6 @@ msgstr "លុបរឿង"
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Delete this application permanently?"
 msgstr ""
-
-#: src/features/applications/components/application-actions-menu.tsx
-#: src/features/applications/components/application-detail-sheet.tsx
-#~ msgid "Delete this application?"
-#~ msgstr "លុបពាក្យសុំនេះ?"
 
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Delete this conversation"
@@ -5052,7 +4963,7 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
 msgstr "រាល់គំរូនាំចេញ PDF ដែលមានមូលដ្ឋានលើអត្ថបទជាមួយនឹងពាក្យក្នុងលំដាប់អាន ដែលជាអ្វីដែលប្រព័ន្ធតាមដានបេក្ខជន (ATS) ត្រូវការដើម្បីញែកប្រវត្តិរូបសង្ខេប។ ដើម្បីសាកល្បង PDF ណាមួយ រួមទាំងការដែលផលិតនៅកន្លែងផ្សេងទៀត កម្មវិធីពិនិត្យ ATS ឥតគិតថ្លៃបង្ហាញការដកស្រង់កម្មវិធីអត្ថបទ និងអ្វីដែលត្រូវជួសជុល។"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
 
@@ -5095,10 +5006,6 @@ msgstr "ចេញពីរបៀបផ្តោតអារម្មណ៍"
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Experience"
 msgstr "បទពិសោធន៍"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Expires"
-#~ msgstr "ផុតកំណត់"
 
 #: src/features/homepage/prepare.tsx
 msgid "explain one limit of the measurement clearly, without underselling the work."
@@ -5530,10 +5437,6 @@ msgstr "ឧទាហរណ៍៖ “{0}៖ ខ្ញុំបានធ្វើ 
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
-#: src/features/homepage/faq.tsx
-#~ msgid "For job seekers in Indonesia, especially final-year students, fresh graduates, and people applying for internships or first jobs."
-#~ msgstr ""
-
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "សម្រាប់ LibreOffice និងកម្មវិធីកែសម្រួលកូដចំហផ្សេងទៀត។ ប្លង់ត្រូវបានធ្វើឱ្យសាមញ្ញ។"
@@ -5541,10 +5444,6 @@ msgstr "សម្រាប់ LibreOffice និងកម្មវិធីក�
 #: src/features/resume/share/download-tab.tsx
 msgid "For portals or recruiters who ask for Word. Layout is simplified."
 msgstr "សម្រាប់វិបផតថល ឬអ្នកជ្រើសរើសបុគ្គលិកដែលស្នើសុំ Word ។ ប្លង់ត្រូវបានធ្វើឱ្យសាមញ្ញ។"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "For scripts, extensions and MCP clients. Keys act as you and can read and edit your documents."
-#~ msgstr "សម្រាប់ស្គ្រីប ផ្នែកបន្ថែម និងអតិថិជន MCP ។ គ្រាប់ចុចដើរតួជាអ្នក ហើយអាចអាន និងកែសម្រួលឯកសាររបស់អ្នក។"
 
 #: src/features/homepage/faq.tsx
 msgid "For students and graduates from every level and field in Indonesia, from SD and SMP to SMK, SMA, D1 to S3, including people doing an internship or PKL."
@@ -5621,7 +5520,7 @@ msgstr ""
 msgid "Free to <0>start.</0>"
 msgstr ""
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Free to browse. No account needed to look around."
 msgstr ""
 
@@ -5648,10 +5547,6 @@ msgstr "ពីការសង្ខេបក្រោយសម្ភាសន៍
 #: src/features/career/knowledge/facts.tsx
 msgid "From a document you attached"
 msgstr "ពីឯកសារដែលអ្នកបានភ្ជាប់"
-
-#: src/features/homepage/sections.tsx
-#~ msgid "from developers who back it"
-#~ msgstr "ពីអ្នកអភិវឌ្ឍន៍ដែលគាំទ្រវា"
 
 #: src/features/career/workspace/fit.tsx
 msgid "From Fit"
@@ -6014,6 +5909,10 @@ msgstr "ញឹកញាប់ប៉ុណ្ណា"
 msgid "How to pay"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "How to pay: scan, upload the proof, then an admin checks it"
+msgstr ""
+
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "របៀបបង្ហាញឯកសារ"
@@ -6225,10 +6124,6 @@ msgstr "ក្នុងជួរ"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Insights"
 msgstr "ការយល់ដឹង"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "Integrations"
-#~ msgstr "ការរួមបញ្ចូល"
 
 #: src/libs/resume/section-title.ts
 #: src/libs/resume/section.tsx
@@ -6595,10 +6490,6 @@ msgstr "បន្តកែសម្រួល"
 msgid "Keep in Trash"
 msgstr "ទុកក្នុងធុងសំរាម"
 
-#: src/features/homepage/sections.tsx
-#~ msgid "Keep it <0>free.</0>"
-#~ msgstr "ជួយរក្សាវាឱ្យ<0>ឥតគិតថ្លៃ។</0>"
-
 #: src/features/billing/invoice-sheet.tsx
 msgid "Keep it as proof of payment. The number is issued once an admin checks the payment, and it does not change when a package price changes later."
 msgstr ""
@@ -6688,10 +6579,6 @@ msgstr "ការបញ្ចប់គន្លឹះនៅក្នុង {0}"
 msgid "Key stored encrypted"
 msgstr "កូនសោត្រូវបានរក្សាទុកដោយអ៊ិនគ្រីប"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Keys act as you and can read and edit your documents."
-#~ msgstr "គ្រាប់ចុចដើរតួជាអ្នក ហើយអាចអាន និងកែសម្រួលឯកសាររបស់អ្នក។"
-
 #: src/features/resume/editor/write/section-row.tsx
 msgid "Keyword layout"
 msgstr "ប្លង់ពាក្យគន្លឹះ"
@@ -6759,10 +6646,6 @@ msgstr "ការផ្លាស់ប្តូរចុងក្រោយនៅ
 #: src/routes/builder/$resumeId/-components/document-details.tsx
 msgid "Last edited"
 msgstr "កែប្រែចុងក្រោយ"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Last used"
-#~ msgstr "ប្រើចុងក្រោយ"
 
 #: src/libs/locale.ts
 msgid "Latvian"
@@ -6872,10 +6755,6 @@ msgstr "រយៈពេលគិតជានាទី"
 #: src/features/ats-checker/messages.ts
 msgid "Length is not a defect, and there is no universal one-page rule. Keep the pages that earn their place."
 msgstr "ប្រវែងមិនមែនជាកំហុសទេ ហើយគ្មានច្បាប់ទំព័រតែមួយជាសកលនោះទេ។ រក្សាទុកតែទំព័រណាដែលសមនឹងកន្លែងរបស់វា។"
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "Let AI clients like Claude or Cursor read and edit your resumes, using an API key above."
-#~ msgstr "អនុញ្ញាតឱ្យអតិថិជន AI ដូចជា Claude ឬ Cursor អាន និងកែសម្រួលប្រវត្តិរូបសង្ខេបរបស់អ្នក ដោយប្រើគ្រាប់ចុច API ខាងលើ។"
 
 #: src/features/career/coach.tsx
 msgid "Lets the coach search public pages through your web search service"
@@ -7116,10 +6995,6 @@ msgstr "កំពុងផ្ទុកសំណើការតភ្ជាប់
 #: src/features/settings/ai/web-access.tsx
 msgid "Loading connection…"
 msgstr "កំពុងផ្ទុកការតភ្ជាប់..."
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Loading connections..."
-#~ msgstr "កំពុងផ្ទុកការតភ្ជាប់..."
 
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Loading conversations…"
@@ -7410,14 +7285,6 @@ msgstr "ផ្គូផ្គងប្រវត្តិរូបសង្ខេ
 #: src/features/career/shared.tsx
 msgid "Matching your facts"
 msgstr "កំពុងផ្គូផ្គងការពិតរបស់អ្នក"
-
-#: src/features/command-palette/pages/navigation.tsx
-#~ msgid "MCP"
-#~ msgstr "MCP"
-
-#: src/features/settings/ai/mcp.tsx
-#~ msgid "MCP server"
-#~ msgstr "ម៉ាស៊ីនមេ MCP"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "median to first reply"
@@ -7813,10 +7680,6 @@ msgstr "ថ្មី។"
 msgid "New account sign-ups are currently disabled on this server."
 msgstr "ការចុះឈ្មោះគណនីថ្មីត្រូវបានបិទនៅលើម៉ាស៊ីនមេនេះបច្ចុប្បន្ន។"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New API key"
-#~ msgstr "កូនសោ API ថ្មី។"
-
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 msgid "New Application"
@@ -7842,10 +7705,6 @@ msgstr "ឯកសារថ្មី។"
 #: src/features/career/knowledge/facts.tsx
 msgid "New fact"
 msgstr "ការពិតថ្មី"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "New key"
-#~ msgstr "សោថ្មី។"
 
 #: src/features/resume/editor/write/entry-card.tsx
 msgid "New page"
@@ -7952,10 +7811,6 @@ msgstr "មិនចាំបាច់ផ្លាស់ប្តូរទេ។
 msgid "No commands match that search."
 msgstr "គ្មានពាក្យបញ្ជាណាដែលត្រូវនឹងការស្វែងរកនោះទេ។"
 
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "No connected applications."
-#~ msgstr "មិនមានកម្មវិធីដែលបានភ្ជាប់ទេ។"
-
 #: src/features/applications/components/detail/contacts.tsx
 msgid "No contacts yet."
 msgstr "មិនទាន់មានទំនាក់ទំនងទេ។"
@@ -8030,10 +7885,6 @@ msgstr "គ្មានការសម្ភាសន៍ទេ។"
 #: src/features/documents/new-document-dialog.tsx
 msgid "No job yet"
 msgstr "មិនទាន់មានការងារធ្វើទេ។"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "No keys yet."
-#~ msgstr "មិនទាន់មានសោ។"
 
 #: src/features/ats-checker/messages.ts
 msgid "No lines look like a job title paired with an employer."
@@ -8492,16 +8343,8 @@ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, 
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for tech, product and consulting roles."
-#~ msgstr ""
-
-#: src/dialogs/resume/template/data.ts
 msgid "One column with compact spacing and standard headings. Built for early-career applicants applying through job portals and applicant tracking systems."
 msgstr ""
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "One column with compact spacing and standard headings. Built for fresh graduates applying through job portals and applicant tracking systems."
-#~ msgstr ""
 
 #: src/dialogs/resume/template/data.ts
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
@@ -9043,8 +8886,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "រយៈពេលបើកប្រាក់"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Pay the exact amount down to the last three digits. Scan it with any bank or wallet app that supports QRIS."
+#: src/features/billing/payment-steps.tsx
+msgid "Pay the exact amount down to the last three digits, then save the receipt."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9233,10 +9076,6 @@ msgstr ""
 #: src/features/homepage/sections.tsx
 msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume tailored to one job and interview practice. No ads, no third-party trackers."
 msgstr ""
-
-#: src/features/homepage/header.tsx
-#~ msgid "PortoFit on GitHub"
-#~ msgstr ""
 
 #: src/libs/seo.ts
 msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
@@ -9451,7 +9290,7 @@ msgstr "ចុច <0>{RETURN_KEY}</0> ដើម្បីបន្ថែម ឬ�
 msgid "Press <0>Enter</0> to open"
 msgstr "ចុច <0>Enter</0> ដើម្បីបើក"
 
-#: src/routes/templates/$.tsx
+#: src/features/templates/gallery.tsx
 msgid "Preview"
 msgstr ""
 
@@ -9583,10 +9422,6 @@ msgstr ""
 #: src/features/billing/use-proof-upload.ts
 msgid "Proof sent. An admin checks it by hand, then the credits arrive automatically."
 msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-#~ msgid "Proof sent. An admin checks it by hand, usually within one working day."
-#~ msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Proposed changes"
@@ -9775,10 +9610,6 @@ msgstr "អានឯកសារសង្ខេប"
 msgid "Read it for me"
 msgstr "អានឱ្យខ្ញុំ"
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read only"
-#~ msgstr "ការចូលប្រើបានតែអាន"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/career/today.tsx
 msgid "Read posting"
@@ -9823,10 +9654,6 @@ msgstr "អានអាសយដ្ឋានអ៊ីមែលរបស់អ្
 #: src/features/auth/pages/consent.tsx
 msgid "Read your profile information."
 msgstr "អានព័ត៌មានប្រវត្តិរូបរបស់អ្នក។"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Read, write and delete"
-#~ msgstr "អាន សរសេរ និងលុប"
 
 #: src/features/ats-checker/messages.ts
 msgid "Readability"
@@ -10254,15 +10081,6 @@ msgstr "ការឆ្លើយតប"
 msgid "Reply copied"
 msgstr "បានចម្លងការឆ្លើយតប"
 
-#: src/features/homepage/sections.tsx
-#: src/routes/dashboard/settings/route.tsx
-#~ msgid "Report a bug"
-#~ msgstr "រាយការណ៍កំហុស"
-
-#: src/features/homepage/footer.tsx
-#~ msgid "Report an issue"
-#~ msgstr "រាយការណ៍បញ្ហា"
-
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
 msgstr "ទាមទារពាក្យសម្ងាត់"
@@ -10482,27 +10300,6 @@ msgstr "ការសរសេរឡើងវិញ"
 #: src/features/career/workspace/debrief.tsx
 msgid "Reviewing needs an AI connection. <0>Add one in Settings</0>. What you write here stays in this browser until then."
 msgstr "ការពិនិត្យត្រូវការការតភ្ជាប់ AI។ <0>បន្ថែមមួយក្នុងការកំណត់</0>។ រហូតដល់ពេលនោះ អ្វីដែលអ្នកសរសេរនៅទីនេះនៅតែស្ថិតក្នុងកម្មវិធីរុករកនេះ។"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke"
-#~ msgstr "ដកហូត"
-
-#. placeholder {0}: key.name || key.start || ""
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoke {0}"
-#~ msgstr "ដកហូត {0}"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke access"
-#~ msgstr "ដកហូតសិទ្ធិចូលប្រើ"
-
-#: src/features/settings/ai/connected-apps.tsx
-#~ msgid "Revoke an application's access to your account."
-#~ msgstr "ដកហូតសិទ្ធិចូលប្រើកម្មវិធីទៅគណនីរបស់អ្នក។"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "Revoked “{name}”. Apps using it stop working now."
-#~ msgstr "បានដកហូត \"{name}\" ។ កម្មវិធីដែលប្រើវាឈប់ដំណើរការឥឡូវនេះ។"
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "Right"
@@ -10863,6 +10660,10 @@ msgstr "កំពុងរក្សាទុក…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "និយាយវាឮៗ"
+
+#: src/features/billing/payment-steps.tsx
+msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
@@ -11499,10 +11300,6 @@ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered h
 msgstr ""
 
 #: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or applications in Japan."
-#~ msgstr "ទម្រង់ជួរឈរតែមួយដែលត្រូវបានបំផុសគំនិតដោយប្រវត្តិរូបសង្ខេប rirekisho របស់ជប៉ុន៖ បឋមកថាធ្វើពីវាលដែលមានព្រំដែន ហើយគ្រប់ផ្នែកទាំងអស់ត្រូវបានបង្ហាញជាតារាងដែលមានរបារចំណងជើងរឹង។ បង្រួម និងងាយស្រួលស្កេន ស័ក្តិសមសម្រាប់ការងារវិស្វកម្ម ការងារប្រតិបត្តិការ ឬពាក្យសុំការងារនៅក្នុងប្រទេសជប៉ុន។"
-
-#: src/dialogs/resume/template/data.ts
 msgid "Single-column set like a magazine feature: a large display name under an uppercase kicker and the summary as a larger standfirst; refined for writers, designers, and communications roles."
 msgstr "ប្លង់ជួរឈរតែមួយដូចអត្ថបទពិសេសក្នុងទស្សនាវដ្តី៖ ឈ្មោះធំនៅក្រោមបន្ទាត់ខ្លីជាអក្សរធំ ហើយសេចក្តីសង្ខេបជាកថាខណ្ឌណែនាំដែលធំជាង។ កែលម្អសម្រាប់អ្នកនិពន្ធ អ្នករចនា និងតួនាទីទំនាក់ទំនង។"
 
@@ -11517,10 +11314,6 @@ msgstr "ជួរឈរ​តែមួយ ជាមួយ​បន្ទាត�
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a minimal top header and lots of whitespace; clean and modern for designers or content creators."
 msgstr "ជួរឈរ​តែមួយ មាន​ក្បាលទំព័រ​ខាងលើ​កម្រិត​អប្បបរមា និង​ចន្លោះទទេ​ច្រើន មាន​រចនាបថ​ស្អាត និងទំនើប​សម្រាប់អ្នករចនា ឬ​អ្នកបង្កើត​មាតិកា។"
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Single-column with a sidebar and clean grid layout; versatile for any professional or technical role."
-#~ msgstr "ជួរឈរ​តែមួយ មាន​របារ​បាត និង​ប្លង់​ក្រឡាចត្រង្គ​ស្អាត អាច​ប្រើ​បាន​ល្អ​សម្រាប់​តួនាទី​វិជ្ជាជីវៈ ឬ​បច្ចេកទេស​ណា​ក៏​បាន។"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column with a sidebar and clean grid layout; versatile for any professional role."
@@ -11696,10 +11489,6 @@ msgstr "តម្រៀបតាមកាលបរិច្ឆេទ"
 msgid "Source"
 msgstr "ប្រភព"
 
-#: src/features/homepage/footer.tsx
-#~ msgid "Source code"
-#~ msgstr "កូដប្រភព"
-
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
@@ -11772,26 +11561,9 @@ msgstr "ដំណាក់កាល"
 msgid "Standard section headings"
 msgstr "ចំណងជើងផ្នែកស្តង់ដារ"
 
-#: src/features/homepage/header.tsx
-#~ msgid "Star PortoFit on GitHub, {count} stars"
-#~ msgstr ""
-
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub (opens in new tab)"
-#~ msgstr "ផ្ដល់​ផ្កាយ​ឲ្យ​យើង​លើ GitHub (បើក​ក្នុង​ផ្ទាំង​ថ្មី)"
-
-#. placeholder {0}: starCount.toLocaleString()
-#: src/components/input/github-stars-button.tsx
-#~ msgid "Star us on GitHub, currently {0} stars (opens in new tab)"
-#~ msgstr "ផ្ដល់​ផ្កាយ​ឲ្យ​យើង​លើ GitHub បច្ចុប្បន្ន​មាន {0} ផ្កាយ (បើក​ក្នុង​ផ្ទាំង​ថ្មី)"
-
 #: src/components/level/combobox.tsx
 msgid "Stars"
 msgstr ""
-
-#: src/features/homepage/sections.tsx
-#~ msgid "Stars on GitHub"
-#~ msgstr "ផ្កាយនៅលើ GitHub"
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "Start"
@@ -12245,8 +12017,8 @@ msgstr "គំរូ ប្រភេទ និងពណ៌ធ្វើតាម�
 #: src/features/homepage/design.tsx
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
+#: src/features/templates/gallery.tsx
 #: src/routes/_home/-sections/header.tsx
-#: src/routes/templates/$.tsx
 msgid "Templates"
 msgstr "ពុម្ព"
 
@@ -12520,10 +12292,6 @@ msgstr ""
 msgid "The job posting is missing"
 msgstr ""
 
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "the key"
-#~ msgstr "គន្លឹះ"
-
 #: src/features/settings/ai/providers.tsx
 msgid "The key is encrypted on the server and never shown again. Saving tests the connection."
 msgstr "សោត្រូវបានអ៊ិនគ្រីបនៅលើម៉ាស៊ីនមេ ហើយមិនដែលបង្ហាញម្តងទៀតទេ។ ការរក្សាទុកសាកល្បងការតភ្ជាប់។"
@@ -12674,10 +12442,6 @@ msgid "The same line repeats on every page."
 msgstr "បន្ទាត់ដដែលកើតឡើងម្តងទៀតនៅលើគ្រប់ទំព័រ។"
 
 #: src/libs/error-message.ts
-#~ msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI & developer."
-#~ msgstr "សោអ្នកផ្តល់សេវាដែលបានរក្សាទុកមិនអាចឌិគ្រីបបានទេ។ បញ្ចូលសោម្តងទៀតនៅក្នុងការកំណត់ → AI & developer ។"
-
-#: src/libs/error-message.ts
 msgid "The saved provider key can't be decrypted. Enter the key again in Settings → AI."
 msgstr ""
 
@@ -12753,10 +12517,6 @@ msgstr "គ្មានកថាខណ្ឌសង្ខេបទេ។"
 #: src/features/career/workspace/apply.tsx
 msgid "These are the answers saved when you applied."
 msgstr "ទាំងនេះជាចម្លើយដែលបានរក្សាទុក នៅពេលអ្នកដាក់ពាក្យ។"
-
-#: src/features/applications/components/list-view.tsx
-#~ msgid "They and their timelines are deleted permanently. This can't be undone."
-#~ msgstr "ពួកគេ និងបន្ទាត់ពេលវេលារបស់ពួកគេត្រូវបានលុបជាអចិន្ត្រៃយ៍។ នេះមិនអាចត្រឡប់វិញបានទេ។"
 
 #: src/features/applications/components/list-view.tsx
 msgid "They leave the pipeline but can be restored for 30 days."
@@ -13003,10 +12763,6 @@ msgstr "កំណែដែលបានរក្សាទុកនេះលែង
 msgid "This sign-in attempt expired or was already used. Please start again."
 msgstr "ការព្យាយាមចូលនេះបានផុតកំណត់ ឬត្រូវបានប្រើរួចហើយ។ សូមចាប់ផ្តើមម្តងទៀត។"
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "This step is optional, but recommended."
-#~ msgstr "ជំហាន​នេះ​ជា​ជម្រើស ប៉ុន្តែ​បាន​ផ្ដល់​អនុសាសន៍។"
-
 #: src/features/career/workspace/practise.tsx
 msgid "This story is unavailable or uses facts that are switched off."
 msgstr "រឿងនេះមិនអាចប្រើបាន ឬប្រើការពិតដែលត្រូវបានបិទ។"
@@ -13238,10 +12994,6 @@ msgid "Try the ATS checker"
 msgstr "សាកល្បងកម្មវិធីពិនិត្យ ATS"
 
 #: src/features/billing/pricing.tsx
-#~ msgid "Try the free flow first: unlimited ATS checks, one resume, and the weekly AI allowance."
-#~ msgstr ""
-
-#: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
 
@@ -13296,10 +13048,6 @@ msgstr "រឿងពីរ"
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a bold colored sidebar and skill bars; great for creative or tech roles where visual flair is welcome."
 msgstr "ពីរ​ជួរឈរ មាន​របារ​បាត​ពណ៌​ដិត និង​របារ​ជំនាញ បើសម​សម្រាប់​តួនាទី​ច្នៃ​ប្រឌិត ឬ​បច្ចេកវិទ្យា ដែល​ត្រូវ​ការ​រូបរាង​ទាក់ទាញ​ភ្នែក។"
-
-#: src/dialogs/resume/template/data.ts
-#~ msgid "Two-column with a dark teal sidebar and skills grid; modern feel for developers, data scientists, or technical PMs."
-#~ msgstr "ពីរ​ជួរឈរ មាន​របារ​បាត​ពណ៌ខៀវក្រហមងងឹត និង​ក្រឡា​ជំនាញ​ផ្ដុំជាក្រឡាចត្រង្គ មាន​អារម្មណ៍​ទំនើប​សម្រាប់​អ្នកអភិវឌ្ឍន៍ អ្នកវិភាគ​ទិន្នន័យ ឬ PM បច្ចេកទេស។"
 
 #: src/dialogs/resume/template/data.ts
 msgid "Two-column with a dark teal sidebar and skills grid; modern feel for technical, data, or product roles."
@@ -13838,10 +13586,6 @@ msgstr "កំពុងផ្ទៀងផ្ទាត់លេខកូដ…"
 msgid "Verifying password..."
 msgstr "កំពុង​ផ្ទៀងផ្ទាត់​ពាក្យសម្ងាត់..."
 
-#: src/features/auth/pages/register.tsx
-#~ msgid "Verifying your email confirms that you own this address."
-#~ msgstr "ការផ្ទៀងផ្ទាត់អ៊ីមែលរបស់អ្នកបញ្ជាក់ថាអ្នកជាម្ចាស់អាសយដ្ឋាននេះ។"
-
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Version sent {date}"
 msgstr "កំណែដែលបានផ្ញើ {date}"
@@ -14171,10 +13915,6 @@ msgstr "អ្វីដែលអ្នកបានផ្ញើ · {0}"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What you're looking for"
 msgstr "អ្វីដែលអ្នកកំពុងស្វែងរក"
-
-#: src/features/settings/ai/api-keys.tsx
-#~ msgid "What's it for?"
-#~ msgstr "តើវាសម្រាប់អ្វី?"
 
 #: src/features/career/bank-browse.tsx
 #: src/features/career/workspace/practise.tsx

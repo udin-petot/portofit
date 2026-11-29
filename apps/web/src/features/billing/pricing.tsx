@@ -213,7 +213,7 @@ export function HowToPay({ collapsible = false }: { collapsible?: boolean }) {
 			<ol className="mt-3 grid gap-2 text-[13px] leading-5 text-ink-2">
 				<li>{t`1. Choose a package. The order opens straight away in a payment window.`}</li>
 				<li>{t`2. Scan the QRIS and pay the exact amount down to the last three digits.`}</li>
-				<li>{t`3. Upload the proof in the same window. Credits land once an admin checks it.`}</li>
+				<li>{t`3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB.`}</li>
 			</ol>
 			<p className="mt-3 rounded-lg border border-line bg-sunken px-3 py-2.5 text-[12px] leading-5 text-ink-2">
 				<Trans>
@@ -244,7 +244,7 @@ export function HowToPay({ collapsible = false }: { collapsible?: boolean }) {
 		return (
 			<details className="rounded-xl border border-line bg-surface">
 				<summary className="flex h-11 cursor-pointer list-none items-center justify-between px-4 text-[13px] font-medium text-ink">
-					<Trans>How to pay</Trans>
+					<Trans>How to pay: scan, upload the proof, then an admin checks it</Trans>
 					<Icon name="caret-down" size={14} className="text-ink-3" />
 				</summary>
 				<div className="px-4 pb-4">{body}</div>

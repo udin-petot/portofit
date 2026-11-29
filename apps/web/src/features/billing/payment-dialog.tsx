@@ -13,6 +13,7 @@ import { Countdown } from "./countdown";
 import { orderCreditItems } from "./credit-summary";
 import { savePdf } from "./invoice-sheet";
 import { paymentPhase } from "./payment-phase";
+import { PaymentSteps } from "./payment-steps";
 import { getPlanCopy } from "./plan-copy";
 import { QrMorph } from "./qr-morph";
 import { useNarrowScreen } from "./use-narrow-screen";
@@ -200,6 +201,8 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 				</Button>
 			</div>
 
+			<PaymentSteps />
+
 			<QrMorph phase={phase} />
 
 			<div className="mx-auto flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs text-warn-text">
@@ -209,17 +212,10 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 				<Trans>more</Trans>
 			</div>
 
-			<p className="text-center text-xs leading-5 text-ink-2">
-				<Trans>
-					Pay the exact amount down to the last three digits. Scan it with any bank or wallet app that supports
-					QRIS.
-				</Trans>
-			</p>
-
 			<div className="grid gap-2">
 				<Button className="h-11 w-full" disabled={proof.isPending} onClick={() => fileInput.current?.click()}>
 					<Icon name="upload-simple" size={16} />
-					{proof.isPending ? <Trans>Uploading the proof…</Trans> : <Trans>Upload payment proof</Trans>}
+					{proof.isPending ? <Trans>Uploading the proof…</Trans> : <Trans>Already paid? Upload the proof</Trans>}
 				</Button>
 				<Button
 					variant="secondary"
