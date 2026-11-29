@@ -1,60 +1,58 @@
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getSession } from "./session";
 
-const getSessionMock = vi.hoisted(() => vi.fn());
+const fetchMock = vi.fn();
 
-vi.mock("./client", () => ({
-	authClient: {
-		getSession: getSessionMock,
-	},
-}));
+vi.stubGlobal("fetch", fetchMock);
+
+const respond = (body: unknown, status = 200) =>
+	new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
 
 describe("getSession", () => {
-	it("returns session data on successful fetch", async () => {
+	afterEach(() => {
+		fetchMock.mockReset();
+	});
+
+	it("returns session data on a successful fetch", async () => {
 		const mockSession = { user: { id: "user-1", name: "Alice" }, session: { id: "sess-1" } };
-		getSessionMock.mockResolvedValueOnce({ data: mockSession, error: null });
+		fetchMock.mockResolvedValueOnce(respond(mockSession));
 
 		const result = await getSession();
 		expect(result).toEqual(mockSession);
+		expect(fetchMock).toHaveBeenCalledWith(
+			"/api/auth/get-session",
+			expect.objectContaining({ credentials: "include" }),
+		);
 	});
 
-	it("returns null when no session is present (data is null)", async () => {
-		getSessionMock.mockResolvedValueOnce({ data: null, error: null });
+	it("returns null when no session is present", async () => {
+		fetchMock.mockResolvedValueOnce(respond(null));
 
 		const result = await getSession();
 		expect(result).toBeNull();
 	});
 
-	it("returns null when session is explicitly unauthorized (HTTP 401)", async () => {
-		getSessionMock.mockResolvedValueOnce({ data: null, error: { status: 401, message: "Unauthorized" } });
+	it("returns null when the session is explicitly unauthorized (HTTP 401)", async () => {
+		fetchMock.mockResolvedValueOnce(respond({ message: "Unauthorized" }, 401));
 
 		const result = await getSession();
 		expect(result).toBeNull();
 	});
 
-	it("throws on rate-limited responses (HTTP 429)", async () => {
-		getSessionMock.mockResolvedValueOnce({
-			data: null,
-			error: { status: 429, message: "Too many requests. Please try again later." },
-		});
+	it("throws with the server message on rate-limited responses (HTTP 429)", async () => {
+		fetchMock.mockResolvedValueOnce(respond({ message: "Too many requests. Please try again later." }, 429));
 
 		await expect(getSession()).rejects.toThrow("Too many requests. Please try again later.");
 	});
 
-	it("throws on server errors (HTTP 500)", async () => {
-		getSessionMock.mockResolvedValueOnce({
-			data: null,
-			error: { status: 500, message: "Internal server error" },
-		});
+	it("throws with the server message on server errors (HTTP 500)", async () => {
+		fetchMock.mockResolvedValueOnce(respond({ message: "Internal server error" }, 500));
 
 		await expect(getSession()).rejects.toThrow("Internal server error");
 	});
 
 	it("throws on transient network errors", async () => {
-		getSessionMock.mockResolvedValueOnce({
-			data: null,
-			error: { message: "Failed to fetch" },
-		});
+		fetchMock.mockRejectedValueOnce(new TypeError("Failed to fetch"));
 
 		await expect(getSession()).rejects.toThrow("Failed to fetch");
 	});
