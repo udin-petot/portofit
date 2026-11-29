@@ -23,6 +23,14 @@ const pageInfo = await page.evaluate(() => {
 	window.__long = [];
 	window.__loaf = [];
 	window.__scrollStart = 0;
+	window.__trail = [];
+	window.addEventListener(
+		"scroll",
+		() => {
+			window.__trail.push({ t: performance.now(), y: window.scrollY });
+		},
+		{ passive: true },
+	);
 	let last = performance.now();
 	const tick = (t) => {
 		window.__frames.push(t - last);
@@ -79,6 +87,23 @@ const result = await page.evaluate(() => {
 	const scrollLoaf = window.__loaf
 		.filter((entry) => entry.startTime >= scrollStart)
 		.sort((a, b) => b.duration - a.duration);
+	const sceneAt = (y) => {
+		const mid = y + window.innerHeight / 2;
+		for (const section of document.querySelectorAll("[data-scene]")) {
+			const rect = section.getBoundingClientRect();
+			const top = rect.top + window.scrollY;
+			if (mid >= top && mid < top + rect.height) return section.dataset.scene;
+		}
+		return null;
+	};
+	const annotate = (entry) => {
+		let point = { t: Number.POSITIVE_INFINITY, y: 0 };
+		for (const candidate of window.__trail) {
+			if (Math.abs(candidate.t - entry.startTime) < Math.abs(point.t - entry.startTime)) point = candidate;
+		}
+		return { ...entry, scene: sceneAt(point.y), y: Math.round(point.y) };
+	};
+	const topLoaf = scrollLoaf.slice(0, 5).map(annotate);
 	return {
 		frames: frames.length,
 		p50: +at(0.5).toFixed(1),
@@ -90,7 +115,7 @@ const result = await page.evaluate(() => {
 		longestTask: +Math.max(0, ...window.__long.map((entry) => entry.duration)).toFixed(1),
 		longestScrollTask: +Math.max(0, ...scrollLong.map((entry) => entry.duration)).toFixed(1),
 		scrolledTo: Math.round(window.scrollY),
-		loaf: scrollLoaf.slice(0, 5),
+		loaf: topLoaf,
 	};
 });
 

@@ -249,7 +249,9 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			const prepare = at(SCENE.prepare);
 			const minutes = prepareMinutes(prepare);
 			// Share's night: on the scene for its sky, and on the page while Share is on screen, for the header's ink.
-			const night = reduced ? 1 : shareNight(at(SCENE.share));
+			// Quantised to 2% steps: every step repaints the palette's color-mix() rules, and the fade is slow enough
+			// that 50 steps across it look continuous.
+			const night = reduced ? 1 : Math.round(shareNight(at(SCENE.share)) * 50) / 50;
 			const pageNight = (activeScene === SCENE.share ? night : 0).toFixed(3);
 			const prepareSection = sectionAt(SCENE.prepare);
 			const checkSection = sectionAt(SCENE.check);
