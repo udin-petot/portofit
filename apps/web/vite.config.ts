@@ -48,6 +48,21 @@ async function preloadFonts(html: string, prefixes: readonly string[]) {
 }
 
 /**
+ * Marketing pages are readable without JavaScript, so their app bundle waits for `load` instead of racing the
+ * stylesheet: on a slow connection the 400 kB vendor chunk used to finish after the CSS and block the first paint
+ * while it executed. Removing the modulepreloads too keeps the CSS and the two shell fonts first in line.
+ */
+function deferAppScript(html: string) {
+	return html
+		.replace(/<link rel="modulepreload"[^>]*>\s*/g, "")
+		.replace(
+			/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
+			(_match, src: string) =>
+				`<script>addEventListener("load",()=>{const s=document.createElement("script");s.type="module";s.src="${src}";document.head.append(s)},{once:true})</script>`,
+		);
+}
+
+/**
  * Writes dist-prerender/<page>/<locale>.html: the built index.html with the page rendered into #app, in that locale's
  * language, direction, title and description. The server sends them for the marketing pages (apps/server/src/static/web.ts).
  */
@@ -68,19 +83,21 @@ async function prerenderPages() {
 
 		for (const locale of locales) {
 			const page = await renderPage(name, locale);
-			const html = await preloadFonts(
-				rawShell
-					.replace(/<html lang="[^"]*">/, () => `<html lang="${locale}" dir="${page.dir}">`)
-					.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
-					.replace(
-						/<meta\s+name="description"[^>]*>/,
-						() => `<meta name="description" content="${escapeHtml(page.description)}">`,
-					)
-					.replace('<div id="app"></div>', () => `<div id="app">${page.html}</div>`)
-					// The page is readable before any script runs, so the stylesheet, fonts and images go first.
-					.replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
-					.replace('<script type="module" ', '<script type="module" fetchpriority="low" '),
-				criticalFontPrefixes,
+			const html = deferAppScript(
+				await preloadFonts(
+					rawShell
+						.replace(/<html lang="[^"]*">/, () => `<html lang="${locale}" dir="${page.dir}">`)
+						.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
+						.replace(
+							/<meta\s+name="description"[^>]*>/,
+							() => `<meta name="description" content="${escapeHtml(page.description)}">`,
+						)
+						.replace('<div id="app"></div>', () => `<div id="app">${page.html}</div>`)
+						// The page is readable before any script runs, so the stylesheet, fonts and images go first.
+						.replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
+						.replace('<script type="module" ', '<script type="module" fetchpriority="low" '),
+					criticalFontPrefixes,
+				),
 			);
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, html);
 		}
