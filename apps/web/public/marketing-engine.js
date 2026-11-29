@@ -128,7 +128,6 @@
 	const start = () => {
 		if (started) return;
 		started = true;
-		measure();
 		window.addEventListener(
 			"scroll",
 			() => {
