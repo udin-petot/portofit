@@ -84,20 +84,17 @@ async function prerenderPages() {
 		for (const locale of locales) {
 			const page = await renderPage(name, locale);
 			const html = deferAppScript(
-				await preloadFonts(
-					rawShell
-						.replace(/<html lang="[^"]*">/, () => `<html lang="${locale}" dir="${page.dir}">`)
-						.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
-						.replace(
-							/<meta\s+name="description"[^>]*>/,
-							() => `<meta name="description" content="${escapeHtml(page.description)}">`,
-						)
-						.replace('<div id="app"></div>', () => `<div id="app">${page.html}</div>`)
-						// The page is readable before any script runs, so the stylesheet, fonts and images go first.
-						.replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
-						.replace('<script type="module" ', '<script type="module" fetchpriority="low" '),
-					criticalFontPrefixes,
-				),
+				rawShell
+					.replace(/<html lang="[^"]*">/, () => `<html lang="${locale}" dir="${page.dir}">`)
+					.replace(/<title>[^<]*<\/title>/, () => `<title>${escapeHtml(page.title)}</title>`)
+					.replace(
+						/<meta\s+name="description"[^>]*>/,
+						() => `<meta name="description" content="${escapeHtml(page.description)}">`,
+					)
+					.replace('<div id="app"></div>', () => `<div id="app">${page.html}</div>`)
+					// The page is readable before any script runs; the stylesheet comes before fonts and images.
+					.replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
+					.replace('<script type="module" ', '<script type="module" fetchpriority="low" '),
 			);
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, html);
 		}
