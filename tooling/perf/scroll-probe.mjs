@@ -16,11 +16,12 @@ const cdp = await page.context().newCDPSession(page);
 await cdp.send("Emulation.setCPUThrottlingRate", { rate: 6 });
 
 await page.goto(url, { waitUntil: "load", timeout: 90_000 });
-await page.waitForTimeout(2500);
+await page.waitForTimeout(8000);
 
 const pageInfo = await page.evaluate(() => {
 	window.__frames = [];
 	window.__long = [];
+	window.__loaf = [];
 	let last = performance.now();
 	const tick = (t) => {
 		window.__frames.push(t - last);
@@ -35,12 +36,31 @@ const pageInfo = await page.evaluate(() => {
 	} catch {
 		// longtask is not available in every engine; frames still measure the scroll.
 	}
+	try {
+		new PerformanceObserver((list) => {
+			for (const entry of list.getEntries()) {
+				window.__loaf.push({
+					duration: entry.duration,
+					blocking: entry.blockingDuration,
+					style: entry.styleAndLayoutStart ? entry.styleAndLayoutStart - entry.startTime : 0,
+					render: entry.renderStart ? entry.renderStart - entry.startTime : 0,
+					scripts: (entry.scripts ?? []).map((script) => ({
+						name: script.sourceFunctionName,
+						url: script.sourceURL?.split("/").pop(),
+						duration: script.duration,
+					})),
+				});
+			}
+		}).observe({ type: "long-animation-frame", buffered: true });
+	} catch {
+		// long-animation-frame is Chromium-only.
+	}
 	return { height: document.documentElement.scrollHeight, viewport: window.innerHeight };
 });
 
 for (let i = 0; i < steps; i++) {
-	await page.mouse.wheel(0, 280);
-	await page.waitForTimeout(35);
+	await page.mouse.wheel(0, 180);
+	await page.waitForTimeout(45);
 }
 
 const result = await page.evaluate(() => {
@@ -56,6 +76,7 @@ const result = await page.evaluate(() => {
 		longTasks: window.__long.length,
 		longestTask: +Math.max(0, ...window.__long).toFixed(1),
 		scrolledTo: Math.round(window.scrollY),
+		loaf: window.__loaf.sort((a, b) => b.duration - a.duration).slice(0, 5),
 	};
 });
 

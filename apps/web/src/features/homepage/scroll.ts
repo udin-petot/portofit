@@ -158,6 +158,9 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			sections.map((section) => [Number(section.dataset.scene), section]),
 		);
 		const sectionAt = (index: number) => sectionByIndex.get(index);
+		const near = new Set<number>();
+		const lastProgress = new Map<number, number>();
+		let measureAll = true;
 		// Rewriting an unchanged --p would still restyle the whole section, so only changes are written.
 		const writtenProgress = new WeakMap<HTMLElement, string>();
 
@@ -201,16 +204,24 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			const viewportHeight = window.innerHeight;
 			const reduced = reducedMotion.matches;
 			const progress: number[] = [];
-			let activeScene: number = SCENE.hero;
+			let activeScene: number = useLanding.getState().activeScene;
 
-			// Read every rect first: writing a style and then measuring forces a synchronous layout.
+			// Measuring every offscreen scene forces layout for content-visibility boxes. Only the scenes within one
+			// viewport above or below the screen need a rect; the rest keep their last progress.
 			for (const section of sections) {
 				const index = Number(section.dataset.scene);
-				const rect = section.getBoundingClientRect();
-				const pinned = section.dataset.pin !== undefined;
-				progress[index] = reduced ? 1 : sectionProgress(rect.top, rect.height, viewportHeight, pinned);
-				if (rect.top <= viewportHeight / 2 && rect.bottom > viewportHeight / 2) activeScene = index;
+				if (measureAll || near.size === 0 || near.has(index)) {
+					const rect = section.getBoundingClientRect();
+					const pinned = section.dataset.pin !== undefined;
+					const value = reduced ? 1 : sectionProgress(rect.top, rect.height, viewportHeight, pinned);
+					progress[index] = value;
+					lastProgress.set(index, value);
+					if (rect.top <= viewportHeight / 2 && rect.bottom > viewportHeight / 2) activeScene = index;
+				} else {
+					progress[index] = lastProgress.get(index) ?? 0;
+				}
 			}
+			measureAll = false;
 
 			const at = (scene: number) => progress[scene] ?? 0;
 			const scan = clamp01((at(SCENE.check) - 0.06) / 0.8);
@@ -311,6 +322,28 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			});
 		};
 
+		const observer = new IntersectionObserver(
+			(entries) => {
+				let added = false;
+
+				for (const entry of entries) {
+					const index = Number((entry.target as HTMLElement).dataset.scene);
+					if (!entry.isIntersecting) {
+						near.delete(index);
+						continue;
+					}
+					if (!near.has(index)) {
+						near.add(index);
+						added = true;
+					}
+				}
+
+				if (added) schedule();
+			},
+			{ rootMargin: "100% 0px 100% 0px" },
+		);
+		for (const section of sections) observer.observe(section);
+
 		layout();
 		measure();
 		window.addEventListener("scroll", schedule, { passive: true });
@@ -323,6 +356,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 		return () => {
 			cancelAnimationFrame(frame);
 			cancelAnimationFrame(pointerFrame);
+			observer.disconnect();
 			window.removeEventListener("scroll", schedule);
 			window.removeEventListener("resize", onResize);
 			window.removeEventListener("pointermove", onPointerMove);
