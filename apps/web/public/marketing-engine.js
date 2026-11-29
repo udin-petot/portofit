@@ -31,6 +31,7 @@
 	let writtenNight = "";
 	let writtenClock = "";
 	let started = false;
+	let warmed = false;
 	let frame = 0;
 
 	const measureSection = (section) => {
@@ -51,6 +52,7 @@
 
 		for (const section of sections) {
 			const scene = Number(section.dataset.scene);
+			if (!warmed && scene !== 0) continue;
 			let metric = cache.get(scene);
 			if (!metric && near.has(scene)) {
 				measureSection(section);
@@ -127,7 +129,14 @@
 		if (started) return;
 		started = true;
 		measure();
-		window.addEventListener("scroll", schedule, { passive: true });
+		window.addEventListener(
+			"scroll",
+			() => {
+				warmed = true;
+				schedule();
+			},
+			{ passive: true },
+		);
 		window.addEventListener("resize", onResize);
 		void document.fonts?.ready.then(onResize);
 	};
