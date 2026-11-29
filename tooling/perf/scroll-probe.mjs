@@ -22,6 +22,7 @@ const pageInfo = await page.evaluate(() => {
 	window.__frames = [];
 	window.__long = [];
 	window.__loaf = [];
+	window.__scrollStart = 0;
 	let last = performance.now();
 	const tick = (t) => {
 		window.__frames.push(t - last);
@@ -31,7 +32,8 @@ const pageInfo = await page.evaluate(() => {
 	requestAnimationFrame(tick);
 	try {
 		new PerformanceObserver((list) => {
-			for (const entry of list.getEntries()) window.__long.push(entry.duration);
+			for (const entry of list.getEntries())
+				window.__long.push({ duration: entry.duration, startTime: entry.startTime });
 		}).observe({ type: "longtask", buffered: true });
 	} catch {
 		// longtask is not available in every engine; frames still measure the scroll.
@@ -40,6 +42,7 @@ const pageInfo = await page.evaluate(() => {
 		new PerformanceObserver((list) => {
 			for (const entry of list.getEntries()) {
 				window.__loaf.push({
+					startTime: entry.startTime,
 					duration: entry.duration,
 					blocking: entry.blockingDuration,
 					style: entry.styleAndLayoutStart ? entry.styleAndLayoutStart - entry.startTime : 0,
@@ -58,6 +61,10 @@ const pageInfo = await page.evaluate(() => {
 	return { height: document.documentElement.scrollHeight, viewport: window.innerHeight };
 });
 
+await page.evaluate(() => {
+	window.__scrollStart = performance.now();
+});
+
 for (let i = 0; i < steps; i++) {
 	await page.mouse.wheel(0, 180);
 	await page.waitForTimeout(45);
@@ -67,6 +74,11 @@ const result = await page.evaluate(() => {
 	const frames = window.__frames.slice(5);
 	const sorted = [...frames].sort((a, b) => a - b);
 	const at = (q) => sorted[Math.min(sorted.length - 1, Math.floor(q * sorted.length))] ?? 0;
+	const scrollStart = window.__scrollStart;
+	const scrollLong = window.__long.filter((entry) => entry.startTime >= scrollStart);
+	const scrollLoaf = window.__loaf
+		.filter((entry) => entry.startTime >= scrollStart)
+		.sort((a, b) => b.duration - a.duration);
 	return {
 		frames: frames.length,
 		p50: +at(0.5).toFixed(1),
@@ -74,9 +86,11 @@ const result = await page.evaluate(() => {
 		max: +Math.max(...frames).toFixed(1),
 		over50: frames.filter((value) => value > 50).length,
 		longTasks: window.__long.length,
-		longestTask: +Math.max(0, ...window.__long).toFixed(1),
+		scrollLongTasks: scrollLong.length,
+		longestTask: +Math.max(0, ...window.__long.map((entry) => entry.duration)).toFixed(1),
+		longestScrollTask: +Math.max(0, ...scrollLong.map((entry) => entry.duration)).toFixed(1),
 		scrolledTo: Math.round(window.scrollY),
-		loaf: window.__loaf.sort((a, b) => b.duration - a.duration).slice(0, 5),
+		loaf: scrollLoaf.slice(0, 5),
 	};
 });
 
