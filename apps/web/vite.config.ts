@@ -48,9 +48,9 @@ async function preloadFonts(html: string, prefixes: readonly string[]) {
 }
 
 /**
- * Marketing pages are readable without JavaScript, so their app bundle waits for `load` instead of racing the
- * stylesheet: on a slow connection the 400 kB vendor chunk used to finish after the CSS and block the first paint
- * while it executed. Removing the modulepreloads too keeps the CSS and the two shell fonts first in line.
+ * Marketing pages keep the React app out of the first load: a small vanilla engine drives the scroll story, and the
+ * app bundle is fetched on the first interaction or after six seconds. Hydrating the 64-route app before that cost
+ * ~3 s of blocking time on a throttled phone; the prerendered page itself scores in the 90s.
  */
 function deferAppScript(html: string) {
 	return html
@@ -58,7 +58,7 @@ function deferAppScript(html: string) {
 		.replace(
 			/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
 			(_match, src: string) =>
-				`<script>addEventListener("load",()=>setTimeout(()=>{const s=document.createElement("script");s.type="module";s.src="${src}";document.head.append(s)},400),{once:true})</script>`,
+				`<script type="module" src="/marketing-engine.js"></script><script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});addEventListener("scroll",load,{once:true,passive:true});setTimeout(load,6000)})()</script>`,
 		);
 }
 
