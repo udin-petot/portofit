@@ -4,9 +4,9 @@ import { useLingui } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
+import { NearGate } from "./near-gate";
 import { goToScene, INTERVIEW_AT, SCENE, useLanding } from "./scroll";
 import { Doodle, labelClass, SceneCaption, Stamp, TypedText } from "./ui";
-
 /** Prepare's steps, as `prepareStep` counts them. */
 const STEP = { messages: 0, fit: 1, plan: 2, practise: 3, interview: 4, debrief: 5 } as const;
 
@@ -561,172 +561,174 @@ export function Prepare() {
 			aria-labelledby="prepare-title"
 			className="relative h-[310vh] motion-reduce:h-svh min-[900px]:h-[330vh]"
 		>
-			<div className="sticky top-0 h-svh overflow-hidden [--db1:clamp(0,(var(--p)-.88)*30,1)] [--db2:clamp(0,(var(--p)-.9)*30,1)] [--db3:clamp(0,(var(--p)-.93)*30,1)] [--db4:clamp(0,(var(--p)-.96)*30,1)] [--e1:clamp(0,(var(--p)-.19)*30,1)] [--e2:clamp(0,(var(--p)-.36)*30,1)] [--e3:clamp(0,(var(--p)-.53)*30,1)] [--e4:clamp(0,(var(--p)-.84)*30,1)] [--fb:clamp(0,(var(--p)-.655)*30,1)] [--in:clamp(0,var(--p)/.06,1)] [--k1:clamp(0,(var(--p)-.4)*40,1)] [--k2:clamp(0,(var(--p)-.43)*40,1)] [--k3:clamp(0,(var(--p)-.46)*40,1)] [--k4:clamp(0,(var(--p)-.49)*40,1)] [--mc:clamp(0,(var(--p)-.13)*30,1)] [--mr:clamp(0,(var(--p)-.085)*25,1)] [--nw:calc(clamp(0,(var(--p)-.69)*20,1)*(1-clamp(0,(var(--p)-.83)*20,1)))] [--pl:clamp(0,var(--p)/.1,1)] [--s1:clamp(0,(var(--p)-.215)*40,1)] [--s2:clamp(0,(var(--p)-.24)*40,1)] [--s3:clamp(0,(var(--p)-.265)*40,1)] [--s4:clamp(0,(var(--p)-.29)*40,1)] [--s5:clamp(0,(var(--p)-.315)*40,1)] [--ty:clamp(0,(var(--p)-.56)/.08,1)]">
-				{/* The day's light through the window: high and cool in the morning, long and warm by late afternoon, gone at dusk. */}
-				<div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden">
-					<div className="absolute inset-0 opacity-[calc(1-clamp(0,(var(--p)-.8)/.14,1))] [background:radial-gradient(55%_60%_at_calc(84%-var(--p)*34%)_calc(8%+var(--p)*46%),color-mix(in_oklch,oklch(0.96_0.025_235/.7),oklch(0.92_0.1_68/.75)_calc(clamp(0,(var(--p)-.2)/.5,1)*100%)),transparent_70%)]" />
-					<div
-						className="window-shadow absolute start-[28%] -top-[20%] h-[140%] w-[78%] opacity-[calc(1-clamp(0,(var(--p)-.78)/.14,1))]"
-						style={{
-							transform:
-								"skewX(calc(-6deg - var(--p) * 30deg)) rotate(calc(-3deg - var(--p) * 9deg)) translateX(calc(var(--p) * -12vw))",
-						}}
-					/>
-					<div className="absolute inset-0 bg-[linear-gradient(to_bottom,oklch(0.6_0.06_280/.12),transparent_70%)] opacity-[clamp(0,(var(--p)-.8)/.14,1)]" />
-				</div>
-
-				<h2
-					id="prepare-title"
-					className="font-anybody absolute start-(--gutter) top-[10vh] text-[16vw] leading-[.9] font-light tracking-[-.03em] whitespace-nowrap text-ink min-[900px]:top-[11vh] min-[900px]:text-[clamp(72px,9vw,160px)]"
-				>
-					{prepare}
-					<span className="text-accent">.</span>
-				</h2>
-
-				{/* Below 900px the clock sits small beside the headline; above, it fills the column under it with its marks. */}
-				<div className="absolute end-(--gutter) top-[calc(10vh+1vw)] [transition:transform_.5s_var(--ease)] min-[900px]:start-[calc(var(--gutter)+44px)] min-[900px]:end-auto min-[900px]:top-[calc(11vh+clamp(72px,9vw,160px)+6vh)] min-[900px]:[transform:translateX(calc(var(--dir)*var(--nw)*8vw))_scale(calc(1+var(--nw)*.06))]">
-					<div className="relative size-[72px] [transform:scale(calc(.94+var(--in)*.06))_rotate(calc((1-var(--in))*-8deg))] opacity-(--in) [transition:transform_.5s_var(--ease)] min-[900px]:size-[min(17vw,30vh)]">
-						<Clock />
-						{dialMarks.map((mark) => (
-							<span
-								key={mark.step}
-								aria-hidden="true"
-								className={cn(
-									"font-martian absolute hidden -translate-x-1/2 -translate-y-1/2 text-[10.5px] font-medium tracking-[.08em] whitespace-nowrap uppercase transition-colors duration-300 min-[900px]:block",
-									mark.step === step ? "text-accent-text" : mark.step < step ? "text-ink-3" : "text-ink-3/60",
-								)}
-								style={{ left: `${50 + mark.x * 66}%`, top: `${50 + mark.y * 62}%` }}
-							>
-								{dialLabels[mark.step]}
-							</span>
-						))}
+			<NearGate>
+				<div className="sticky top-0 h-svh overflow-hidden [--db1:clamp(0,(var(--p)-.88)*30,1)] [--db2:clamp(0,(var(--p)-.9)*30,1)] [--db3:clamp(0,(var(--p)-.93)*30,1)] [--db4:clamp(0,(var(--p)-.96)*30,1)] [--e1:clamp(0,(var(--p)-.19)*30,1)] [--e2:clamp(0,(var(--p)-.36)*30,1)] [--e3:clamp(0,(var(--p)-.53)*30,1)] [--e4:clamp(0,(var(--p)-.84)*30,1)] [--fb:clamp(0,(var(--p)-.655)*30,1)] [--in:clamp(0,var(--p)/.06,1)] [--k1:clamp(0,(var(--p)-.4)*40,1)] [--k2:clamp(0,(var(--p)-.43)*40,1)] [--k3:clamp(0,(var(--p)-.46)*40,1)] [--k4:clamp(0,(var(--p)-.49)*40,1)] [--mc:clamp(0,(var(--p)-.13)*30,1)] [--mr:clamp(0,(var(--p)-.085)*25,1)] [--nw:calc(clamp(0,(var(--p)-.69)*20,1)*(1-clamp(0,(var(--p)-.83)*20,1)))] [--pl:clamp(0,var(--p)/.1,1)] [--s1:clamp(0,(var(--p)-.215)*40,1)] [--s2:clamp(0,(var(--p)-.24)*40,1)] [--s3:clamp(0,(var(--p)-.265)*40,1)] [--s4:clamp(0,(var(--p)-.29)*40,1)] [--s5:clamp(0,(var(--p)-.315)*40,1)] [--ty:clamp(0,(var(--p)-.56)/.08,1)]">
+					{/* The day's light through the window: high and cool in the morning, long and warm by late afternoon, gone at dusk. */}
+					<div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden dark:hidden">
+						<div className="absolute inset-0 opacity-[calc(1-clamp(0,(var(--p)-.8)/.14,1))] [background:radial-gradient(55%_60%_at_calc(84%-var(--p)*34%)_calc(8%+var(--p)*46%),color-mix(in_oklch,oklch(0.96_0.025_235/.7),oklch(0.92_0.1_68/.75)_calc(clamp(0,(var(--p)-.2)/.5,1)*100%)),transparent_70%)]" />
+						<div
+							className="window-shadow absolute start-[28%] -top-[20%] h-[140%] w-[78%] opacity-[calc(1-clamp(0,(var(--p)-.78)/.14,1))]"
+							style={{
+								transform:
+									"skewX(calc(-6deg - var(--p) * 30deg)) rotate(calc(-3deg - var(--p) * 9deg)) translateX(calc(var(--p) * -12vw))",
+							}}
+						/>
+						<div className="absolute inset-0 bg-[linear-gradient(to_bottom,oklch(0.6_0.06_280/.12),transparent_70%)] opacity-[clamp(0,(var(--p)-.8)/.14,1)]" />
 					</div>
-					<div className="mt-12 hidden min-[900px]:block">
+
+					<h2
+						id="prepare-title"
+						className="font-anybody absolute start-(--gutter) top-[10vh] text-[16vw] leading-[.9] font-light tracking-[-.03em] whitespace-nowrap text-ink min-[900px]:top-[11vh] min-[900px]:text-[clamp(72px,9vw,160px)]"
+					>
+						{prepare}
+						<span className="text-accent">.</span>
+					</h2>
+
+					{/* Below 900px the clock sits small beside the headline; above, it fills the column under it with its marks. */}
+					<div className="absolute end-(--gutter) top-[calc(10vh+1vw)] [transition:transform_.5s_var(--ease)] min-[900px]:start-[calc(var(--gutter)+44px)] min-[900px]:end-auto min-[900px]:top-[calc(11vh+clamp(72px,9vw,160px)+6vh)] min-[900px]:[transform:translateX(calc(var(--dir)*var(--nw)*8vw))_scale(calc(1+var(--nw)*.06))]">
+						<div className="relative size-[72px] [transform:scale(calc(.94+var(--in)*.06))_rotate(calc((1-var(--in))*-8deg))] opacity-(--in) [transition:transform_.5s_var(--ease)] min-[900px]:size-[min(17vw,30vh)]">
+							<Clock />
+							{dialMarks.map((mark) => (
+								<span
+									key={mark.step}
+									aria-hidden="true"
+									className={cn(
+										"font-martian absolute hidden -translate-x-1/2 -translate-y-1/2 text-[10.5px] font-medium tracking-[.08em] whitespace-nowrap uppercase transition-colors duration-300 min-[900px]:block",
+										mark.step === step ? "text-accent-text" : mark.step < step ? "text-ink-3" : "text-ink-3/60",
+									)}
+									style={{ left: `${50 + mark.x * 66}%`, top: `${50 + mark.y * 62}%` }}
+								>
+									{dialLabels[mark.step]}
+								</span>
+							))}
+						</div>
+						<div className="mt-12 hidden min-[900px]:block">
+							<ClockReadout step={step} />
+						</div>
+					</div>
+
+					<div className="absolute start-(--gutter) top-[calc(10vh+16vw+12px)] min-[900px]:hidden">
 						<ClockReadout step={step} />
 					</div>
-				</div>
 
-				<div className="absolute start-(--gutter) top-[calc(10vh+16vw+12px)] min-[900px]:hidden">
-					<ClockReadout step={step} />
-				</div>
+					<SceneCaption
+						number="06"
+						title={prepare}
+						className="min-[900px]:short:hidden absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] hidden max-w-[min(25em,30vw)] opacity-(--in) min-[900px]:flex"
+					>
+						{t`Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went.`}
+					</SceneCaption>
 
-				<SceneCaption
-					number="06"
-					title={prepare}
-					className="min-[900px]:short:hidden absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] hidden max-w-[min(25em,30vw)] opacity-(--in) min-[900px]:flex"
-				>
-					{t`Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went.`}
-				</SceneCaption>
-
-				{/* The application's folder. Its sheets share one cell; the one in front is the tab in front. */}
-				<div className="@container absolute inset-x-(--gutter) top-[calc(10vh+16vw+44px)] bottom-[3vh] flex [transform:translateY(calc((1-var(--in))*12vh+var(--nw)*3vh))_scale(calc(1-var(--nw)*.03))] flex-col font-ui text-[13px] leading-[1.45] opacity-[calc((1-var(--nw))*clamp(0,var(--p)*20,1))] [transition:transform_.5s_var(--ease)] min-[900px]:start-auto min-[900px]:end-[4vw] min-[900px]:top-[14vh] min-[900px]:bottom-auto min-[900px]:h-[min(600px,74vh)] min-[900px]:w-[min(54vw,820px)] min-[900px]:text-[clamp(13px,1.06vw,16px)]">
-					<div className="relative z-1 -mb-px flex shrink-0 items-end">
-						<div
-							ref={tabsRef}
-							role="group"
-							aria-label={t`Application tabs`}
-							className={cn(
-								"flex min-w-0 flex-1 [scrollbar-width:none] items-end gap-[.25em] overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_1em,#000_calc(100%-1em),transparent)] ps-[1.2em] pe-[1.2em]",
-								!active && "pointer-events-none",
-							)}
-						>
-							{tabs.map((tab) => {
-								const front = tab.step === frontStep;
-								const content = (
-									<>
-										{tab.label}
-										{tab.badge && (
-											<span className="rounded-full bg-[oklch(0.42_0.1_150)] px-[.5em] py-[.15em] text-[.92em] leading-none text-white tabular-nums">
-												{tab.badge}
-											</span>
-										)}
-									</>
-								);
-								const tabClass = cn(
-									"font-martian flex h-[2.6em] shrink-0 items-center gap-[.5em] rounded-t-[.55em] px-[1em] text-[.74em] font-medium tracking-[.08em] whitespace-nowrap uppercase transition-[transform,background-color,color] duration-300",
-									front
-										? "bg-[oklch(0.87_0.05_80)] text-[oklch(0.25_0.03_70)] dark:bg-[oklch(0.62_0.045_78)] dark:text-[oklch(0.16_0.02_70)]"
-										: "translate-y-[.4em] bg-[oklch(0.8_0.05_74)] text-[oklch(0.38_0.03_70)] dark:bg-[oklch(0.5_0.04_72)] dark:text-[oklch(0.14_0.02_70)]",
-								);
-								return tab.step === undefined ? (
-									<span key={tab.label} aria-hidden="true" className={tabClass}>
-										{content}
-									</span>
-								) : (
-									<button
-										key={tab.label}
-										type="button"
-										data-front={front || undefined}
-										tabIndex={active ? 0 : -1}
-										aria-current={front ? "step" : undefined}
-										onClick={() =>
-											reducedMotion
-												? setChosen(tab.step as number)
-												: goToScene(SCENE.prepare, TAB_AT[tab.step as number] ?? 0)
-										}
-										className={cn(tabClass, !front && "hover:translate-y-[.15em]")}
-									>
-										{content}
-									</button>
-								);
-							})}
-						</div>
-						{/* The folder's label: the same Fieldnote role Tailor applied to, its stage moving on when the change is applied. */}
-						<span className="me-[.6em] mb-[.45em] hidden shrink-0 -rotate-1 items-center gap-[.5em] rounded-[.35em] bg-paper py-[.3em] ps-[.35em] pe-[.7em] text-[.8em] font-medium text-[oklch(0.3_0.01_95)] shadow-e1 @min-[640px]:flex">
-							<span className="font-anybody grid size-[1.6em] place-items-center rounded-[.3em] bg-[oklch(0.22_0.01_95)] text-[1.05em] leading-none text-white">
-								F
-							</span>
-							{t`Fieldnote`}
-							<span className="grid">
-								<span className="col-start-1 row-start-1 flex items-center gap-[.35em] opacity-[calc(1-var(--mc))]">
-									<span className="size-[.5em] rounded-full bg-stage-applied" />
-									{t`Applied`}
-								</span>
-								<span className="col-start-1 row-start-1 flex items-center gap-[.35em] opacity-(--mc)">
-									<span className="size-[.5em] rounded-full bg-stage-interview" />
-									{t`Interview`}
-								</span>
-							</span>
-						</span>
-					</div>
-
-					<div className="grid min-h-0 flex-1 overflow-hidden rounded-[10px] bg-[linear-gradient(165deg,oklch(0.87_0.05_80),oklch(0.81_0.055_72))] p-[clamp(10px,1.6vw,22px)] shadow-paper dark:bg-[linear-gradient(165deg,oklch(0.62_0.045_78),oklch(0.55_0.05_70))]">
-						{panels.map(([panelStep, entry, rotation, panel]) => (
+					{/* The application's folder. Its sheets share one cell; the one in front is the tab in front. */}
+					<div className="@container absolute inset-x-(--gutter) top-[calc(10vh+16vw+44px)] bottom-[3vh] flex [transform:translateY(calc((1-var(--in))*12vh+var(--nw)*3vh))_scale(calc(1-var(--nw)*.03))] flex-col font-ui text-[13px] leading-[1.45] opacity-[calc((1-var(--nw))*clamp(0,var(--p)*20,1))] [transition:transform_.5s_var(--ease)] min-[900px]:start-auto min-[900px]:end-[4vw] min-[900px]:top-[14vh] min-[900px]:bottom-auto min-[900px]:h-[min(600px,74vh)] min-[900px]:w-[min(54vw,820px)] min-[900px]:text-[clamp(13px,1.06vw,16px)]">
+						<div className="relative z-1 -mb-px flex shrink-0 items-end">
 							<div
-								key={panelStep}
-								inert={panelStep !== step}
-								className="col-start-1 row-start-1 min-h-0 [transform:translateY(calc((1-var(--e))*112%))_rotate(var(--r))] [transition:transform_.35s_var(--ease)]"
-								style={
-									{
-										"--e": reducedMotion ? Number(panelStep <= step) : entry,
-										"--r": rotation,
-									} as CSSProperties
-								}
+								ref={tabsRef}
+								role="group"
+								aria-label={t`Application tabs`}
+								className={cn(
+									"flex min-w-0 flex-1 [scrollbar-width:none] items-end gap-[.25em] overflow-x-auto [mask-image:linear-gradient(to_right,transparent,#000_1em,#000_calc(100%-1em),transparent)] ps-[1.2em] pe-[1.2em]",
+									!active && "pointer-events-none",
+								)}
 							>
-								{panel}
+								{tabs.map((tab) => {
+									const front = tab.step === frontStep;
+									const content = (
+										<>
+											{tab.label}
+											{tab.badge && (
+												<span className="rounded-full bg-[oklch(0.42_0.1_150)] px-[.5em] py-[.15em] text-[.92em] leading-none text-white tabular-nums">
+													{tab.badge}
+												</span>
+											)}
+										</>
+									);
+									const tabClass = cn(
+										"font-martian flex h-[2.6em] shrink-0 items-center gap-[.5em] rounded-t-[.55em] px-[1em] text-[.74em] font-medium tracking-[.08em] whitespace-nowrap uppercase transition-[transform,background-color,color] duration-300",
+										front
+											? "bg-[oklch(0.87_0.05_80)] text-[oklch(0.25_0.03_70)] dark:bg-[oklch(0.62_0.045_78)] dark:text-[oklch(0.16_0.02_70)]"
+											: "translate-y-[.4em] bg-[oklch(0.8_0.05_74)] text-[oklch(0.38_0.03_70)] dark:bg-[oklch(0.5_0.04_72)] dark:text-[oklch(0.14_0.02_70)]",
+									);
+									return tab.step === undefined ? (
+										<span key={tab.label} aria-hidden="true" className={tabClass}>
+											{content}
+										</span>
+									) : (
+										<button
+											key={tab.label}
+											type="button"
+											data-front={front || undefined}
+											tabIndex={active ? 0 : -1}
+											aria-current={front ? "step" : undefined}
+											onClick={() =>
+												reducedMotion
+													? setChosen(tab.step as number)
+													: goToScene(SCENE.prepare, TAB_AT[tab.step as number] ?? 0)
+											}
+											className={cn(tabClass, !front && "hover:translate-y-[.15em]")}
+										>
+											{content}
+										</button>
+									);
+								})}
 							</div>
-						))}
+							{/* The folder's label: the same Fieldnote role Tailor applied to, its stage moving on when the change is applied. */}
+							<span className="me-[.6em] mb-[.45em] hidden shrink-0 -rotate-1 items-center gap-[.5em] rounded-[.35em] bg-paper py-[.3em] ps-[.35em] pe-[.7em] text-[.8em] font-medium text-[oklch(0.3_0.01_95)] shadow-e1 @min-[640px]:flex">
+								<span className="font-anybody grid size-[1.6em] place-items-center rounded-[.3em] bg-[oklch(0.22_0.01_95)] text-[1.05em] leading-none text-white">
+									F
+								</span>
+								{t`Fieldnote`}
+								<span className="grid">
+									<span className="col-start-1 row-start-1 flex items-center gap-[.35em] opacity-[calc(1-var(--mc))]">
+										<span className="size-[.5em] rounded-full bg-stage-applied" />
+										{t`Applied`}
+									</span>
+									<span className="col-start-1 row-start-1 flex items-center gap-[.35em] opacity-(--mc)">
+										<span className="size-[.5em] rounded-full bg-stage-interview" />
+										{t`Interview`}
+									</span>
+								</span>
+							</span>
+						</div>
+
+						<div className="grid min-h-0 flex-1 overflow-hidden rounded-[10px] bg-[linear-gradient(165deg,oklch(0.87_0.05_80),oklch(0.81_0.055_72))] p-[clamp(10px,1.6vw,22px)] shadow-paper dark:bg-[linear-gradient(165deg,oklch(0.62_0.045_78),oklch(0.55_0.05_70))]">
+							{panels.map(([panelStep, entry, rotation, panel]) => (
+								<div
+									key={panelStep}
+									inert={panelStep !== step}
+									className="col-start-1 row-start-1 min-h-0 [transform:translateY(calc((1-var(--e))*112%))_rotate(var(--r))] [transition:transform_.35s_var(--ease)]"
+									style={
+										{
+											"--e": reducedMotion ? Number(panelStep <= step) : entry,
+											"--r": rotation,
+										} as CSSProperties
+									}
+								>
+									{panel}
+								</div>
+							))}
+						</div>
+					</div>
+
+					{/* The paper plane from Share, coming back with the reply and landing on the Messages tab. */}
+					<Doodle
+						name="plane"
+						wipe="1"
+						className="end-[21vw] top-[6vh] z-4 w-[9vw] [transform:translate(calc(var(--dir)*(1-var(--pl))*30vw),calc((1-var(--pl))*-30vh))_scaleX(calc(var(--dir)*-1))_rotate(calc(-18deg+var(--pl)*14deg))] opacity-[calc(.8*(1-clamp(0,(var(--p)-.12)*12,1)))]! [transition:transform_.4s_var(--ease)] max-[900px]:hidden"
+					/>
+
+					{/* The interview: the folder is put away and the line sits on the empty desk beside the clock. */}
+					<div
+						aria-hidden={step !== STEP.interview}
+						className="pointer-events-none absolute inset-x-(--gutter) top-[calc(10vh+16vw+44px)] bottom-[3vh] flex flex-col items-center justify-center gap-4 text-center opacity-(--nw) min-[900px]:start-auto min-[900px]:end-[4vw] min-[900px]:top-[14vh] min-[900px]:bottom-auto min-[900px]:h-[min(600px,74vh)] min-[900px]:w-[min(54vw,820px)]"
+					>
+						<p className="[transform:scale(calc(.94+var(--nw)*.06))] font-display text-[clamp(44px,6vw,108px)] leading-none tracking-[-.02em] text-accent-text italic">
+							{t`Deep breath.`}
+						</p>
+						<p className={cn(labelClass, "text-ink-3")}>{t`${time} · Video call · 45 min`}</p>
 					</div>
 				</div>
-
-				{/* The paper plane from Share, coming back with the reply and landing on the Messages tab. */}
-				<Doodle
-					name="plane"
-					wipe="1"
-					className="end-[21vw] top-[6vh] z-4 w-[9vw] [transform:translate(calc(var(--dir)*(1-var(--pl))*30vw),calc((1-var(--pl))*-30vh))_scaleX(calc(var(--dir)*-1))_rotate(calc(-18deg+var(--pl)*14deg))] opacity-[calc(.8*(1-clamp(0,(var(--p)-.12)*12,1)))]! [transition:transform_.4s_var(--ease)] max-[900px]:hidden"
-				/>
-
-				{/* The interview: the folder is put away and the line sits on the empty desk beside the clock. */}
-				<div
-					aria-hidden={step !== STEP.interview}
-					className="pointer-events-none absolute inset-x-(--gutter) top-[calc(10vh+16vw+44px)] bottom-[3vh] flex flex-col items-center justify-center gap-4 text-center opacity-(--nw) min-[900px]:start-auto min-[900px]:end-[4vw] min-[900px]:top-[14vh] min-[900px]:bottom-auto min-[900px]:h-[min(600px,74vh)] min-[900px]:w-[min(54vw,820px)]"
-				>
-					<p className="[transform:scale(calc(.94+var(--nw)*.06))] font-display text-[clamp(44px,6vw,108px)] leading-none tracking-[-.02em] text-accent-text italic">
-						{t`Deep breath.`}
-					</p>
-					<p className={cn(labelClass, "text-ink-3")}>{t`${time} · Video call · 45 min`}</p>
-				</div>
-			</div>
+			</NearGate>
 		</section>
 	);
 }

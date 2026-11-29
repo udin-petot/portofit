@@ -5,11 +5,11 @@ import { useEffect, useRef } from "react";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { cn } from "@reactive-resume/utils/style";
+import { NearGate } from "./near-gate";
 import { goToScene, SCENE, useLanding } from "./scroll";
 import { Sheet, sheetTemplates } from "./sheet";
 import { Doodle, SceneCaption } from "./ui";
 import { templates } from "@/dialogs/resume/template/data";
-
 /** Where each template tab scrolls the scene to: just past its wipe. */
 const TEMPLATE_AT = [0.05, 0.2, 0.36, 0.52, 0.7];
 
@@ -68,155 +68,157 @@ export function Design() {
 			aria-labelledby="design-title"
 			className="relative h-[320vh] motion-reduce:h-svh min-[900px]:h-[360vh]"
 		>
-			<div className="sticky top-0 h-svh overflow-hidden [--dpt:52%] [--pw:min(66vw,42vh)] [--w1:clamp(0,(var(--p)-.1)/.1,1)] [--w2:clamp(0,(var(--p)-.26)/.1,1)] [--w3:clamp(0,(var(--p)-.42)/.1,1)] [--w4:clamp(0,(var(--p)-.58)/.1,1)] [--z:clamp(0,(var(--p)-.76)/.16,1)] min-[900px]:[--dpt:57%] min-[900px]:[--pw:min(24vw,44vh)]">
-				<Doodle
-					name="curve"
-					wipe="clamp(0, (var(--p) - .03) / .2, 1)"
-					className="start-[79vw] top-[62vh] w-[16vw] translate-y-[calc(var(--p)*-50px)] rotate-[8deg] max-[900px]:hidden"
-					style={{ "--doodle-fade": "calc(1 - var(--z))" } as CSSProperties}
-				/>
+			<NearGate>
+				<div className="sticky top-0 h-svh overflow-hidden [--dpt:52%] [--pw:min(66vw,42vh)] [--w1:clamp(0,(var(--p)-.1)/.1,1)] [--w2:clamp(0,(var(--p)-.26)/.1,1)] [--w3:clamp(0,(var(--p)-.42)/.1,1)] [--w4:clamp(0,(var(--p)-.58)/.1,1)] [--z:clamp(0,(var(--p)-.76)/.16,1)] min-[900px]:[--dpt:57%] min-[900px]:[--pw:min(24vw,44vh)]">
+					<Doodle
+						name="curve"
+						wipe="clamp(0, (var(--p) - .03) / .2, 1)"
+						className="start-[79vw] top-[62vh] w-[16vw] translate-y-[calc(var(--p)*-50px)] rotate-[8deg] max-[900px]:hidden"
+						style={{ "--doodle-fade": "calc(1 - var(--z))" } as CSSProperties}
+					/>
 
-				<h2
-					id="design-title"
-					className="absolute inset-x-0 top-[11vh] h-[1.05em] [transform:translateY(calc(var(--z)*-10vh))] text-[14vw] font-normal text-ink opacity-[calc(1-var(--z))] will-change-[transform,opacity] min-[900px]:top-[9vh] min-[900px]:text-[clamp(64px,7.5vw,140px)]"
-				>
-					<span className="absolute inset-0 text-center font-display leading-none tracking-[-.03em] opacity-[calc(1-clamp(0,(var(--w1)-.35)*3.4,1))]">
-						{design}
-						<span className="text-accent">.</span>
-					</span>
-					<span
-						aria-hidden="true"
-						data-text={`${design}.`}
-						className="absolute inset-0 text-center font-ui text-[.9em] leading-[1.1] font-medium tracking-[-.04em] text-[oklch(0.5_0.11_250)] opacity-[calc(clamp(0,(var(--w1)-.35)*3.4,1)*(1-clamp(0,(var(--w2)-.35)*3.4,1)))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.11_250)]"
-					/>
-					<span
-						aria-hidden="true"
-						data-text={`${design}.`}
-						className="absolute inset-0 text-center font-display leading-none tracking-[-.03em] text-[oklch(0.56_0.13_40)] italic opacity-[calc(clamp(0,(var(--w2)-.35)*3.4,1)*(1-clamp(0,(var(--w3)-.35)*3.4,1)))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.12_40)]"
-					/>
-					<span
-						aria-hidden="true"
-						data-text={`${design}_`}
-						className="font-martian absolute inset-0 text-center text-[.66em] leading-[1.5] font-light tracking-[-.02em] uppercase opacity-[calc(clamp(0,(var(--w3)-.35)*3.4,1)*(1-clamp(0,(var(--w4)-.35)*3.4,1)))] before:content-[attr(data-text)]"
-					/>
-					<span
-						aria-hidden="true"
-						data-text={`${design}.`}
-						className="font-anybody absolute inset-0 text-center leading-none font-light tracking-[-.03em] uppercase font-stretch-[90%] opacity-[clamp(0,(var(--w4)-.35)*3.4,1)] before:content-[attr(data-text)]"
-					/>
-				</h2>
+					<h2
+						id="design-title"
+						className="absolute inset-x-0 top-[11vh] h-[1.05em] [transform:translateY(calc(var(--z)*-10vh))] text-[14vw] font-normal text-ink opacity-[calc(1-var(--z))] will-change-[transform,opacity] min-[900px]:top-[9vh] min-[900px]:text-[clamp(64px,7.5vw,140px)]"
+					>
+						<span className="absolute inset-0 text-center font-display leading-none tracking-[-.03em] opacity-[calc(1-clamp(0,(var(--w1)-.35)*3.4,1))]">
+							{design}
+							<span className="text-accent">.</span>
+						</span>
+						<span
+							aria-hidden="true"
+							data-text={`${design}.`}
+							className="absolute inset-0 text-center font-ui text-[.9em] leading-[1.1] font-medium tracking-[-.04em] text-[oklch(0.5_0.11_250)] opacity-[calc(clamp(0,(var(--w1)-.35)*3.4,1)*(1-clamp(0,(var(--w2)-.35)*3.4,1)))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.11_250)]"
+						/>
+						<span
+							aria-hidden="true"
+							data-text={`${design}.`}
+							className="absolute inset-0 text-center font-display leading-none tracking-[-.03em] text-[oklch(0.56_0.13_40)] italic opacity-[calc(clamp(0,(var(--w2)-.35)*3.4,1)*(1-clamp(0,(var(--w3)-.35)*3.4,1)))] before:content-[attr(data-text)] dark:text-[oklch(0.74_0.12_40)]"
+						/>
+						<span
+							aria-hidden="true"
+							data-text={`${design}_`}
+							className="font-martian absolute inset-0 text-center text-[.66em] leading-[1.5] font-light tracking-[-.02em] uppercase opacity-[calc(clamp(0,(var(--w3)-.35)*3.4,1)*(1-clamp(0,(var(--w4)-.35)*3.4,1)))] before:content-[attr(data-text)]"
+						/>
+						<span
+							aria-hidden="true"
+							data-text={`${design}.`}
+							className="font-anybody absolute inset-0 text-center leading-none font-light tracking-[-.03em] uppercase font-stretch-[90%] opacity-[clamp(0,(var(--w4)-.35)*3.4,1)] before:content-[attr(data-text)]"
+						/>
+					</h2>
 
-				<div
-					aria-hidden="true"
-					className="absolute top-(--dpt) left-1/2 grid [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] grid-cols-[repeat(6,var(--pw))] gap-[calc(var(--pw)*.12)] opacity-(--z) will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
-				>
-					{sheetCells.map((cell) => (
-						<div
-							key={cell.index}
-							className={cn(
-								"relative aspect-[595/842] [transform:translateY(calc((1-var(--z))*var(--rise)))] will-change-transform [transition:transform_.5s_var(--ease)]",
-								!cell.template && "invisible",
-							)}
-							style={{ "--rise": `${cell.rise}px` } as CSSProperties}
-						>
-							{cell.template && (
-								<>
-									<img
-										src={`/templates/thumb/${cell.template}.webp`}
-										alt=""
-										width={298}
-										height={420}
-										loading="lazy"
-										decoding="async"
-										draggable={false}
-										className="absolute inset-0 size-full rounded-[2px] bg-paper object-contain shadow-paper dark:brightness-[.93]"
-									/>
-									<span className={cn(pageLabel, "absolute start-0 top-[calc(100%+10px)]")}>
-										{templates[cell.template].name}
-									</span>
-								</>
-							)}
-						</div>
-					))}
-				</div>
-
-				<div
-					data-stack
-					className="absolute top-(--dpt) left-1/2 aspect-[595/842] w-(--pw) [transform:translate(calc(-50%-var(--dir)*var(--z)*.56*var(--pw)*(1-var(--z)*(1-var(--smin,.5)))),calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[clamp(0,var(--p)*20,1)] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
-				>
-					<div className="absolute inset-0 rounded-[2px] shadow-paper" />
-					{sheetTemplates.map((template, index) => (
-						<div
-							key={template.name.id}
-							className="absolute inset-0"
-							style={{ "--w": index === 0 ? 1 : `var(--w${index})` } as CSSProperties}
-						>
-							<div className="absolute inset-0 [transform:translateX(calc((1-var(--w))*var(--pw)))] overflow-hidden will-change-transform">
-								<div className="absolute inset-0 [transform:translateX(calc((var(--w)-1)*var(--pw)))] will-change-transform">
-									<Sheet template={template} />
-								</div>
+					<div
+						aria-hidden="true"
+						className="absolute top-(--dpt) left-1/2 grid [transform:translate(-50%,calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] grid-cols-[repeat(6,var(--pw))] gap-[calc(var(--pw)*.12)] opacity-(--z) will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
+					>
+						{sheetCells.map((cell) => (
+							<div
+								key={cell.index}
+								className={cn(
+									"relative aspect-[595/842] [transform:translateY(calc((1-var(--z))*var(--rise)))] will-change-transform [transition:transform_.5s_var(--ease)]",
+									!cell.template && "invisible",
+								)}
+								style={{ "--rise": `${cell.rise}px` } as CSSProperties}
+							>
+								{cell.template && (
+									<>
+										<img
+											src={`/templates/thumb/${cell.template}.webp`}
+											alt=""
+											width={298}
+											height={420}
+											loading="lazy"
+											decoding="async"
+											draggable={false}
+											className="absolute inset-0 size-full rounded-[2px] bg-paper object-contain shadow-paper dark:brightness-[.93]"
+										/>
+										<span className={cn(pageLabel, "absolute start-0 top-[calc(100%+10px)]")}>
+											{templates[cell.template].name}
+										</span>
+									</>
+								)}
 							</div>
-							{index > 0 && (
-								<div
-									aria-hidden="true"
-									className="absolute -top-[6%] -bottom-[6%] left-0 -ml-px w-0.5 [transform:translateX(calc((1-var(--w))*var(--pw)))] bg-ink opacity-[calc(clamp(0,var(--w)*30,1)*clamp(0,(1-var(--w))*30,1))] will-change-[transform,opacity]"
-								>
-									<span className="font-martian absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-full rounded-full bg-ink px-[9px] py-[5px] text-[10.5px] leading-none font-medium tracking-[.06em] whitespace-nowrap text-bg">
-										{pageNumber(index + 1, templateNames[index] ?? "")}
-									</span>
+						))}
+					</div>
+
+					<div
+						data-stack
+						className="absolute top-(--dpt) left-1/2 aspect-[595/842] w-(--pw) [transform:translate(calc(-50%-var(--dir)*var(--z)*.56*var(--pw)*(1-var(--z)*(1-var(--smin,.5)))),calc(-50%-var(--z)*8vh))_scale(calc(1-var(--z)*(1-var(--smin,.5))))] opacity-[clamp(0,var(--p)*20,1)] will-change-[transform,opacity] [transition:transform_.35s_var(--ease)]"
+					>
+						<div className="absolute inset-0 rounded-[2px] shadow-paper" />
+						{sheetTemplates.map((template, index) => (
+							<div
+								key={template.name.id}
+								className="absolute inset-0"
+								style={{ "--w": index === 0 ? 1 : `var(--w${index})` } as CSSProperties}
+							>
+								<div className="absolute inset-0 [transform:translateX(calc((1-var(--w))*var(--pw)))] overflow-hidden will-change-transform">
+									<div className="absolute inset-0 [transform:translateX(calc((var(--w)-1)*var(--pw)))] will-change-transform">
+										<Sheet template={template} />
+									</div>
 								</div>
+								{index > 0 && (
+									<div
+										aria-hidden="true"
+										className="absolute -top-[6%] -bottom-[6%] left-0 -ml-px w-0.5 [transform:translateX(calc((1-var(--w))*var(--pw)))] bg-ink opacity-[calc(clamp(0,var(--w)*30,1)*clamp(0,(1-var(--w))*30,1))] will-change-[transform,opacity]"
+									>
+										<span className="font-martian absolute -top-1 left-1/2 -translate-x-1/2 -translate-y-full rounded-full bg-ink px-[9px] py-[5px] text-[10.5px] leading-none font-medium tracking-[.06em] whitespace-nowrap text-bg">
+											{pageNumber(index + 1, templateNames[index] ?? "")}
+										</span>
+									</div>
+								)}
+							</div>
+						))}
+						<span
+							aria-hidden="true"
+							className={cn(
+								pageLabel,
+								"absolute start-0 top-[calc(100%+10px)] whitespace-nowrap opacity-(--z) will-change-[opacity]",
 							)}
-						</div>
-					))}
-					<span
-						aria-hidden="true"
+						>
+							{t`Yours · ${templateNames[step] ?? ""}`}
+						</span>
+					</div>
+
+					<SegmentedControl
+						ref={railRef}
+						aria-label={t`Templates`}
+						value={step}
+						onValueChange={(value) => goToScene(SCENE.design, TEMPLATE_AT[value as number] ?? 0)}
+						inert={zoomed}
 						className={cn(
-							pageLabel,
-							"absolute start-0 top-[calc(100%+10px)] whitespace-nowrap opacity-(--z) will-change-[opacity]",
+							"absolute bottom-[5vh] left-1/2 flex h-auto max-w-[calc(100vw-2*var(--gutter))] -translate-x-1/2 scroll-px-1 [scrollbar-width:none] overflow-x-auto rounded-full border border-line bg-[color-mix(in_oklch,var(--surface)_85%,transparent)] p-1 whitespace-nowrap opacity-[calc(1-var(--z)*2)] backdrop-blur-[8px] min-[900px]:bottom-[clamp(20px,5vh,44px)] pointer-coarse:backdrop-blur-none",
+							!active && "pointer-events-none",
 						)}
 					>
-						{t`Yours · ${templateNames[step] ?? ""}`}
-					</span>
+						{templateNames.map((name, index) => (
+							<label key={name} className="contents">
+								<SegmentedControlItem
+									value={index}
+									className="h-8 flex-none rounded-full px-2 font-ui duration-300 min-[900px]:px-[13px] data-checked:bg-ink data-checked:text-bg data-checked:shadow-none"
+								>
+									{name}
+								</SegmentedControlItem>
+							</label>
+						))}
+					</SegmentedControl>
+
+					<SceneCaption
+						number="02"
+						title={design}
+						className="absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] hidden max-w-[22em] opacity-[calc(1-var(--z)*2)] min-[1100px]:flex"
+					>
+						{t`Pick from ${templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like.`}
+					</SceneCaption>
+
+					<p className="pointer-events-none absolute inset-x-(--gutter) bottom-[8vh] [transform:translateY(calc((1-var(--z))*30px))] text-center text-[8vw] leading-none text-balance opacity-(--z) will-change-[transform,opacity] min-[900px]:bottom-[5vh] min-[900px]:text-[clamp(36px,4vw,72px)]">
+						<a href="/templates" className="pointer-events-auto inline-block transition-opacity hover:opacity-80">
+							<span className="font-anybody font-light tracking-[-.02em] text-ink">{t`${templateCount} templates.`}</span>{" "}
+							<span className="font-display tracking-[-.02em] text-accent-text italic">{t`Make any of them yours.`}</span>
+						</a>
+					</p>
 				</div>
-
-				<SegmentedControl
-					ref={railRef}
-					aria-label={t`Templates`}
-					value={step}
-					onValueChange={(value) => goToScene(SCENE.design, TEMPLATE_AT[value as number] ?? 0)}
-					inert={zoomed}
-					className={cn(
-						"absolute bottom-[5vh] left-1/2 flex h-auto max-w-[calc(100vw-2*var(--gutter))] -translate-x-1/2 scroll-px-1 [scrollbar-width:none] overflow-x-auto rounded-full border border-line bg-[color-mix(in_oklch,var(--surface)_85%,transparent)] p-1 whitespace-nowrap opacity-[calc(1-var(--z)*2)] backdrop-blur-[8px] min-[900px]:bottom-[clamp(20px,5vh,44px)] pointer-coarse:backdrop-blur-none",
-						!active && "pointer-events-none",
-					)}
-				>
-					{templateNames.map((name, index) => (
-						<label key={name} className="contents">
-							<SegmentedControlItem
-								value={index}
-								className="h-8 flex-none rounded-full px-2 font-ui duration-300 min-[900px]:px-[13px] data-checked:bg-ink data-checked:text-bg data-checked:shadow-none"
-							>
-								{name}
-							</SegmentedControlItem>
-						</label>
-					))}
-				</SegmentedControl>
-
-				<SceneCaption
-					number="02"
-					title={design}
-					className="absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] hidden max-w-[22em] opacity-[calc(1-var(--z)*2)] min-[1100px]:flex"
-				>
-					{t`Pick from ${templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like.`}
-				</SceneCaption>
-
-				<p className="pointer-events-none absolute inset-x-(--gutter) bottom-[8vh] [transform:translateY(calc((1-var(--z))*30px))] text-center text-[8vw] leading-none text-balance opacity-(--z) will-change-[transform,opacity] min-[900px]:bottom-[5vh] min-[900px]:text-[clamp(36px,4vw,72px)]">
-					<a href="/templates" className="pointer-events-auto inline-block transition-opacity hover:opacity-80">
-						<span className="font-anybody font-light tracking-[-.02em] text-ink">{t`${templateCount} templates.`}</span>{" "}
-						<span className="font-display tracking-[-.02em] text-accent-text italic">{t`Make any of them yours.`}</span>
-					</a>
-				</p>
-			</div>
+			</NearGate>
 		</section>
 	);
 }
