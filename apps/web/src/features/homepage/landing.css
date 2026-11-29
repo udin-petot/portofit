@@ -335,6 +335,20 @@
 	transform: skewX(-16deg) rotate(-8deg);
 }
 
+/*
+ * A fixed 28px blur and the header's backdrop filter are the two most expensive layers a phone composites while
+ * scrolling. Below the desktop breakpoint the warm radial gradient and the tapered header already carry the look.
+ */
+@media (max-width: 1023px) {
+	.window-shadow {
+		display: none;
+	}
+
+	.header-taper {
+		backdrop-filter: none;
+	}
+}
+
 /* The receipt's torn, zig-zag bottom edge. */
 @utility receipt-paper {
 	mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 16px 100%;

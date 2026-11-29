@@ -186,7 +186,7 @@ export function Design() {
 					onValueChange={(value) => goToScene(SCENE.design, TEMPLATE_AT[value as number] ?? 0)}
 					inert={zoomed}
 					className={cn(
-						"absolute bottom-[5vh] left-1/2 flex h-auto max-w-[calc(100vw-2*var(--gutter))] -translate-x-1/2 scroll-px-1 [scrollbar-width:none] overflow-x-auto rounded-full border border-line bg-[color-mix(in_oklch,var(--surface)_85%,transparent)] p-1 whitespace-nowrap opacity-[calc(1-var(--z)*2)] backdrop-blur-[8px] min-[900px]:bottom-[clamp(20px,5vh,44px)]",
+						"absolute bottom-[5vh] left-1/2 flex h-auto max-w-[calc(100vw-2*var(--gutter))] -translate-x-1/2 scroll-px-1 [scrollbar-width:none] overflow-x-auto rounded-full border border-line bg-[color-mix(in_oklch,var(--surface)_85%,transparent)] p-1 whitespace-nowrap opacity-[calc(1-var(--z)*2)] backdrop-blur-[8px] min-[900px]:bottom-[clamp(20px,5vh,44px)] pointer-coarse:backdrop-blur-none",
 						!active && "pointer-events-none",
 					)}
 				>
@@ -211,10 +211,7 @@ export function Design() {
 				</SceneCaption>
 
 				<p className="pointer-events-none absolute inset-x-(--gutter) bottom-[8vh] [transform:translateY(calc((1-var(--z))*30px))] text-center text-[8vw] leading-none text-balance opacity-(--z) will-change-[transform,opacity] min-[900px]:bottom-[5vh] min-[900px]:text-[clamp(36px,4vw,72px)]">
-					<a
-						href="/templates"
-						className="pointer-events-auto inline-block transition-opacity hover:opacity-80"
-					>
+					<a href="/templates" className="pointer-events-auto inline-block transition-opacity hover:opacity-80">
 						<span className="font-anybody font-light tracking-[-.02em] text-ink">{t`${templateCount} templates.`}</span>{" "}
 						<span className="font-display tracking-[-.02em] text-accent-text italic">{t`Make any of them yours.`}</span>
 					</a>

@@ -154,7 +154,10 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 
 		const reducedMotion = window.matchMedia(reducedMotionQuery);
 		const sections = [...container.querySelectorAll<HTMLElement>("[data-scene]")];
-		const sectionAt = (index: number) => sections.find((section) => section.dataset.scene === String(index));
+		const sectionByIndex = new Map<number, HTMLElement>(
+			sections.map((section) => [Number(section.dataset.scene), section]),
+		);
+		const sectionAt = (index: number) => sectionByIndex.get(index);
 		// Rewriting an unchanged --p would still restyle the whole section, so only changes are written.
 		const writtenProgress = new WeakMap<HTMLElement, string>();
 
@@ -187,16 +190,20 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 
 		let frame = 0;
 		let threadsDrawn = false;
+		let lastTailorProgress = -1;
 		let writtenClock = "";
 		let writtenNight = "";
 
 		const measure = () => {
 			frame = 0;
+			if (document.hidden) return;
+
 			const viewportHeight = window.innerHeight;
 			const reduced = reducedMotion.matches;
 			const progress: number[] = [];
 			let activeScene: number = SCENE.hero;
 
+			// Read every rect first: writing a style and then measuring forces a synchronous layout.
 			for (const section of sections) {
 				const index = Number(section.dataset.scene);
 				const rect = section.getBoundingClientRect();
@@ -204,6 +211,27 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				progress[index] = reduced ? 1 : sectionProgress(rect.top, rect.height, viewportHeight, pinned);
 				if (rect.top <= viewportHeight / 2 && rect.bottom > viewportHeight / 2) activeScene = index;
 			}
+
+			const at = (scene: number) => progress[scene] ?? 0;
+			const scan = clamp01((at(SCENE.check) - 0.06) / 0.8);
+			const prepare = at(SCENE.prepare);
+			const minutes = prepareMinutes(prepare);
+			// Share's night: on the scene for its sky, and on the page while Share is on screen, for the header's ink.
+			const night = reduced ? 1 : shareNight(at(SCENE.share));
+			const pageNight = (activeScene === SCENE.share ? night : 0).toFixed(3);
+			const prepareSection = sectionAt(SCENE.prepare);
+			const checkSection = sectionAt(SCENE.check);
+			const tailorSection = sectionAt(SCENE.tailor);
+			const tailorProgress = at(SCENE.tailor);
+			const nearTailor = activeScene >= SCENE.check && activeScene <= SCENE.share;
+
+			// Thread paths are writes, so draw them before the style writes below, while layout is still clean.
+			if (tailorSection && (nearTailor || !threadsDrawn) && Math.abs(tailorProgress - lastTailorProgress) > 0.005) {
+				drawThreads(tailorSection);
+				lastTailorProgress = tailorProgress;
+				threadsDrawn = true;
+			}
+
 			for (const section of sections) {
 				const value = (progress[Number(section.dataset.scene)] ?? 0).toFixed(4);
 				if (writtenProgress.get(section) === value) continue;
@@ -211,22 +239,12 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				writtenProgress.set(section, value);
 			}
 
-			const at = (scene: number) => progress[scene] ?? 0;
-			const scan = clamp01((at(SCENE.check) - 0.06) / 0.8);
-			const prepare = at(SCENE.prepare);
-
-			// Prepare's clock hands turn with the scroll; the minutes are written once, here, for the CSS and the readout.
-			const minutes = prepareMinutes(prepare);
-			// Share's night: on the scene for its sky, and on the page while Share is on screen, for the header's ink.
-			const night = reduced ? 1 : shareNight(at(SCENE.share));
-			const pageNight = (activeScene === SCENE.share ? night : 0).toFixed(3);
 			if (`${night.toFixed(3)}|${pageNight}` !== writtenNight) {
 				sectionAt(SCENE.share)?.style.setProperty("--nt", night.toFixed(3));
 				container.style.setProperty("--nt", pageNight);
 				writtenNight = `${night.toFixed(3)}|${pageNight}`;
 			}
 
-			const prepareSection = sectionAt(SCENE.prepare);
 			const clock = minutes.toFixed(1);
 			if (prepareSection && clock !== writtenClock) {
 				prepareSection.style.setProperty("--t", clock);
@@ -235,7 +253,6 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 
 			// Check's lens wanders down the page to the date line it flags and rests there while the fix lands, unless
 			// the pointer is steering it.
-			const checkSection = sectionAt(SCENE.check);
 			if (checkSection && (reduced || checkSection.dataset.lensHover === undefined)) {
 				const approach = clamp01(scan / 0.45);
 				const settle = clamp01((approach - 0.6) / 0.4);
@@ -243,14 +260,6 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				const wander = 50 + 30 * Math.sin(approach * Math.PI * 2);
 				checkSection.style.setProperty("--lx", `${(wander + (lensPark.x - wander) * ease).toFixed(2)}%`);
 				checkSection.style.setProperty("--ly", `${(14 + (lensPark.y - 14) * approach).toFixed(2)}%`);
-			}
-
-			// Threads follow the keywords' real positions, so they're redrawn while Tailor is near the screen.
-			const tailorSection = sectionAt(SCENE.tailor);
-			const nearTailor = activeScene >= SCENE.check && activeScene <= SCENE.share;
-			if (tailorSection && (nearTailor || !threadsDrawn)) {
-				drawThreads(tailorSection);
-				threadsDrawn = true;
 			}
 
 			const state = useLanding.getState();
