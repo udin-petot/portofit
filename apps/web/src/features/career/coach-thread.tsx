@@ -11,6 +11,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { lastAssistantMessageIsCompleteWithToolCalls } from "ai";
 import { useEffect, useEffectEvent, useId, useRef, useState } from "react";
+import "@/libs/zod-config";
 import z from "zod";
 import { agentWebSources } from "@reactive-resume/ai/tools/agent-tool-contracts";
 import { careerSourceSchema, factCategorySchema } from "@reactive-resume/schema/career";

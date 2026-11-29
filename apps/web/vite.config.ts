@@ -71,7 +71,9 @@ async function prerenderPages() {
 
 		for (const locale of locales) {
 			const page = await renderPage(name, locale);
-			// Marketing pages set their headline in the italic face, so they preload it on top of the shell's two.
+			// Only the homepage sets its headline in the italic face; every other marketing page preloads just the
+			// shell's two, sparing them a 147 kB font that never paints.
+			const fontPrefixes = name === "home" ? marketingFontPrefixes : criticalFontPrefixes;
 			const html = await preloadFonts(
 				rawShell
 					.replace(/<html lang="[^"]*">/, () => `<html lang="${locale}" dir="${page.dir}">`)
@@ -84,7 +86,7 @@ async function prerenderPages() {
 					// The page is readable before any script runs, so the stylesheet, fonts and images go first.
 					.replaceAll('<link rel="modulepreload" ', '<link rel="modulepreload" fetchpriority="low" ')
 					.replace('<script type="module" ', '<script type="module" fetchpriority="low" '),
-				marketingFontPrefixes,
+				fontPrefixes,
 			);
 			await writeFile(`${prerenderOutDir}/${name}/${locale}.html`, html);
 		}

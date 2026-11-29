@@ -7,6 +7,7 @@ import { useRouter } from "@tanstack/react-router";
 import { QRCodeSVG } from "qrcode.react";
 import { useState } from "react";
 import { match } from "ts-pattern";
+import "@/libs/zod-config";
 import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import {

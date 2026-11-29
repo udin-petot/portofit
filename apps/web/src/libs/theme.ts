@@ -1,12 +1,9 @@
 import type { MessageDescriptor } from "@lingui/core";
 import { msg } from "@lingui/core/macro";
 import Cookies from "js-cookie";
-import z from "zod";
-
-const themeSchema = z.union([z.literal("light"), z.literal("dark"), z.literal("system")]);
 
 /** The appearance the person chose. "system" follows the operating system. */
-export type Theme = z.infer<typeof themeSchema>;
+export type Theme = "light" | "dark" | "system";
 /** The appearance actually on screen. */
 export type ResolvedTheme = "light" | "dark";
 
@@ -22,7 +19,7 @@ export const themeMap = {
 } satisfies Record<Theme, MessageDescriptor>;
 
 export function isTheme(theme: string): theme is Theme {
-	return themeSchema.safeParse(theme).success;
+	return theme === "light" || theme === "dark" || theme === "system";
 }
 
 export function resolveTheme(theme: Theme, systemPrefersDark: boolean): ResolvedTheme {

@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate, useParams } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import {

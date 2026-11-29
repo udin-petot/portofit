@@ -4,6 +4,7 @@ import type { WritableDraft } from "immer";
 import { t } from "@lingui/core/macro";
 import { isEqual } from "es-toolkit";
 import { useMemo } from "react";
+import "@/libs/zod-config";
 import z from "zod";
 import { resumePatchOperationsSchema } from "@reactive-resume/ai/tools/resume-tool-contracts";
 import { lintResumeForAts } from "@reactive-resume/resume/ats";

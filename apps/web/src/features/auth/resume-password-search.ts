@@ -1,3 +1,4 @@
+import "@/libs/zod-config";
 import z from "zod";
 
 // Keep the existing slug-shaped `redirect` as verification identity. The optional

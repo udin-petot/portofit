@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 
 // The resume library is now Documents (6.0). This stub keeps old links working through 6.0.x (Q2).

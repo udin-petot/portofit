@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { workspaceTabSchema } from "@reactive-resume/schema/career";
 import { Workspace } from "@/features/career/workspace/shell";

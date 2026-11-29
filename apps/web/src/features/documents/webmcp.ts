@@ -1,6 +1,7 @@
 import type { WebMcpTool } from "@/libs/webmcp";
 import { useRouter } from "@tanstack/react-router";
 import { useMemo } from "react";
+import "@/libs/zod-config";
 import z from "zod";
 import { client } from "@/libs/orpc/client";
 import { defineWebMcpTool, useWebMcpTools } from "@/libs/webmcp";

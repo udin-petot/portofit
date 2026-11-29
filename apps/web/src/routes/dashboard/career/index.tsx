@@ -1,4 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { useOverlayHistory } from "@/features/career/hooks";
 import { TodayPage } from "@/features/career/today";

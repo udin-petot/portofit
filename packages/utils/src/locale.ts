@@ -1,7 +1,5 @@
-import z from "zod";
-
 // ponytail: z.enum([...]) over 56 z.literal calls; same parse behavior, same inferred union type
-export const localeSchema = z.enum([
+export const locales = [
 	"af-ZA",
 	"am-ET",
 	"ar-SA",
@@ -57,15 +55,15 @@ export const localeSchema = z.enum([
 	"zh-CN",
 	"zh-TW",
 	"zu-ZA",
-]);
+] as const;
 
-export type Locale = z.infer<typeof localeSchema>;
+export type Locale = (typeof locales)[number];
 
 /** PortoFit memakai bahasa Indonesia sebagai bawaan. Pengunjung lain tetap bisa memilih bahasa lewat tombol bahasa. */
 export const defaultLocale: Locale = "id-ID";
 
 export function isLocale(value: unknown): value is Locale {
-	return localeSchema.safeParse(value).success;
+	return typeof value === "string" && (locales as readonly string[]).includes(value);
 }
 
 /**

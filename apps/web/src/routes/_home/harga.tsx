@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { PricingPage } from "@/features/billing/pricing";
 import { getPricingMeta } from "@/libs/seo";

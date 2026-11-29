@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import "@/libs/zod-config";
 import z from "zod";
 
 /**

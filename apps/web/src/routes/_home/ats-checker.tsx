@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { AtsCheckerPage } from "@/features/ats-checker/page";
 import { getAtsCheckerMeta } from "@/libs/seo";

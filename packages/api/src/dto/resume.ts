@@ -5,8 +5,10 @@ import { jsonPatchOperationSchema } from "@reactive-resume/resume/patch";
 import { resumeDataSchema } from "@reactive-resume/schema/resume/data";
 import { writableResumeDataSchema } from "@reactive-resume/schema/resume/write";
 import { templateSchema } from "@reactive-resume/schema/templates";
-import { localeSchema } from "@reactive-resume/utils/locale";
+import { locales } from "@reactive-resume/utils/locale";
 import { paginationShape } from "../pagination";
+
+const localeSchema = z.enum(locales);
 
 const resumeSchema = createSelectSchema(schema.resume, {
 	id: z.string().describe("The ID of the resume."),

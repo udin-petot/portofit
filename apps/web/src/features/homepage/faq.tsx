@@ -3,7 +3,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { localeSchema } from "@reactive-resume/utils/locale";
+import { locales } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE } from "./scroll";
 import { Doodle, labelClass } from "./ui";
@@ -20,7 +20,7 @@ type Question = {
 function useQuestions(): Question[] {
 	const { i18n } = useLingui();
 	// Every locale but Lingui's pseudo-locale, which only exists to test layouts.
-	const languages = i18n.number(localeSchema.options.length - 1);
+	const languages = i18n.number(locales.length - 1);
 
 	return [
 		{

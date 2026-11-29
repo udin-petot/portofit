@@ -1,4 +1,5 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 
 export const Route = createFileRoute("/agent/new")({

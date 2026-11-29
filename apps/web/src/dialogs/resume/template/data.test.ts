@@ -19,7 +19,7 @@ describe("template metadata", () => {
 		]);
 		for (const id of ["swiss", "compact", "timeline", "banner", "technical", "academic", "humanist"] as const) {
 			expect(templates[id].name).toBeTruthy();
-			expect(templates[id].imageUrl).toBe(`/templates/jpg/${id}.jpg`);
+			expect(templates[id].imageUrl).toBe(`/templates/webp/${id}.webp`);
 		}
 		// Rapi dan Bersih memakai gaya yang sudah ada, jadi hanya gaya asli yang harus sama dengan id-nya.
 		for (const id of ["swiss", "compact", "studio", "timeline", "banner", "technical", "academic", "humanist"] as const)

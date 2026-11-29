@@ -2,6 +2,7 @@ import type { LetterEdits } from "./store";
 import type { WebMcpTool } from "@/libs/webmcp";
 import { t } from "@lingui/core/macro";
 import { useMemo } from "react";
+import "@/libs/zod-config";
 import z from "zod";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { useLetterEditorStore } from "./store";

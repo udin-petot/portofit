@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { StoriesPage } from "@/features/career/knowledge/stories";
 

@@ -1,4 +1,5 @@
 import { createFileRoute, redirect, SearchParamError } from "@tanstack/react-router";
+import "@/libs/zod-config";
 import z from "zod";
 import { ResetPasswordPage } from "@/features/auth/pages/reset-password";
 

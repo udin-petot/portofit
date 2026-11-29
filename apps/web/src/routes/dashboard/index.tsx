@@ -1,8 +1,9 @@
 import type { DocumentsSearch } from "@/features/documents/documents-page";
 import { createFileRoute, redirect, stripSearchParams } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { templateSchema } from "@reactive-resume/schema/templates";
 import z from "zod";
+import "@/libs/zod-config";
+import { templateSchema } from "@reactive-resume/schema/templates";
 import { useDialogStore } from "@/dialogs/store";
 import { DocumentsPage } from "@/features/documents/documents-page";
 

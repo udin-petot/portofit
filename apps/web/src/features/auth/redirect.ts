@@ -1,3 +1,4 @@
+import "@/libs/zod-config";
 import z from "zod";
 
 // oxlint-disable-next-line no-control-regex -- Reject URL parser whitespace and control-character normalization.
