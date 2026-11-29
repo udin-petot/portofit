@@ -1096,10 +1096,6 @@ msgstr "Pasiekimas"
 msgid "Account"
 msgstr "Paskyra"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1691,6 +1687,10 @@ msgstr "Jau interviu"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
 msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
@@ -2758,6 +2758,10 @@ msgstr "Patikrinkite ryšį ir bandykite dar kartą."
 msgid "Check your connection, then try again."
 msgstr ""
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr ""
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "Patikrinkite el. paštą – ten rasite nuorodą slaptažodžiui atkurti."
@@ -3759,6 +3763,8 @@ msgid "Couldn't schedule the interview."
 msgstr "Nepavyko suplanuoti pokalbio."
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "Nepavyko išsiųsti el. laiško. Bandykite dar kartą."
@@ -4804,6 +4810,10 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "El. pašto pristatymas šiame serveryje nenustatytas, todėl adresas nėra patvirtintas."
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5982,6 +5992,10 @@ msgstr "Jei tai yra jūsų patirties dalis, pridėkite ją ten, kur ji priklauso
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "Jei kas nors jums atsiuntė šią nuorodą, paprašykite naujos."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10097,6 +10111,11 @@ msgstr "Reikalavimai"
 msgid "Requirements and your evidence"
 msgstr "Reikalavimai ir jūsų įrodymai"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "Didžiąsias raides naudokite tik trumpoms antraštėms. Jos lėtina skaitymą ir gali sutrikdyti raidžių dydį skiriančią paiešką."
@@ -11232,6 +11251,7 @@ msgstr "Šoninės juostos dažnai skaitomos paskutinės arba įtraukiamos į pag
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13552,6 +13572,10 @@ msgstr "Žodinis pasiūlymas"
 msgid "Verification code"
 msgstr "Patvirtinimo kodas"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr ""
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13564,6 +13588,10 @@ msgstr "Patvirtinti atsarginiu kodu"
 
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
+msgstr ""
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -13721,6 +13749,22 @@ msgstr "Išsiuntėme patvirtinimo nuorodą į {email}. Atidarykite jį, kad užb
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "Išsiuntėme naują patvirtinimo nuorodą į {0}."
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

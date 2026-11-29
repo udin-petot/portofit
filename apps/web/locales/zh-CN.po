@@ -1096,10 +1096,6 @@ msgstr "成就"
 msgid "Account"
 msgstr "账户"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1691,6 +1687,10 @@ msgstr "已经面试了"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
 msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
@@ -2758,6 +2758,10 @@ msgstr "请检查网络连接后重试。"
 msgid "Check your connection, then try again."
 msgstr ""
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr ""
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "请检查你的电子邮件，点击邮件中的链接重置密码。"
@@ -3759,6 +3763,8 @@ msgid "Couldn't schedule the interview."
 msgstr "无法安排面试。"
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "无法发送电子邮件。再试一次。"
@@ -4804,6 +4810,10 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "此服务器上未设置电子邮件传送，因此该地址未经过验证。"
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5982,6 +5992,10 @@ msgstr "如果它是您体验的一部分，请将其添加到它所属的位置
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "如果有人向您发送了此链接，请向他们索要一个新链接。"
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10097,6 +10111,11 @@ msgstr "要求"
 msgid "Requirements and your evidence"
 msgstr "要求与您的证据"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "全大写只用于简短的标题。它会拖慢阅读速度，还可能让区分大小写的搜索失效。"
@@ -11232,6 +11251,7 @@ msgstr "侧边栏通常是最后阅读的，或者混合到主栏中。"
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13552,6 +13572,10 @@ msgstr "口头录用"
 msgid "Verification code"
 msgstr "验证码"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr ""
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13564,6 +13588,10 @@ msgstr "使用备份码验证"
 
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
+msgstr ""
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -13721,6 +13749,22 @@ msgstr "我们向 {email} 发送了确认链接。打开它以完成更改。"
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "我们向 {0} 发送了新的验证链接。"
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

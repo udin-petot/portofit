@@ -1096,10 +1096,6 @@ msgstr "നേട്ടം"
 msgid "Account"
 msgstr "അക്കൗണ്ട്"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1691,6 +1687,10 @@ msgstr "അഭിമുഖം നടത്തിക്കഴിഞ്ഞു"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
 msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
@@ -2758,6 +2758,10 @@ msgstr "നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച�
 msgid "Check your connection, then try again."
 msgstr ""
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr ""
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "നിങ്ങളുടെ പാസ്‌വേഡ് റീസെറ്റ് ചെയ്യുന്നതിനുള്ള ഒരു ലിങ്കിനായി നിങ്ങളുടെ ഇമെയിൽ പരിശോധിക്കുക."
@@ -3759,6 +3763,8 @@ msgid "Couldn't schedule the interview."
 msgstr "അഭിമുഖം ഷെഡ്യൂൾ ചെയ്യാനായില്ല."
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "ഇമെയിൽ അയയ്ക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക."
@@ -4804,6 +4810,10 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "ഈ സെർവറിൽ ഇമെയിൽ ഡെലിവറി സജ്ജീകരിച്ചിട്ടില്ല, അതിനാൽ വിലാസം പരിശോധിച്ചുറപ്പിച്ചിട്ടില്ല."
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5982,6 +5992,10 @@ msgstr "ഇത് നിങ്ങളുടെ അനുഭവത്തിൻ്�
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "ആരെങ്കിലും നിങ്ങൾക്ക് ഈ ലിങ്ക് അയച്ചിട്ടുണ്ടെങ്കിൽ, അവരോട് പുതിയൊരെണ്ണം ആവശ്യപ്പെടുക."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10097,6 +10111,11 @@ msgstr "ആവശ്യകതകൾ"
 msgid "Requirements and your evidence"
 msgstr "ആവശ്യകതകളും നിങ്ങളുടെ തെളിവുകളും"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "ചെറിയ തലക്കെട്ടുകൾക്കായി ക്യാപിറ്റൽസ് നീക്കിവയ്ക്കുക. അവ വായന മന്ദഗതിയിലാക്കുകയും കേസ്-സെൻസിറ്റീവ് തിരയലിനെ പരാജയപ്പെടുത്തുകയും ചെയ്യും."
@@ -11232,6 +11251,7 @@ msgstr "സൈഡ്‌ബാറുകൾ പലപ്പോഴും അവസ�
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13552,6 +13572,10 @@ msgstr "വാക്കാലുള്ള ഓഫർ"
 msgid "Verification code"
 msgstr "പരിശോധിച്ചുറപ്പിക്കൽ കോഡ്"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr ""
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13564,6 +13588,10 @@ msgstr "ഒരു ബാക്കപ്പ് കോഡ് ഉപയോഗിച
 
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
+msgstr ""
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -13721,6 +13749,22 @@ msgstr "{email}-ലേക്ക് ഞങ്ങൾ ഒരു സ്ഥിരീ�
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "{0}-ലേക്ക് ഞങ്ങൾ ഒരു പുതിയ സ്ഥിരീകരണ ലിങ്ക് അയച്ചു."
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

@@ -1096,10 +1096,6 @@ msgstr "অর্জন"
 msgid "Account"
 msgstr "অ্যাকাউন্ট"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1691,6 +1687,10 @@ msgstr "ইতিমধ্যে সাক্ষাৎকার নিচ্ছ�
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
 msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
@@ -2758,6 +2758,10 @@ msgstr "আপনার সংযোগ পরীক্ষা করুন এ�
 msgid "Check your connection, then try again."
 msgstr ""
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr ""
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "আপনার পাসওয়ার্ড রিসেট করার লিঙ্কের জন্য ইমেইল চেক করুন।"
@@ -3759,6 +3763,8 @@ msgid "Couldn't schedule the interview."
 msgstr "সাক্ষাৎকারের সময়সূচী করা যায়নি।"
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "ইমেল পাঠানো যায়নি. আবার চেষ্টা করুন"
@@ -4804,6 +4810,10 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "এই সার্ভারে ইমেল ডেলিভারি সেট আপ করা হয়নি, তাই ঠিকানা যাচাই করা হয়নি৷"
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5982,6 +5992,10 @@ msgstr "এটি আপনার অভিজ্ঞতার অংশ হল�
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "যদি কেউ আপনাকে এই লিঙ্কটি পাঠিয়ে থাকে, তাদের কাছে একটি নতুনের জন্য জিজ্ঞাসা করুন।"
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10097,6 +10111,11 @@ msgstr "প্রয়োজনীয়তা"
 msgid "Requirements and your evidence"
 msgstr "প্রয়োজনীয়তা ও আপনার প্রমাণ"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "সংক্ষিপ্ত শিরোনামের জন্য বড় হাতের অক্ষর সংরক্ষণ রাখুন। এগুলো পড়া ধীর করে দেয় এবং কেস-সংবেদনশীল সার্চ ব্যর্থ করতে পারে।"
@@ -11232,6 +11251,7 @@ msgstr "সাইডবার প্রায়ই শেষ পড়া হ�
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13552,6 +13572,10 @@ msgstr "মৌখিক অফার"
 msgid "Verification code"
 msgstr "যাচাইকরণ কোড"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr ""
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13564,6 +13588,10 @@ msgstr "ব্যাকআপ কোড দিয়ে যাচাই কর�
 
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
+msgstr ""
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -13721,6 +13749,22 @@ msgstr "আমরা {email} এ একটি নিশ্চিতকরণ ল
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "আমরা {0} এ একটি নতুন যাচাইকরণ লিঙ্ক পাঠিয়েছি।"
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

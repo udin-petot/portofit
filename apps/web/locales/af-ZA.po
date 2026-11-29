@@ -1096,10 +1096,6 @@ msgstr "Prestasie"
 msgid "Account"
 msgstr "Rekening"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1691,6 +1687,10 @@ msgstr "Reeds onderhoude voer"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
 msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
@@ -2758,6 +2758,10 @@ msgstr "Gaan jou verbinding na en probeer weer."
 msgid "Check your connection, then try again."
 msgstr ""
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr ""
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "Gaan jou e-pos na vir 'n skakel om jou wagwoord te herstel."
@@ -3759,6 +3763,8 @@ msgid "Couldn't schedule the interview."
 msgstr "Kon nie die onderhoud skeduleer nie."
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "Kon nie die e-pos stuur nie. Probeer weer."
@@ -4804,6 +4810,10 @@ msgstr ""
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "E-pos aflewering is nie op hierdie bediener opgestel nie, so die adres is nie geverifieer nie."
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr ""
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5982,6 +5992,10 @@ msgstr "As dit deel van jou ervaring is, voeg dit by waar dit hoort."
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "As iemand vir jou hierdie skakel gestuur het, vra hulle vir 'n nuwe een."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr ""
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10097,6 +10111,11 @@ msgstr "Vereistes"
 msgid "Requirements and your evidence"
 msgstr "Vereistes en jou bewyse"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "Bespaar hoofletters vir kort opskrifte. Dit vertraag lees en kan hoofletter-sensitiewe soektogte verongeluk."
@@ -11232,6 +11251,7 @@ msgstr "Sidebars word dikwels laaste gelees, of in die hoofkolom gemeng."
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13552,6 +13572,10 @@ msgstr "Mondelinge aanbod"
 msgid "Verification code"
 msgstr "Verifikasiekode"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr ""
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13564,6 +13588,10 @@ msgstr "Verifieer met 'n rugsteunkode"
 
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
+msgstr ""
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
 msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
@@ -13721,6 +13749,22 @@ msgstr "Ons het 'n bevestigingskakel na {email} gestuur. Maak dit oop om die ver
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "Ons het 'n nuwe verifikasieskakel na {0} gestuur."
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr ""
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr ""
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

@@ -1097,10 +1097,6 @@ msgstr "Pencapaian"
 msgid "Account"
 msgstr "Akun"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr "Akun dibuat. Verifikasi email bisa dilakukan dari dasbor."
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1693,6 +1689,10 @@ msgstr "Sudah wawancara"
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
 msgstr "Sudah bayar? Unggah bukti"
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
+msgstr "Sudah verifikasi?"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -2759,6 +2759,10 @@ msgstr "Periksa koneksi Anda dan coba lagi."
 msgid "Check your connection, then try again."
 msgstr "Periksa koneksi, lalu coba lagi."
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr "Cek email kamu"
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "Periksa email Anda untuk tautan mengatur ulang kata sandi."
@@ -3760,6 +3764,8 @@ msgid "Couldn't schedule the interview."
 msgstr "Tidak dapat menjadwalkan wawancara."
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "Tidak dapat mengirim email. Coba lagi."
@@ -4805,6 +4811,10 @@ msgstr "Pengiriman email belum disiapkan di server ini, jadi alamat belum bisa d
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "Pengiriman email tidak diatur di server ini, sehingga alamatnya tidak terverifikasi."
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr "Email belum diverifikasi"
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5983,6 +5993,10 @@ msgstr "Jika itu bagian dari pengalaman Anda, tambahkan di tempatnya."
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "Jika seseorang mengirimi Anda tautan ini, mintalah tautan baru dari mereka."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr "Kalau alamat ini sudah terdaftar, tidak ada email baru yang dikirim. Coba masuk atau pakai Lupa password."
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10098,6 +10112,11 @@ msgstr "Persyaratan"
 msgid "Requirements and your evidence"
 msgstr "Persyaratan dan bukti Anda"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr "Kirim ulang link"
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "Simpan huruf kapital hanya untuk judul singkat. Huruf kapital memperlambat pembacaan dan dapat mengecoh pencarian yang peka huruf besar/kecil."
@@ -11233,6 +11252,7 @@ msgstr "Sidebar sering kali dibaca terakhir, atau digabungkan ke dalam kolom uta
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13553,6 +13573,10 @@ msgstr "Penawaran lisan"
 msgid "Verification code"
 msgstr "Kode verifikasi"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr "Link verifikasi sudah dikirim. Buka link itu, lalu masuk."
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13566,6 +13590,10 @@ msgstr "Verifikasi dengan Kode Cadangan"
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
 msgstr "Verifikasi email"
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
+msgstr "Verifikasi email dulu. Setelah itu, kembali ke aplikasi yang meminta akses."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Verify your email in Settings first"
@@ -13722,6 +13750,22 @@ msgstr "Kami mengirimkan link konfirmasi ke {email}. Buka untuk menyelesaikan pe
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "Kami mengirimkan tautan verifikasi baru ke {0}."
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr "Kami mengirim link verifikasi baru ke {email}."
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr "Kami mengirim link verifikasi baru ke {unverifiedEmail}."
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr "Kami mengirim link verifikasi baru ke <0>{unverifiedEmail}</0>. Cek inbox, lalu masuk."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr "Kami mengirim link verifikasi ke <0>{email}</0>. Buka link itu, lalu masuk."
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

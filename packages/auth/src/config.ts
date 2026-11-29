@@ -299,7 +299,7 @@ const getAuthConfig = () => {
 			autoSignIn: true,
 			minPasswordLength: 8,
 			maxPasswordLength: 64,
-			requireEmailVerification: false,
+			requireEmailVerification: true,
 			// A completed reset rewrites the password hash only. Without this, every session issued before the
 			// reset keeps full access, which is exactly the case a reset is supposed to end.
 			revokeSessionsOnPasswordReset: true,
@@ -341,9 +341,13 @@ const getAuthConfig = () => {
 
 		emailVerification: {
 			sendOnSignUp: true,
+			// Login with an unverified address sends a fresh link, so an expired first email never traps the account.
+			sendOnSignIn: true,
+			// A student may open the link after class; Better Auth's one-hour default is too short for that.
+			expiresIn: 60 * 60 * 24,
 			// Sign-up cannot prove the address belongs to the person registering, so verifying the address must not
 			// hand the clicker a session in an account whose password someone else chose. Verification only marks
-			// the address verified; the sign-up path already signs its own user in.
+			// the address verified; the person signs in with the password they chose afterwards.
 			autoSignInAfterVerification: false,
 			sendVerificationEmail: async ({ user, url }) => {
 				await sendEmail({

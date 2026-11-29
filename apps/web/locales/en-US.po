@@ -1092,10 +1092,6 @@ msgstr "Accomplishment"
 msgid "Account"
 msgstr "Account"
 
-#: src/features/auth/pages/register.tsx
-msgid "Account created. You can verify your email from the dashboard."
-msgstr "Account created. You can verify your email from the dashboard."
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Action"
@@ -1688,6 +1684,10 @@ msgstr "Already interviewing"
 #: src/features/billing/payment-dialog.tsx
 msgid "Already paid? Upload the proof"
 msgstr "Already paid? Upload the proof"
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Already verified?"
+msgstr "Already verified?"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Also check the exported PDF"
@@ -2754,6 +2754,10 @@ msgstr "Check your connection and try again."
 msgid "Check your connection, then try again."
 msgstr "Check your connection, then try again."
 
+#: src/features/auth/components/check-email-panel.tsx
+msgid "Check your email"
+msgstr "Check your email"
+
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
 msgstr "Check your email for a link to reset your password."
@@ -3755,6 +3759,8 @@ msgid "Couldn't schedule the interview."
 msgstr "Couldn't schedule the interview."
 
 #: src/features/auth/components/verify-email-banner.tsx
+#: src/features/auth/pages/login.tsx
+#: src/features/auth/pages/register.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Couldn't send the email. Try again."
 msgstr "Couldn't send the email. Try again."
@@ -4800,6 +4806,10 @@ msgstr "Email delivery isn't set up on this server, so the address can't be veri
 #: src/features/settings/account/profile.tsx
 msgid "Email delivery isn't set up on this server, so the address isn't verified."
 msgstr "Email delivery isn't set up on this server, so the address isn't verified."
+
+#: src/features/auth/pages/login.tsx
+msgid "Email not verified"
+msgstr "Email not verified"
 
 #. Label for login identifier input that accepts email or username
 #: src/features/auth/pages/login.tsx
@@ -5978,6 +5988,10 @@ msgstr "If it's part of your experience, add it where it belongs."
 #: src/features/resume/public/public-resume.tsx
 msgid "If someone sent you this link, ask them for a new one."
 msgstr "If someone sent you this link, ask them for a new one."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
+msgstr "If this address is already registered, no new email is sent. Try signing in or use Forgot password."
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Ignore"
@@ -10093,6 +10107,11 @@ msgstr "Requirements"
 msgid "Requirements and your evidence"
 msgstr "Requirements and your evidence"
 
+#: src/features/auth/components/check-email-panel.tsx
+#: src/features/auth/pages/login.tsx
+msgid "Resend the link"
+msgstr "Resend the link"
+
 #: src/features/ats-checker/messages.ts
 msgid "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
 msgstr "Reserve capitals for short headings. They slow reading and can defeat case-sensitive search."
@@ -11228,6 +11247,7 @@ msgstr "Sidebars are often read last, or mixed into the main column."
 #. Call-to-action link from registration page to login page
 #. Primary action button label on login form
 #. Title on the login page
+#: src/features/auth/components/check-email-panel.tsx
 #: src/features/auth/components/guest-banner.tsx
 #: src/features/auth/pages/forgot-password.tsx
 #: src/features/auth/pages/login.tsx
@@ -13548,6 +13568,10 @@ msgstr "Verbal offer"
 msgid "Verification code"
 msgstr "Verification code"
 
+#: src/features/auth/pages/register.tsx
+msgid "Verification link sent. Open it, then sign in."
+msgstr "Verification link sent. Open it, then sign in."
+
 #. Primary action button to submit 2FA code
 #. Primary action button to submit backup code
 #: src/features/auth/pages/verify-2fa.tsx
@@ -13561,6 +13585,10 @@ msgstr "Verify with a Backup Code"
 #: src/features/auth/components/verify-email-banner.tsx
 msgid "Verify your email"
 msgstr "Verify your email"
+
+#: src/features/auth/pages/register.tsx
+msgid "Verify your email first. After that, return to the app that asked for access."
+msgstr "Verify your email first. After that, return to the app that asked for access."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Verify your email in Settings first"
@@ -13717,6 +13745,22 @@ msgstr "We sent a confirmation link to {email}. Open it to finish the change."
 #: src/features/settings/account/profile.tsx
 msgid "We sent a new verification link to {0}."
 msgstr "We sent a new verification link to {0}."
+
+#: src/features/auth/pages/register.tsx
+msgid "We sent a new verification link to {email}."
+msgstr "We sent a new verification link to {email}."
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to {unverifiedEmail}."
+msgstr "We sent a new verification link to {unverifiedEmail}."
+
+#: src/features/auth/pages/login.tsx
+msgid "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+msgstr "We sent a new verification link to <0>{unverifiedEmail}</0>. Check your inbox, then sign in."
+
+#: src/features/auth/components/check-email-panel.tsx
+msgid "We sent a verification link to <0>{email}</0>. Open it, then sign in."
+msgstr "We sent a verification link to <0>{email}</0>. Open it, then sign in."
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Web access"

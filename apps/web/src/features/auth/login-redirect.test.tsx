@@ -240,16 +240,12 @@ describe("OAuth account creation", () => {
 		const form = container.querySelector("form");
 		if (!form) throw new Error("Missing registration form");
 		fireEvent.submit(form);
-		await waitFor(() => expect(screen.getByText(/>=8/)).toBeDefined());
+		await waitFor(() => expect(screen.getByText(/at least 8 characters/i)).toBeDefined());
 		expect(mocks.signup).not.toHaveBeenCalled();
 	});
-	it("continues a create prompt only after successful signup with a trimmed one-character name", async () => {
+	it("shows the check-email panel instead of continuing a create prompt before verification", async () => {
 		mocks.callbackURL += "&prompt=create";
-		mocks.signup.mockResolvedValueOnce({ data: { token: "session" }, error: null });
-		mocks.continueOAuth.mockResolvedValueOnce({
-			data: { redirect: true, url: "/api/auth/oauth?sig=next" },
-			error: null,
-		});
+		mocks.signup.mockResolvedValueOnce({ data: { token: null, user: { email: "new@example.com" } }, error: null });
 		const { container } = render(
 			<I18nProvider i18n={i18n}>
 				<RegisterPage disableEmailAuth={false} />
@@ -267,12 +263,15 @@ describe("OAuth account creation", () => {
 		}
 		const form = container.querySelector("form");
 		if (!form) throw new Error("Missing registration form");
+		const accepted = container.querySelector<HTMLInputElement>('input[name="accepted"]');
+		if (!accepted) throw new Error("Missing acceptance checkbox");
+		fireEvent.click(accepted);
+		await waitFor(() => expect(screen.getByRole("checkbox").getAttribute("aria-checked")).toBe("true"));
 		fireEvent.submit(form);
-		await waitFor(() =>
-			expect(mocks.continueOAuth).toHaveBeenCalledWith({ created: true, oauth_query: mocks.callbackURL.split("?")[1] }),
-		);
+		await waitFor(() => expect(screen.getByText(/Check your email/i)).toBeDefined());
 		expect(mocks.signup.mock.calls[0]?.[0]).not.toHaveProperty("oauth_query");
 		expect(mocks.signup).toHaveBeenCalledWith(expect.objectContaining({ name: "A" }));
+		expect(mocks.continueOAuth).not.toHaveBeenCalled();
 	});
 });
 

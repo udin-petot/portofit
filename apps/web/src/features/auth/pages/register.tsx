@@ -1,8 +1,8 @@
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useSelector } from "@tanstack/react-form";
-import { useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate, useSearch } from "@tanstack/react-router";
+import { Link, useSearch } from "@tanstack/react-router";
+import { useState } from "react";
 import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Checkbox } from "@reactive-resume/ui/components/checkbox";
@@ -10,33 +10,39 @@ import { FormControl, FormItem, FormLabel, FormMessage } from "@reactive-resume/
 import { Input } from "@reactive-resume/ui/components/input";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { AuthPanel } from "../components/auth-panel";
+import { CheckEmailPanel } from "../components/check-email-panel";
 import { SocialAuth } from "../components/social-auth";
-import { getAuthRedirectOptions, getOAuthSignInOptions, isOAuthRedirect } from "../redirect";
+import { getOAuthSignInOptions } from "../redirect";
 import { PasswordInput } from "@/components/input/password-input";
 import { authClient } from "@/libs/auth/client";
-import { sessionQueryKey } from "@/libs/root-context";
 import { useAppForm } from "@/libs/tanstack-form";
 
-const formSchema = z.object({
-	name: z.string().trim().min(1, { message: t`Enter your name.` }).max(64, { message: t`Name is too long.` }),
-	username: z
-		.string()
-		.min(3, { message: t`Username must be at least 3 characters.` })
-		.max(64, { message: t`Username is too long.` })
-		.trim()
-		.toLowerCase()
-		.regex(/^[a-z0-9._-]+$/, {
-			message: t`Username can only contain lowercase letters, numbers, dots, hyphens and underscores.`,
+// Built per render, not at module load: the prerender bundle imports this file before a locale is active.
+const createFormSchema = () =>
+	z.object({
+		name: z
+			.string()
+			.trim()
+			.min(1, { message: t`Enter your name.` })
+			.max(64, { message: t`Name is too long.` }),
+		username: z
+			.string()
+			.min(3, { message: t`Username must be at least 3 characters.` })
+			.max(64, { message: t`Username is too long.` })
+			.trim()
+			.toLowerCase()
+			.regex(/^[a-z0-9._-]+$/, {
+				message: t`Username can only contain lowercase letters, numbers, dots, hyphens and underscores.`,
+			}),
+		email: z.email({ message: t`Enter a valid email address.` }).toLowerCase(),
+		password: z
+			.string()
+			.min(8, { message: t`Password must be at least 8 characters.` })
+			.max(64, { message: t`Password is too long.` }),
+		accepted: z.boolean().refine((value) => value, {
+			message: t`Agree to the Terms of Service and Privacy Policy to continue.`,
 		}),
-	email: z.email({ message: t`Enter a valid email address.` }).toLowerCase(),
-	password: z
-		.string()
-		.min(8, { message: t`Password must be at least 8 characters.` })
-		.max(64, { message: t`Password is too long.` }),
-	accepted: z.boolean().refine((value) => value, {
-		message: t`Agree to the Terms of Service and Privacy Policy to continue.`,
-	}),
-});
+	});
 
 type Props = {
 	disableEmailAuth: boolean;
@@ -44,24 +50,23 @@ type Props = {
 
 export function RegisterPage({ disableEmailAuth }: Props) {
 	const { callbackURL, reauthenticate } = useSearch({ from: "/auth" });
-	const queryClient = useQueryClient();
-	const navigate = useNavigate();
+	const [sentTo, setSentTo] = useState<string | null>(null);
 
 	const form = useAppForm({
 		defaultValues: { name: "", username: "", email: "", password: "", accepted: false },
-		validators: { onSubmit: formSchema },
+		validators: { onSubmit: createFormSchema() },
 		onSubmit: async ({ value }) => {
 			const toastId = toast.add({ type: "loading", description: t`Signing up...` });
 
 			const oauthOptions = getOAuthSignInOptions(callbackURL);
 			const createPrompt = new URLSearchParams(oauthOptions.oauth_query).get("prompt")?.split(" ").includes("create");
-			const { data, error } = await authClient.signUp.email({
+			const { error } = await authClient.signUp.email({
 				name: value.name.trim(),
 				email: value.email,
 				password: value.password,
 				username: value.username,
 				displayUsername: value.username,
-				callbackURL: callbackURL ?? "/dashboard",
+				callbackURL: "/auth/login",
 				...(!createPrompt ? oauthOptions : {}),
 			});
 
@@ -79,26 +84,39 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 				return;
 			}
 
-			if (isOAuthRedirect(data)) return;
-			if (createPrompt && oauthOptions.oauth_query) {
-				const continuation = await authClient.oauth2.continue({ created: true, oauth_query: oauthOptions.oauth_query });
-				if (continuation.error) {
-					toast.add({ type: "error", description: continuation.error.message, id: toastId });
-					return;
-				}
-				if (isOAuthRedirect(continuation.data)) return;
-			}
-			await queryClient.invalidateQueries({ queryKey: sessionQueryKey });
+			setSentTo(value.email);
 			toast.add({
 				type: "success",
-				description: t`Account created. You can verify your email from the dashboard.`,
+				description: createPrompt
+					? t`Verify your email first. After that, return to the app that asked for access.`
+					: t`Verification link sent. Open it, then sign in.`,
 				id: toastId,
 			});
-			void navigate(getAuthRedirectOptions(callbackURL));
 		},
 	});
 
 	const isSubmitting = useSelector(form.store, (state) => state.isSubmitting);
+
+	if (sentTo) {
+		const email = sentTo;
+
+		return (
+			<CheckEmailPanel
+				email={email}
+				onResend={async () => {
+					const { error } = await authClient.sendVerificationEmail({ email, callbackURL: "/auth/login" });
+					toast.add(
+						error
+							? {
+									type: "error",
+									description: error.message || t`Couldn't send the email. Try again.`,
+								}
+							: { type: "success", description: t`We sent a new verification link to ${email}.` },
+					);
+				}}
+			/>
+		);
+	}
 
 	return (
 		<AuthPanel
@@ -245,9 +263,15 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 									/>
 									<span>
 										<Trans>
-											I agree to the <a href="/syarat" className="font-medium text-accent-text underline-offset-4 hover:underline">Terms of Service</a>{" "}
-											and <a href="/privasi" className="font-medium text-accent-text underline-offset-4 hover:underline">Privacy Policy</a>, including data
-											processing to run the service.
+											I agree to the{" "}
+											<a href="/syarat" className="font-medium text-accent-text underline-offset-4 hover:underline">
+												Terms of Service
+											</a>{" "}
+											and{" "}
+											<a href="/privasi" className="font-medium text-accent-text underline-offset-4 hover:underline">
+												Privacy Policy
+											</a>
+											, including data processing to run the service.
 										</Trans>
 									</span>
 								</label>
@@ -268,8 +292,14 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 			<p className="mt-3 text-center text-[12.5px] leading-5 text-ink-3">
 				<Trans>
 					By signing up with Google or GitHub, you agree to the{" "}
-					<a href="/syarat" className="underline underline-offset-4 hover:text-accent-text">Terms of Service</a> and{" "}
-					<a href="/privasi" className="underline underline-offset-4 hover:text-accent-text">Privacy Policy</a>.
+					<a href="/syarat" className="underline underline-offset-4 hover:text-accent-text">
+						Terms of Service
+					</a>{" "}
+					and{" "}
+					<a href="/privasi" className="underline underline-offset-4 hover:text-accent-text">
+						Privacy Policy
+					</a>
+					.
 				</Trans>
 			</p>
 		</AuthPanel>

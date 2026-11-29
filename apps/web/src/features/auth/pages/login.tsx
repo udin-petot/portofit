@@ -4,14 +4,18 @@ import { Trans } from "@lingui/react/macro";
 import { useSelector } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate, useRouter, useSearch } from "@tanstack/react-router";
+import { useState } from "react";
 import z from "zod";
+import { Alert, AlertDescription, AlertTitle } from "@reactive-resume/ui/components/alert";
 import { Button } from "@reactive-resume/ui/components/button";
 import { FormControl, FormItem, FormLabel, FormMessage } from "@reactive-resume/ui/components/form";
+import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { AuthPanel } from "../components/auth-panel";
 import { SocialAuth } from "../components/social-auth";
 import { getAuthRedirectOptions, getOAuthSignInOptions, isOAuthRedirect } from "../redirect";
+import { isUnverifiedError } from "../verification-error";
 import { PasswordInput } from "@/components/input/password-input";
 import { authClient } from "@/libs/auth/client";
 import { sessionQueryKey } from "@/libs/root-context";
@@ -37,7 +41,14 @@ type SubmitLoginOptions = {
 	router: ReturnType<typeof useRouter>;
 };
 
-async function submitLogin({ value, callbackURL, reauthenticate, navigate, queryClient, router }: SubmitLoginOptions) {
+async function submitLogin({
+	value,
+	callbackURL,
+	reauthenticate,
+	navigate,
+	queryClient,
+	router,
+}: SubmitLoginOptions): Promise<"unverified" | null> {
 	const toastId = toast.add({ type: "loading", description: t`Signing in...` });
 
 	try {
@@ -56,6 +67,11 @@ async function submitLogin({ value, callbackURL, reauthenticate, navigate, query
 				});
 
 		if (result.error) {
+			if (isEmail && isUnverifiedError(result.error)) {
+				toast.close(toastId);
+				return "unverified";
+			}
+
 			toast.add({
 				type: "error",
 				description:
@@ -66,7 +82,7 @@ async function submitLogin({ value, callbackURL, reauthenticate, navigate, query
 					}),
 				id: toastId,
 			});
-			return;
+			return null;
 		}
 
 		const requiresTwoFactor =
@@ -78,16 +94,18 @@ async function submitLogin({ value, callbackURL, reauthenticate, navigate, query
 		if (requiresTwoFactor) {
 			toast.close(toastId);
 			void navigate({ to: "/auth/verify-2fa", search: { callbackURL, reauthenticate }, replace: true });
-			return;
+			return null;
 		}
 
 		toast.close(toastId);
-		if (isOAuthRedirect(result.data)) return;
+		if (isOAuthRedirect(result.data)) return null;
 		await queryClient.invalidateQueries({ queryKey: sessionQueryKey });
 		await router.invalidate();
 		void navigate(getAuthRedirectOptions(callbackURL));
+		return null;
 	} catch {
 		toast.add({ type: "error", description: t`Failed to sign in. Please try again.`, id: toastId });
+		return null;
 	}
 }
 
@@ -96,12 +114,14 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 	const { callbackURL, reauthenticate } = useSearch({ from: "/auth" });
 	const navigate = useNavigate();
 	const queryClient = useQueryClient();
+	const [unverifiedEmail, setUnverifiedEmail] = useState<string | null>(null);
 
 	const form = useAppForm({
 		defaultValues: { identifier: "", password: "" },
 		validators: { onSubmit: formSchema },
 		onSubmit: async ({ value }) => {
-			await submitLogin({ value, callbackURL, reauthenticate, navigate, queryClient, router });
+			const outcome = await submitLogin({ value, callbackURL, reauthenticate, navigate, queryClient, router });
+			setUnverifiedEmail(outcome === "unverified" && value.identifier.includes("@") ? value.identifier : null);
 		},
 	});
 
@@ -118,6 +138,20 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 		onError: (error) =>
 			toast.add({ type: "error", description: error.message || t`Couldn't continue as a guest. Please try again.` }),
 	});
+
+	const resendVerification = async () => {
+		if (!unverifiedEmail) return;
+
+		const { error } = await authClient.sendVerificationEmail({ email: unverifiedEmail, callbackURL: "/auth/login" });
+		toast.add(
+			error
+				? {
+						type: "error",
+						description: error.message || t`Couldn't send the email. Try again.`,
+					}
+				: { type: "success", description: t`We sent a new verification link to ${unverifiedEmail}.` },
+		);
+	};
 
 	return (
 		<AuthPanel
@@ -138,6 +172,26 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 				) : undefined
 			}
 		>
+			{unverifiedEmail ? (
+				<Alert variant="info" className="mb-4">
+					<Icon name="envelope-simple" />
+					<AlertTitle>
+						<Trans>Email not verified</Trans>
+					</AlertTitle>
+					<AlertDescription>
+						<p>
+							<Trans>
+								We sent a new verification link to <strong className="font-medium">{unverifiedEmail}</strong>. Check
+								your inbox, then sign in.
+							</Trans>
+						</p>
+						<Button variant="secondary" size="sm" className="mt-2" onClick={() => void resendVerification()}>
+							<Trans>Resend the link</Trans>
+						</Button>
+					</AlertDescription>
+				</Alert>
+			) : null}
+
 			{!disableEmailAuth && (
 				<form
 					className="space-y-4"
