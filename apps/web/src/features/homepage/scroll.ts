@@ -158,7 +158,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			sections.map((section) => [Number(section.dataset.scene), section]),
 		);
 		const sectionAt = (index: number) => sectionByIndex.get(index);
-		const metrics = new Map<number, { top: number; height: number; pinned: boolean }>();
+		const metrics = new Map<number, { top: number; height: number; pinned: boolean; staticScene: boolean }>();
 		// Rewriting an unchanged --p would still restyle the whole section, so only changes are written.
 		const writtenProgress = new WeakMap<HTMLElement, string>();
 
@@ -171,10 +171,15 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 
 			for (const section of sections) {
 				const rect = section.getBoundingClientRect();
-				metrics.set(Number(section.dataset.scene), {
+				const scene = Number(section.dataset.scene);
+				// Share's pinned fly-off is the most expensive style recalculation on the page; on phones it rests as a
+				// single static night screen instead, with the same content and no animation.
+				const staticScene = scene === SCENE.share && window.innerWidth < 900;
+				metrics.set(scene, {
 					top: rect.top + scrollY,
 					height: rect.height,
-					pinned: section.dataset.pin !== undefined,
+					pinned: section.dataset.pin !== undefined && !staticScene,
+					staticScene,
 				});
 			}
 
@@ -236,9 +241,10 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				const index = Number(section.dataset.scene);
 				const metric = metrics.get(index);
 				if (!metric) continue;
-				const value = reduced
-					? 1
-					: sectionProgress(metric.top - window.scrollY, metric.height, viewportHeight, metric.pinned);
+				const value =
+					reduced || metric.staticScene
+						? 1
+						: sectionProgress(metric.top - window.scrollY, metric.height, viewportHeight, metric.pinned);
 				progress[index] = value;
 				const top = metric.top - window.scrollY;
 				if (top <= viewportHeight / 2 && top + metric.height > viewportHeight / 2) activeScene = index;
@@ -250,7 +256,8 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			const minutes = prepareMinutes(prepare);
 			// Share's night: smooth, for the sky's opacity. The controls' palette switches once on data-night, so this
 			// value no longer repaints nine color-mix() variables on every frame.
-			const night = reduced ? 1 : shareNight(at(SCENE.share));
+			const shareStatic = metrics.get(SCENE.share)?.staticScene ?? false;
+			const night = reduced || shareStatic ? 1 : shareNight(at(SCENE.share));
 			const shareSection = sectionAt(SCENE.share);
 			const nightFlag = night >= 0.5 ? "true" : "false";
 			if (shareSection && shareSection.dataset.night !== nightFlag) shareSection.dataset.night = nightFlag;
