@@ -9,6 +9,9 @@ import "./index.css";
 const rootElement = document.getElementById("app");
 if (!rootElement) throw new Error("Root element not found");
 
+// Hand the scroll story from the CSS view timelines (pre-hydration) to the React engine.
+document.documentElement.classList.add("js-live");
+
 followReducedMotion();
 trackClientErrors();
 ignoreSkippedViewTransitions();

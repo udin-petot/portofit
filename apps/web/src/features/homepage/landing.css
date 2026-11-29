@@ -3,6 +3,12 @@
  * section's progress as --p (0 to 1) and every motion below is derived from it with calc(), so React only re-renders
  * on coarse steps. Imported by index.css, not the route, so a server-prerendered page is styled at first paint.
  */
+@property --p {
+	syntax: "<number>";
+	inherits: true;
+	initial-value: 0;
+}
+
 /* Short viewports hide the secondary captions of the pinned scenes so nothing overlaps. */
 @custom-variant short (@media (height < 720px));
 
@@ -143,6 +149,32 @@
 
 .landing [data-scene] {
 	--p: 0;
+}
+
+/*
+ * Before React hydrates, CSS scroll timelines drive the story: no script reads a rect or writes a style, so the
+ * first paint is not blocked by a layout of the whole 20k-pixel page. Once main.tsx runs, .js-live turns the
+ * animation off and the React engine owns --p again (the two would otherwise fight over the same property).
+ */
+@supports (animation-timeline: view()) {
+	.landing:not(.js-live) [data-scene] {
+		animation: landing-progress linear both;
+		animation-timeline: view();
+		animation-range: contain 0% contain 100%;
+	}
+
+	.landing:not(.js-live) [data-scene]:not([data-pin]) {
+		animation-range: cover 0% cover 50%;
+	}
+
+	@keyframes landing-progress {
+		from {
+			--p: 0;
+		}
+		to {
+			--p: 1;
+		}
+	}
 }
 
 /*
