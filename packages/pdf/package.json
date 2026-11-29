@@ -19,6 +19,7 @@
 	},
 	"scripts": {
 		"typecheck": "tsgo --noEmit",
+		"previews": "tsx scripts/render-previews.ts",
 		"test": "vitest run --passWithNoTests",
 		"test:coverage": "vitest run --coverage --passWithNoTests",
 		"test:ci": "vitest run --reporter=default --reporter=github-actions --reporter=json --reporter=junit --outputFile.json=reports/vitest-results.json --outputFile.junit=reports/vitest-junit.xml --passWithNoTests",
@@ -46,6 +47,7 @@
 		"@types/react-reconciler": "^0.34.0",
 		"@typescript/native-preview": "catalog:",
 		"pdfjs-dist": "6.4.299",
+		"tsx": "catalog:",
 		"typescript": "catalog:"
 	}
 }

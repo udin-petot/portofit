@@ -50,7 +50,7 @@ export function TemplateGallery() {
 								<div className="overflow-hidden rounded-xl border border-line bg-surface">
 									<img
 										src={template.imageUrl}
-										alt={`${template.name} resume template`}
+										alt={`Contoh template CV ${template.name}`}
 										width={510}
 										height={720}
 										loading={index < 3 ? "eager" : "lazy"}
