@@ -301,6 +301,32 @@
 	clip-path: circle(11cqw at var(--lx, 50%) var(--ly, 16%));
 }
 
+/* Share's control palette: the day values now, the night values once the engine marks the scene half dark. Keeping
+   the switch on data-night means --nt can change every frame for the sky without repainting nine color-mix() values. */
+.share-night {
+	--night-ink: var(--ink);
+	--night-ink-2: var(--ink-2);
+	--night-on-ink: var(--bg);
+	--night-accent: var(--accent-text);
+	--night-label: var(--accent-text);
+	--night-chip: var(--ink-2);
+	--night-chip-line: var(--line-2);
+	--night-line: var(--line);
+	--night-fill: var(--hover);
+}
+
+.share-night[data-night="true"] {
+	--night-ink: oklch(0.95 0.01 95);
+	--night-ink-2: oklch(0.9 0.01 95);
+	--night-on-ink: oklch(0.18 0.02 265);
+	--night-accent: oklch(0.8 0.13 150);
+	--night-label: oklch(0.75 0.09 150);
+	--night-chip: oklch(0.9 0.05 150);
+	--night-chip-line: oklch(0.8 0.12 150);
+	--night-line: oklch(1 0 0 / 0.14);
+	--night-fill: oklch(1 0 0 / 0.08);
+}
+
 /* Ink that turns light as Share's night falls (--nt) and back as it lifts, whatever the theme. */
 @utility night-ink {
 	color: color-mix(in oklch, oklch(0.95 0.01 95) calc(var(--nt, 0) * 100%), var(--ink));

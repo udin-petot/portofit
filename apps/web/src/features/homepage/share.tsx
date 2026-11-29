@@ -13,21 +13,10 @@ const ADDRESS = "portofit.tech/alex-morgan/cv";
 const SLUG_START = ADDRESS.indexOf("/") + 1;
 
 /**
- * Colours that switch from the day palette to the night sky's once the sky is half dark (--nts), rather than passing
- * through greys that make the controls look disabled. Under reduced motion the scene rests at night.
+ * The palette switches from day to night in one step (data-night, set by the scroll engine when the sky is half
+ * dark) instead of following --nt every frame: nine color-mix() values repainting on each scroll frame was the most
+ * expensive style recalculation on the page.
  */
-const byNight = (day: string, night: string) => `color-mix(in oklch, ${day}, ${night} calc(var(--nts) * 100%))`;
-const nightPalette = {
-	"--night-ink": byNight("var(--ink)", "oklch(0.95 0.01 95)"),
-	"--night-ink-2": byNight("var(--ink-2)", "oklch(0.9 0.01 95)"),
-	"--night-on-ink": byNight("var(--bg)", "oklch(0.18 0.02 265)"),
-	"--night-accent": byNight("var(--accent-text)", "oklch(0.8 0.13 150)"),
-	"--night-label": byNight("var(--accent-text)", "oklch(0.75 0.09 150)"),
-	"--night-chip": byNight("var(--ink-2)", "oklch(0.9 0.05 150)"),
-	"--night-chip-line": byNight("var(--line-2)", "oklch(0.8 0.12 150)"),
-	"--night-line": byNight("var(--line)", "oklch(1 0 0 / .14)"),
-	"--night-fill": byNight("var(--hover)", "oklch(1 0 0 / .08)"),
-} as CSSProperties;
 
 /** 46 stars, seeded so the server and the browser draw the same sky. */
 const stars = (() => {
@@ -82,10 +71,7 @@ export function Share() {
 			className="relative h-[240vh] motion-reduce:h-svh motion-reduce:[--nt:1] min-[900px]:h-[300vh]"
 		>
 			{/* --nt, the night, comes from the scroll engine (shareNight), which also hands it to the header. */}
-			<div
-				className="sticky top-0 h-svh overflow-hidden [--f1:clamp(0,(var(--p)-.62)*14,1)] [--f2:clamp(0,(var(--p)-.68)*14,1)] [--f3:clamp(0,(var(--p)-.74)*14,1)] [--fl:clamp(0,(var(--p)-.1)/.34,1)] [--nts:clamp(0,(var(--nt)-.5)*1000,1)] [--pw:min(40vw,26vh)] [--tu:clamp(0,(var(--p)-.34)/.22,1)] [--ui:clamp(0,(var(--p)-.58)*8,1)] min-[900px]:[--pw:min(22vw,42vh)]"
-				style={nightPalette}
-			>
+			<div className="share-night sticky top-0 h-svh overflow-hidden [--f1:clamp(0,(var(--p)-.62)*14,1)] [--f2:clamp(0,(var(--p)-.68)*14,1)] [--f3:clamp(0,(var(--p)-.74)*14,1)] [--fl:clamp(0,(var(--p)-.1)/.34,1)] [--pw:min(40vw,26vh)] [--tu:clamp(0,(var(--p)-.34)/.22,1)] [--ui:clamp(0,(var(--p)-.58)*8,1)] min-[900px]:[--pw:min(22vw,42vh)]">
 				{/* Twilight, strongest halfway through the night's fade: dusk as it falls, dawn as it lifts into Prepare. */}
 				<div
 					aria-hidden="true"

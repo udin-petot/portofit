@@ -248,10 +248,12 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			const scan = clamp01((at(SCENE.check) - 0.06) / 0.8);
 			const prepare = at(SCENE.prepare);
 			const minutes = prepareMinutes(prepare);
-			// Share's night: on the scene for its sky, and on the page while Share is on screen, for the header's ink.
-			// Quantised to 2% steps: every step repaints the palette's color-mix() rules, and the fade is slow enough
-			// that 50 steps across it look continuous.
-			const night = reduced ? 1 : Math.round(shareNight(at(SCENE.share)) * 50) / 50;
+			// Share's night: smooth, for the sky's opacity. The controls' palette switches once on data-night, so this
+			// value no longer repaints nine color-mix() variables on every frame.
+			const night = reduced ? 1 : shareNight(at(SCENE.share));
+			const shareSection = sectionAt(SCENE.share);
+			const nightFlag = night >= 0.5 ? "true" : "false";
+			if (shareSection && shareSection.dataset.night !== nightFlag) shareSection.dataset.night = nightFlag;
 			const pageNight = (activeScene === SCENE.share ? night : 0).toFixed(3);
 			const prepareSection = sectionAt(SCENE.prepare);
 			const checkSection = sectionAt(SCENE.check);
@@ -274,7 +276,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			}
 
 			if (`${night.toFixed(3)}|${pageNight}` !== writtenNight) {
-				sectionAt(SCENE.share)?.style.setProperty("--nt", night.toFixed(3));
+				shareSection?.style.setProperty("--nt", night.toFixed(3));
 				container.style.setProperty("--nt", pageNight);
 				writtenNight = `${night.toFixed(3)}|${pageNight}`;
 			}
