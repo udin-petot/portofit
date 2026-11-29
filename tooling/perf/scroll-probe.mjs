@@ -69,11 +69,14 @@ const pageInfo = await page.evaluate(() => {
 	return { height: document.documentElement.scrollHeight, viewport: window.innerHeight };
 });
 
+const distance = Math.max(1, pageInfo.height - pageInfo.viewport);
+const scrollSteps = Math.min(steps, Math.max(1, Math.round(distance / 180)));
+
 await page.evaluate(() => {
 	window.__scrollStart = performance.now();
 });
 
-for (let i = 0; i < steps; i++) {
+for (let i = 0; i < scrollSteps; i++) {
 	await page.mouse.wheel(0, 180);
 	await page.waitForTimeout(45);
 }
