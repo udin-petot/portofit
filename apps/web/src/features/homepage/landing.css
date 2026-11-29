@@ -192,6 +192,18 @@
 	contain-intrinsic-size: auto 100vh;
 }
 
+/* The text scenes after the story are below every phone's first screens; skipping their first layout is cheap and
+   their intrinsic size keeps the page length stable until they materialise. */
+.landing [data-scene="7"],
+.landing [data-scene="8"],
+.landing [data-scene="9"],
+.landing [data-scene="10"],
+.landing [data-scene="11"],
+.landing [data-scene="12"] {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 100vh;
+}
+
 /* On phones Share is a single static screen, so its style is cheaper to compute up front than at the moment it
    scrolls in, where the deferred render showed up as a ~700 ms hitch. */
 @media (max-width: 899px) {
