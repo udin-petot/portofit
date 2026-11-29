@@ -1,5 +1,5 @@
 import type { RefObject } from "react";
-import { useEffect } from "react";
+import { startTransition, useEffect } from "react";
 import { create } from "zustand";
 
 /** Each section's `data-scene` index, in page order. Scenes 0–6 are pinned; the rest scroll normally. */
@@ -196,6 +196,21 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 		let lastTailorProgress = -1;
 		let writtenClock = "";
 		let writtenNight = "";
+		let stateTimer = 0;
+		let pendingState: Partial<LandingState> | null = null;
+
+		// The CSS variables already move every frame. React only needs the latest steps, at most a few times a
+		// second: re-rendering the scenes on every scroll frame forces a style recalculation across the whole page.
+		const publishState = (next: Partial<LandingState>) => {
+			pendingState = { ...pendingState, ...next };
+			if (stateTimer) return;
+			stateTimer = window.setTimeout(() => {
+				stateTimer = 0;
+				const value = pendingState;
+				pendingState = null;
+				if (value) startTransition(() => useLanding.setState(value));
+			}, 120);
+		};
 
 		const measure = () => {
 			frame = 0;
@@ -290,7 +305,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 				numbersInView: state.numbersInView || at(SCENE.numbers) > 0.2,
 			};
 			const changed = (Object.keys(next) as (keyof LandingState)[]).some((key) => next[key] !== state[key]);
-			if (changed) useLanding.setState(next);
+			if (changed) publishState(next);
 		};
 
 		const schedule = () => {
@@ -356,6 +371,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 		return () => {
 			cancelAnimationFrame(frame);
 			cancelAnimationFrame(pointerFrame);
+			if (stateTimer) clearTimeout(stateTimer);
 			observer.disconnect();
 			window.removeEventListener("scroll", schedule);
 			window.removeEventListener("resize", onResize);
