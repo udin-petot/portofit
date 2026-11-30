@@ -1,7 +1,7 @@
+import type { PaymentPhase } from "./payment-phase";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { QRIS_IMAGE_PATH } from "./config";
-import type { PaymentPhase } from "./payment-phase";
 import { PaidMark, RejectedMark } from "./payment-marks";
 import { WaitingClock } from "./waiting-clock";
 
@@ -13,8 +13,9 @@ const MARKS = {
 /**
  * Satu kotak 240px yang isinya berganti antara QR dan tanda keadaan. Keduanya ditumpuk
  * supaya perpindahannya silang, bukan lompat, dan tata letak di sekitarnya tidak bergeser.
+ * `src` diisi gambar QR per pesanan saat jalur gateway aktif; tanpa itu dipakai QRIS statis.
  */
-export function QrMorph({ phase }: { phase: PaymentPhase }) {
+export function QrMorph({ phase, src }: { phase: PaymentPhase; src?: string | undefined }) {
 	const showQr = phase === "menunggu" || phase === "mengunggah";
 	const customMark = phase === "menunggu_dicek" || phase === "lunas" || phase === "ditolak";
 	const mark = showQr || customMark ? null : MARKS[phase as keyof typeof MARKS];
@@ -22,7 +23,7 @@ export function QrMorph({ phase }: { phase: PaymentPhase }) {
 	return (
 		<div className="relative mx-auto size-[240px] overflow-hidden rounded-xl">
 			<img
-				src={QRIS_IMAGE_PATH}
+				src={src ?? QRIS_IMAGE_PATH}
 				alt=""
 				aria-hidden={showQr ? undefined : "true"}
 				className={cn(

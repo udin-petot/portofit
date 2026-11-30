@@ -27,6 +27,7 @@ import { handleUpload } from "../static/uploads";
 import { handleWebApp, serveWebDistStatic } from "../static/web";
 import { handleAdminAlerts } from "./admin-alert-jobs";
 import { handleAuth, handleOAuth } from "./auth";
+import { handleBillingQr } from "./billing-qr";
 import { handleCareerJobs } from "./career-jobs";
 import { handleHealth } from "./health";
 import { handleInvoiceJobs } from "./invoice-jobs";
@@ -164,6 +165,7 @@ export function createApp(options: AppOptions = {}) {
 		bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.body(null, 413) }),
 		(c) => handleMidtransNotification(c.req.raw),
 	);
+	app.get("/api/billing/qr/:orderId", (c) => handleBillingQr(c.req.raw, c.req.param("orderId")));
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>
 		handlePublicResumePdf(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c)),
 	);

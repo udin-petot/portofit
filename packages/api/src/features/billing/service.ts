@@ -1,3 +1,4 @@
+import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
 import { and, asc, desc, eq, gt, gte, ilike, inArray, lt, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
@@ -13,9 +14,11 @@ import {
 	invoice,
 	user,
 } from "@reactive-resume/db/schema";
+import { env } from "@reactive-resume/env/server";
 import { issueInvoice } from "../invoice/service";
 import { getStorageService, inferContentType } from "../storage/service";
 import { canAcceptProof, computeExpiry } from "./expiry";
+import { chargeQris, expireTransaction, fetchQrImage, MidtransError } from "./midtrans";
 import { proofRejection } from "./proof";
 
 export type CreditKind = "application" | "interview" | "coach";
@@ -23,6 +26,8 @@ export type PlanKind = CreditKind | "bundle";
 export type PlanItem = { kind: CreditKind; credits: number };
 export type OrderStatus = "menunggu_bayar" | "menunggu_verifikasi" | "lunas" | "ditolak" | "hangus";
 export type PaymentMethod = "qris" | "wa";
+/** Jalur pembayaran sebuah pesanan: manual (QRIS statis) atau lewat gateway. */
+export type OrderProvider = "manual" | "midtrans";
 
 const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
 	menunggu_bayar: "Menunggu pembayaran",
@@ -45,6 +50,7 @@ export type OrderDto = {
 	totalIdr: number;
 	status: OrderStatus;
 	paymentMethod: PaymentMethod;
+	provider: OrderProvider;
 	proofPath: string | null;
 	proofNote: string | null;
 	rejectionReason: string | null;
@@ -71,6 +77,7 @@ function toOrderDto(order: OrderRow, items?: PlanItem[]): OrderDto {
 		totalIdr: order.totalIdr,
 		status: order.status as OrderStatus,
 		paymentMethod: order.paymentMethod as PaymentMethod,
+		provider: order.provider === "midtrans" ? "midtrans" : "manual",
 		proofPath: order.proofPath,
 		proofNote: order.proofNote,
 		rejectionReason: order.rejectionReason,
@@ -299,6 +306,60 @@ async function settleOrderInTx(tx: Tx, input: SettleInput) {
 	return { order: updated, items, settled: true as const };
 }
 
+/**
+ * Gateway hanya dipakai kalau dinyalakan dan kuncinya lengkap. Tanpa kunci aplikasi berjalan
+ * seperti sebelumnya, jadi menyalakan flag tanpa kunci tidak pernah sampai ke sini.
+ */
+function midtransReady(): boolean {
+	return Boolean(env.MIDTRANS_ENABLED && env.MIDTRANS_SERVER_KEY && env.MIDTRANS_SIGNATURE_SECRET_KEY);
+}
+
+/**
+ * Membuat QRIS di Midtrans untuk pesanan yang baru dibuat, lalu menyimpan gambarnya sendiri.
+ * Gagal di langkah mana pun tidak boleh menggagalkan pesanan: pembeli tetap bisa memakai jalur
+ * manual, dan transaksi yang telanjur dibuat ditutup supaya QR yang tidak pernah tampil tidak
+ * bisa dibayar.
+ */
+async function chargeGatewayOrder(order: OrderRow, items: PlanItem[], providerOrderId: string): Promise<OrderDto> {
+	const expiresAt = order.expiresAt ?? computeExpiry(order.createdAt);
+	try {
+		const charge = await chargeQris({
+			providerOrderId,
+			amountIdr: order.totalIdr,
+			planName: order.planName,
+			createdAt: order.createdAt,
+			expiresAt,
+		});
+		if (!charge.qrImageUrl) throw new MidtransError("Midtrans tidak mengirim gambar QR.", 502);
+		const png = await fetchQrImage(charge.qrImageUrl);
+		if (!png) throw new MidtransError("Gambar QR Midtrans tidak bisa diambil.", 502);
+
+		const qrPath = `uploads/${order.userId}/billing/qr-${order.id}.png`;
+		await getStorageService().write({ key: qrPath, data: png, contentType: "image/png" });
+
+		const [ready] = await db
+			.update(billingOrder)
+			.set({ providerTxId: charge.transactionId, qrPath })
+			.where(eq(billingOrder.id, order.id))
+			.returning();
+		return toOrderDto(ready ?? order, items);
+	} catch (error) {
+		console.error("[midtrans] charge gagal, pesanan jatuh ke jalur manual", {
+			orderId: order.id,
+			message: error instanceof Error ? error.message : String(error),
+		});
+		// providerOrderId sudah tersimpan sejak baris pesanan dibuat, jadi webhook tetap bisa
+		// menemukan pesanan ini kalau pembeli telanjur membayar sebelum transaksi ditutup.
+		await expireTransaction(providerOrderId).catch(() => {});
+		const [fallback] = await db
+			.update(billingOrder)
+			.set({ provider: "manual" })
+			.where(eq(billingOrder.id, order.id))
+			.returning();
+		return toOrderDto(fallback ?? order, items);
+	}
+}
+
 export const billingService = {
 	async listPlans() {
 		const plans = await db
@@ -423,6 +484,23 @@ export const billingService = {
 		return updated ? toOrderDto(updated) : null;
 	},
 
+	/** Dipakai rute gambar QR: hanya pemilik pesanan, dan hanya selama pesanan masih bisa dibayar. */
+	async qrPathForUser(userId: string, orderId: string) {
+		const [order] = await db
+			.select({
+				userId: billingOrder.userId,
+				qrPath: billingOrder.qrPath,
+				status: billingOrder.status,
+				provider: billingOrder.provider,
+			})
+			.from(billingOrder)
+			.where(eq(billingOrder.id, orderId))
+			.limit(1);
+		if (!order || order.userId !== userId) return null;
+		if (order.provider !== "midtrans" || order.status !== "menunggu_bayar") return null;
+		return order.qrPath;
+	},
+
 	async createOrder(userId: string, planCode: string) {
 		const [plan] = await db
 			.select()
@@ -452,8 +530,13 @@ export const billingService = {
 			.limit(1);
 		if (active) return toOrderDto(active, await orderItemsOf(db, active));
 
-		const uniqueCode = await pickUniqueCode(plan.priceIdr);
-		return db.transaction(async (tx) => {
+		// Pesanan gateway dibayar dengan nominal pas, jadi kode unik hanya dipakai jalur manual.
+		// Nilai 0 juga yang membuat baris kode unik hilang dari popup dan kuitansi.
+		const gateway = midtransReady();
+		const uniqueCode = gateway ? 0 : await pickUniqueCode(plan.priceIdr);
+		const providerOrderId = gateway ? `PF-${randomUUID()}` : null;
+
+		const created = await db.transaction(async (tx) => {
 			const [order] = await tx
 				.insert(billingOrder)
 				.values({
@@ -468,6 +551,8 @@ export const billingService = {
 					totalIdr: plan.priceIdr + uniqueCode,
 					status: "menunggu_bayar",
 					paymentMethod: "qris",
+					provider: gateway ? "midtrans" : "manual",
+					providerOrderId,
 					expiresAt: computeExpiry(new Date()),
 				})
 				.returning();
@@ -486,8 +571,11 @@ export const billingService = {
 
 			await tx.insert(billingOrderEmail).values({ orderId: order.id, kind: "dibuat" });
 
-			return toOrderDto(order, planItems);
+			return order;
 		});
+
+		if (!providerOrderId) return toOrderDto(created, planItems);
+		return chargeGatewayOrder(created, planItems, providerOrderId);
 	},
 
 	async attachProof(input: {

@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
+import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -44,10 +44,7 @@ function creditNoun(kind: string, count: number) {
 function StatusChip({ tone, children }: { tone: keyof typeof CHIP; children: ReactNode }) {
 	return (
 		<span
-			className={cn(
-				"inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium",
-				CHIP[tone],
-			)}
+			className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium", CHIP[tone])}
 		>
 			<span className="size-1.5 rounded-full bg-current" />
 			{children}
@@ -123,6 +120,9 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 		: null;
 	// Bundel punya beberapa jenis kredit. Jangan pernah menampilkan totalnya sebagai kredit lamaran.
 	const creditItems = orderCreditItems(order);
+	// Pesanan gateway tidak memakai kode unik, unggah bukti, atau konfirmasi WhatsApp: QR-nya
+	// per pesanan dan kredit masuk sendiri setelah Midtrans melapor.
+	const gateway = order?.provider === "midtrans";
 
 	const copyAmount = async () => {
 		if (!order) return;
@@ -160,11 +160,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 	const summary = order ? (
 		<div className="grid gap-0.5">
 			<p className="text-[11px] tracking-[0.06em] text-ink-3 uppercase">
-				{phase === "menunggu" || phase === "mengunggah" ? (
-					<Trans>Total to pay</Trans>
-				) : (
-					<Trans>Total</Trans>
-				)}
+				{phase === "menunggu" || phase === "mengunggah" ? <Trans>Total to pay</Trans> : <Trans>Total</Trans>}
 			</p>
 			<p className="text-[30px] leading-9 font-semibold text-ink tabular-nums max-sm:text-[28px]">
 				{formatRupiah(order.totalIdr)}
@@ -187,23 +183,32 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	const waiting = (
 		<>
-			<div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-sunken px-3 py-2.5">
-				<div>
-					<p className="text-[11px] text-ink-3">
-						<Trans>Unique code</Trans>
-					</p>
-					<p className="font-mono text-sm font-semibold tracking-[0.08em] text-ink">
-						{String(order?.uniqueCode ?? 0).padStart(3, "0")}
-					</p>
+			{gateway ? null : (
+				<div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-sunken px-3 py-2.5">
+					<div>
+						<p className="text-[11px] text-ink-3">
+							<Trans>Unique code</Trans>
+						</p>
+						<p className="font-mono text-sm font-semibold tracking-[0.08em] text-ink">
+							{String(order?.uniqueCode ?? 0).padStart(3, "0")}
+						</p>
+					</div>
+					<Button variant="secondary" size="sm" onClick={() => void copyAmount()}>
+						{copied ? <Trans>Copied</Trans> : <Trans>Copy the amount</Trans>}
+					</Button>
 				</div>
-				<Button variant="secondary" size="sm" onClick={() => void copyAmount()}>
-					{copied ? <Trans>Copied</Trans> : <Trans>Copy the amount</Trans>}
-				</Button>
-			</div>
+			)}
 
-			<PaymentSteps />
+			{gateway ? (
+				<p className="text-center text-[13px] leading-5 text-ink-2">
+					<Trans>Scan the QR below with any bank or e-wallet app that supports QRIS.</Trans>
+				</p>
+			) : (
+				<PaymentSteps />
+			)}
 
-			<QrMorph phase={phase} />
+			{/* QR per pesanan datang dari server kita, jadi tautan Midtrans tidak pernah sampai ke browser. */}
+			<QrMorph phase={phase} src={gateway && order ? `/api/billing/qr/${order.id}` : undefined} />
 
 			<div className="mx-auto flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs text-warn-text">
 				<Icon name="clock" size={13} />
@@ -212,36 +217,44 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 				<Trans>more</Trans>
 			</div>
 
-			<div className="grid gap-2">
-				<Button className="h-11 w-full" disabled={proof.isPending} onClick={() => fileInput.current?.click()}>
-					<Icon name="upload-simple" size={16} />
-					{proof.isPending ? <Trans>Uploading the proof…</Trans> : <Trans>Already paid? Upload the proof</Trans>}
-				</Button>
-				<Button
-					variant="secondary"
-					className="h-11 w-full"
-					onClick={() =>
-						window.open(
-							whatsappLink(
-								`Halo PortoFit, saya mau konfirmasi pembayaran ${plan?.name ?? ""} total ${formatRupiah(
-									order?.totalIdr ?? 0,
-								)} (kode unik ${String(order?.uniqueCode ?? 0).padStart(3, "0")}).`,
-							),
-							"_blank",
-							"noopener",
-						)
-					}
-				>
-					<Icon name="chat-text" size={16} />
-					<Trans>Send the proof on WhatsApp</Trans>
-				</Button>
-			</div>
-
-			{proof.error ? (
-				<p role="alert" className="text-center text-xs text-danger-text">
-					{proof.error}
+			{gateway ? (
+				<p className="text-center text-[11px] text-ink-3">
+					<Trans>Credits land in your account the moment it passes.</Trans>
 				</p>
-			) : null}
+			) : (
+				<>
+					<div className="grid gap-2">
+						<Button className="h-11 w-full" disabled={proof.isPending} onClick={() => fileInput.current?.click()}>
+							<Icon name="upload-simple" size={16} />
+							{proof.isPending ? <Trans>Uploading the proof…</Trans> : <Trans>Already paid? Upload the proof</Trans>}
+						</Button>
+						<Button
+							variant="secondary"
+							className="h-11 w-full"
+							onClick={() =>
+								window.open(
+									whatsappLink(
+										`Halo PortoFit, saya mau konfirmasi pembayaran ${plan?.name ?? ""} total ${formatRupiah(
+											order?.totalIdr ?? 0,
+										)} (kode unik ${String(order?.uniqueCode ?? 0).padStart(3, "0")}).`,
+									),
+									"_blank",
+									"noopener",
+								)
+							}
+						>
+							<Icon name="chat-text" size={16} />
+							<Trans>Send the proof on WhatsApp</Trans>
+						</Button>
+					</div>
+
+					{proof.error ? (
+						<p role="alert" className="text-center text-xs text-danger-text">
+							{proof.error}
+						</p>
+					) : null}
+				</>
+			)}
 
 			<p className="text-center text-[11px] text-ink-3">
 				<Trans>You can close this any time; the order stays in Transactions.</Trans>

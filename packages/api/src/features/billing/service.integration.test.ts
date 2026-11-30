@@ -1,0 +1,191 @@
+import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
+import { readdir, readFile } from "node:fs/promises";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+import { eq } from "drizzle-orm";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { Pool } from "pg";
+import * as tables from "@reactive-resume/db/schema";
+
+// Env harus siap sebelum modul mana pun yang memvalidasinya dimuat.
+vi.hoisted(() => {
+	process.env.MIDTRANS_ENABLED = "true";
+	process.env.MIDTRANS_MODE = "sandbox";
+	process.env.MIDTRANS_SERVER_KEY = "synthetic-server-key";
+	process.env.MIDTRANS_SIGNATURE_SECRET_KEY = "synthetic-signature-secret";
+});
+
+const fixture = vi.hoisted(() => ({
+	db: undefined as ReturnType<typeof drizzle> | undefined,
+	chargeQris: vi.fn(),
+	fetchQrImage: vi.fn(),
+	expireTransaction: vi.fn(),
+	storageWrite: vi.fn(),
+}));
+
+vi.mock("@reactive-resume/db/client", () => ({
+	get db() {
+		return fixture.db;
+	},
+}));
+
+vi.mock("../storage/service", async () => {
+	const actual = await vi.importActual<typeof import("../storage/service")>("../storage/service");
+	return { ...actual, getStorageService: () => ({ write: fixture.storageWrite, read: vi.fn() }) };
+});
+
+vi.mock("./midtrans", async () => {
+	const actual = await vi.importActual<typeof import("./midtrans")>("./midtrans");
+	return {
+		...actual,
+		chargeQris: fixture.chargeQris,
+		fetchQrImage: fixture.fetchQrImage,
+		expireTransaction: fixture.expireTransaction,
+	};
+});
+
+function getDb() {
+	if (!fixture.db) throw new Error("Test database is not initialized.");
+	return fixture.db;
+}
+
+const explicitUrl = process.env.INTEGRATIONS_TEST_DATABASE_URL ?? process.env.COVER_LETTER_TEST_DATABASE_URL;
+const databaseUrl =
+	explicitUrl ?? (process.env.DATABASE_URL?.includes(":55432") ? process.env.DATABASE_URL : undefined);
+
+const PNG = Buffer.from("89504e470d0a1a0a", "hex");
+
+// Postgres sungguhan, opt-in. Semua tabel dan FK datang dari migrasi yang dikirim, di skema unik.
+describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
+	let service: typeof import("./service").billingService;
+	let admin: Pool;
+	let pool: Pool;
+	const schemaName = `billing_test_${randomUUID().replaceAll("-", "")}`;
+
+	beforeAll(async () => {
+		admin = new Pool({ connectionString: databaseUrl });
+		await admin.query(`CREATE SCHEMA ${schemaName}`);
+		pool = new Pool({
+			connectionString: databaseUrl,
+			max: 1,
+			connectionTimeoutMillis: 2000,
+			options: `-c search_path=${schemaName}`,
+		});
+		fixture.db = drizzle({ client: pool });
+		const migrations = new URL("../../../../../migrations/", import.meta.url);
+		const directories = (await readdir(migrations, { withFileTypes: true }))
+			.filter((entry) => entry.isDirectory() && /^\d+_/.test(entry.name))
+			.map((entry) => entry.name)
+			.sort();
+		for (const directory of directories) {
+			const file = new URL(`${directory}/migration.sql`, migrations);
+			if (!existsSync(file)) continue;
+			const migration = await readFile(file, "utf8");
+			await pool.query(migration.replaceAll('"public".', ""));
+		}
+		service = (await import("./service")).billingService;
+	}, 60_000);
+
+	afterAll(async () => {
+		await pool?.end();
+		await admin?.query(`DROP SCHEMA IF EXISTS ${schemaName} CASCADE`);
+		await admin?.end();
+	});
+
+	beforeEach(async () => {
+		fixture.chargeQris.mockReset().mockResolvedValue({
+			transactionId: "tx-1",
+			qrString: "00020101021226",
+			qrImageUrl: "https://api.sandbox.midtrans.com/v2/qris/tx-1/qr-code",
+			status: "pending",
+		});
+		fixture.fetchQrImage.mockReset().mockResolvedValue(PNG);
+		fixture.expireTransaction.mockReset().mockResolvedValue(undefined);
+		fixture.storageWrite.mockReset().mockResolvedValue(undefined);
+
+		await pool.query('TRUNCATE "billing_order", "billing_plan", "user" CASCADE');
+		await getDb().insert(tables.user).values({
+			id: "buyer-1",
+			name: "Buyer",
+			email: "buyer@example.test",
+			username: "buyer",
+			displayUsername: "buyer",
+		});
+		await getDb().insert(tables.billingPlan).values({
+			id: "plan-1",
+			code: "starter",
+			name: "Starter",
+			kind: "application",
+			priceIdr: 5000,
+			credits: 1,
+			active: true,
+		});
+		await getDb().insert(tables.billingPlanItem).values({ planId: "plan-1", kind: "application", credits: 1 });
+	});
+
+	it("membuat pesanan QRIS, menyimpan QR, dan memakai nominal pas", async () => {
+		const order = await service.createOrder("buyer-1", "starter");
+
+		expect(order.provider).toBe("midtrans");
+		expect(order.uniqueCode).toBe(0);
+		expect(order.totalIdr).toBe(5000);
+		expect(fixture.chargeQris).toHaveBeenCalledExactlyOnceWith({
+			providerOrderId: expect.stringMatching(/^PF-/),
+			amountIdr: 5000,
+			planName: "Starter",
+			createdAt: expect.any(Date),
+			expiresAt: expect.any(Date),
+		});
+		expect(fixture.storageWrite).toHaveBeenCalledExactlyOnceWith({
+			key: `uploads/buyer-1/billing/qr-${order.id}.png`,
+			data: PNG,
+			contentType: "image/png",
+		});
+
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.providerOrderId).toMatch(/^PF-/);
+		expect(row?.providerTxId).toBe("tx-1");
+		expect(row?.qrPath).toBe(`uploads/buyer-1/billing/qr-${order.id}.png`);
+	});
+
+	it("jatuh ke jalur manual saat charge gagal, dan menutup transaksi yang telanjur dibuat", async () => {
+		fixture.fetchQrImage.mockResolvedValue(null);
+
+		const order = await service.createOrder("buyer-1", "starter");
+
+		expect(order.provider).toBe("manual");
+		expect(fixture.expireTransaction).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/^PF-/));
+
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.status).toBe("menunggu_bayar");
+		expect(row?.qrPath).toBeNull();
+		// Tetap disimpan supaya pembayaran yang telanjur masuk masih bisa ditemukan webhook.
+		expect(row?.providerOrderId).toMatch(/^PF-/);
+	});
+
+	it("memberi kredit sekali saja walau notifikasi settlement datang dua kali", async () => {
+		const order = await service.createOrder("buyer-1", "starter");
+
+		const first = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+		const second = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+
+		expect(first.settled).toBe(true);
+		expect(second.settled).toBe(false);
+
+		const ledger = await getDb()
+			.select()
+			.from(tables.billingCreditLedger)
+			.where(eq(tables.billingCreditLedger.orderId, order.id));
+		expect(ledger).toHaveLength(1);
+		expect(ledger[0]?.delta).toBe(1);
+		expect(ledger[0]?.reason).toBe("purchase:starter");
+		expect(ledger[0]?.actorId).toBeNull();
+
+		const invoices = await getDb().select().from(tables.invoice).where(eq(tables.invoice.orderId, order.id));
+		expect(invoices).toHaveLength(1);
+
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.status).toBe("lunas");
+		expect(row?.verifiedBy).toBeNull();
+	});
+});

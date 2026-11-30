@@ -93,6 +93,16 @@ describe("permintaan cacat", () => {
 		expect((await handleMidtransNotification(request)).status).toBe(400);
 	});
 
+	it("menjawab 400 saat content-type bukan JSON", async () => {
+		const request = new Request("http://localhost/api/billing/midtrans/notification", {
+			method: "POST",
+			headers: { "content-type": "text/plain" },
+			body: JSON.stringify(notification()),
+		});
+		expect((await handleMidtransNotification(request)).status).toBe(400);
+		expect(mocks.orderByProviderId).not.toHaveBeenCalled();
+	});
+
 	it("menjawab 400 saat satu field wajib hilang", async () => {
 		const body = notification();
 		delete (body as Partial<Body>).transaction_status;

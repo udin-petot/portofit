@@ -16,6 +16,9 @@ export const orderStatusSchema = z
 export const paymentMethodSchema = z
 	.enum(["qris", "wa"])
 	.describe("qris: bukti diunggah di situs. wa: bukti dikirim lewat WhatsApp lalu dicatat admin.");
+export const orderProviderSchema = z
+	.enum(["manual", "midtrans"])
+	.describe("manual: QRIS statis dan bukti diunggah pembeli. midtrans: QR per pesanan, kredit otomatis.");
 
 export const planOutputSchema = z.object({
 	code: z.string().describe("Kode paket yang dipakai saat membuat order."),
@@ -40,6 +43,7 @@ export const orderOutputSchema = z.object({
 	totalIdr: z.number().int().describe("Nominal yang harus dibayar: harga paket ditambah kode unik."),
 	status: orderStatusSchema,
 	paymentMethod: paymentMethodSchema,
+	provider: orderProviderSchema,
 	proofPath: z.string().nullable(),
 	proofNote: z.string().nullable(),
 	rejectionReason: z.string().nullable(),

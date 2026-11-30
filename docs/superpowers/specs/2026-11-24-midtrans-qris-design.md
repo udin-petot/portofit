@@ -1,6 +1,6 @@
 # Rancangan: Midtrans QRIS untuk PortoFit
 
-Status: rancangan, belum dikerjakan. Dibuat 24 Nov 2026.
+Status: klien, webhook, jalur kredit, charge per pesanan, dan gambar QR sudah dikerjakan (30 Nov 2026). Sisa: uji sandbox dengan kunci akun asli, lalu aktivasi production. Dibuat 24 Nov 2026.
 Menggantikan keputusan 13 Nov 2026 "tanpa payment gateway" (`references/pembayaran.md`). Keputusan lama itu benar untuk saat itu; alasan berubahnya ada di bawah dan harus dibaca sebelum mengeksekusi.
 
 ## Kenapa berubah

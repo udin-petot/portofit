@@ -29,6 +29,10 @@ export async function handleMidtransNotification(request: Request): Promise<Resp
 	// Tanpa kunci, rute ini tidak ada — sama seperti cron yang menjawab 404 saat secret belum diatur.
 	if (!env.MIDTRANS_ENABLED || !env.MIDTRANS_SIGNATURE_SECRET_KEY) return new Response(null, { status: 404, headers });
 
+	// Midtrans selalu mengirim JSON; badan lain hanya menambah permukaan yang tidak perlu dipercaya.
+	const contentType = request.headers.get("content-type")?.toLowerCase() ?? "";
+	if (!contentType.startsWith("application/json")) return new Response(null, { status: 400, headers });
+
 	const payload = (await request.json().catch(() => null)) as Notification | null;
 	const orderId = text(payload?.order_id);
 	const statusCode = text(payload?.status_code);

@@ -2,6 +2,7 @@ import { and, eq, gt, lte } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import { billingOrder, billingOrderEmail } from "@reactive-resume/db/schema";
 import { REMINDER_MS } from "./expiry";
+import { expireTransaction } from "./midtrans";
 
 type OrderEmailKind = "dibuat" | "pengingat" | "hangus";
 
@@ -19,12 +20,12 @@ export type SweepResult = { expired: number; reminded: number };
  */
 export async function sweepOrders(now: Date = new Date(), deps?: SweepDeps): Promise<SweepResult> {
 	if (!deps) {
-		return db.transaction(async (tx) => {
+		const result = await db.transaction(async (tx) => {
 			const expiredRows = await tx
 				.update(billingOrder)
 				.set({ status: "hangus", updatedAt: now })
 				.where(and(eq(billingOrder.status, "menunggu_bayar"), lte(billingOrder.expiresAt, now)))
-				.returning({ id: billingOrder.id });
+				.returning({ id: billingOrder.id, providerOrderId: billingOrder.providerOrderId });
 
 			for (const row of expiredRows) {
 				await tx
@@ -45,7 +46,7 @@ export async function sweepOrders(now: Date = new Date(), deps?: SweepDeps): Pro
 				);
 
 			if (remindable.length === 0) {
-				return { expired: expiredRows.length, reminded: 0 };
+				return { expiredRows, reminded: 0 };
 			}
 
 			const remindedRows = await tx
@@ -54,8 +55,16 @@ export async function sweepOrders(now: Date = new Date(), deps?: SweepDeps): Pro
 				.onConflictDoNothing({ target: [billingOrderEmail.orderId, billingOrderEmail.kind] })
 				.returning({ id: billingOrderEmail.id });
 
-			return { expired: expiredRows.length, reminded: remindedRows.length };
+			return { expiredRows, reminded: remindedRows.length };
 		});
+
+		// Pesanan gateway harus ditutup juga di sisi Midtrans. Penjadwal mereka bisa telat beberapa
+		// menit, dan tanpa panggilan ini QR milik pesanan yang sudah kita hanguskan masih bisa dibayar.
+		await Promise.allSettled(
+			result.expiredRows.flatMap((row) => (row.providerOrderId ? [expireTransaction(row.providerOrderId)] : [])),
+		);
+
+		return { expired: result.expiredRows.length, reminded: result.reminded };
 	}
 
 	const expiredIds = await deps.markExpired(now);
