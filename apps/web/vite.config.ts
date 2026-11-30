@@ -163,20 +163,7 @@ export default defineConfig({
 			external: ["bcryptjs", "sharp", "@aws-sdk/client-s3", "ioredis", "linkedom"],
 			// Every page loads the libraries the entry imports statically; one file instead of ~100 tiny ones saves
 			// a round trip each on slow connections. App modules stay split to keep their execution order.
-			// `ui` keeps the shared primitives (collapsible, field, icon, …) in one file: as separate chunks each was
-			// a serial hop on the way to the editor canvas — six deep, 560 ms RTT apiece on Lighthouse mobile.
-			output: {
-				codeSplitting: {
-					groups: [
-						{ name: "vendor", test: /node_modules/, tags: ["$initial"], priority: 10 },
-						{
-							name: "ui",
-							test: /node_modules[\\/](?:@reactive-resume[\\/]ui|@base-ui[\\/])/,
-							priority: 20,
-						},
-					],
-				},
-			},
+			output: { codeSplitting: { groups: [{ name: "vendor", test: /node_modules/, tags: ["$initial"] }] } },
 		},
 	},
 
