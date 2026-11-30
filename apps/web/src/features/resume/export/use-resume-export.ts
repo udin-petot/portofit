@@ -3,26 +3,27 @@ import type { ResumeExportTarget } from "@reactive-resume/resume/export-sections
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import { t } from "@lingui/core/macro";
 import { useCallback, useState } from "react";
-import { buildDocx } from "@reactive-resume/docx";
-import { buildOdt } from "@reactive-resume/odt";
-import { getResumeSectionTitle } from "@reactive-resume/pdf/section-title";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
-import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
-import { createResumePdfBlob } from "./pdf-document";
-import { resolvePublicResumePdfBlob } from "@/features/resume/public/public-pdf";
 import { getLostCharactersMessage, getReadableErrorMessage } from "@/libs/error-message";
 import { client } from "@/libs/orpc/client";
-import { createSectionTitleResolverForLocale } from "@/libs/resume/section-title-locale";
 import { trackUsage } from "@/libs/usage";
 
 /**
  * Section titles are stored empty by default and resolved (locale-aware) at render time. PDF does
  * this via an injected resolver; DOCX, ODT and Markdown reuse the same resolution here so their
  * section headings aren't blank. Returns a `(sectionId) => title` function.
+ *
+ * The PDF renderer, the DOCX/ODT builders and the Markdown serializer are 500 kB+ together and only
+ * ever run from a click, so they are imported on demand instead of riding along in the editor's
+ * first load.
  */
 const createSectionTitleResolver = async (data: ResumeData) => {
+	const [{ getResumeSectionTitle }, { createSectionTitleResolverForLocale }] = await Promise.all([
+		import("@reactive-resume/pdf/section-title"),
+		import("@/libs/resume/section-title-locale"),
+	]);
 	const resolveSectionTitle = await createSectionTitleResolverForLocale(data.metadata.page.locale);
 	const dataWithResolver = { ...data, resolveSectionTitle };
 	return (sectionId: string) => getResumeSectionTitle(dataWithResolver, sectionId);
@@ -101,14 +102,26 @@ export async function createExportFile(
 		// A PDF of an untouched document is blank paper with the template's rules and icons: it reads as a broken
 		// download, and the person goes looking for a bug that isn't there.
 		if (!hasPrintableText(data)) throw new Error("This document is still empty.", { cause: "empty-document" });
+		const { createResumePdfBlob } = await import("./pdf-document");
 		return createResumePdfBlob(data, undefined, target === "cover-letter" ? options : undefined, {
 			onLostCharacters: warnLostCharacters,
 		});
 	}
 
+	if (format === "md") {
+		const [{ buildMarkdown }, resolveTitle] = await Promise.all([
+			import("@reactive-resume/resume/markdown"),
+			createSectionTitleResolver(data),
+		]);
+		return new Blob([buildMarkdown(data, resolveTitle)], { type: "text/markdown" });
+	}
+
 	const resolveTitle = await createSectionTitleResolver(data);
-	if (format === "md") return new Blob([buildMarkdown(data, resolveTitle)], { type: "text/markdown" });
-	if (format === "odt") return buildOdt(data, resolveTitle);
+	if (format === "odt") {
+		const { buildOdt } = await import("@reactive-resume/odt");
+		return buildOdt(data, resolveTitle);
+	}
+	const { buildDocx } = await import("@reactive-resume/docx");
 	return buildDocx(data, resolveTitle);
 }
 
@@ -178,10 +191,11 @@ export function useResumeExport(resume: ExportableResume | undefined, exportOpti
 			description: t`Generating your PDF...`,
 		});
 		setIsExporting(true);
-		const makeBlob = () =>
-			exportOptions.publicResumePdf
-				? resolvePublicResumePdfBlob({ data: resume.data, ...exportOptions.publicResumePdf })
-				: createExportFile(resume, "pdf");
+		const makeBlob = async () => {
+			if (!exportOptions.publicResumePdf) return createExportFile(resume, "pdf");
+			const { resolvePublicResumePdfBlob } = await import("@/features/resume/public/public-pdf");
+			return resolvePublicResumePdfBlob({ data: resume.data, ...exportOptions.publicResumePdf });
+		};
 		try {
 			const blob = await makeBlob();
 			downloadWithAnchor(blob, `${getDefaultFileName(resume)}.pdf`);
@@ -204,10 +218,14 @@ export function useResumeExport(resume: ExportableResume | undefined, exportOpti
 		if (!resume) return;
 		const toastId = toast.add({ type: "loading", description: t`Preparing your resume for printing...` });
 		setIsExporting(true);
-		const makeBlob = () =>
-			exportOptions.publicResumePdf
-				? resolvePublicResumePdfBlob({ data: resume.data, ...exportOptions.publicResumePdf })
-				: createResumePdfBlob(resume.data, undefined, undefined, { onLostCharacters: warnLostCharacters });
+		const makeBlob = async () => {
+			if (exportOptions.publicResumePdf) {
+				const { resolvePublicResumePdfBlob } = await import("@/features/resume/public/public-pdf");
+				return resolvePublicResumePdfBlob({ data: resume.data, ...exportOptions.publicResumePdf });
+			}
+			const { createResumePdfBlob } = await import("./pdf-document");
+			return createResumePdfBlob(resume.data, undefined, undefined, { onLostCharacters: warnLostCharacters });
+		};
 		try {
 			printPdf(await makeBlob());
 		} catch (error) {

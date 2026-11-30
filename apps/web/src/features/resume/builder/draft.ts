@@ -108,6 +108,8 @@ type ResumeUpdateSubscriptionOptions = {
 	resumeId?: string | undefined;
 	onUpdate: (event: ResumeUpdateEvent) => Promise<void> | void;
 	onError?: (error: unknown) => void;
+	/** False keeps the stream closed until the editor is past its first paint (see useBuilderResumeUpdateSubscription). */
+	enabled?: boolean;
 };
 
 const SAVE_DEBOUNCE_MS = 500;
@@ -712,12 +714,17 @@ export function useUpdateResumeData() {
 	);
 }
 
-export function useResumeUpdateSubscription({ resumeId, onUpdate, onError }: ResumeUpdateSubscriptionOptions) {
+export function useResumeUpdateSubscription({
+	resumeId,
+	onUpdate,
+	onError,
+	enabled = true,
+}: ResumeUpdateSubscriptionOptions) {
 	const [retryNonce, setRetryNonce] = useState(0);
 
 	// oxlint-disable-next-line react/exhaustive-deps -- retryNonce isn't read; bumping it resubscribes after a dropped stream
 	useEffect(() => {
-		if (!resumeId) return;
+		if (!resumeId || !enabled) return;
 
 		let didCancel = false;
 		let retryTimer: number | undefined;
@@ -743,7 +750,33 @@ export function useResumeUpdateSubscription({ resumeId, onUpdate, onError }: Res
 			if (retryTimer) window.clearTimeout(retryTimer);
 			void cancel().catch(() => {});
 		};
-	}, [onError, onUpdate, resumeId, retryNonce]);
+	}, [onError, onUpdate, resumeId, retryNonce, enabled]);
+}
+
+/** Live updates wait for the editor to be usable: the first tap or key, or eight seconds after load. */
+function useLiveUpdatesEnabled() {
+	const [enabled, setEnabled] = useState(false);
+
+	useEffect(() => {
+		if (enabled) return;
+		let timer: number | undefined;
+		const start = () => setEnabled(true);
+		const onLoad = () => {
+			timer = window.setTimeout(start, 8000);
+		};
+		if (document.readyState === "complete") onLoad();
+		else window.addEventListener("load", onLoad, { once: true });
+		window.addEventListener("pointerdown", start, { once: true, passive: true });
+		window.addEventListener("keydown", start, { once: true });
+		return () => {
+			if (timer !== undefined) window.clearTimeout(timer);
+			window.removeEventListener("load", onLoad);
+			window.removeEventListener("pointerdown", start);
+			window.removeEventListener("keydown", start);
+		};
+	}, [enabled]);
+
+	return enabled;
 }
 
 export function useBuilderResumeUpdateSubscription() {
@@ -751,6 +784,7 @@ export function useBuilderResumeUpdateSubscription() {
 	const replaceResumeFromServer = useResumeStore((state) => state.replaceResumeFromServer);
 	const params = useParams({ strict: false }) as { resumeId?: string };
 	const resumeId = params.resumeId;
+	const liveUpdatesEnabled = useLiveUpdatesEnabled();
 
 	const onUpdate = useCallback(
 		async (event: ResumeUpdateEvent) => {
@@ -793,7 +827,7 @@ export function useBuilderResumeUpdateSubscription() {
 		console.warn("Resume update stream failed, reconnecting:", error);
 	}, []);
 
-	useResumeUpdateSubscription({ resumeId, onUpdate, onError });
+	useResumeUpdateSubscription({ resumeId, onUpdate, onError, enabled: liveUpdatesEnabled });
 }
 
 /**
