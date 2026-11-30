@@ -6,20 +6,22 @@ import type { MotionStyle } from "motion/react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { AnimatePresence, m, useReducedMotion } from "motion/react";
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { isRTL } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { isEditableElementFocused, usePreviewPausedStore, useResumeData } from "../builder/draft";
-import { PdfCanvasDocument, PdfCanvasPage } from "./pdf-canvas";
 import { ResumePreviewLoader } from "./preview.shared";
 import { getResumePreviewGapValue, getResumePreviewPageCount } from "./preview.shared.utils";
 import { ResumeAccessibleText } from "./resume-accessible-text";
-import { createResumePdfBlob } from "@/features/resume/export/pdf-document";
 import { getLostCharactersMessage, getReadableErrorMessage } from "@/libs/error-message";
 import { EASE } from "@/libs/motion";
+
+// PDF.js (~147 kB) is behind PDF-backed templates only; an HTML template must not pay for it before first paint.
+const PdfCanvasDocument = lazy(() => import("./pdf-canvas").then((module) => ({ default: module.PdfCanvasDocument })));
+const PdfCanvasPage = lazy(() => import("./pdf-canvas").then((module) => ({ default: module.PdfCanvasPage })));
 
 type PreviewPdf = {
 	file: Blob;
@@ -154,6 +156,7 @@ export function ResumePreviewClient({
 				if (stale()) return;
 				let pageMap: PageMap | undefined;
 				let lost: string[] | null = null;
+				const { createResumePdfBlob } = await import("@/features/resume/export/pdf-document");
 				const blob = await createResumePdfBlob(resumeData, undefined, renderOptions, {
 					onPageMap: (map) => {
 						pageMap = map;
@@ -284,57 +287,59 @@ export function ResumePreviewClient({
 							setPreviewLayers((current) => removePreviewLayer(current, visiblePdf.id));
 						}}
 					>
-						<PdfCanvasDocument
-							file={visiblePdf.file}
-							onLoadSuccess={(document) => {
-								setPreviewLayers((current) => setPreviewPageCount(current, visiblePdf.id, document.numPages));
-							}}
-						>
-							{(document) => (
-								<div
-									dir={isRTL(resumeData.metadata.page.locale) ? "rtl" : "ltr"}
-									className={cn(
-										"flex justify-start gap-(--resume-preview-page-gap)",
-										pageLayout === "horizontal" ? "flex-row items-start" : "flex-col items-center",
-									)}
-								>
-									{Array.from({ length: visiblePdf.numPages }, (_, index) => {
-										const pageNumber = index + 1;
-										const totalPages = visiblePdf.numPages;
-										const pageSize = visiblePdf.pageSizes[pageNumber];
+						<Suspense fallback={null}>
+							<PdfCanvasDocument
+								file={visiblePdf.file}
+								onLoadSuccess={(document) => {
+									setPreviewLayers((current) => setPreviewPageCount(current, visiblePdf.id, document.numPages));
+								}}
+							>
+								{(document) => (
+									<div
+										dir={isRTL(resumeData.metadata.page.locale) ? "rtl" : "ltr"}
+										className={cn(
+											"flex justify-start gap-(--resume-preview-page-gap)",
+											pageLayout === "horizontal" ? "flex-row items-start" : "flex-col items-center",
+										)}
+									>
+										{Array.from({ length: visiblePdf.numPages }, (_, index) => {
+											const pageNumber = index + 1;
+											const totalPages = visiblePdf.numPages;
+											const pageSize = visiblePdf.pageSizes[pageNumber];
 
-										return (
-											<PdfCanvasPage
-												key={`${visiblePdf.id}-${pageNumber}`}
-												document={document}
-												pageSize={pageSize}
-												pageNumber={pageNumber}
-												pageScale={pageScale}
-												totalPages={totalPages}
-												className={pageClassName}
-												showPageNumbers={showPageNumbers}
-												caption={renderPageCaption?.({ pageNumber, totalPages })}
-												overlay={
-													visiblePdf.phase === "active"
-														? renderPageOverlay?.({ pageIndex: index, pageMap: visiblePdf.pageMap })
-														: undefined
-												}
-												onLoadSuccess={(_, pageSize) => {
-													setPreviewLayers((current) =>
-														setPreviewPageSize(current, visiblePdf.id, pageNumber, pageSize),
-													);
-												}}
-												onRenderSuccess={() => {
-													if (visiblePdf.phase !== "staged") return;
+											return (
+												<PdfCanvasPage
+													key={`${visiblePdf.id}-${pageNumber}`}
+													document={document}
+													pageSize={pageSize}
+													pageNumber={pageNumber}
+													pageScale={pageScale}
+													totalPages={totalPages}
+													className={pageClassName}
+													showPageNumbers={showPageNumbers}
+													caption={renderPageCaption?.({ pageNumber, totalPages })}
+													overlay={
+														visiblePdf.phase === "active"
+															? renderPageOverlay?.({ pageIndex: index, pageMap: visiblePdf.pageMap })
+															: undefined
+													}
+													onLoadSuccess={(_, pageSize) => {
+														setPreviewLayers((current) =>
+															setPreviewPageSize(current, visiblePdf.id, pageNumber, pageSize),
+														);
+													}}
+													onRenderSuccess={() => {
+														if (visiblePdf.phase !== "staged") return;
 
-													setPreviewLayers((current) => markPreviewPageRendered(current, visiblePdf.id, pageNumber));
-												}}
-											/>
-										);
-									})}
-								</div>
-							)}
-						</PdfCanvasDocument>
+														setPreviewLayers((current) => markPreviewPageRendered(current, visiblePdf.id, pageNumber));
+													}}
+												/>
+											);
+										})}
+									</div>
+								)}
+							</PdfCanvasDocument>
+						</Suspense>
 					</m.div>
 				))}
 			</AnimatePresence>
