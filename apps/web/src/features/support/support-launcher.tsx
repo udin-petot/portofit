@@ -1,7 +1,10 @@
 import { Trans } from "@lingui/react/macro";
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { SupportChat } from "./chat-panel";
+
+// The chat, its FAQ bank and the Markdown renderer are only needed once the panel is open; the launcher
+// button itself is a few hundred bytes. Keeping the panel lazy takes ~50 kB off every dashboard load.
+const SupportChat = lazy(() => import("./chat-panel").then((module) => ({ default: module.SupportChat })));
 
 /** Chat bantuan menempel di pojok kanan bawah semua halaman dasbor. */
 export function SupportLauncher() {
@@ -42,7 +45,9 @@ export function SupportLauncher() {
 						</button>
 					</header>
 					<div className="min-h-0 flex-1">
-						<SupportChat />
+						<Suspense fallback={null}>
+							<SupportChat />
+						</Suspense>
 					</div>
 				</section>
 			) : null}

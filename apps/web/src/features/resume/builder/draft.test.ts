@@ -379,7 +379,10 @@ describe("builder resume autosave", () => {
 		window.localStorage.setItem(
 			"reactive-resume:unsaved:resume-restore",
 			// Newer than the server copy's updatedAt, which is what makes it a restore rather than a stale draft.
-			JSON.stringify({ data: withBasicsName(initial, "Kept locally").data, storedAt: initial.updatedAt.getTime() + 60_000 }),
+			JSON.stringify({
+				data: withBasicsName(initial, "Kept locally").data,
+				storedAt: initial.updatedAt.getTime() + 60_000,
+			}),
 		);
 		orpcMocks.updateResume.mockImplementation((input: { id: string; data: ResumeData }) =>
 			Promise.resolve({ ...makeResume(input.id), data: input.data }),
@@ -402,7 +405,10 @@ describe("builder resume autosave", () => {
 		const initial = makeResume("resume-stale");
 		window.localStorage.setItem(
 			"reactive-resume:unsaved:resume-stale",
-			JSON.stringify({ data: withBasicsName(initial, "Stale draft").data, storedAt: initial.updatedAt.getTime() - 60_000 }),
+			JSON.stringify({
+				data: withBasicsName(initial, "Stale draft").data,
+				storedAt: initial.updatedAt.getTime() - 60_000,
+			}),
 		);
 
 		useResumeStore.getState().initialize(initial);
@@ -725,6 +731,11 @@ describe("resume update stream subscription", () => {
 		useResumeStore.getState().initialize(initial);
 
 		renderHook(() => useBuilderResumeUpdateSubscription());
+		// Live updates open on the first interaction (or eight seconds after load); simulate that gesture
+		// without advancing the save debounce.
+		act(() => {
+			window.dispatchEvent(new Event("pointerdown"));
+		});
 		const handlers = consumeEventIteratorMock.mock.calls[0]?.[1] as { onEvent: () => Promise<void> } | undefined;
 
 		await act(async () => {
@@ -748,6 +759,11 @@ describe("resume update stream subscription", () => {
 		});
 
 		renderHook(() => useBuilderResumeUpdateSubscription());
+		// Live updates open on the first interaction (or eight seconds after load); simulate that gesture
+		// without advancing the save debounce.
+		act(() => {
+			window.dispatchEvent(new Event("pointerdown"));
+		});
 		const handlers = consumeEventIteratorMock.mock.calls[0]?.[1] as { onEvent: () => Promise<void> } | undefined;
 
 		await act(async () => {

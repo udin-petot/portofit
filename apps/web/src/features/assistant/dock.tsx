@@ -1,11 +1,11 @@
 import type { Breakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import type { Variants } from "motion/react";
 import type { ReactNode } from "react";
-import { t } from "@lingui/core/macro";
 import { useDirection } from "@base-ui/react/direction-provider";
+import { t } from "@lingui/core/macro";
 import { AnimatePresence, m } from "motion/react";
-import { useEffect, useRef } from "react";
-import { AssistantPanel } from "./assistant-panel";
+import { lazy, Suspense, useEffect, useRef } from "react";
+import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { useLetterAssistantDocument, useResumeAssistantDocument } from "./document";
 import { useEditorStore } from "@/features/resume/editor/store";
 import { D2, D3, EASE, EXIT } from "@/libs/motion";
@@ -159,9 +159,7 @@ export function AssistantOverlay({ place, children }: AssistantOverlayProps) {
 		if (!element) return;
 		const previous = document.activeElement instanceof HTMLElement ? document.activeElement : null;
 		const focusable = () =>
-			Array.from(element.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
-				(item) => item.getClientRects().length > 0,
-			);
+			Array.from(element.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((item) => item.getClientRects().length > 0);
 
 		const start = element.querySelector<HTMLElement>("[data-assistant-initial-focus]") ?? focusable()[0] ?? element;
 		start.focus({ preventScroll: true });
@@ -231,13 +229,33 @@ function closeAssistant() {
 	requestAnimationFrame(() => globalThis.document.querySelector<HTMLElement>("[data-assistant-toggle]")?.focus());
 }
 
+// The panel (chat, provider setup, Markdown) is 200 kB+ and only ever needed after a gesture, so it stays out of the
+// editor's first load; opening the assistant streams it in.
+const AssistantPanel = lazy(() => import("./assistant-panel").then((module) => ({ default: module.AssistantPanel })));
+
+function LoadingAssistant() {
+	return (
+		<div className="grid h-full place-items-center">
+			<Spinner />
+		</div>
+	);
+}
+
 export function ResumeAssistant() {
 	const document = useResumeAssistantDocument();
-	return <AssistantPanel document={document} onClose={closeAssistant} />;
+	return (
+		<Suspense fallback={<LoadingAssistant />}>
+			<AssistantPanel document={document} onClose={closeAssistant} />
+		</Suspense>
+	);
 }
 
 export function LetterAssistant() {
 	const document = useLetterAssistantDocument();
 	if (!document) return null;
-	return <AssistantPanel document={document} onClose={closeAssistant} />;
+	return (
+		<Suspense fallback={<LoadingAssistant />}>
+			<AssistantPanel document={document} onClose={closeAssistant} />
+		</Suspense>
+	);
 }
