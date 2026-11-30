@@ -3,12 +3,11 @@ import type { IconName } from "@reactive-resume/ui/components/icon";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { getRouteApi, Outlet } from "@tanstack/react-router";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Tabs, TabsContent } from "@reactive-resume/ui/components/tabs";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { cn } from "@reactive-resume/utils/style";
-import { DesignSheet } from "./design-panel";
 import { EditorBar } from "./editor-bar";
 import { ModePanel } from "./mode-panels";
 import { ShareSheet } from "./share-sheet";
@@ -31,6 +30,10 @@ import { useEditorStore } from "@/features/resume/editor/store";
 import { useEditorMode } from "@/features/resume/editor/use-editor-mode";
 import { useResumeWebMcpTools } from "@/features/resume/editor/webmcp";
 import { revealSelectionInPanel } from "@/features/resume/editor/write/reveal";
+
+// The design sheet (colour pickers, style groups, PDF document settings) is ~150 kB that only exists behind the
+// mobile Design tab; keeping it lazy means the editor shell paints without waiting for it.
+const DesignSheet = lazy(() => import("./design-panel").then((module) => ({ default: module.DesignSheet })));
 
 /**
  * The editor: a 56px bar over a 400px panel and the page canvas (desktop). On tablets the panel is a 380px
@@ -261,7 +264,11 @@ function MobileBody({ mode, onModeChange }: MobileBodyProps) {
 						}}
 					/>
 				)}
-				{view === "design" && <DesignSheet />}
+				{view === "design" && (
+					<Suspense fallback={null}>
+						<DesignSheet />
+					</Suspense>
+				)}
 				{view !== "page" && view !== "design" && (
 					<TabsContent
 						key={mode}

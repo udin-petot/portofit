@@ -25,10 +25,10 @@ import { cn } from "@reactive-resume/utils/style";
 import { LinkApplicationDialog, TagsDialog, useBatchActions } from "./document-actions";
 import { DocumentCard, DocumentRow } from "./document-card";
 import { collectTags, filterDocuments } from "./filter";
-import { StartGuide } from "@/features/documents/start-guide";
 import { LibraryError } from "./library-error";
 import { useStartDocument } from "./use-start-document";
 import { useDialogStore } from "@/dialogs/store";
+import { StartGuide } from "@/features/documents/start-guide";
 import { isEditableElementFocused } from "@/features/resume/builder/draft";
 import { orpc } from "@/libs/orpc/client";
 
@@ -232,28 +232,28 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 								</p>
 							</div>
 						) : (
-						<div className="grid justify-items-center gap-2 py-16 text-center">
-							<Icon name="magnifying-glass" size={28} className="text-ink-3" />
-							<p className="font-semibold">
-								{search.q.trim() ? (
-									<Trans>Nothing matches “{search.q.trim()}”</Trans>
-								) : (
-									<Trans>Nothing matches these filters</Trans>
+							<div className="grid justify-items-center gap-2 py-16 text-center">
+								<Icon name="magnifying-glass" size={28} className="text-ink-3" />
+								<p className="font-semibold">
+									{search.q.trim() ? (
+										<Trans>Nothing matches “{search.q.trim()}”</Trans>
+									) : (
+										<Trans>Nothing matches these filters</Trans>
+									)}
+								</p>
+								<p className="text-sm text-ink-2">
+									<Trans>Search covers titles, tags and linked applications.</Trans>
+								</p>
+								{filtered && (
+									<Button
+										variant="secondary"
+										className="mt-2"
+										onClick={() => onSearchChange({ q: "", tags: [], type: "all", public: false })}
+									>
+										<Trans>Clear search and filters</Trans>
+									</Button>
 								)}
-							</p>
-							<p className="text-sm text-ink-2">
-								<Trans>Search covers titles, tags and linked applications.</Trans>
-							</p>
-							{filtered && (
-								<Button
-									variant="secondary"
-									className="mt-2"
-									onClick={() => onSearchChange({ q: "", tags: [], type: "all", public: false })}
-								>
-									<Trans>Clear search and filters</Trans>
-								</Button>
-							)}
-						</div>
+							</div>
 						)
 					) : view === "list" ? (
 						<table className={cn("w-full table-fixed border-collapse", viewEnter)}>
@@ -318,8 +318,9 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 						</div>
 					)}
 
-					{/* Below the library: it appears once the applications query settles, and nothing above it moves. */}
-					<StartGuide />
+					{/* Below the library, and only once the grid has settled: inserting it while skeletons are still
+					    being replaced is what moved it (CLS 0,17). */}
+					{!isPending && <StartGuide />}
 				</>
 			)}
 
