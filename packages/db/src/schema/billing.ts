@@ -87,6 +87,13 @@ export const billingOrder = pg.pgTable(
 		status: pg.text("status").notNull().default("menunggu_bayar"),
 		// qris (unggah bukti di situs) atau wa (bukti dikirim lewat WhatsApp, admin mencatat).
 		paymentMethod: pg.text("payment_method").notNull().default("qris"),
+		// Jalur pembayaran: 'manual' (QRIS statis + unggah bukti) atau 'midtrans' (QR per pesanan + webhook).
+		provider: pg.text("provider").notNull().default("manual"),
+		// order_id yang dikirim ke Midtrans. Unik karena Midtrans menolak order_id yang sudah dipakai transaksi lain.
+		providerOrderId: pg.text("provider_order_id").unique(),
+		providerTxId: pg.text("provider_tx_id"),
+		// PNG QR hasil charge, disimpan sendiri supaya popup tidak menaut URL Midtrans.
+		qrPath: pg.text("qr_path"),
 		proofPath: pg.text("proof_path"),
 		proofNote: pg.text("proof_note"),
 		verifiedBy: pg.text("verified_by").references(() => user.id, { onDelete: "set null" }),
@@ -105,6 +112,7 @@ export const billingOrder = pg.pgTable(
 		pg.index().on(t.userId, t.createdAt),
 		pg.index().on(t.status, t.createdAt),
 		pg.index().on(t.status, t.expiresAt),
+		pg.index().on(t.provider, t.status),
 	],
 );
 

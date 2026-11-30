@@ -25,12 +25,13 @@ import { handleSchemaJson } from "../static/schema";
 import { handleLlms, handleRobots, handleSitemap } from "../static/seo";
 import { handleUpload } from "../static/uploads";
 import { handleWebApp, serveWebDistStatic } from "../static/web";
+import { handleAdminAlerts } from "./admin-alert-jobs";
 import { handleAuth, handleOAuth } from "./auth";
 import { handleCareerJobs } from "./career-jobs";
-import { handleInvoiceJobs } from "./invoice-jobs";
-import { handleAdminAlerts } from "./admin-alert-jobs";
-import { handleOrderExpiry } from "./order-expiry-jobs";
 import { handleHealth } from "./health";
+import { handleInvoiceJobs } from "./invoice-jobs";
+import { handleMidtransNotification } from "./midtrans";
+import { handleOrderExpiry } from "./order-expiry-jobs";
 import { handlePublicResumePdf } from "./public-resume-pdf";
 import { handleResumePdfDownload } from "./resume-pdf";
 
@@ -157,6 +158,12 @@ export function createApp(options: AppOptions = {}) {
 	app.on(["GET", "POST"], "/api/cron/invoice-mailer", (c) => handleInvoiceJobs(c.req.raw));
 	app.on(["GET", "POST"], "/api/cron/order-expiry", (c) => handleOrderExpiry(c.req.raw));
 	app.on(["GET", "POST"], "/api/cron/admin-alerts", (c) => handleAdminAlerts(c.req.raw));
+	// Midtrans tidak bisa mengirim header khusus, jadi rute ini tanpa auth dan hanya percaya signature_key.
+	app.post(
+		"/api/billing/midtrans/notification",
+		bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.body(null, 413) }),
+		(c) => handleMidtransNotification(c.req.raw),
+	);
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>
 		handlePublicResumePdf(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c)),
 	);

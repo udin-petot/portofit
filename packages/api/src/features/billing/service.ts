@@ -200,6 +200,105 @@ function csvCell(value: string | number | null | undefined) {
 	return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
+type SettleSource = "admin" | "midtrans";
+
+type SettleInput = {
+	orderId: string;
+	actorId: string | null;
+	source: SettleSource;
+	transactionId?: string | null | undefined;
+};
+
+/**
+ * Satu-satunya jalur yang boleh menambah kredit dari sebuah pesanan. Dipakai tombol Verifikasi admin dan
+ * webhook Midtrans, supaya keduanya tidak bisa memberi kredit dua kali atau memakai aturan berbeda.
+ */
+async function settleOrderInTx(tx: Tx, input: SettleInput) {
+	// Dua admin, atau admin dan webhook, bisa tiba bersamaan. Kunci barisnya sebelum membaca status.
+	await tx.execute(sql`select id from billing_order where id = ${input.orderId} for update`);
+	const [order] = await tx.select().from(billingOrder).where(eq(billingOrder.id, input.orderId)).limit(1);
+	if (!order) throw new ORPCError("NOT_FOUND", { message: "Order tidak ditemukan." });
+
+	// Notifikasi Midtrans bisa datang dua kali; yang kedua tidak boleh menambah saldo. Admin tetap diberi tahu.
+	if (order.status === "lunas") {
+		if (input.source === "admin") throw new ORPCError("BAD_REQUEST", { message: "Order ini sudah lunas." });
+		return { order, items: await orderItemsOf(tx, order), settled: false as const };
+	}
+
+	if (input.source === "admin" && order.status !== "menunggu_verifikasi") {
+		throw new ORPCError("BAD_REQUEST", {
+			message: `Order berstatus ${ORDER_STATUS_LABEL[order.status as OrderStatus]}. Bukti belum diunggah.`,
+		});
+	}
+
+	const previousStatus = order.status as OrderStatus;
+	const items = await orderItemsOf(tx, order);
+	if (items.length === 0) {
+		throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order ini tidak punya rincian kredit." });
+	}
+
+	const balances = new Map<CreditKind, number>();
+	for (const item of items) {
+		await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`${order.userId}:${item.kind}`}))`);
+		const current = await sumCredits(tx, order.userId, item.kind);
+		const balanceAfter = current + item.credits;
+		balances.set(item.kind, balanceAfter);
+
+		await tx.insert(billingCreditLedger).values({
+			userId: order.userId,
+			kind: item.kind,
+			delta: item.credits,
+			// A code, not a sentence: the ledger outlives the interface language it was written in.
+			reason: `purchase:${order.planCode}`,
+			orderId: order.id,
+			balanceAfter,
+			actorId: input.actorId,
+		});
+	}
+
+	const totalBalanceAfter = [...balances.values()].reduce((sum, value) => sum + value, 0);
+	const [updated] = await tx
+		.update(billingOrder)
+		.set({ status: "lunas", verifiedBy: input.actorId, verifiedAt: new Date(), rejectionReason: null })
+		.where(eq(billingOrder.id, order.id))
+		.returning();
+	if (!updated) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order gagal diperbarui." });
+
+	const [customer] = await tx
+		.select({ name: user.name, email: user.email })
+		.from(user)
+		.where(eq(user.id, order.userId))
+		.limit(1);
+	if (!customer) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Pembeli order ini tidak ditemukan." });
+
+	await issueInvoice(tx, { order: updated, customer, balanceAfter: totalBalanceAfter, items });
+
+	await tx.insert(adminAudit).values({
+		actorId: input.actorId,
+		action: input.source === "admin" ? "order.verify" : "order.settle",
+		targetType: "billing_order",
+		targetId: order.id,
+		detail: {
+			totalIdr: order.totalIdr,
+			credits: order.credits,
+			kind: order.kind,
+			items,
+			balances: Object.fromEntries(balances),
+			...(input.source === "midtrans"
+				? {
+						source: "midtrans",
+						transactionId: input.transactionId ?? null,
+						previousStatus,
+						// Uang yang masuk setelah pesanan hangus tetap dihormati, tapi harus kelihatan di audit.
+						lateSettlement: previousStatus === "hangus",
+					}
+				: {}),
+		},
+	});
+
+	return { order: updated, items, settled: true as const };
+}
+
 export const billingService = {
 	async listPlans() {
 		const plans = await db
@@ -302,6 +401,26 @@ export const billingService = {
 			invoiceNumber: issued?.number ?? null,
 			balances: await balancesFor(userId),
 		};
+	},
+
+	/** Dipakai notifikasi Midtrans: order_id gateway disimpan per pesanan dan harus unik. */
+	async orderByProviderId(providerOrderId: string) {
+		const [order] = await db
+			.select()
+			.from(billingOrder)
+			.where(eq(billingOrder.providerOrderId, providerOrderId))
+			.limit(1);
+		return order ?? null;
+	},
+
+	/** Pembayaran ditolak di sisi Midtrans. Hanya pesanan yang belum dibayar yang boleh berubah. */
+	async markRejectedByProvider(providerOrderId: string) {
+		const [updated] = await db
+			.update(billingOrder)
+			.set({ status: "ditolak", rejectionReason: "ditolak_provider" })
+			.where(and(eq(billingOrder.providerOrderId, providerOrderId), eq(billingOrder.status, "menunggu_bayar")))
+			.returning();
+		return updated ? toOrderDto(updated) : null;
 	},
 
 	async createOrder(userId: string, planCode: string) {
@@ -535,73 +654,24 @@ export const billingService = {
 	adminVerifyOrder(input: { role?: string | null | undefined; actorId: string; orderId: string }) {
 		assertAdmin(input.role);
 		return db.transaction(async (tx) => {
-			// Two admins can click Verifikasi at once. Lock the order row before reading its status,
-			// otherwise both transactions can pass the status check and grant the credits twice.
-			await tx.execute(sql`select id from billing_order where id = ${input.orderId} for update`);
-			const [order] = await tx.select().from(billingOrder).where(eq(billingOrder.id, input.orderId)).limit(1);
-			if (!order) throw new ORPCError("NOT_FOUND", { message: "Order tidak ditemukan." });
-			if (order.status === "lunas") throw new ORPCError("BAD_REQUEST", { message: "Order ini sudah lunas." });
-			if (order.status !== "menunggu_verifikasi") {
-				throw new ORPCError("BAD_REQUEST", {
-					message: `Order berstatus ${ORDER_STATUS_LABEL[order.status as OrderStatus]}. Bukti belum diunggah.`,
-				});
-			}
+			const result = await settleOrderInTx(tx, { orderId: input.orderId, actorId: input.actorId, source: "admin" });
+			return toOrderDto(result.order, result.items);
+		});
+	},
 
-			const items = await orderItemsOf(tx, order);
-			if (items.length === 0) {
-				throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order ini tidak punya rincian kredit." });
-			}
-
-			const balances = new Map<CreditKind, number>();
-			for (const item of items) {
-				await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`${order.userId}:${item.kind}`}))`);
-				const current = await sumCredits(tx, order.userId, item.kind);
-				const balanceAfter = current + item.credits;
-				balances.set(item.kind, balanceAfter);
-
-				await tx.insert(billingCreditLedger).values({
-					userId: order.userId,
-					kind: item.kind,
-					delta: item.credits,
-					// A code, not a sentence: the ledger outlives the interface language it was written in.
-					reason: `purchase:${order.planCode}`,
-					orderId: order.id,
-					balanceAfter,
-					actorId: input.actorId,
-				});
-			}
-			const totalBalanceAfter = [...balances.values()].reduce((sum, value) => sum + value, 0);
-			const [updated] = await tx
-				.update(billingOrder)
-				.set({ status: "lunas", verifiedBy: input.actorId, verifiedAt: new Date(), rejectionReason: null })
-				.where(eq(billingOrder.id, order.id))
-				.returning();
-			if (!updated) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order gagal diperbarui." });
-
-			const [customer] = await tx
-				.select({ name: user.name, email: user.email })
-				.from(user)
-				.where(eq(user.id, order.userId))
-				.limit(1);
-			if (!customer) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Pembeli order ini tidak ditemukan." });
-
-			await issueInvoice(tx, { order: updated, customer, balanceAfter: totalBalanceAfter, items });
-
-			await tx.insert(adminAudit).values({
-				actorId: input.actorId,
-				action: "order.verify",
-				targetType: "billing_order",
-				targetId: order.id,
-				detail: {
-					totalIdr: order.totalIdr,
-					credits: order.credits,
-					kind: order.kind,
-					items,
-					balances: Object.fromEntries(balances),
-				},
+	/**
+	 * Dipakai webhook Midtrans. Idempoten: notifikasi yang sama datang dua kali tidak menambah kredit dua kali.
+	 * Settlement yang telat (pesanan sudah hangus) tetap diterima karena uangnya sudah masuk.
+	 */
+	settleOrder(input: { orderId: string; transactionId?: string | null | undefined }) {
+		return db.transaction(async (tx) => {
+			const result = await settleOrderInTx(tx, {
+				orderId: input.orderId,
+				actorId: null,
+				source: "midtrans",
+				transactionId: input.transactionId ?? null,
 			});
-
-			return toOrderDto(updated, items);
+			return { settled: result.settled, order: toOrderDto(result.order, result.items) };
 		});
 	},
 

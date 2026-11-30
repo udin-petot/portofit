@@ -177,6 +177,12 @@ export const env = createEnv({
 		ENCRYPTION_SECRET: z.string().min(32, "ENCRYPTION_SECRET must be at least 32 characters").optional(),
 		CRON_SECRET: z.string().min(16, "CRON_SECRET must be at least 16 characters").optional(),
 
+		// Payment gateway (optional). Without both keys the manual QRIS flow stays the only path.
+		MIDTRANS_ENABLED: z.stringbool().default(false),
+		MIDTRANS_MODE: z.enum(["sandbox", "production"]).default("sandbox"),
+		MIDTRANS_SERVER_KEY: z.string().trim().min(1).optional(),
+		MIDTRANS_SIGNATURE_SECRET_KEY: z.string().trim().min(1).optional(),
+
 		// Optional search and enhanced reading; custom URLs are operator-controlled Firecrawl services.
 		WEB_ACCESS_PROVIDER: z.enum(["firecrawl", "tavily", "exa"]).optional(),
 		WEB_ACCESS_API_KEY: z.string().trim().min(1).optional(),
@@ -225,6 +231,11 @@ if (
 
 if (env.AI_PROVIDER === "openai-compatible" && !env.AI_BASE_URL) {
 	throw new Error("The openai-compatible server AI provider requires AI_BASE_URL.");
+}
+
+// Enabled but unkeyed would charge every order against a gateway that cannot answer, so fail at boot instead.
+if (env.MIDTRANS_ENABLED && (!env.MIDTRANS_SERVER_KEY || !env.MIDTRANS_SIGNATURE_SECRET_KEY)) {
+	throw new Error("MIDTRANS_ENABLED requires MIDTRANS_SERVER_KEY and MIDTRANS_SIGNATURE_SECRET_KEY.");
 }
 
 // `.env.example` is public, and production Compose loads it as the base `env_file`: its secrets would let anyone sign
