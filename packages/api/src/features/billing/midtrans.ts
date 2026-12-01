@@ -152,7 +152,7 @@ export type ChargeResult = {
  */
 export async function chargeQris(
 	input: ChargeInput,
-	options: Partial<Config> & { fetchImpl?: FetchLike; timeoutMs?: number } = {},
+	options: Partial<Config> & { fetchImpl?: FetchLike; timeoutMs?: number; acquirer?: "gopay" | "airpay shopee" } = {},
 ): Promise<ChargeResult> {
 	const { serverKey, mode } = config(options);
 	const fetchImpl = options.fetchImpl ?? fetch;
@@ -165,6 +165,7 @@ export async function chargeQris(
 		item_details: [
 			{ id: input.providerOrderId, price: input.amountIdr, quantity: 1, name: input.planName.slice(0, 50) },
 		],
+		qris: { acquirer: options.acquirer ?? env.MIDTRANS_QRIS_ACQUIRER },
 		custom_expiry: {
 			order_time: formatOrderTime(input.createdAt),
 			expiry_duration: minutesLeft,
@@ -190,13 +191,21 @@ export async function chargeQris(
 
 	const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
 	if (!response.ok || !payload) {
-		throw new MidtransError("Midtrans menolak membuat transaksi.", response.status, readString(payload?.status_message));
+		throw new MidtransError(
+			"Midtrans menolak membuat transaksi.",
+			response.status,
+			readString(payload?.status_message),
+		);
 	}
 
 	// 201 untuk transaksi baru; 200 dipakai saat Midtrans mengembalikan transaksi yang sudah ada.
 	const status = readString(payload.transaction_status) ?? "pending";
 	if (status !== "pending") {
-		throw new MidtransError(`Transaksi QRIS tidak dibuat (status ${status}).`, response.status, readString(payload.status_message));
+		throw new MidtransError(
+			`Transaksi QRIS tidak dibuat (status ${status}).`,
+			response.status,
+			readString(payload.status_message),
+		);
 	}
 
 	return {
@@ -233,7 +242,11 @@ export async function getStatus(
 
 	const payload = (await response.json().catch(() => null)) as Record<string, unknown> | null;
 	if (!response.ok || !payload) {
-		throw new MidtransError("Status transaksi tidak bisa dibaca.", response.status, readString(payload?.status_message));
+		throw new MidtransError(
+			"Status transaksi tidak bisa dibaca.",
+			response.status,
+			readString(payload?.status_message),
+		);
 	}
 
 	const status = readString(payload.transaction_status);

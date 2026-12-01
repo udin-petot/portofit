@@ -182,6 +182,9 @@ export const env = createEnv({
 		MIDTRANS_MODE: z.enum(["sandbox", "production"]).default("sandbox"),
 		MIDTRANS_SERVER_KEY: z.string().trim().min(1).optional(),
 		MIDTRANS_SIGNATURE_SECRET_KEY: z.string().trim().min(1).optional(),
+		// Acquirer pembuat QR. ShopeePay dipakai sebagai default karena sandbox Midtrans menolak
+		// menyelesaikan QR dari acquirer GoPay lewat simulator, sementara ShopeePay berhasil.
+		MIDTRANS_QRIS_ACQUIRER: z.enum(["gopay", "airpay shopee"]).default("airpay shopee"),
 
 		// Optional search and enhanced reading; custom URLs are operator-controlled Firecrawl services.
 		WEB_ACCESS_PROVIDER: z.enum(["firecrawl", "tavily", "exa"]).optional(),

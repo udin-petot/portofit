@@ -146,9 +146,11 @@ describe("charge QRIS", () => {
 		const body = JSON.parse(String(init.body)) as {
 			payment_type: string;
 			transaction_details: { order_id: string; gross_amount: number };
+			qris: { acquirer: string };
 			custom_expiry: { order_time: string; expiry_duration: number; unit: string };
 		};
 		expect(body.payment_type).toBe("qris");
+		expect(body.qris).toEqual({ acquirer: "airpay shopee" });
 		expect(body.transaction_details).toEqual({
 			order_id: "PF-0192f0aa-1111-7222-8333-444455556666",
 			gross_amount: 5000,
@@ -161,6 +163,23 @@ describe("charge QRIS", () => {
 		expect((init.headers as Record<string, string>).Authorization).toBe(
 			`Basic ${Buffer.from(`${SERVER_KEY}:`).toString("base64")}`,
 		);
+	});
+
+	it("bisa memakai acquirer lain lewat opsi", async () => {
+		const fetchImpl = vi.fn(async () =>
+			jsonResponse({ status_code: "201", transaction_id: "tx-1", transaction_status: "pending", actions: [] }),
+		);
+
+		await chargeQris(chargeBody(), {
+			fetchImpl: fetchImpl as unknown as typeof fetch,
+			serverKey: SERVER_KEY,
+			mode: "sandbox",
+			acquirer: "gopay",
+		});
+
+		const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit];
+		const body = JSON.parse(String(init.body)) as { qris: { acquirer: string } };
+		expect(body.qris).toEqual({ acquirer: "gopay" });
 	});
 
 	it("melempar MidtransError saat transaksi tidak berstatus pending", async () => {
@@ -205,9 +224,7 @@ describe("status dan expire", () => {
 		});
 
 		expect(result).toEqual({ status: "settlement", transactionId: "tx-1", grossAmount: "5000.00" });
-		expect((fetchImpl.mock.calls[0] as unknown as [string])[0]).toBe(
-			"https://api.sandbox.midtrans.com/v2/PF-1/status",
-		);
+		expect((fetchImpl.mock.calls[0] as unknown as [string])[0]).toBe("https://api.sandbox.midtrans.com/v2/PF-1/status");
 	});
 
 	it("melempar saat transaksi gagal ditutup", async () => {
