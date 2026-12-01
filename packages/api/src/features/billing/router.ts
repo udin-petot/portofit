@@ -308,6 +308,23 @@ export const billingRouter = {
 			billingService.adminRejectOrder({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
+	adminRefundOrder: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/admin/billing/orders/{orderId}/refund",
+			tags: ["Admin"],
+			operationId: "adminRefundBillingOrder",
+			summary: "Record a refund",
+			description:
+				"Marks a paid order as refunded, revokes the credits it granted, and records the reason. Requires the admin role.",
+			successDescription: "The refunded order.",
+		})
+		.input(billingDto.adminRefundOrder.input)
+		.output(billingDto.adminRefundOrder.output)
+		.handler(({ context, input }) =>
+			billingService.adminRefundOrder({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
+		),
+
 	adminUsers: protectedProcedure
 		.route({
 			method: "GET",
@@ -321,6 +338,20 @@ export const billingRouter = {
 		.input(billingDto.adminListUsers.input)
 		.output(billingDto.adminListUsers.output)
 		.handler(({ context, input }) => billingService.adminListUsers({ ...input, role: roleOf(context.user) })),
+
+	adminUserLedger: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/admin/billing/users/{userId}/ledger",
+			tags: ["Admin"],
+			operationId: "adminGetBillingUserLedger",
+			summary: "Read another user's credit ledger",
+			description: "Returns the latest credit movements for one user. Requires the admin role.",
+			successDescription: "Ledger entries, newest first.",
+		})
+		.input(billingDto.adminUserLedger.input)
+		.output(billingDto.adminUserLedger.output)
+		.handler(({ context, input }) => billingService.adminUserLedger({ ...input, role: roleOf(context.user) })),
 
 	adminAdjustCredits: protectedProcedure
 		.route({

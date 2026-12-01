@@ -11,8 +11,8 @@ export const planItemSchema = z.object({
 	credits: z.number().int().positive().describe("Jumlah kredit untuk jenis ini."),
 });
 export const orderStatusSchema = z
-	.enum(["menunggu_bayar", "menunggu_verifikasi", "lunas", "ditolak", "hangus"])
-	.describe("Tahap pesanan: dibuat, bukti diunggah, diverifikasi admin, atau ditolak.");
+	.enum(["menunggu_bayar", "menunggu_verifikasi", "lunas", "ditolak", "hangus", "refund"])
+	.describe("Tahap pesanan: dibuat, bukti diunggah, diverifikasi admin, ditolak, atau dananya dikembalikan.");
 export const paymentMethodSchema = z
 	.enum(["qris", "wa"])
 	.describe("qris: bukti diunggah di situs. wa: bukti dikirim lewat WhatsApp lalu dicatat admin.");
@@ -50,6 +50,8 @@ export const orderOutputSchema = z.object({
 	proofPath: z.string().nullable(),
 	proofNote: z.string().nullable(),
 	rejectionReason: z.string().nullable(),
+	refundReason: z.string().nullable().describe("Alasan refund manual, bila dananya sudah dikembalikan."),
+	refundedAt: z.date().nullable().describe("Waktu refund dicatat admin."),
 	createdAt: z.date(),
 	verifiedAt: z.date().nullable(),
 	expiresAt: z.date().nullable().describe("Batas bayar; kosong untuk pesanan yang dibuat sebelum batas waktu berlaku."),
@@ -171,7 +173,10 @@ export const billingDto = {
 	adminListOrders: {
 		input: z.object({
 			status: orderStatusSchema.optional(),
+			provider: z.enum(["manual", "midtrans", "paywuz"]).optional(),
+			query: z.string().max(120).optional().describe("Cari email pembeli, kode pesanan, atau nama paket."),
 			limit: z.number().int().min(1).max(200).optional(),
+			offset: z.number().int().min(0).optional(),
 		}),
 		output: z.object({ orders: z.array(adminOrderOutputSchema) }),
 	},
@@ -192,6 +197,32 @@ export const billingDto = {
 		input: z.object({ orderId: z.string().min(1), reason: z.string().min(3).max(500) }),
 		output: orderOutputSchema,
 	},
+	adminRefundOrder: {
+		input: z.object({
+			orderId: z.string().min(1),
+			reason: z.string().min(3).max(500).describe("Alasan refund yang tercatat di audit dan riwayat pembeli."),
+		}),
+		output: orderOutputSchema,
+	},
+	adminUserLedger: {
+		input: z.object({
+			userId: z.string().min(1),
+			limit: z.number().int().min(1).max(100).optional(),
+		}),
+		output: z.object({
+			entries: z.array(
+				z.object({
+					id: z.string(),
+					kind: creditKindSchema,
+					delta: z.number().int(),
+					reason: z.string(),
+					balanceAfter: z.number().int(),
+					orderId: z.string().nullable(),
+					createdAt: z.date(),
+				}),
+			),
+		}),
+	},
 	adminListUsers: {
 		input: z.object({ query: z.string().max(120).optional(), limit: z.number().int().min(1).max(200).optional() }),
 		output: z.object({
@@ -201,6 +232,7 @@ export const billingDto = {
 					email: z.string(),
 					name: z.string(),
 					role: z.string(),
+					phone: z.string().nullable().describe("Nomor HP tersimpan; dipakai QRIS gateway saat membeli."),
 					createdAt: z.date(),
 					balances: balancesOutputSchema,
 				}),

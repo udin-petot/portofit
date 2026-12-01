@@ -13,6 +13,7 @@ export const ORDER_STATUS_LABEL: Record<string, string> = {
 	lunas: "Lunas",
 	ditolak: "Ditolak",
 	hangus: "Hangus",
+	refund: "Dana dikembalikan",
 };
 
 export const ORDER_STATUS_TONE: Record<string, "neutral" | "warning" | "success" | "danger"> = {
@@ -21,6 +22,7 @@ export const ORDER_STATUS_TONE: Record<string, "neutral" | "warning" | "success"
 	lunas: "success",
 	ditolak: "danger",
 	hangus: "danger",
+	refund: "warning",
 };
 
 export const whatsappLink = (message: string) => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;

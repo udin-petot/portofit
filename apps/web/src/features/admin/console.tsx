@@ -18,6 +18,7 @@ import {
 import {
 	DropdownMenu,
 	DropdownMenuContent,
+	DropdownMenuGroup,
 	DropdownMenuItem,
 	DropdownMenuLabel,
 	DropdownMenuSeparator,
@@ -102,6 +103,7 @@ const STATUS_VARIANT: Record<string, "neutral" | "warn" | "accent" | "danger"> =
 	lunas: "accent",
 	ditolak: "danger",
 	hangus: "neutral",
+	refund: "warn",
 };
 
 const STATUS_COLOR: Record<string, string> = {
@@ -110,6 +112,7 @@ const STATUS_COLOR: Record<string, string> = {
 	lunas: "var(--accent)",
 	ditolak: "var(--danger)",
 	hangus: "var(--ink-3)",
+	refund: "var(--warn)",
 };
 
 const KIND_LABEL: Record<PlanKind, string> = {
@@ -128,6 +131,7 @@ const KIND_NOUN: Record<PlanKind, string> = {
 const ACTION_LABEL: Record<string, string> = {
 	"order.verify": "Verifikasi pesanan",
 	"order.reject": "Penolakan pesanan",
+	"order.refund": "Refund pesanan",
 	"credits.adjust": "Koreksi kredit",
 	"plan.update": "Ubah harga paket",
 	"job.run": "Jalankan job",
@@ -199,7 +203,15 @@ const FILTERS: Array<{ key: "semua" | keyof typeof STATUS_VARIANT; label: string
 	{ key: "menunggu_bayar", label: "Menunggu bayar" },
 	{ key: "lunas", label: "Lunas" },
 	{ key: "ditolak", label: "Ditolak" },
+	{ key: "refund", label: "Refund" },
 	{ key: "hangus", label: "Hangus" },
+];
+
+const PROVIDER_FILTERS: Array<{ key: "semua" | "manual" | "midtrans" | "paywuz"; label: string }> = [
+	{ key: "semua", label: "Semua jalur" },
+	{ key: "paywuz", label: "QRIS otomatis" },
+	{ key: "midtrans", label: "Midtrans" },
+	{ key: "manual", label: "Manual" },
 ];
 
 /**
@@ -212,6 +224,10 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const [view, setView] = useState<View>("ringkasan");
 	const [days, setDays] = useState<Days>(30);
 	const [orderFilter, setOrderFilter] = useState<"semua" | keyof typeof STATUS_VARIANT>("semua");
+	const [orderProvider, setOrderProvider] = useState<"semua" | "manual" | "midtrans" | "paywuz">("semua");
+	const [orderSearch, setOrderSearch] = useState("");
+	const [orderLimit, setOrderLimit] = useState(50);
+	const deferredOrderSearch = useDeferredValue(orderSearch.trim());
 	const [query, setQuery] = useState("");
 	const [headerQuery, setHeaderQuery] = useState("");
 	const search = useDeferredValue(query.trim());
@@ -220,12 +236,23 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const [detailOrder, setDetailOrder] = useState<AdminOrder | null>(null);
 	const [rejectOrder, setRejectOrder] = useState<AdminOrder | null>(null);
 	const [rejectReason, setRejectReason] = useState("");
+	const [refundOrder, setRefundOrder] = useState<AdminOrder | null>(null);
+	const [refundReason, setRefundReason] = useState("");
+	const [ledgerUser, setLedgerUser] = useState<AdminUser | null>(null);
 	const [creditTarget, setCreditTarget] = useState<{ user: AdminUser; kind: CreditKind; delta: number } | null>(null);
 	const [creditReason, setCreditReason] = useState("");
 	const [invoiceId, setInvoiceId] = useState<string | null>(null);
 
 	const analytics = useQuery(orpc.billing.adminAnalytics.queryOptions({ input: { days } }));
-	const orders = useQuery(orpc.billing.adminOrders.queryOptions({ input: { limit: 100 } }));
+	const orders = useQuery(
+		orpc.billing.adminOrders.queryOptions({
+			input: {
+				limit: orderLimit,
+				query: deferredOrderSearch || undefined,
+				provider: orderProvider === "semua" ? undefined : orderProvider,
+			},
+		}),
+	);
 	const pending = useQuery(
 		orpc.billing.adminOrders.queryOptions({ input: { status: "menunggu_verifikasi", limit: 20 } }),
 	);
@@ -239,6 +266,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const adjust = useMutation(orpc.billing.adminAdjustCredits.mutationOptions());
 	const updatePlan = useMutation(orpc.billing.adminUpdatePlan.mutationOptions());
 	const runJob = useMutation(orpc.billing.adminRunJob.mutationOptions());
+	const refund = useMutation(orpc.billing.adminRefundOrder.mutationOptions());
 	const issueInvoice = useMutation(orpc.invoice.adminIssue.mutationOptions());
 	const resendInvoice = useMutation(orpc.invoice.adminResend.mutationOptions());
 	const exportCsv = useQuery({ ...orpc.billing.adminExportCsv.queryOptions(), enabled: false });
@@ -246,6 +274,11 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const proof = useQuery({
 		...orpc.billing.adminOrderProof.queryOptions({ input: { orderId: proofOrder?.id ?? "" } }),
 		enabled: Boolean(proofOrder),
+	});
+
+	const userLedger = useQuery({
+		...orpc.billing.adminUserLedger.queryOptions({ input: { userId: ledgerUser?.id ?? "", limit: 40 } }),
+		enabled: Boolean(ledgerUser),
 	});
 
 	const orderList = orders.data?.orders ?? [];
@@ -316,6 +349,31 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 			await refresh();
 		} catch (error) {
 			fail(error, "Penolakan gagal. Coba lagi.");
+		}
+	};
+
+	const openRefund = (order: AdminOrder) => {
+		if (order.status !== "lunas") return;
+		setDetailOrder(null);
+		setRefundReason("Permintaan pembeli");
+		setRefundOrder(order);
+	};
+
+	const submitRefund = async () => {
+		if (!refundOrder) return;
+		const reason = refundReason.trim();
+		if (reason.length < 3) return;
+		try {
+			await refund.mutateAsync({ orderId: refundOrder.id, reason });
+			toast.add({
+				type: "success",
+				description: "Refund dicatat. Kredit ditarik dan pesanan tidak lagi dihitung sebagai pendapatan.",
+			});
+			setDetailOrder((current) => (current?.id === refundOrder.id ? null : current));
+			setRefundOrder(null);
+			await refresh();
+		} catch (error) {
+			fail(error, "Refund gagal. Coba lagi.", true);
 		}
 	};
 
@@ -501,6 +559,16 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 							loading={orders.isLoading}
 							filter={orderFilter}
 							onFilter={setOrderFilter}
+							provider={orderProvider}
+							onProvider={(value) => {
+								setOrderProvider(value);
+								setOrderLimit(50);
+							}}
+							search={orderSearch}
+							onSearch={setOrderSearch}
+							onLoadMore={() => setOrderLimit((current) => Math.min(current + 50, 200))}
+							canLoadMore={orderList.length >= orderLimit && orderLimit < 200}
+							loadingMore={orders.isFetching}
 							onOpenProof={setProofOrder}
 							onOpenDetail={setDetailOrder}
 							onRunJob={runJobNow}
@@ -523,6 +591,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 							query={query}
 							onQuery={setQuery}
 							onCredit={openCredit}
+							onLedger={setLedgerUser}
 						/>
 					) : null}
 
@@ -541,7 +610,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 				</div>
 			</main>
 
-			<OrderDetailDialog order={detailOrder} onClose={() => setDetailOrder(null)} />
+			<OrderDetailDialog order={detailOrder} onClose={() => setDetailOrder(null)} onRefund={openRefund} />
 			<ProofDialog
 				order={proofOrder}
 				onClose={() => setProofOrder(null)}
@@ -558,6 +627,14 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 				onSubmit={submitReject}
 				pending={reject.isPending}
 			/>
+			<RefundDialog
+				order={refundOrder}
+				reason={refundReason}
+				onReason={setRefundReason}
+				onClose={() => setRefundOrder(null)}
+				onSubmit={submitRefund}
+				pending={refund.isPending}
+			/>
 			<CreditDialog
 				target={creditTarget}
 				reason={creditReason}
@@ -565,6 +642,12 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 				onClose={() => setCreditTarget(null)}
 				onSubmit={submitCredit}
 				pending={adjust.isPending}
+			/>
+			<UserLedgerDialog
+				user={ledgerUser}
+				entries={userLedger.data?.entries ?? []}
+				loading={userLedger.isLoading}
+				onClose={() => setLedgerUser(null)}
 			/>
 			<InvoiceSheet
 				invoiceId={invoiceId}
@@ -963,6 +1046,13 @@ function OrdersView({
 	loading,
 	filter,
 	onFilter,
+	provider,
+	onProvider,
+	search,
+	onSearch,
+	onLoadMore,
+	canLoadMore,
+	loadingMore,
 	onOpenProof,
 	onOpenDetail,
 	onRunJob,
@@ -976,6 +1066,13 @@ function OrdersView({
 	loading: boolean;
 	filter: "semua" | keyof typeof STATUS_VARIANT;
 	onFilter: (filter: "semua" | keyof typeof STATUS_VARIANT) => void;
+	provider: "semua" | "manual" | "midtrans" | "paywuz";
+	onProvider: (provider: "semua" | "manual" | "midtrans" | "paywuz") => void;
+	search: string;
+	onSearch: (value: string) => void;
+	onLoadMore: () => void;
+	canLoadMore: boolean;
+	loadingMore: boolean;
 	onOpenProof: (order: AdminOrder) => void;
 	onOpenDetail: (order: AdminOrder) => void;
 	onRunJob: (job: BillingJob) => void;
@@ -1016,6 +1113,34 @@ function OrdersView({
 					</Button>
 				</div>
 			</div>
+			<div className="flex flex-wrap items-center gap-2 border-b border-line px-4 py-2.5">
+				<InputGroup className="w-full max-w-64">
+					<InputGroupAddon align="inline-start">
+						<Icon name="magnifying-glass" size={15} />
+					</InputGroupAddon>
+					<InputGroupInput
+						placeholder="Cari email, kode, atau paket…"
+						aria-label="Cari pesanan"
+						value={search}
+						onChange={(event) => onSearch(event.currentTarget.value)}
+					/>
+				</InputGroup>
+				<div className="flex flex-wrap gap-1">
+					{PROVIDER_FILTERS.map((item) => (
+						<button
+							key={item.key}
+							type="button"
+							onClick={() => onProvider(item.key)}
+							className={cn(
+								"rounded-full px-2.5 py-1 text-xs font-medium transition-colors",
+								provider === item.key ? "bg-sunken font-semibold text-ink" : "text-ink-2 hover:bg-sunken",
+							)}
+						>
+							{item.label}
+						</button>
+					))}
+				</div>
+			</div>
 			<OrdersTable
 				orders={orders}
 				loading={loading}
@@ -1026,6 +1151,13 @@ function OrdersView({
 				onInvoice={onInvoice}
 				verifyingId={verifyingId}
 			/>
+			{canLoadMore ? (
+				<div className="border-t border-line px-4 py-3">
+					<Button size="sm" variant="secondary" loading={loadingMore} onClick={onLoadMore}>
+						Muat lebih banyak
+					</Button>
+				</div>
+			) : null}
 		</Panel>
 	);
 }
@@ -1187,12 +1319,14 @@ function UsersView({
 	query,
 	onQuery,
 	onCredit,
+	onLedger,
 }: {
 	users: AdminUser[];
 	loading: boolean;
 	query: string;
 	onQuery: (value: string) => void;
 	onCredit: (user: AdminUser, kind: CreditKind, delta: number) => void;
+	onLedger: (user: AdminUser) => void;
 }) {
 	return (
 		<Panel>
@@ -1259,6 +1393,9 @@ function UsersView({
 											) : null}
 										</span>
 										<span className="block truncate text-[11px] text-ink-3">{item.email}</span>
+										{item.phone ? (
+											<span className="block text-[11px] text-ink-3 tabular-nums">{item.phone}</span>
+										) : null}
 									</td>
 									<td className="px-4 py-2.5">
 										<div className="flex flex-wrap items-center gap-1.5">
@@ -1285,27 +1422,33 @@ function UsersView({
 												<Icon name="dots-three" size={18} />
 											</DropdownMenuTrigger>
 											<DropdownMenuContent align="end" className="w-56">
-												<DropdownMenuLabel>Kredit lamaran</DropdownMenuLabel>
-												<DropdownMenuItem onClick={() => onCredit(item, "application", 1)}>
-													Tambah 1 kredit
-												</DropdownMenuItem>
-												<DropdownMenuItem
-													disabled={item.balances.application <= 0}
-													onClick={() => onCredit(item, "application", -1)}
-												>
-													Kurangi 1 kredit
-												</DropdownMenuItem>
+												<DropdownMenuItem onClick={() => onLedger(item)}>Riwayat kredit</DropdownMenuItem>
 												<DropdownMenuSeparator />
-												<DropdownMenuLabel>Kredit wawancara</DropdownMenuLabel>
-												<DropdownMenuItem onClick={() => onCredit(item, "interview", 1)}>
-													Tambah 1 kredit
-												</DropdownMenuItem>
-												<DropdownMenuItem
-													disabled={item.balances.interview <= 0}
-													onClick={() => onCredit(item, "interview", -1)}
-												>
-													Kurangi 1 kredit
-												</DropdownMenuItem>
+												<DropdownMenuGroup>
+													<DropdownMenuLabel>Kredit lamaran</DropdownMenuLabel>
+													<DropdownMenuItem onClick={() => onCredit(item, "application", 1)}>
+														Tambah 1 kredit
+													</DropdownMenuItem>
+													<DropdownMenuItem
+														disabled={item.balances.application <= 0}
+														onClick={() => onCredit(item, "application", -1)}
+													>
+														Kurangi 1 kredit
+													</DropdownMenuItem>
+												</DropdownMenuGroup>
+												<DropdownMenuSeparator />
+												<DropdownMenuGroup>
+													<DropdownMenuLabel>Kredit wawancara</DropdownMenuLabel>
+													<DropdownMenuItem onClick={() => onCredit(item, "interview", 1)}>
+														Tambah 1 kredit
+													</DropdownMenuItem>
+													<DropdownMenuItem
+														disabled={item.balances.interview <= 0}
+														onClick={() => onCredit(item, "interview", -1)}
+													>
+														Kurangi 1 kredit
+													</DropdownMenuItem>
+												</DropdownMenuGroup>
 											</DropdownMenuContent>
 										</DropdownMenu>
 									</td>
@@ -1662,7 +1805,15 @@ function BalanceChip({ count, kind }: { count: number; kind: CreditKind }) {
 	);
 }
 
-function OrderDetailDialog({ order, onClose }: { order: AdminOrder | null; onClose: () => void }) {
+function OrderDetailDialog({
+	order,
+	onClose,
+	onRefund,
+}: {
+	order: AdminOrder | null;
+	onClose: () => void;
+	onRefund: (order: AdminOrder) => void;
+}) {
 	if (!order) return null;
 	const provider = PROVIDER_COPY[order.provider];
 	const amounts: Array<[string, string]> = [
@@ -1710,9 +1861,20 @@ function OrderDetailDialog({ order, onClose }: { order: AdminOrder | null; onClo
 							{order.buyerPhone ? ` · ${order.buyerPhone}` : ""}
 						</p>
 						{order.rejectionReason ? <p>Alasan: {order.rejectionReason}</p> : null}
+						{order.refundedAt ? (
+							<p>
+								Direfund {formatStamp(order.refundedAt)}
+								{order.refundReason ? ` · ${order.refundReason}` : ""}
+							</p>
+						) : null}
 					</div>
 				</div>
 				<DialogFooter>
+					{order.status === "lunas" ? (
+						<Button variant="ghost" className="text-danger-text hover:bg-danger-soft" onClick={() => onRefund(order)}>
+							Refund
+						</Button>
+					) : null}
 					<Button variant="secondary" onClick={onClose}>
 						Tutup
 					</Button>
@@ -1817,6 +1979,172 @@ function ProofDialog({
 							Verifikasi pembayaran
 						</Button>
 					) : null}
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+function RefundDialog({
+	order,
+	reason,
+	onReason,
+	onClose,
+	onSubmit,
+	pending,
+}: {
+	order: AdminOrder | null;
+	reason: string;
+	onReason: (value: string) => void;
+	onClose: () => void;
+	onSubmit: () => void;
+	pending: boolean;
+}) {
+	return (
+		<Dialog
+			open={Boolean(order)}
+			onOpenChange={(open) => {
+				if (!open) onClose();
+			}}
+		>
+			<DialogContent>
+				<DialogHeader>
+					<DialogTitle>Catat refund</DialogTitle>
+					<DialogDescription>
+						Uang dikembalikan di luar sistem. Kredit yang pernah masuk akan ditarik lagi; kalau saldo pembeli sudah
+						terpakai, refund ditolak sampai kreditnya dikoreksi.
+					</DialogDescription>
+				</DialogHeader>
+
+				{order ? (
+					<p className="rounded-lg bg-sunken px-3 py-2 text-xs text-ink-2">
+						{order.planName} · {formatRupiah(order.totalIdr)} · {order.credits} kredit
+						{order.buyerEmail ? ` · ${order.buyerEmail}` : ""}
+					</p>
+				) : null}
+
+				<div className="grid gap-1.5">
+					<Label htmlFor="refund-reason">Alasan refund</Label>
+					<Textarea
+						id="refund-reason"
+						rows={3}
+						maxLength={500}
+						value={reason}
+						onChange={(event) => onReason(event.currentTarget.value)}
+					/>
+				</div>
+
+				<DialogFooter>
+					<Button variant="secondary" onClick={onClose}>
+						Batal
+					</Button>
+					<Button variant="danger" loading={pending} disabled={reason.trim().length < 3} onClick={onSubmit}>
+						Refund dan tarik kredit
+					</Button>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
+	);
+}
+
+function UserLedgerDialog({
+	user,
+	entries,
+	loading,
+	onClose,
+}: {
+	user: AdminUser | null;
+	entries: Array<{
+		id: string;
+		kind: CreditKind;
+		delta: number;
+		reason: string;
+		balanceAfter: number;
+		orderId: string | null;
+		createdAt: Date | string;
+	}>;
+	loading: boolean;
+	onClose: () => void;
+}) {
+	const reasonLabel = (reason: string) =>
+		reason.startsWith("purchase:")
+			? `Beli ${reason.slice(9)}`
+			: reason.startsWith("refund:")
+				? `Refund ${reason.slice(7)}`
+				: reason;
+
+	return (
+		<Dialog
+			open={Boolean(user)}
+			onOpenChange={(open) => {
+				if (!open) onClose();
+			}}
+		>
+			<DialogContent className="max-w-[560px]">
+				<DialogHeader>
+					<DialogTitle>Riwayat kredit</DialogTitle>
+					<DialogDescription>{user ? `${user.name} · ${user.email}` : null}</DialogDescription>
+				</DialogHeader>
+				{loading ? (
+					<div className="grid gap-2">
+						<Skeleton className="h-8 w-full" />
+						<Skeleton className="h-8 w-full" />
+					</div>
+				) : entries.length === 0 ? (
+					<EmptyState
+						icon="list-dashes"
+						title="Belum ada pergerakan kredit"
+						description="Pembelian dan koreksi akan muncul di sini."
+					/>
+				) : (
+					<div className="max-h-[55svh] overflow-y-auto">
+						<table className="w-full border-collapse text-left text-sm">
+							<thead>
+								<tr className="text-[11px] tracking-[0.1em] text-ink-3 uppercase">
+									<th scope="col" className="px-2 py-2 font-medium">
+										Waktu
+									</th>
+									<th scope="col" className="px-2 py-2 font-medium">
+										Jenis
+									</th>
+									<th scope="col" className="px-2 py-2 text-right font-medium">
+										Delta
+									</th>
+									<th scope="col" className="px-2 py-2 text-right font-medium">
+										Saldo
+									</th>
+									<th scope="col" className="px-2 py-2 font-medium">
+										Alasan
+									</th>
+								</tr>
+							</thead>
+							<tbody className="divide-y divide-line border-t border-line">
+								{entries.map((entry) => (
+									<tr key={entry.id}>
+										<td className="px-2 py-2 text-xs whitespace-nowrap text-ink-3">{formatStamp(entry.createdAt)}</td>
+										<td className="px-2 py-2 text-xs">{KIND_NOUN[entry.kind]}</td>
+										<td
+											className={cn(
+												"px-2 py-2 text-right text-xs tabular-nums",
+												entry.delta > 0 ? "text-accent-text" : "text-danger-text",
+											)}
+										>
+											{entry.delta > 0 ? `+${entry.delta}` : entry.delta}
+										</td>
+										<td className="px-2 py-2 text-right text-xs tabular-nums">{entry.balanceAfter}</td>
+										<td className="max-w-52 truncate px-2 py-2 text-xs text-ink-2" title={entry.reason}>
+											{reasonLabel(entry.reason)}
+										</td>
+									</tr>
+								))}
+							</tbody>
+						</table>
+					</div>
+				)}
+				<DialogFooter>
+					<Button variant="secondary" onClick={onClose}>
+						Tutup
+					</Button>
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>

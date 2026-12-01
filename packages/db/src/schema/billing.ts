@@ -106,6 +106,10 @@ export const billingOrder = pg.pgTable(
 		// Batas bayar 30 menit. Diisi saat pesanan dibuat; bukti yang masuk sebelum batas membekukan hitung mundur.
 		expiresAt: pg.timestamp("expires_at", { withTimezone: true }),
 		rejectionReason: pg.text("rejection_reason"),
+		// Refund manual: kredit ditarik kembali, pesanan tidak lagi dihitung sebagai pendapatan.
+		refundReason: pg.text("refund_reason"),
+		refundedBy: pg.text("refunded_by").references(() => user.id, { onDelete: "set null" }),
+		refundedAt: pg.timestamp("refunded_at", { withTimezone: true }),
 		createdAt: pg.timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 		updatedAt: pg
 			.timestamp("updated_at", { withTimezone: true })

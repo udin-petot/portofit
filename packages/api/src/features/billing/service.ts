@@ -25,7 +25,7 @@ import { proofRejection } from "./proof";
 export type CreditKind = "application" | "interview" | "coach";
 export type PlanKind = CreditKind | "bundle";
 export type PlanItem = { kind: CreditKind; credits: number };
-export type OrderStatus = "menunggu_bayar" | "menunggu_verifikasi" | "lunas" | "ditolak" | "hangus";
+export type OrderStatus = "menunggu_bayar" | "menunggu_verifikasi" | "lunas" | "ditolak" | "hangus" | "refund";
 export type PaymentMethod = "qris" | "wa";
 /** Jalur pembayaran sebuah pesanan: manual (QRIS statis) atau lewat gateway. */
 export type OrderProvider = "manual" | "midtrans" | "paywuz";
@@ -36,6 +36,7 @@ const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
 	lunas: "Lunas",
 	ditolak: "Ditolak",
 	hangus: "Hangus",
+	refund: "Dana dikembalikan",
 };
 
 /** Bentuk yang dikirim ke klien, dipangkas supaya cocok dengan kontrak DTO. */
@@ -58,6 +59,8 @@ export type OrderDto = {
 	proofPath: string | null;
 	proofNote: string | null;
 	rejectionReason: string | null;
+	refundReason: string | null;
+	refundedAt: Date | null;
 	createdAt: Date;
 	verifiedAt: Date | null;
 	expiresAt: Date | null;
@@ -88,6 +91,8 @@ function toOrderDto(order: OrderRow, items?: PlanItem[]): OrderDto {
 		proofPath: order.proofPath,
 		proofNote: order.proofNote,
 		rejectionReason: order.rejectionReason,
+		refundReason: order.refundReason ?? null,
+		refundedAt: order.refundedAt ?? null,
 		createdAt: order.createdAt,
 		verifiedAt: order.verifiedAt,
 		expiresAt: order.expiresAt,
@@ -492,6 +497,28 @@ export const billingService = {
 		};
 	},
 
+	/** Riwayat kredit pengguna lain, dibaca admin saat menelusuri saldo yang tidak cocok. */
+	async adminUserLedger(input: { role?: string | null | undefined; userId: string; limit?: number | undefined }) {
+		assertAdmin(input.role);
+		const rows = await db
+			.select()
+			.from(billingCreditLedger)
+			.where(eq(billingCreditLedger.userId, input.userId))
+			.orderBy(desc(billingCreditLedger.createdAt))
+			.limit(input.limit ?? 40);
+		return {
+			entries: rows.map((row) => ({
+				id: row.id,
+				kind: row.kind as CreditKind,
+				delta: row.delta,
+				reason: row.reason,
+				balanceAfter: row.balanceAfter,
+				orderId: row.orderId ?? null,
+				createdAt: row.createdAt,
+			})),
+		};
+	},
+
 	async listMyOrders(userId: string, limit: number | undefined = 20) {
 		const orders = await db
 			.select()
@@ -806,17 +833,32 @@ export const billingService = {
 	async adminListOrders(input: {
 		role?: string | null | undefined;
 		status?: OrderStatus | undefined;
+		provider?: OrderProvider | undefined;
+		query?: string | undefined;
 		limit?: number | undefined;
+		offset?: number | undefined;
 	}) {
 		assertAdmin(input.role);
-		const where = input.status ? eq(billingOrder.status, input.status) : undefined;
-		const query = db
+		const search = input.query?.trim();
+		const where = and(
+			input.status ? eq(billingOrder.status, input.status) : undefined,
+			input.provider ? eq(billingOrder.provider, input.provider) : undefined,
+			search
+				? or(
+						ilike(user.email, `%${search}%`),
+						ilike(billingOrder.id, `%${search}%`),
+						ilike(billingOrder.planName, `%${search}%`),
+					)
+				: undefined,
+		);
+		const rows = await db
 			.select({ order: billingOrder, buyerEmail: user.email })
 			.from(billingOrder)
 			.leftJoin(user, eq(user.id, billingOrder.userId))
+			.where(where)
 			.orderBy(desc(billingOrder.createdAt))
-			.limit(input.limit ?? 50);
-		const rows = where ? await query.where(where) : await query;
+			.limit(input.limit ?? 50)
+			.offset(input.offset ?? 0);
 		const items = await orderItemsFor(rows.map((row) => row.order));
 		return {
 			orders: rows.map((row) => {
@@ -924,6 +966,75 @@ export const billingService = {
 		return toOrderDto(updated, await orderItemsOf(db, updated));
 	},
 
+	/**
+	 * Refund manual: uang dikembalikan di luar sistem (transfer/VA), lalu admin mencatatnya di sini.
+	 * Kredit yang sudah masuk ditarik kembali, dan kalau saldo pembeli tidak cukup (sudah terpakai),
+	 * refund ditolak supaya saldo tidak jadi minus secara diam-diam.
+	 */
+	async adminRefundOrder(input: {
+		role?: string | null | undefined;
+		actorId: string;
+		orderId: string;
+		reason: string;
+	}) {
+		assertAdmin(input.role);
+		return db.transaction(async (tx) => {
+			await tx.execute(sql`select id from billing_order where id = ${input.orderId} for update`);
+			const [order] = await tx.select().from(billingOrder).where(eq(billingOrder.id, input.orderId)).limit(1);
+			if (!order) throw new ORPCError("NOT_FOUND", { message: "Order tidak ditemukan." });
+			if (order.status !== "lunas") {
+				throw new ORPCError("BAD_REQUEST", {
+					message: `Order berstatus ${ORDER_STATUS_LABEL[order.status as OrderStatus]}. Hanya pesanan lunas yang bisa direfund.`,
+				});
+			}
+
+			const items = await orderItemsOf(tx, order);
+			const balances = new Map<CreditKind, number>();
+			for (const item of items) {
+				await tx.execute(sql`select pg_advisory_xact_lock(hashtext(${`${order.userId}:${item.kind}`}))`);
+				const current = await sumCredits(tx, order.userId, item.kind);
+				if (current < item.credits) {
+					throw new ORPCError("BAD_REQUEST", {
+						message: `Saldo ${item.kind} pembeli tinggal ${current}, tidak cukup untuk menarik ${item.credits} kredit. Koreksi kreditnya dulu.`,
+					});
+				}
+				const balanceAfter = current - item.credits;
+				balances.set(item.kind, balanceAfter);
+				await tx.insert(billingCreditLedger).values({
+					userId: order.userId,
+					kind: item.kind,
+					delta: -item.credits,
+					reason: `refund:${order.planCode}`,
+					orderId: order.id,
+					balanceAfter,
+					actorId: input.actorId,
+				});
+			}
+
+			const [updated] = await tx
+				.update(billingOrder)
+				.set({
+					status: "refund",
+					refundReason: input.reason,
+					refundedBy: input.actorId,
+					refundedAt: new Date(),
+				})
+				.where(eq(billingOrder.id, order.id))
+				.returning();
+			if (!updated) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order gagal diperbarui." });
+
+			await tx.insert(adminAudit).values({
+				actorId: input.actorId,
+				action: "order.refund",
+				targetType: "billing_order",
+				targetId: order.id,
+				detail: { reason: input.reason, totalIdr: order.totalIdr, items, balances: Object.fromEntries(balances) },
+			});
+
+			return toOrderDto(updated, items);
+		});
+	},
+
 	async adminListUsers(input: {
 		role?: string | null | undefined;
 		query?: string | undefined;
@@ -934,7 +1045,14 @@ export const billingService = {
 			? or(ilike(user.email, `%${input.query.trim()}%`), ilike(user.name, `%${input.query.trim()}%`))
 			: undefined;
 		const base = db
-			.select({ id: user.id, email: user.email, name: user.name, role: user.role, createdAt: user.createdAt })
+			.select({
+				id: user.id,
+				email: user.email,
+				name: user.name,
+				role: user.role,
+				phone: user.phone,
+				createdAt: user.createdAt,
+			})
 			.from(user)
 			.orderBy(desc(user.createdAt))
 			.limit(input.limit ?? 50);
@@ -957,6 +1075,7 @@ export const billingService = {
 				return {
 					...row,
 					role: row.role ?? "user",
+					phone: row.phone ?? null,
 					balances: {
 						application: mine.find((t) => t.kind === "application")?.total ?? 0,
 						interview: mine.find((t) => t.kind === "interview")?.total ?? 0,
@@ -1273,10 +1392,14 @@ export const billingService = {
 			"kode_unik",
 			"total",
 			"metode",
+			"jalur",
+			"biaya_gateway",
+			"bersih",
 			"diverifikasi_oleh",
 		];
 		const lines = [header.join(",")];
 		for (const order of orders) {
+			const fee = order.provider === "paywuz" ? paywuzFeeIdr(order.totalIdr) : null;
 			lines.push(
 				[
 					csvCell((order.verifiedAt ?? order.createdAt).toISOString().slice(0, 10)),
@@ -1287,12 +1410,15 @@ export const billingService = {
 					csvCell(order.uniqueCode),
 					csvCell(order.totalIdr),
 					csvCell(order.paymentMethod),
+					csvCell(order.provider),
+					csvCell(fee),
+					csvCell(fee === null ? null : order.totalIdr - fee),
 					csvCell(order.verifiedBy),
 				].join(","),
 			);
 		}
 		const total = orders.reduce((sum, order) => sum + order.totalIdr, 0);
-		lines.push(["", "", "", "", "", "", csvCell(total), "", "TOTAL"].join(","));
+		lines.push(["", "", "", "", "", "", csvCell(total), "", "", "", "", "TOTAL"].join(","));
 		const stamp = new Date().toISOString().slice(0, 10);
 		return { filename: `portofit-transaksi-${stamp}.csv`, csv: lines.join("\n"), rows: orders.length };
 	},
