@@ -121,8 +121,9 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 	// Bundel punya beberapa jenis kredit. Jangan pernah menampilkan totalnya sebagai kredit lamaran.
 	const creditItems = orderCreditItems(order);
 	// Pesanan gateway tidak memakai kode unik, unggah bukti, atau konfirmasi WhatsApp: QR-nya
-	// per pesanan dan kredit masuk sendiri setelah Midtrans melapor.
-	const gateway = order?.provider === "midtrans";
+	// per pesanan dan kredit masuk sendiri setelah gateway melapor.
+	const provider = order?.provider ?? "manual";
+	const gateway = provider === "midtrans" || provider === "paywuz";
 
 	const copyAmount = async () => {
 		if (!order) return;
@@ -140,7 +141,11 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	const restart = async () => {
 		if (!order) return;
-		const next = await createOrder.mutateAsync({ planCode: order.planCode });
+		const next = await createOrder.mutateAsync({
+			planCode: order.planCode,
+			// Paywuz menolak QRIS tanpa data pembeli; pesanan sebelumnya sudah menyimpannya.
+			...(order.buyerName && order.buyerPhone ? { buyerName: order.buyerName, buyerPhone: order.buyerPhone } : {}),
+		});
 		onRestart?.(next.id);
 	};
 
@@ -208,7 +213,11 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			)}
 
 			{/* QR per pesanan datang dari server kita, jadi tautan Midtrans tidak pernah sampai ke browser. */}
-			<QrMorph phase={phase} src={gateway && order ? `/api/billing/qr/${order.id}` : undefined} />
+			<QrMorph
+				phase={phase}
+				src={gateway && provider === "midtrans" && order ? `/api/billing/qr/${order.id}` : undefined}
+				value={provider === "paywuz" && order?.qrString ? order.qrString : undefined}
+			/>
 
 			<div className="mx-auto flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs text-warn-text">
 				<Icon name="clock" size={13} />

@@ -186,6 +186,11 @@ export const env = createEnv({
 		// menyelesaikan QR dari acquirer GoPay lewat simulator, sementara ShopeePay berhasil.
 		MIDTRANS_QRIS_ACQUIRER: z.enum(["gopay", "airpay shopee"]).default("airpay shopee"),
 
+		// Paywuz (aggregator QRIS). Sama seperti Midtrans: tanpa flag dan kunci, jalur manual tetap dipakai.
+		PAYWUZ_ENABLED: z.stringbool().default(false),
+		PAYWUZ_API_KEY: z.string().trim().min(1).optional(),
+		PAYWUZ_BASE_URL: z.url({ protocol: /^https?$/ }).default("https://api.paywuz.id/v1"),
+
 		// Optional search and enhanced reading; custom URLs are operator-controlled Firecrawl services.
 		WEB_ACCESS_PROVIDER: z.enum(["firecrawl", "tavily", "exa"]).optional(),
 		WEB_ACCESS_API_KEY: z.string().trim().min(1).optional(),
@@ -239,6 +244,10 @@ if (env.AI_PROVIDER === "openai-compatible" && !env.AI_BASE_URL) {
 // Enabled but unkeyed would charge every order against a gateway that cannot answer, so fail at boot instead.
 if (env.MIDTRANS_ENABLED && (!env.MIDTRANS_SERVER_KEY || !env.MIDTRANS_SIGNATURE_SECRET_KEY)) {
 	throw new Error("MIDTRANS_ENABLED requires MIDTRANS_SERVER_KEY and MIDTRANS_SIGNATURE_SECRET_KEY.");
+}
+
+if (env.PAYWUZ_ENABLED && !env.PAYWUZ_API_KEY) {
+	throw new Error("PAYWUZ_ENABLED requires PAYWUZ_API_KEY.");
 }
 
 // `.env.example` is public, and production Compose loads it as the base `env_file`: its secrets would let anyone sign

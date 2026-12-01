@@ -1,11 +1,13 @@
-import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
+import { useState, type ReactNode } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Dialog, DialogContent, DialogTitle } from "@reactive-resume/ui/components/dialog";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { Input } from "@reactive-resume/ui/components/input";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { formatRupiah } from "./config";
 import { getPlanCopy, type PlanLike } from "./plan-copy";
@@ -35,8 +37,13 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 	const english = i18n.locale.startsWith("en");
 	const { data, isLoading, isError, refetch } = useQuery(orpc.billing.plans.queryOptions());
 	const createOrder = useMutation(orpc.billing.createOrder.mutationOptions());
+	// Paywuz mewajibkan nama dan nomor HP pembeli di setiap QRIS; email diambil dari akun.
+	const [buyerFor, setBuyerFor] = useState<string | null>(null);
+	const [buyerName, setBuyerName] = useState("");
+	const [buyerPhone, setBuyerPhone] = useState("");
+	const gateway = data?.gateway ?? "manual";
 
-	const buy = async (planCode: string) => {
+	const buy = async (planCode: string, buyer?: { name: string; phone: string }) => {
 		if (!signedIn) {
 			// Bawa paket yang dipilih melewati login, supaya tidak perlu memilih ulang.
 			await navigate({
@@ -46,7 +53,10 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 			return;
 		}
 		try {
-			const order = await createOrder.mutateAsync({ planCode });
+			const order = await createOrder.mutateAsync({
+				planCode,
+				...(buyer ? { buyerName: buyer.name, buyerPhone: buyer.phone } : {}),
+			});
 			// Halaman yang punya popup membuka pesanan di tempat; halaman publik tetap pindah halaman.
 			if (onOrder) {
 				onOrder(order.id);
@@ -56,6 +66,24 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 		} catch {
 			toast.add({ type: "error", description: t`Could not start the order. Try again.` });
 		}
+	};
+
+	const startBuy = (planCode: string) => {
+		if (!signedIn) {
+			void buy(planCode);
+			return;
+		}
+		if (gateway === "paywuz") {
+			setBuyerFor(planCode);
+			return;
+		}
+		void buy(planCode);
+	};
+
+	const submitBuyer = async () => {
+		if (!buyerFor) return;
+		await buy(buyerFor, { name: buyerName.trim(), phone: buyerPhone.trim() });
+		setBuyerFor(null);
 	};
 
 	if (isLoading) {
@@ -148,7 +176,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 				<Button
 					className="mt-auto h-11 w-full sm:h-9"
 					variant={featured ? "primary" : "secondary"}
-					onClick={() => void buy(plan.code)}
+					onClick={() => startBuy(plan.code)}
 					disabled={createOrder.isPending}
 				>
 					{createOrder.isPending ? t`Preparing…` : t`Buy`}
@@ -169,11 +197,64 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 		);
 
 	return (
-		<div className="grid gap-6">
-			{group(<Trans>Starter packages</Trans>, packs, t`One feature, enough for a few tries.`)}
-			{group(<Trans>Career bundles</Trans>, bundles, t`Everything for one job hunt, at a lower price.`)}
-			{group(<Trans>Single credits</Trans>, singles, t`Buy only what you need right now.`)}
-		</div>
+		<>
+			<div className="grid gap-6">
+				{group(<Trans>Starter packages</Trans>, packs, t`One feature, enough for a few tries.`)}
+				{group(<Trans>Career bundles</Trans>, bundles, t`Everything for one job hunt, at a lower price.`)}
+				{group(<Trans>Single credits</Trans>, singles, t`Buy only what you need right now.`)}
+			</div>
+
+			<Dialog open={buyerFor !== null} onOpenChange={(open) => (open ? undefined : setBuyerFor(null))}>
+				<DialogContent className="sm:max-w-md">
+					<DialogTitle>
+						<Trans>Buyer details</Trans>
+					</DialogTitle>
+					<p className="mt-1 text-sm text-ink-3">
+						<Trans>The QRIS provider requires the buyer's name and phone number for each payment.</Trans>
+					</p>
+					<form
+						className="mt-4 grid gap-3"
+						onSubmit={(event) => {
+							event.preventDefault();
+							void submitBuyer();
+						}}
+					>
+						<label className="grid gap-1.5 text-sm" htmlFor="buyer-name">
+							<span className="text-ink-2">
+								<Trans>Full name</Trans>
+							</span>
+							<Input
+								id="buyer-name"
+								value={buyerName}
+								onChange={(event) => setBuyerName(event.target.value)}
+								autoComplete="name"
+								required
+								minLength={2}
+								maxLength={100}
+							/>
+						</label>
+						<label className="grid gap-1.5 text-sm" htmlFor="buyer-phone">
+							<span className="text-ink-2">
+								<Trans>Phone number</Trans>
+							</span>
+							<Input
+								id="buyer-phone"
+								value={buyerPhone}
+								onChange={(event) => setBuyerPhone(event.target.value)}
+								inputMode="tel"
+								autoComplete="tel"
+								placeholder="08xxxxxxxxxx"
+								required
+								pattern="(?:08[0-9]{7,12}|62[0-9]{8,13}|\+62[0-9]{8,13})"
+							/>
+						</label>
+						<Button type="submit" className="mt-1 h-11 w-full" disabled={createOrder.isPending}>
+							{createOrder.isPending ? <Trans>Preparing…</Trans> : <Trans>Continue to payment</Trans>}
+						</Button>
+					</form>
+				</DialogContent>
+			</Dialog>
+		</>
 	);
 }
 

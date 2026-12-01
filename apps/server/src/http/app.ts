@@ -34,6 +34,7 @@ import { handleInvoiceJobs } from "./invoice-jobs";
 import { handleMidtransNotification } from "./midtrans";
 import { handleMidtransReconcile } from "./midtrans-reconcile-jobs";
 import { handleOrderExpiry } from "./order-expiry-jobs";
+import { handlePaywuzNotification } from "./paywuz";
 import { handlePublicResumePdf } from "./public-resume-pdf";
 import { handleResumePdfDownload } from "./resume-pdf";
 
@@ -167,6 +168,12 @@ export function createApp(options: AppOptions = {}) {
 		(c) => handleMidtransNotification(c.req.raw),
 	);
 	app.get("/api/billing/qr/:orderId", (c) => handleBillingQr(c.req.raw, c.req.param("orderId")));
+	// Paywuz juga tanpa auth: keasliannya dibuktikan tanda tangan HMAC di header.
+	app.post(
+		"/api/billing/paywuz/notification",
+		bodyLimit({ maxSize: 16 * 1024, onError: (c) => c.body(null, 413) }),
+		(c) => handlePaywuzNotification(c.req.raw),
+	);
 	app.on(["GET", "POST"], "/api/cron/midtrans-reconcile", (c) => handleMidtransReconcile(c.req.raw));
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>
 		handlePublicResumePdf(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c)),

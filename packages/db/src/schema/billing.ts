@@ -94,6 +94,11 @@ export const billingOrder = pg.pgTable(
 		providerTxId: pg.text("provider_tx_id"),
 		// PNG QR hasil charge, disimpan sendiri supaya popup tidak menaut URL Midtrans.
 		qrPath: pg.text("qr_path"),
+		// Paywuz mengirim QR dalam bentuk string, bukan gambar; web merendernya sendiri.
+		qrString: pg.text("qr_string"),
+		// Data pembeli yang diminta Paywuz untuk setiap QRIS (nama, nomor HP; email diambil dari akun).
+		buyerName: pg.text("buyer_name"),
+		buyerPhone: pg.text("buyer_phone"),
 		proofPath: pg.text("proof_path"),
 		proofNote: pg.text("proof_note"),
 		verifiedBy: pg.text("verified_by").references(() => user.id, { onDelete: "set null" }),

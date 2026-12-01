@@ -124,7 +124,7 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 	});
 
 	it("membuat pesanan QRIS, menyimpan QR, dan memakai nominal pas", async () => {
-		const order = await service.createOrder("buyer-1", "starter");
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
 
 		expect(order.provider).toBe("midtrans");
 		expect(order.uniqueCode).toBe(0);
@@ -151,7 +151,7 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 	it("jatuh ke jalur manual saat charge gagal, dan menutup transaksi yang telanjur dibuat", async () => {
 		fixture.fetchQrImage.mockResolvedValue(null);
 
-		const order = await service.createOrder("buyer-1", "starter");
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
 
 		expect(order.provider).toBe("manual");
 		expect(fixture.expireTransaction).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/^PF-/));
@@ -164,7 +164,7 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 	});
 
 	it("memberi kredit sekali saja walau notifikasi settlement datang dua kali", async () => {
-		const order = await service.createOrder("buyer-1", "starter");
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
 
 		const first = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
 		const second = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });

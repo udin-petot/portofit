@@ -64,7 +64,7 @@ export const billingRouter = {
 		})
 		.input(billingDto.createOrder.input)
 		.output(billingDto.createOrder.output)
-		.handler(({ context, input }) => billingService.createOrder(context.user.id, input.planCode)),
+		.handler(({ context, input }) => billingService.createOrder(context.user.id, input)),
 
 	activeOrder: protectedProcedure
 		.route({

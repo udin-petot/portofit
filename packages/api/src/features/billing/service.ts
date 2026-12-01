@@ -19,6 +19,7 @@ import { issueInvoice } from "../invoice/service";
 import { getStorageService, inferContentType } from "../storage/service";
 import { canAcceptProof, computeExpiry } from "./expiry";
 import { chargeQris, expireTransaction, fetchQrImage, MidtransError } from "./midtrans";
+import { cancelTransaction, createQrisTransaction, PaywuzError } from "./paywuz";
 import { proofRejection } from "./proof";
 
 export type CreditKind = "application" | "interview" | "coach";
@@ -27,7 +28,7 @@ export type PlanItem = { kind: CreditKind; credits: number };
 export type OrderStatus = "menunggu_bayar" | "menunggu_verifikasi" | "lunas" | "ditolak" | "hangus";
 export type PaymentMethod = "qris" | "wa";
 /** Jalur pembayaran sebuah pesanan: manual (QRIS statis) atau lewat gateway. */
-export type OrderProvider = "manual" | "midtrans";
+export type OrderProvider = "manual" | "midtrans" | "paywuz";
 
 const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
 	menunggu_bayar: "Menunggu pembayaran",
@@ -51,6 +52,9 @@ export type OrderDto = {
 	status: OrderStatus;
 	paymentMethod: PaymentMethod;
 	provider: OrderProvider;
+	qrString: string | null;
+	buyerName: string | null;
+	buyerPhone: string | null;
 	proofPath: string | null;
 	proofNote: string | null;
 	rejectionReason: string | null;
@@ -77,7 +81,10 @@ function toOrderDto(order: OrderRow, items?: PlanItem[]): OrderDto {
 		totalIdr: order.totalIdr,
 		status: order.status as OrderStatus,
 		paymentMethod: order.paymentMethod as PaymentMethod,
-		provider: order.provider === "midtrans" ? "midtrans" : "manual",
+		provider: order.provider === "midtrans" ? "midtrans" : order.provider === "paywuz" ? "paywuz" : "manual",
+		qrString: order.qrString ?? null,
+		buyerName: order.buyerName ?? null,
+		buyerPhone: order.buyerPhone ?? null,
 		proofPath: order.proofPath,
 		proofNote: order.proofNote,
 		rejectionReason: order.rejectionReason,
@@ -314,6 +321,11 @@ function midtransReady(): boolean {
 	return Boolean(env.MIDTRANS_ENABLED && env.MIDTRANS_SERVER_KEY && env.MIDTRANS_SIGNATURE_SECRET_KEY);
 }
 
+/** Paywuz dipakai lebih dulu kalau menyala: biaya QRIS-nya lebih murah dan tidak butuh KYC badan usaha. */
+function paywuzReady(): boolean {
+	return Boolean(env.PAYWUZ_ENABLED && env.PAYWUZ_API_KEY);
+}
+
 /**
  * Membuat QRIS di Midtrans untuk pesanan yang baru dibuat, lalu menyimpan gambarnya sendiri.
  * Gagal di langkah mana pun tidak boleh menggagalkan pesanan: pembeli tetap bisa memakai jalur
@@ -360,6 +372,50 @@ async function chargeGatewayOrder(order: OrderRow, items: PlanItem[], providerOr
 	}
 }
 
+/**
+ * Paywuz mengirim QR dalam bentuk string, jadi tidak ada gambar yang perlu diunduh. Gagal di sini
+ * juga tidak boleh menggagalkan pesanan: transaksi ditutup dan pesanan turun ke jalur manual.
+ */
+async function chargePaywuzOrder(
+	order: OrderRow,
+	items: PlanItem[],
+	providerOrderId: string,
+	buyer: { name: string; phone: string; email: string },
+): Promise<OrderDto> {
+	const expiresAt = order.expiresAt ?? computeExpiry(order.createdAt);
+	const minutes = Math.max(5, Math.ceil((expiresAt.getTime() - Date.now()) / 60_000));
+	try {
+		const tx = await createQrisTransaction({
+			orderId: providerOrderId,
+			amountIdr: order.totalIdr,
+			customerName: buyer.name,
+			phone: buyer.phone,
+			email: buyer.email,
+			expiryMinutes: minutes,
+		});
+		if (!tx.qrString) throw new PaywuzError("Paywuz tidak mengirim QR.", 502);
+
+		const [ready] = await db
+			.update(billingOrder)
+			.set({ providerTxId: tx.id, qrString: tx.qrString })
+			.where(eq(billingOrder.id, order.id))
+			.returning();
+		return toOrderDto(ready ?? order, items);
+	} catch (error) {
+		console.error("[paywuz] charge gagal, pesanan jatuh ke jalur manual", {
+			orderId: order.id,
+			message: error instanceof Error ? error.message : String(error),
+		});
+		await cancelTransaction(providerOrderId).catch(() => {});
+		const [fallback] = await db
+			.update(billingOrder)
+			.set({ provider: "manual" })
+			.where(eq(billingOrder.id, order.id))
+			.returning();
+		return toOrderDto(fallback ?? order, items);
+	}
+}
+
 export const billingService = {
 	async listPlans() {
 		const plans = await db
@@ -377,6 +433,7 @@ export const billingService = {
 			.where(eq(billingPlan.active, true))
 			.orderBy(billingPlan.sortOrder, billingPlan.createdAt);
 		const items = await Promise.all(plans.map((plan) => planItemsOf(db, plan)));
+		const gateway: OrderProvider = paywuzReady() ? "paywuz" : midtransReady() ? "midtrans" : "manual";
 		return {
 			plans: plans.map((plan, index) => ({
 				code: plan.code,
@@ -388,6 +445,7 @@ export const billingService = {
 				credits: plan.credits,
 				items: items[index] ?? [],
 			})),
+			gateway,
 		};
 	},
 
@@ -511,7 +569,11 @@ export const billingService = {
 		return order.qrPath;
 	},
 
-	async createOrder(userId: string, planCode: string) {
+	async createOrder(
+		userId: string,
+		input: { planCode: string; buyerName?: string | undefined; buyerPhone?: string | undefined },
+	) {
+		const planCode = input.planCode;
 		const [plan] = await db
 			.select()
 			.from(billingPlan)
@@ -542,7 +604,19 @@ export const billingService = {
 
 		// Pesanan gateway dibayar dengan nominal pas, jadi kode unik hanya dipakai jalur manual.
 		// Nilai 0 juga yang membuat baris kode unik hilang dari popup dan kuitansi.
-		const gateway = midtransReady();
+		const [customer] = await db
+			.select({ name: user.name, email: user.email })
+			.from(user)
+			.where(eq(user.id, userId))
+			.limit(1);
+		const buyerName = input.buyerName?.trim() || customer?.name?.trim() || "";
+		const buyerPhone = input.buyerPhone?.trim() || "";
+		const buyerEmail = customer?.email ?? "";
+		// Paywuz menolak QRIS tanpa nama, nomor HP, dan email pembeli, jadi tanpa data itu pesanan memakai jalur lain.
+		const usePaywuz = paywuzReady() && buyerName.length >= 2 && buyerPhone.length > 0 && buyerEmail.includes("@");
+		const useMidtrans = !usePaywuz && midtransReady();
+		const gateway = usePaywuz || useMidtrans;
+		const provider: OrderProvider = usePaywuz ? "paywuz" : useMidtrans ? "midtrans" : "manual";
 		const uniqueCode = gateway ? 0 : await pickUniqueCode(plan.priceIdr);
 		const providerOrderId = gateway ? `PF-${randomUUID()}` : null;
 
@@ -561,7 +635,9 @@ export const billingService = {
 					totalIdr: plan.priceIdr + uniqueCode,
 					status: "menunggu_bayar",
 					paymentMethod: "qris",
-					provider: gateway ? "midtrans" : "manual",
+					provider: provider,
+					buyerName: buyerName || null,
+					buyerPhone: buyerPhone || null,
 					providerOrderId,
 					expiresAt: computeExpiry(new Date()),
 				})
@@ -585,6 +661,12 @@ export const billingService = {
 		});
 
 		if (!providerOrderId) return toOrderDto(created, planItems);
+		if (usePaywuz)
+			return chargePaywuzOrder(created, planItems, providerOrderId, {
+				name: buyerName,
+				phone: buyerPhone,
+				email: buyerEmail,
+			});
 		return chargeGatewayOrder(created, planItems, providerOrderId);
 	},
 

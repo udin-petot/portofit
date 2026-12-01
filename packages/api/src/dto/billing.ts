@@ -17,8 +17,8 @@ export const paymentMethodSchema = z
 	.enum(["qris", "wa"])
 	.describe("qris: bukti diunggah di situs. wa: bukti dikirim lewat WhatsApp lalu dicatat admin.");
 export const orderProviderSchema = z
-	.enum(["manual", "midtrans"])
-	.describe("manual: QRIS statis dan bukti diunggah pembeli. midtrans: QR per pesanan, kredit otomatis.");
+	.enum(["manual", "midtrans", "paywuz"])
+	.describe("manual: QRIS statis dan bukti diunggah pembeli. midtrans/paywuz: QR per pesanan, kredit otomatis.");
 
 export const planOutputSchema = z.object({
 	code: z.string().describe("Kode paket yang dipakai saat membuat order."),
@@ -44,6 +44,9 @@ export const orderOutputSchema = z.object({
 	status: orderStatusSchema,
 	paymentMethod: paymentMethodSchema,
 	provider: orderProviderSchema,
+	qrString: z.string().nullable().describe("Payload QRIS mentah untuk provider yang mengirim string, bukan gambar."),
+	buyerName: z.string().nullable().describe("Nama pembeli yang dikirim ke gateway, bila ada."),
+	buyerPhone: z.string().nullable().describe("Nomor HP pembeli yang dikirim ke gateway, bila ada."),
 	proofPath: z.string().nullable(),
 	proofNote: z.string().nullable(),
 	rejectionReason: z.string().nullable(),
@@ -63,7 +66,7 @@ export const balancesOutputSchema = z.object({
 });
 
 export const billingDto = {
-	listPlans: { output: z.object({ plans: z.array(planOutputSchema) }) },
+	listPlans: { output: z.object({ plans: z.array(planOutputSchema), gateway: orderProviderSchema }) },
 	balances: { output: balancesOutputSchema },
 	listMyOrders: {
 		input: z.object({
@@ -72,7 +75,16 @@ export const billingDto = {
 		output: z.object({ orders: z.array(orderOutputSchema) }),
 	},
 	createOrder: {
-		input: z.object({ planCode: z.string().min(1).max(64).describe("Kode paket dari daftar paket aktif.") }),
+		input: z.object({
+			planCode: z.string().min(1).max(64).describe("Kode paket dari daftar paket aktif."),
+			buyerName: z.string().trim().min(2).max(100).optional().describe("Nama pembeli untuk QRIS gateway."),
+			buyerPhone: z
+				.string()
+				.trim()
+				.regex(/^(?:08\d{7,12}|62\d{8,13}|\+62\d{8,13})$/, "Nomor HP harus 08xx, 62xx, atau +62.")
+				.optional()
+				.describe("Nomor HP pembeli; Paywuz menolaknya kalau kosong."),
+		}),
 		output: orderOutputSchema,
 	},
 	activeOrder: {

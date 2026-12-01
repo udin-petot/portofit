@@ -1,4 +1,5 @@
 import type { PaymentPhase } from "./payment-phase";
+import { QRCodeSVG } from "qrcode.react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { QRIS_IMAGE_PATH } from "./config";
@@ -14,23 +15,44 @@ const MARKS = {
  * Satu kotak 240px yang isinya berganti antara QR dan tanda keadaan. Keduanya ditumpuk
  * supaya perpindahannya silang, bukan lompat, dan tata letak di sekitarnya tidak bergeser.
  * `src` diisi gambar QR per pesanan saat jalur gateway aktif; tanpa itu dipakai QRIS statis.
+ * `value` dipakai provider yang mengirim payload QR sebagai string, bukan gambar (Paywuz).
  */
-export function QrMorph({ phase, src }: { phase: PaymentPhase; src?: string | undefined }) {
+export function QrMorph({
+	phase,
+	src,
+	value,
+}: {
+	phase: PaymentPhase;
+	src?: string | undefined;
+	value?: string | undefined;
+}) {
 	const showQr = phase === "menunggu" || phase === "mengunggah";
 	const customMark = phase === "menunggu_dicek" || phase === "lunas" || phase === "ditolak";
 	const mark = showQr || customMark ? null : MARKS[phase as keyof typeof MARKS];
 
 	return (
 		<div className="relative mx-auto size-[240px] overflow-hidden rounded-xl">
-			<img
-				src={src ?? QRIS_IMAGE_PATH}
-				alt=""
-				aria-hidden={showQr ? undefined : "true"}
-				className={cn(
-					"absolute inset-0 size-[240px] rounded-xl bg-white object-contain transition-[opacity,scale] duration-300 ease-enter motion-reduce:transition-none",
-					showQr ? "scale-100 opacity-100" : "scale-95 opacity-0",
-				)}
-			/>
+			{value ? (
+				<div
+					aria-hidden={showQr ? undefined : "true"}
+					className={cn(
+						"absolute inset-0 grid place-items-center rounded-xl bg-white transition-[opacity,scale] duration-300 ease-enter motion-reduce:transition-none",
+						showQr ? "scale-100 opacity-100" : "scale-95 opacity-0",
+					)}
+				>
+					<QRCodeSVG value={value} size={216} level="M" marginSize={0} />
+				</div>
+			) : (
+				<img
+					src={src ?? QRIS_IMAGE_PATH}
+					alt=""
+					aria-hidden={showQr ? undefined : "true"}
+					className={cn(
+						"absolute inset-0 size-[240px] rounded-xl bg-white object-contain transition-[opacity,scale] duration-300 ease-enter motion-reduce:transition-none",
+						showQr ? "scale-100 opacity-100" : "scale-95 opacity-0",
+					)}
+				/>
+			)}
 
 			<div
 				className={cn(
