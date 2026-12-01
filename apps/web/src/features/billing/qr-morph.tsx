@@ -21,17 +21,19 @@ export function QrMorph({
 	phase,
 	src,
 	value,
+	size = 240,
 }: {
 	phase: PaymentPhase;
 	src?: string | undefined;
 	value?: string | undefined;
+	size?: number | undefined;
 }) {
 	const showQr = phase === "menunggu" || phase === "mengunggah";
 	const customMark = phase === "menunggu_dicek" || phase === "lunas" || phase === "ditolak";
 	const mark = showQr || customMark ? null : MARKS[phase as keyof typeof MARKS];
 
 	return (
-		<div className="relative mx-auto size-[240px] overflow-hidden rounded-xl">
+		<div className="relative mx-auto overflow-hidden rounded-xl" style={{ width: size, height: size }}>
 			{value ? (
 				<div
 					aria-hidden={showQr ? undefined : "true"}
@@ -40,7 +42,7 @@ export function QrMorph({
 						showQr ? "scale-100 opacity-100" : "scale-95 opacity-0",
 					)}
 				>
-					<QRCodeSVG value={value} size={216} level="M" marginSize={0} />
+					<QRCodeSVG value={value} size={size - 16} level="M" marginSize={0} />
 				</div>
 			) : (
 				<img
@@ -48,9 +50,10 @@ export function QrMorph({
 					alt=""
 					aria-hidden={showQr ? undefined : "true"}
 					className={cn(
-						"absolute inset-0 size-[240px] rounded-xl bg-white object-contain transition-[opacity,scale] duration-300 ease-enter motion-reduce:transition-none",
+						"absolute inset-0 rounded-xl bg-white object-contain transition-[opacity,scale] duration-300 ease-enter motion-reduce:transition-none",
 						showQr ? "scale-100 opacity-100" : "scale-95 opacity-0",
 					)}
+					style={{ width: size, height: size }}
 				/>
 			)}
 

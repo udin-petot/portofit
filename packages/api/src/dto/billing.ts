@@ -73,7 +73,18 @@ export const buyerProfileOutputSchema = z.object({
 export const billingDto = {
 	listPlans: { output: z.object({ plans: z.array(planOutputSchema), gateway: orderProviderSchema }) },
 	balances: { output: balancesOutputSchema },
-	buyer: { output: buyerProfileOutputSchema },
+	buyer: {
+		output: buyerProfileOutputSchema,
+		update: {
+			input: z.object({
+				phone: z
+					.string()
+					.trim()
+					.regex(/^(?:08\d{7,12}|62\d{8,13}|\+62\d{8,13})$/, "Nomor HP harus 08xx, 62xx, atau +62."),
+			}),
+			output: buyerProfileOutputSchema,
+		},
+	},
 	listMyOrders: {
 		input: z.object({
 			limit: z.number().int().min(1).max(100).optional().describe("Jumlah order terakhir yang diambil (default 20)."),

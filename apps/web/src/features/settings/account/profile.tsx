@@ -1,7 +1,7 @@
 import type { AuthSession } from "@reactive-resume/auth/types";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouteContext, useRouter } from "@tanstack/react-router";
 import { useId, useRef, useState } from "react";
 import "@/libs/zod-config";
@@ -170,6 +170,19 @@ export function ProfileSection({ session }: ProfileSectionProps) {
 		);
 	};
 
+	// Nomor HP dipakai sebagai data pembeli QRIS; disimpan terpisah dari sesi auth.
+	const buyer = useQuery(orpc.billing.buyer.queryOptions());
+	const updatePhone = useMutation(orpc.billing.updateBuyerPhone.mutationOptions());
+	const savePhone = async (phone: string) => {
+		try {
+			await updatePhone.mutateAsync({ phone });
+			await queryClient.invalidateQueries({ queryKey: orpc.billing.buyer.queryKey() });
+			return null;
+		} catch (error) {
+			return getReadableErrorMessage(error, t`Nomor HP gagal disimpan.`);
+		}
+	};
+
 	return (
 		<SettingsSection title={<Trans>Profile</Trans>}>
 			<ProfilePhoto name={user.name} image={user.image ?? null} onChange={(image) => updateUser({ image })} />
@@ -220,6 +233,20 @@ export function ProfileSection({ session }: ProfileSectionProps) {
 							)}
 						</>
 					}
+				/>
+				<SavedField
+					key={`phone-${buyer.data?.phone ?? "empty"}`}
+					className="sm:col-span-2"
+					label={t`Nomor HP`}
+					value={buyer.data?.phone ?? ""}
+					autoComplete="tel"
+					validate={(value) =>
+						/^(?:08\d{7,12}|62\d{8,13}|\+62\d{8,13})$/.test(value)
+							? null
+							: t`Pakai nomor Indonesia: 08xx, 62xx, atau +62.`
+					}
+					save={savePhone}
+					hint={<Trans>Dipakai sebagai data pembeli QRIS. Tidak ditampilkan di profil publik.</Trans>}
 				/>
 			</div>
 		</SettingsSection>

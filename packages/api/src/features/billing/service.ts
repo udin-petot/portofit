@@ -459,6 +459,16 @@ export const billingService = {
 		return { name: me?.name ?? null, phone: me?.phone ?? null };
 	},
 
+	async updateBuyerPhone(userId: string, phone: string) {
+		const [me] = await db
+			.update(user)
+			.set({ phone: phone.trim() })
+			.where(eq(user.id, userId))
+			.returning({ name: user.name, phone: user.phone });
+		if (!me) throw new ORPCError("NOT_FOUND", { message: "Akun tidak ditemukan." });
+		return { name: me.name, phone: me.phone };
+	},
+
 	/** Riwayat kredit: dari mana masuk dan untuk apa dipakai. */
 	async ledger(userId: string, limit: number | undefined = 30) {
 		const rows = await db

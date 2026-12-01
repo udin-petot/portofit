@@ -186,7 +186,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 					onClick={() => startBuy(plan.code)}
 					disabled={createOrder.isPending}
 				>
-					{createOrder.isPending ? t`Preparing…` : t`Buy`}
+					{createOrder.isPending ? t`Menyiapkan…` : t`Buy`}
 				</Button>
 			</article>
 		);
@@ -214,7 +214,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 			<Dialog open={buyerFor !== null} onOpenChange={(open) => (open ? undefined : setBuyerFor(null))}>
 				<DialogContent className="sm:max-w-md">
 					<DialogTitle>
-						<Trans>Buyer details</Trans>
+						<Trans>Data pembeli</Trans>
 					</DialogTitle>
 					<p className="mt-1 text-sm text-ink-3">
 						<Trans>
@@ -231,7 +231,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 					>
 						<label className="grid gap-1.5 text-sm" htmlFor="buyer-name">
 							<span className="text-ink-2">
-								<Trans>Full name</Trans>
+								<Trans>Nama lengkap</Trans>
 							</span>
 							<Input
 								id="buyer-name"
@@ -245,7 +245,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 						</label>
 						<label className="grid gap-1.5 text-sm" htmlFor="buyer-phone">
 							<span className="text-ink-2">
-								<Trans>Phone number</Trans>
+								<Trans>Nomor HP</Trans>
 							</span>
 							<Input
 								id="buyer-phone"
@@ -259,7 +259,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 							/>
 						</label>
 						<Button type="submit" className="mt-1 h-11 w-full" disabled={createOrder.isPending}>
-							{createOrder.isPending ? <Trans>Preparing…</Trans> : <Trans>Continue to payment</Trans>}
+							{createOrder.isPending ? <Trans>Menyiapkan…</Trans> : <Trans>Lanjut ke pembayaran</Trans>}
 						</Button>
 					</form>
 				</DialogContent>

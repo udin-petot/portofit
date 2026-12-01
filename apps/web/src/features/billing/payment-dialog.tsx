@@ -2,6 +2,7 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { QRCodeCanvas } from "qrcode.react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Dialog, DialogContent, DialogTitle } from "@reactive-resume/ui/components/dialog";
@@ -132,6 +133,47 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 		setTimeout(() => setCopied(false), 2000);
 	};
 
+	const [qrError, setQrError] = useState(false);
+	const [savingQr, setSavingQr] = useState(false);
+
+	/** PNG 600px: pengguna di HP tidak bisa memindai layarnya sendiri, jadi QR-nya harus bisa disimpan. */
+	const downloadQr = async () => {
+		if (!order) return;
+		setQrError(false);
+		setSavingQr(true);
+		try {
+			let href: string | null = null;
+			let revoke = false;
+			if (provider === "paywuz") {
+				const canvas = document.getElementById("qr-download-canvas") as HTMLCanvasElement | null;
+				href = canvas ? canvas.toDataURL("image/png") : null;
+			} else {
+				const response = await fetch(`/api/billing/qr/${order.id}`);
+				if (response.ok) {
+					href = URL.createObjectURL(await response.blob());
+					revoke = true;
+				}
+			}
+			if (!href) throw new Error("qr");
+			const link = document.createElement("a");
+			link.href = href;
+			link.download = `portofit-qris-${order.id.slice(0, 8)}.png`;
+			link.click();
+			if (revoke) setTimeout(() => URL.revokeObjectURL(href), 1000);
+		} catch {
+			setQrError(true);
+		} finally {
+			setSavingQr(false);
+		}
+	};
+
+	const copyQr = async () => {
+		if (!order?.qrString) return;
+		await navigator.clipboard.writeText(order.qrString);
+		setCopied(true);
+		setTimeout(() => setCopied(false), 2000);
+	};
+
 	const handleFile = async (file: File) => {
 		const sent = await proof.upload(file);
 		if (!sent) return;
@@ -205,8 +247,11 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			)}
 
 			{gateway ? (
-				<p className="text-center text-[13px] leading-5 text-ink-2">
-					<Trans>Scan the QR below with any bank or e-wallet app that supports QRIS.</Trans>
+				<p className="text-[13px] leading-5 text-ink-2">
+					<Trans>Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS.</Trans>{" "}
+					{order ? (
+						<span className="font-mono text-[11px] text-ink-3">· {order.id.slice(0, 8).toUpperCase()}</span>
+					) : null}
 				</p>
 			) : (
 				<PaymentSteps />
@@ -215,20 +260,67 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			{/* QR per pesanan datang dari server kita, jadi tautan Midtrans tidak pernah sampai ke browser. */}
 			<QrMorph
 				phase={phase}
+				size={gateway ? 200 : 240}
 				src={gateway && provider === "midtrans" && order ? `/api/billing/qr/${order.id}` : undefined}
 				value={provider === "paywuz" && order?.qrString ? order.qrString : undefined}
 			/>
 
-			<div className="mx-auto flex items-center gap-1.5 rounded-full bg-warn-soft px-3 py-1 text-xs text-warn-text">
-				<Icon name="clock" size={13} />
-				<Trans>Valid for</Trans>
-				<Countdown expiresAt={expiresAt} onExpire={() => setExpired(true)} className="font-medium text-warn-text" />
-				<Trans>more</Trans>
+			{provider === "paywuz" && order?.qrString ? (
+				<div className="hidden" aria-hidden="true">
+					<QRCodeCanvas id="qr-download-canvas" value={order.qrString} size={600} level="M" marginSize={2} />
+				</div>
+			) : null}
+
+			{gateway && order ? (
+				<div className="grid gap-1.5">
+					<div className="grid grid-cols-2 gap-2">
+						<Button variant="secondary" className="h-9 text-xs" disabled={savingQr} onClick={() => void downloadQr()}>
+							{savingQr ? <Trans>Menyimpan…</Trans> : <Trans>Unduh QR</Trans>}
+						</Button>
+						<Button
+							variant="secondary"
+							className="h-9 text-xs"
+							disabled={!order.qrString}
+							onClick={() => void copyQr()}
+						>
+							<Trans>Salin kode QR</Trans>
+						</Button>
+					</div>
+					{qrError ? (
+						<p role="alert" className="text-[11px] text-danger-text">
+							<Trans>Gagal menyimpan QR. Coba lagi.</Trans>
+						</p>
+					) : null}
+					<p className="text-[11px] text-ink-3">
+						<Trans>Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet.</Trans>
+					</p>
+				</div>
+			) : null}
+
+			<div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-sunken px-3 py-2">
+				<div className="flex items-center gap-1.5 text-xs text-warn-text">
+					<Icon name="clock" size={13} />
+					<Trans>Sisa waktu</Trans>
+					<Countdown
+						expiresAt={expiresAt}
+						onExpire={() => setExpired(true)}
+						className="font-medium text-warn-text tabular-nums"
+					/>
+				</div>
+				<Button
+					variant="ghost"
+					size="sm"
+					className="h-7 px-2 text-xs"
+					disabled={status.isFetching}
+					onClick={() => void status.refetch()}
+				>
+					{status.isFetching ? <Trans>Memeriksa…</Trans> : <Trans>Cek status</Trans>}
+				</Button>
 			</div>
 
 			{gateway ? (
-				<p className="text-center text-[11px] text-ink-3">
-					<Trans>Credits land in your account the moment it passes.</Trans>
+				<p className="text-[11px] leading-4 text-ink-3">
+					<Trans>Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos.</Trans>
 				</p>
 			) : (
 				<>
@@ -265,9 +357,11 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 				</>
 			)}
 
-			<p className="text-center text-[11px] text-ink-3">
-				<Trans>You can close this any time; the order stays in Transactions.</Trans>
-			</p>
+			{gateway ? null : (
+				<p className="text-center text-[11px] text-ink-3">
+					<Trans>You can close this any time; the order stays in Transactions.</Trans>
+				</p>
+			)}
 		</>
 	);
 

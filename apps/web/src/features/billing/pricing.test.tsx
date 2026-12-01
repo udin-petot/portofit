@@ -11,6 +11,7 @@ const refetch = vi.fn();
 vi.mock("@tanstack/react-query", () => ({
 	useQuery: () => ({ data: undefined, isLoading: false, isError: true, refetch }),
 	useMutation: () => ({ mutateAsync: vi.fn() }),
+	useQueryClient: () => ({ invalidateQueries: vi.fn() }),
 }));
 
 vi.mock("@tanstack/react-router", () => ({
@@ -21,6 +22,7 @@ vi.mock("@/libs/orpc/client", () => ({
 	orpc: {
 		billing: {
 			plans: { queryOptions: () => ({}) },
+			buyer: { queryOptions: () => ({}) },
 			createOrder: { mutationOptions: () => ({}) },
 		},
 	},

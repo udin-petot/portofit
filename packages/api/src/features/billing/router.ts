@@ -51,6 +51,20 @@ export const billingRouter = {
 		.output(billingDto.buyer.output)
 		.handler(({ context }) => billingService.buyerProfile(context.user.id)),
 
+	updateBuyerPhone: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/billing/buyer",
+			tags: ["Billing"],
+			operationId: "updateBillingBuyerPhone",
+			summary: "Save the buyer phone",
+			description: "Stores the phone number used as buyer data for QRIS payments.",
+			successDescription: "The saved buyer profile.",
+		})
+		.input(billingDto.buyer.update.input)
+		.output(billingDto.buyer.update.output)
+		.handler(({ context, input }) => billingService.updateBuyerPhone(context.user.id, input.phone)),
+
 	myOrders: protectedProcedure
 		.route({
 			method: "GET",
