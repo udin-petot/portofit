@@ -253,7 +253,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			{/* QR per pesanan datang dari server kita, jadi tautan Midtrans tidak pernah sampai ke browser. */}
 			<QrMorph
 				phase={phase}
-				size={gateway ? 200 : 240}
+				size={gateway ? 198 : 240}
 				src={gateway && provider === "midtrans" && order ? `/api/billing/qr/${order.id}` : undefined}
 				value={provider === "paywuz" && order?.qrString ? order.qrString : undefined}
 			/>
@@ -597,8 +597,8 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 					closeLabel={t`Close`}
 					className="max-h-[92svh] gap-2 pb-[env(safe-area-inset-bottom)]"
 				>
-					<SheetHeader>
-						<SheetTitle className="pr-10 text-center font-sans text-[17px] font-semibold">{title}</SheetTitle>
+					<SheetHeader className="pe-6">
+						<SheetTitle className="px-10 text-center font-sans text-[17px] font-semibold">{title}</SheetTitle>
 					</SheetHeader>
 					<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4">{body}</div>
 				</SheetContent>
@@ -609,7 +609,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 	return (
 		<Dialog open onOpenChange={handleOpenChange}>
 			<DialogContent showCloseButton={!proof.isPending} closeLabel={t`Close`} className="max-w-[460px] p-5">
-				<DialogTitle className="text-center font-sans text-[17px] font-semibold">{title}</DialogTitle>
+				<DialogTitle className="w-full text-center font-sans text-[17px] font-semibold">{title}</DialogTitle>
 				<div aria-live="polite" className="sr-only">
 					{title}
 				</div>
