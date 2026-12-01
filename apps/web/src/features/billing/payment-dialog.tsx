@@ -266,7 +266,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 			{gateway && order ? (
 				<div className="grid gap-1.5">
-					<Button variant="secondary" className="h-9 text-xs" disabled={savingQr} onClick={() => void downloadQr()}>
+					<Button variant="secondary" className="h-11 text-xs" disabled={savingQr} onClick={() => void downloadQr()}>
 						{savingQr ? <Trans>Menyimpan…</Trans> : <Trans>Unduh QR</Trans>}
 					</Button>
 					{qrError ? (
@@ -274,9 +274,12 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 							<Trans>Gagal menyimpan QR. Coba lagi.</Trans>
 						</p>
 					) : null}
-					<p className="text-[11px] text-ink-3">
-						<Trans>Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet.</Trans>
-					</p>
+					{/* Di HP petunjuk ini mubazir: pengguna memang sedang memegang HP-nya. */}
+					{narrow ? null : (
+						<p className="text-[11px] text-ink-3">
+							<Trans>Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet.</Trans>
+						</p>
+					)}
 				</div>
 			) : null}
 
