@@ -65,9 +65,15 @@ export const balancesOutputSchema = z.object({
 	coach: z.number().int().describe("Sisa pesan Coach berbayar."),
 });
 
+export const buyerProfileOutputSchema = z.object({
+	name: z.string().nullable().describe("Nama di akun, dipakai sebagai data pembeli QRIS."),
+	phone: z.string().nullable().describe("Nomor HP tersimpan; kosong berarti perlu diminta sekali saat membeli."),
+});
+
 export const billingDto = {
 	listPlans: { output: z.object({ plans: z.array(planOutputSchema), gateway: orderProviderSchema }) },
 	balances: { output: balancesOutputSchema },
+	buyer: { output: buyerProfileOutputSchema },
 	listMyOrders: {
 		input: z.object({
 			limit: z.number().int().min(1).max(100).optional().describe("Jumlah order terakhir yang diambil (default 20)."),

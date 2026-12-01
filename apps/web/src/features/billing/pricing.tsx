@@ -1,7 +1,7 @@
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -37,7 +37,11 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 	const english = i18n.locale.startsWith("en");
 	const { data, isLoading, isError, refetch } = useQuery(orpc.billing.plans.queryOptions());
 	const createOrder = useMutation(orpc.billing.createOrder.mutationOptions());
-	// Paywuz mewajibkan nama dan nomor HP pembeli di setiap QRIS; email diambil dari akun.
+	const queryClient = useQueryClient();
+	// Paywuz mewajibkan nama dan nomor HP pembeli. Nomor HP cukup sekali: sesudah tersimpan di akun,
+	// pembelian berikutnya langsung jalan tanpa dialog.
+	const balances = useQuery({ ...orpc.billing.buyer.queryOptions(), enabled: signedIn });
+	const savedPhone = balances.data?.phone ?? null;
 	const [buyerFor, setBuyerFor] = useState<string | null>(null);
 	const [buyerName, setBuyerName] = useState("");
 	const [buyerPhone, setBuyerPhone] = useState("");
@@ -63,6 +67,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 				return;
 			}
 			await navigate({ to: "/dashboard/transaksi", search: { order: order.id } });
+			if (buyer) void queryClient.invalidateQueries({ queryKey: orpc.billing.buyer.queryKey() });
 		} catch {
 			toast.add({ type: "error", description: t`Could not start the order. Try again.` });
 		}
@@ -73,7 +78,9 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 			void buy(planCode);
 			return;
 		}
-		if (gateway === "paywuz") {
+		// Nomor HP sudah tersimpan → tidak perlu bertanya lagi.
+		if (gateway === "paywuz" && !savedPhone) {
+			setBuyerName((current) => current || balances.data?.name || "");
 			setBuyerFor(planCode);
 			return;
 		}
@@ -210,7 +217,10 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 						<Trans>Buyer details</Trans>
 					</DialogTitle>
 					<p className="mt-1 text-sm text-ink-3">
-						<Trans>The QRIS provider requires the buyer's name and phone number for each payment.</Trans>
+						<Trans>
+							The QRIS provider asks for the buyer's name and phone on every payment. We save them to your account once,
+							so you won't be asked again.
+						</Trans>
 					</p>
 					<form
 						className="mt-4 grid gap-3"

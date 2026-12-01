@@ -19,6 +19,8 @@ export const user = pg.pgTable(
 		image: pg.text("image"),
 		name: pg.text("name").notNull(),
 		email: pg.text("email").notNull().unique(),
+		/** Nomor HP pembeli untuk QRIS gateway; diminta sekali saat pembelian pertama. */
+		phone: pg.text("phone"),
 		emailVerified: pg.boolean("email_verified").notNull().default(false),
 		username: pg.text("username").notNull().unique(),
 		displayUsername: pg.text("display_username").notNull().unique(),

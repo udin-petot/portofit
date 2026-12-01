@@ -37,6 +37,20 @@ export const billingRouter = {
 		.output(billingDto.balances.output)
 		.handler(({ context }) => billingService.balances(context.user.id)),
 
+	buyer: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/billing/buyer",
+			tags: ["Billing"],
+			operationId: "getBillingBuyer",
+			summary: "Get saved buyer details",
+			description: "Returns the name and phone saved for QRIS payments, so the price page knows whether to ask.",
+			successDescription: "Saved buyer name and phone, either may be null.",
+		})
+		.input(z.object({}).optional())
+		.output(billingDto.buyer.output)
+		.handler(({ context }) => billingService.buyerProfile(context.user.id)),
+
 	myOrders: protectedProcedure
 		.route({
 			method: "GET",

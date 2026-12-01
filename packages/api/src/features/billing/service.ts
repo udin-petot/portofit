@@ -453,6 +453,12 @@ export const billingService = {
 		return balancesFor(userId);
 	},
 
+	/** Data pembeli yang tersimpan di akun, dipakai popup harga untuk tahu apakah nomor HP masih perlu diminta. */
+	async buyerProfile(userId: string) {
+		const [me] = await db.select({ name: user.name, phone: user.phone }).from(user).where(eq(user.id, userId)).limit(1);
+		return { name: me?.name ?? null, phone: me?.phone ?? null };
+	},
+
 	/** Riwayat kredit: dari mana masuk dan untuk apa dipakai. */
 	async ledger(userId: string, limit: number | undefined = 30) {
 		const rows = await db
@@ -605,12 +611,14 @@ export const billingService = {
 		// Pesanan gateway dibayar dengan nominal pas, jadi kode unik hanya dipakai jalur manual.
 		// Nilai 0 juga yang membuat baris kode unik hilang dari popup dan kuitansi.
 		const [customer] = await db
-			.select({ name: user.name, email: user.email })
+			.select({ name: user.name, email: user.email, phone: user.phone })
 			.from(user)
 			.where(eq(user.id, userId))
 			.limit(1);
 		const buyerName = input.buyerName?.trim() || customer?.name?.trim() || "";
-		const buyerPhone = input.buyerPhone?.trim() || "";
+		// Nomor HP cukup diminta sekali; sesudah tersimpan, pembelian berikutnya tidak bertanya lagi.
+		const enteredPhone = input.buyerPhone?.trim() || "";
+		const buyerPhone = enteredPhone || customer?.phone?.trim() || "";
 		const buyerEmail = customer?.email ?? "";
 		// Paywuz menolak QRIS tanpa nama, nomor HP, dan email pembeli, jadi tanpa data itu pesanan memakai jalur lain.
 		const usePaywuz = paywuzReady() && buyerName.length >= 2 && buyerPhone.length > 0 && buyerEmail.includes("@");
@@ -644,6 +652,10 @@ export const billingService = {
 				.returning();
 
 			if (!order) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order gagal dibuat." });
+
+			if (enteredPhone && !customer?.phone) {
+				await tx.update(user).set({ phone: enteredPhone }).where(eq(user.id, userId));
+			}
 
 			if (planItems.length > 0) {
 				await tx.insert(billingOrderItem).values(
