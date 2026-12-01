@@ -32,8 +32,7 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		id: "refund-lama",
 		topic: "refund",
 		question: "Berapa lama proses pengembalian dana?",
-		answer:
-			"Admin membalas dalam 3 hari kerja dan menyelesaikan pengembalian yang disetujui dalam 7 hari kerja.",
+		answer: "Admin membalas dalam 3 hari kerja dan menyelesaikan pengembalian yang disetujui dalam 7 hari kerja.",
 	},
 	{
 		id: "refund-gagal",
@@ -51,9 +50,16 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 	{
 		id: "refund-ditolak",
 		topic: "refund",
-		question: "Pesanan saya ditolak, apakah uang kembali?",
+		question: "Pesanan saya ditolak atau QR kedaluwarsa, apakah uang kembali?",
 		answer:
-			"Kalau bukti tidak cocok, pesanan ditolak dan tidak ada kredit yang masuk. Kamu bisa membayar ulang dengan nominal yang benar atau meminta peninjauan lewat WhatsApp.",
+			"Kalau QR kedaluwarsa, tidak ada dana yang terpotong sejak awal. Kalau pembayaran sudah masuk tetapi pesanan ditolak, dana dikembalikan atau dijadikan kredit, mana yang kamu pilih.",
+	},
+	{
+		id: "refund-kredit",
+		topic: "refund",
+		question: "Kalau dana dikembalikan, kreditnya bagaimana?",
+		answer:
+			"Kredit dari pesanan yang direfund ditarik kembali dari saldo. Karena itu pengembalian hanya bisa diproses selama kredit belum terpakai.",
 	},
 	{
 		id: "refund-kedaluwarsa",
@@ -80,27 +86,49 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		topic: "pembayaran",
 		question: "Bagaimana cara membayar paket?",
 		answer:
-			"Pembayaran memakai QRIS. Pindai kode di jendela pembayaran, lalu bayar sesuai total pesanan yang tertera, bukan hanya harga paket.",
+			"Pembayaran memakai QRIS. Klik Beli, lalu pindai QR yang muncul dengan aplikasi bank atau e-wallet apa pun yang mendukung QRIS. Tidak perlu mengunggah bukti; kredit masuk otomatis setelah pembayaran diterima.",
+	},
+	{
+		id: "bayar-qr",
+		topic: "pembayaran",
+		question: "Berapa lama QR pembayaran berlaku?",
+		answer:
+			"QR berlaku 30 menit. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Buat pesanan baru untuk mendapatkan QR yang masih berlaku.",
+	},
+	{
+		id: "bayar-otomatis",
+		topic: "pembayaran",
+		question: "Apakah kredit langsung masuk setelah bayar?",
+		answer:
+			"Ya. Untuk QRIS, kredit masuk otomatis begitu pembayaran dikonfirmasi, biasanya di bawah satu menit. Kalau lebih dari lima menit belum masuk, kirim nomor pesanan (PF-…) lewat WhatsApp supaya bisa dicek.",
+	},
+	{
+		id: "bayar-biaya",
+		topic: "pembayaran",
+		question: "Apakah ada biaya tambahan?",
+		answer:
+			"Tidak. Kamu membayar persis nominal paket yang tertera. Biaya layanan QRIS ditanggung PortoFit, bukan ditambahkan ke pembeli.",
 	},
 	{
 		id: "bayar-kode-unik",
 		topic: "pembayaran",
 		question: "Apa itu kode unik tiga angka?",
 		answer:
-			"Setiap pesanan menambahkan kode unik tiga angka ke nominal. Tujuannya supaya pembayaranmu mudah dicocokkan di mutasi rekening.",
+			"Kode unik hanya dipakai pada pembayaran manual (transfer atau QRIS statis) supaya mudah dicocokkan di mutasi. Untuk QRIS per pesanan, nominalnya pas sehingga tidak ada kode unik.",
 	},
 	{
 		id: "bayar-verifikasi",
 		topic: "pembayaran",
 		question: "Berapa lama pembayaran diverifikasi?",
-		answer: "Admin memverifikasi setiap pembayaran secara manual. Kredit masuk setelah bukti transfer cocok dan diverifikasi.",
+		answer:
+			"QRIS per pesanan diverifikasi sistem secara otomatis. Jalur manual (transfer atau QRIS statis) diperiksa admin pada jam 06.00–22.00 WIB setelah bukti diunggah.",
 	},
 	{
 		id: "bayar-bukti",
 		topic: "pembayaran",
 		question: "Bukti apa yang perlu diunggah?",
 		answer:
-			"Unggah bukti transfer dari halaman pesanan. Pastikan nominal, tanggal, dan tujuan transfer terlihat jelas di gambar.",
+			"Untuk QRIS per pesanan tidak ada yang perlu diunggah. Bukti transfer hanya diminta pada jalur manual: unggah tangkapan layar yang memperlihatkan nominal, tanggal, dan tujuan transfer.",
 	},
 	{
 		id: "kredit-beda",

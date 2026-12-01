@@ -294,9 +294,25 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			</div>
 
 			{gateway ? (
-				<p className="text-center text-[11px] leading-4 text-ink-3">
-					<Trans>Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos.</Trans>
-				</p>
+				<div className="grid justify-items-center gap-1">
+					<p className="text-center text-[11px] leading-4 text-ink-3">
+						<Trans>
+							Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos.
+						</Trans>
+					</p>
+					{order ? (
+						<a
+							href={whatsappLink(
+								`Halo admin, pembayaran pesanan ${order.id.slice(0, 8).toUpperCase()} (${formatRupiah(order.totalIdr)}) sudah berhasil tapi kredit belum masuk.`,
+							)}
+							target="_blank"
+							rel="noreferrer"
+							className="text-[11px] font-medium text-accent-text underline-offset-4 hover:underline"
+						>
+							<Trans>Sudah bayar tapi kredit belum masuk?</Trans>
+						</a>
+					) : null}
+				</div>
 			) : (
 				<>
 					<div className="grid gap-2">
@@ -608,7 +624,11 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	return (
 		<Dialog open onOpenChange={handleOpenChange}>
-			<DialogContent showCloseButton={!proof.isPending} closeLabel={t`Close`} className="no-scrollbar max-w-[460px] p-5">
+			<DialogContent
+				showCloseButton={!proof.isPending}
+				closeLabel={t`Close`}
+				className="no-scrollbar max-w-[460px] p-5"
+			>
 				<DialogTitle className="w-full text-center font-sans text-[17px] font-semibold">{title}</DialogTitle>
 				<div aria-live="polite" className="sr-only">
 					{title}

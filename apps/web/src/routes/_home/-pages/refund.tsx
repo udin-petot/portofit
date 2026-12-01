@@ -9,18 +9,26 @@ export function RefundPage() {
 	return (
 		<LegalPage
 			title="Kebijakan Pengembalian Dana"
-			summary="Kredit yang belum terpakai dapat dikembalikan dalam 7 hari setelah pembayaran diverifikasi. Kredit yang sudah terpakai tidak dapat dikembalikan kecuali tindakan gagal karena kesalahan sistem."
-			updated="29 Oktober 2026"
+			summary="Kredit yang belum terpakai dapat dikembalikan dalam 7 hari setelah pembayaran diterima. Kredit yang sudah terpakai tidak dapat dikembalikan kecuali tindakan gagal karena kesalahan sistem."
+			updated="1 Desember 2026"
 		>
 			<LegalSection title="1. Kredit yang belum terpakai">
 				<p>
-					Jika pembayaran sudah diverifikasi dan kredit belum terpakai, ajukan pengembalian dalam 7 hari kalender sejak
-					verifikasi. Kredit yang sudah dipakai untuk menyalin CV, menyiapkan briefing, atau tindakan berbayar lain
-					tidak dapat dikembalikan.
+					Jika pembayaran sudah diterima dan kredit belum terpakai, ajukan pengembalian dalam 7 hari kalender sejak
+					pembayaran. Kredit yang sudah dipakai untuk menyalin CV, menyiapkan briefing, atau tindakan berbayar lain
+					tidak dapat dikembalikan. Saat pengembalian diproses, kredit dari pesanan tersebut ditarik kembali dari saldo.
 				</p>
 			</LegalSection>
 
-			<LegalSection title="2. Kesalahan sistem">
+			<LegalSection title="2. Pembayaran QRIS">
+				<p>
+					Pembayaran QRIS per pesanan diverifikasi otomatis. QR berlaku 30 menit; kalau tidak dibayar sampai batas itu,
+					pesanan hangus sendiri dan tidak ada dana yang terpotong. Kredit baru masuk setelah pembayaran benar-benar
+					diterima, dan pesanan yang sudah dibayar tidak bisa dibatalkan lewat situs — ajukan lewat WhatsApp.
+				</p>
+			</LegalSection>
+
+			<LegalSection title="3. Kesalahan sistem">
 				<LegalList
 					items={[
 						"Kredit terpakai tetapi tindakan gagal: laporkan nomor pesanan dan waktu kejadian. Setelah kami periksa, kredit kembali ke saldo.",
@@ -30,7 +38,7 @@ export function RefundPage() {
 				/>
 			</LegalSection>
 
-			<LegalSection title="3. Yang tidak ditanggung">
+			<LegalSection title="4. Yang tidak ditanggung">
 				<LegalList
 					items={[
 						"Kredit terpakai meski keluaran AI tidak sesuai harapan. Keluaran AI adalah draf dan harus diperiksa sebelum dipakai.",
@@ -41,7 +49,7 @@ export function RefundPage() {
 				/>
 			</LegalSection>
 
-			<LegalSection title="4. Cara mengajukan">
+			<LegalSection title="5. Cara mengajukan">
 				<p>
 					Kirim pesan WhatsApp ke{" "}
 					<a
@@ -57,7 +65,7 @@ export function RefundPage() {
 				</p>
 			</LegalSection>
 
-			<LegalSection title="5. Waktu proses">
+			<LegalSection title="6. Waktu proses">
 				<p>
 					Kami membalas dalam 3 hari kerja dan menyelesaikan pengembalian yang disetujui dalam 7 hari kerja. Uang
 					dikirim ke rekening bank atau dompet digital yang kamu sebutkan. Biaya transfer bank kami tanggung kecuali
@@ -65,21 +73,21 @@ export function RefundPage() {
 				</p>
 			</LegalSection>
 
-			<LegalSection title="6. Pembayaran ditolak">
+			<LegalSection title="7. Pembayaran tidak cocok">
 				<p>
 					Jika bukti pembayaran tidak cocok, pesanan ditolak dan tidak ada kredit yang masuk. Kamu dapat membayar ulang
 					dengan nominal yang benar atau menghubungi WhatsApp untuk peninjauan.
 				</p>
 			</LegalSection>
 
-			<LegalSection title="7. Perubahan kebijakan">
+			<LegalSection title="8. Perubahan kebijakan">
 				<p>
 					Kebijakan ini dapat diperbarui. Permintaan yang diajukan sebelum tanggal perubahan mengikuti kebijakan yang
 					berlaku saat pembayaran diverifikasi.
 				</p>
 			</LegalSection>
 
-			<LegalSection title="8. Bantuan lain">
+			<LegalSection title="9. Bantuan lain">
 				<p>
 					Pertanyaan lain soal pembayaran dan kredit ada di halaman{" "}
 					<a href="/bantuan" className="font-medium text-accent-text underline-offset-4 hover:underline">

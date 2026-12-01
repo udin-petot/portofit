@@ -45,8 +45,8 @@ export const getAtsCheckerMeta = () => ({
 
 /** The pricing page's title and description in the active locale. */
 export const getPricingMeta = () => ({
-	title: `${t`Pricing`} — ${appName}`,
-	description: t`PortoFit pricing: free ATS checks, Rp5,000 per application for a tailored resume and cover letter, Rp10,000 per interview practice session. Pay by QRIS, verified manually.`,
+	title: `${t`Harga`} — ${appName}`,
+	description: t`Paket PortoFit mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Cek ATS gratis. Bayar QRIS, kredit masuk otomatis.`,
 });
 
 /** The public template gallery's title and description. */

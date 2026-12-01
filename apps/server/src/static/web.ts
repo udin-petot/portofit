@@ -148,9 +148,9 @@ const ROOT_DESCRIPTION =
 const ATS_CHECKER_TITLE = "Free ATS resume checker — PortoFit";
 const ATS_CHECKER_DESCRIPTION =
 	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
-const PRICING_TITLE = "Pricing — PortoFit";
+const PRICING_TITLE = "Harga — PortoFit";
 const PRICING_DESCRIPTION =
-	"Free ATS checks, Rp5,000 per application for a tailored resume and cover letter, Rp10,000 per interview practice session. Pay by QRIS, verified manually.";
+	"Paket mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Bayar QRIS, kredit masuk otomatis setelah pembayaran.";
 const TERMS_TITLE = "Syarat Layanan PortoFit";
 const TERMS_DESCRIPTION =
 	"Aturan pemakaian PortoFit: akun, konten, kredit dan pembayaran, batas pemakaian AI, serta tanggung jawab pengguna.";

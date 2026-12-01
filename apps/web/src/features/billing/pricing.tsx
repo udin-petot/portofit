@@ -7,6 +7,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { SUPPORT_WHATSAPP_URL } from "@reactive-resume/utils/support-faq";
 import { formatRupiah } from "./config";
 import { getPlanCopy, type PlanLike } from "./plan-copy";
 import { useNarrowScreen } from "./use-narrow-screen";
@@ -175,6 +176,22 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 				{group(<Trans>Career bundles</Trans>, bundles, t`Everything for one job hunt, at a lower price.`)}
 				{group(<Trans>Single credits</Trans>, singles, t`Buy only what you need right now.`)}
 			</div>
+
+			<p className="text-xs leading-5 text-ink-3">
+				<Trans>Pembayaran bermasalah atau kredit belum masuk?</Trans>{" "}
+				<a
+					href={SUPPORT_WHATSAPP_URL}
+					target="_blank"
+					rel="noreferrer"
+					className="font-medium text-accent-text underline-offset-4 hover:underline"
+				>
+					Chat admin di WhatsApp
+				</a>
+				{" · "}
+				<a href="/bantuan" className="font-medium text-accent-text underline-offset-4 hover:underline">
+					Baca bantuan
+				</a>
+			</p>
 		</>
 	);
 }
