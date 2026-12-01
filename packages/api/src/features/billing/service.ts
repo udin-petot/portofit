@@ -390,8 +390,6 @@ async function chargePaywuzOrder(
 	providerOrderId: string,
 	buyer: { name: string; phone: string; email: string },
 ): Promise<OrderDto> {
-	const expiresAt = order.expiresAt ?? computeExpiry(order.createdAt);
-	const minutes = Math.max(5, Math.ceil((expiresAt.getTime() - Date.now()) / 60_000));
 	try {
 		const tx = await createQrisTransaction({
 			orderId: providerOrderId,
@@ -399,7 +397,6 @@ async function chargePaywuzOrder(
 			customerName: buyer.name,
 			phone: buyer.phone,
 			email: buyer.email,
-			expiryMinutes: minutes,
 		});
 		if (!tx.qrString) throw new PaywuzError("Paywuz tidak mengirim QR.", 502);
 

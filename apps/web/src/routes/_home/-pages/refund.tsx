@@ -22,9 +22,10 @@ export function RefundPage() {
 
 			<LegalSection title="2. Pembayaran QRIS">
 				<p>
-					Pembayaran QRIS per pesanan diverifikasi otomatis. QR berlaku 30 menit; kalau tidak dibayar sampai batas itu,
-					pesanan hangus sendiri dan tidak ada dana yang terpotong. Kredit baru masuk setelah pembayaran benar-benar
-					diterima, dan pesanan yang sudah dibayar tidak bisa dibatalkan lewat situs — ajukan lewat WhatsApp.
+					Pembayaran QRIS per pesanan diverifikasi otomatis dan QR-nya berlaku 60 menit mengikuti penyedia QRIS; kalau
+					tidak dibayar sampai batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Pesanan jalur manual
+					berlaku 30 menit. Kredit baru masuk setelah pembayaran benar-benar diterima, dan pesanan yang sudah dibayar
+					tidak bisa dibatalkan lewat situs — ajukan lewat WhatsApp.
 				</p>
 			</LegalSection>
 

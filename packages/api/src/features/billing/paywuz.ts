@@ -143,8 +143,8 @@ export type CreateQrisInput = {
 	customerName: string;
 	phone: string;
 	email: string;
-	/** Sisa waktu bayar dalam menit; default Paywuz 60 menit, kita memakai 30. */
-	expiryMinutes: number;
+	/** Sisa waktu bayar dalam menit. Bila kosong, Paywuz memakai defaultnya sendiri (QRIS 60 menit). */
+	expiryMinutes?: number;
 };
 
 /**
@@ -164,7 +164,9 @@ export async function createQrisTransaction(
 				amount: input.amountIdr,
 				paymentMethod: "QRIS",
 				feeByMerchant: true,
-				expiryMinutes: input.expiryMinutes,
+				// Batas bayar tidak dikirim: Paywuz yang menentukan (QRIS 60 menit) dan mengirimnya
+				// kembali sebagai `expiresAt`, jadi hitung mundur di popup memakai angka provider.
+				...(input.expiryMinutes === undefined ? {} : { expiryMinutes: input.expiryMinutes }),
 				metadata: { customerName: input.customerName, phone: input.phone, email: input.email },
 			},
 			timeoutMs: options.timeoutMs,

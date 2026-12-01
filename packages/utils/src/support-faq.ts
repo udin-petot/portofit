@@ -93,7 +93,7 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		topic: "pembayaran",
 		question: "Berapa lama QR pembayaran berlaku?",
 		answer:
-			"QR berlaku 30 menit. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Buat pesanan baru untuk mendapatkan QR yang masih berlaku.",
+			"QRIS per pesanan berlaku 60 menit mengikuti penyedia QRIS, dan hitung mundurnya tampil di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong; buat pesanan baru untuk mendapatkan QR baru. Pesanan jalur manual (transfer atau QRIS statis) berlaku 30 menit.",
 	},
 	{
 		id: "bayar-otomatis",
