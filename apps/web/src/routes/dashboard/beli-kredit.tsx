@@ -105,7 +105,7 @@ function BuyCreditsPage() {
 						<Trans>Pay per document. No subscription, and credits do not expire.</Trans>
 					</p>
 				</div>
-				<Button variant="secondary" size="sm" onClick={() => void navigate({ to: "/dashboard/transaksi" })}>
+				<Button variant="secondary" className="h-10" onClick={() => void navigate({ to: "/dashboard/transaksi" })}>
 					<Icon name="file-text" size={16} />
 					<Trans>My orders</Trans>
 				</Button>

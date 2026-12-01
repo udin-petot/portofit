@@ -337,7 +337,7 @@ function MobileTabs() {
 			<Icon name={icon} size={24} filled={current} />
 			<span
 				className={cn(
-					"max-w-full truncate text-[10px] leading-tight",
+					"max-w-full truncate text-[11px] leading-tight",
 					current ? "font-semibold text-ink" : "text-ink-2",
 				)}
 			>

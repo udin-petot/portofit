@@ -148,12 +148,12 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 					<h2 className="text-[15px] font-semibold text-ink">{copy.name}</h2>
 					<div className="flex shrink-0 flex-col items-end gap-1">
 						{featured ? (
-							<span className="rounded-full bg-accent px-2 py-0.5 text-[10px] font-semibold text-on-accent">
+							<span className="rounded-full bg-accent px-2 py-0.5 text-[11px] font-semibold text-on-accent">
 								<Trans>Most popular</Trans>
 							</span>
 						) : null}
 						{savings !== null ? (
-							<span className="rounded-full bg-accent-soft px-2 py-0.5 text-[10px] font-semibold text-accent-text">
+							<span className="rounded-full bg-accent-soft px-2 py-0.5 text-[11px] font-semibold text-accent-text">
 								<Trans>Save {savings}%</Trans>
 							</span>
 						) : null}
@@ -282,8 +282,7 @@ export function FreeNote({ signedIn }: { signedIn: boolean }) {
 			</p>
 			<Button
 				variant="ghost"
-				size="sm"
-				className="shrink-0"
+				className="h-10 shrink-0"
 				onClick={() => void navigate({ to: signedIn ? "/dashboard" : "/auth/register" })}
 			>
 				{signedIn ? t`Open my documents` : t`Start free`}
