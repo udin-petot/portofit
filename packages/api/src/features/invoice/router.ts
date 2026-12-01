@@ -100,6 +100,7 @@ export const invoiceRouter = {
 					uniqueCode: z.number().int(),
 					totalIdr: z.number().int(),
 					paymentMethod: z.string(),
+					provider: z.enum(["manual", "midtrans"]).optional(),
 					paidAt: z.string(),
 					balanceAfter: z.number().int(),
 				}),

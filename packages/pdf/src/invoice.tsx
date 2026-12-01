@@ -11,6 +11,7 @@ export type InvoicePdfSnapshot = {
 	uniqueCode: number;
 	totalIdr: number;
 	paymentMethod: string;
+	provider?: "manual" | "midtrans";
 	paidAt: string;
 	balanceAfter: number;
 };
@@ -170,7 +171,10 @@ export function InvoiceDocument({ number, issuedAt, snapshot }: InvoicePdfInput)
 						<Text style={styles.summaryValue}>{rupiah(snapshot.totalIdr)}</Text>
 					</View>
 					<View style={styles.summaryRight}>
-						<Text style={styles.summaryMeta}>{snapshot.paymentMethod.toUpperCase()} · diverifikasi admin</Text>
+						<Text style={styles.summaryMeta}>
+							{snapshot.paymentMethod.toUpperCase()}
+							{snapshot.provider === "midtrans" ? " · otomatis" : " · diverifikasi admin"}
+						</Text>
 						<Text style={styles.summaryMeta}>Dibayar {tanggal(snapshot.paidAt)}</Text>
 						<Text style={styles.summaryMeta}>
 							{snapshot.credits} kredit masuk ke akun

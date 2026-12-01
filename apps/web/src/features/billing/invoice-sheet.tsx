@@ -1,8 +1,8 @@
-import { useEffect } from "react";
-import { useMutation, useQuery } from "@tanstack/react-query";
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
+import { Trans } from "@lingui/react/macro";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import { useEffect } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { orpc } from "@/libs/orpc/client";
@@ -96,14 +96,14 @@ export function InvoiceSheet({ invoiceId, onClose, onResend }: InvoiceSheetProps
 
 							<div className="grid grid-cols-[minmax(0,1.7fr)_minmax(0,1fr)_minmax(0,0.95fr)] gap-4 px-7 py-5">
 								<div className="min-w-0">
-									<p className="text-[9px] uppercase tracking-[0.12em] text-[#6B6A60]">
+									<p className="text-[9px] tracking-[0.12em] text-[#6B6A60] uppercase">
 										<Trans>Issued to</Trans>
 									</p>
 									<p className="mt-1 text-[12px] font-semibold break-words">{data.snapshot.customerName}</p>
 									<p className="text-[11px] break-all text-[#6B6A60]">{data.snapshot.customerEmail}</p>
 								</div>
 								<div className="min-w-0">
-									<p className="text-[9px] uppercase tracking-[0.12em] text-[#6B6A60]">
+									<p className="text-[9px] tracking-[0.12em] text-[#6B6A60] uppercase">
 										<Trans>Date</Trans>
 									</p>
 									<p className="mt-1 text-[12px] font-semibold">{tanggal(data.issuedAt)}</p>
@@ -117,18 +117,20 @@ export function InvoiceSheet({ invoiceId, onClose, onResend }: InvoiceSheetProps
 									) : null}
 								</div>
 								<div className="min-w-0">
-									<p className="text-[9px] uppercase tracking-[0.12em] text-[#6B6A60]">
+									<p className="text-[9px] tracking-[0.12em] text-[#6B6A60] uppercase">
 										<Trans>Payment</Trans>
 									</p>
 									<p className="mt-1 text-[12px] font-semibold uppercase">{data.snapshot.paymentMethod}</p>
-									<p className="text-[11px] text-[#6B6A60]">
-										<Trans>Checked by hand</Trans>
-									</p>
+									{data.snapshot.provider === "midtrans" ? null : (
+										<p className="text-[11px] text-[#6B6A60]">
+											<Trans>Checked by hand</Trans>
+										</p>
+									)}
 								</div>
 							</div>
 
 							<div className="px-7">
-								<div className="flex items-center rounded-t-md bg-[#F6F4EE] px-3 py-2 text-[9px] uppercase tracking-[0.12em] text-[#6B6A60]">
+								<div className="flex items-center rounded-t-md bg-[#F6F4EE] px-3 py-2 text-[9px] tracking-[0.12em] text-[#6B6A60] uppercase">
 									<span className="flex-1">
 										<Trans>Description</Trans>
 									</span>
@@ -156,14 +158,14 @@ export function InvoiceSheet({ invoiceId, onClose, onResend }: InvoiceSheetProps
 								</div>
 							</div>
 
-							<div className="px-7 pb-7 pt-5">
+							<div className="px-7 pt-5 pb-7">
 								<p className="text-[10px] leading-relaxed text-[#6B6A60]">
 									<span className="font-semibold text-[#1C1B15]">
 										<Trans>This invoice is not a tax invoice.</Trans>
 									</span>{" "}
 									<Trans>
-										Keep it as proof of payment. The number is issued once an admin checks the payment, and it does
-										not change when a package price changes later.
+										Keep it as proof of payment. The number is issued once an admin checks the payment, and it does not
+										change when a package price changes later.
 									</Trans>
 								</p>
 								<p className="mt-2 text-[10px] leading-relaxed text-[#6B6A60]">
