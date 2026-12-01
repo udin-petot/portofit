@@ -158,4 +158,11 @@ describe("transisi status", () => {
 		expect(mocks.settleOrder).not.toHaveBeenCalled();
 		expect(mocks.markRejectedByProvider).not.toHaveBeenCalled();
 	});
+
+	it("tidak menurunkan pesanan saat refund atau chargeback", async () => {
+		await handleMidtransNotification(post(notification({ transaction_status: "refund", status_code: "200" })));
+		await handleMidtransNotification(post(notification({ transaction_status: "chargeback", status_code: "200" })));
+		expect(mocks.settleOrder).not.toHaveBeenCalled();
+		expect(mocks.markRejectedByProvider).not.toHaveBeenCalled();
+	});
 });

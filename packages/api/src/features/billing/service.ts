@@ -484,6 +484,16 @@ export const billingService = {
 		return updated ? toOrderDto(updated) : null;
 	},
 
+	/** Sama seperti di atas, tapi dipanggil rekonsiliasi yang sudah memegang id pesanan kita. */
+	async markRejectedByOrderId(orderId: string) {
+		const [updated] = await db
+			.update(billingOrder)
+			.set({ status: "ditolak", rejectionReason: "ditolak_provider" })
+			.where(and(eq(billingOrder.id, orderId), eq(billingOrder.status, "menunggu_bayar")))
+			.returning();
+		return updated ? toOrderDto(updated) : null;
+	},
+
 	/** Dipakai rute gambar QR: hanya pemilik pesanan, dan hanya selama pesanan masih bisa dibayar. */
 	async qrPathForUser(userId: string, orderId: string) {
 		const [order] = await db

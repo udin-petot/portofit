@@ -75,6 +75,10 @@ export async function handleMidtransNotification(request: Request): Promise<Resp
 		await billingService.settleOrder({ orderId: order.id, transactionId: text(payload.transaction_id) });
 	} else if (status === "ditolak") {
 		await billingService.markRejectedByProvider(orderId);
+	} else if (status === null) {
+		// Refund, chargeback, dan status lain tidak menurunkan pesanan yang sudah lunas; uangnya
+		// sudah masuk lebih dulu. Dicatat supaya tetap ada jejak untuk ditindak lanjuti manual.
+		console.warn("[midtrans] status notifikasi tidak mengubah pesanan", { orderId, transactionStatus });
 	}
 	// `hangus` dibiarkan ke penyapu: ia memakai expires_at yang sama dan mengirim email hangus sekali saja.
 	// `pending` tidak mengubah apa pun.
