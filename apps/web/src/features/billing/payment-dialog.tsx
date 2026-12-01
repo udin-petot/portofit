@@ -167,13 +167,6 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 		}
 	};
 
-	const copyQr = async () => {
-		if (!order?.qrString) return;
-		await navigator.clipboard.writeText(order.qrString);
-		setCopied(true);
-		setTimeout(() => setCopied(false), 2000);
-	};
-
 	const handleFile = async (file: File) => {
 		const sent = await proof.upload(file);
 		if (!sent) return;
@@ -273,19 +266,9 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 			{gateway && order ? (
 				<div className="grid gap-1.5">
-					<div className="grid grid-cols-2 gap-2">
-						<Button variant="secondary" className="h-9 text-xs" disabled={savingQr} onClick={() => void downloadQr()}>
-							{savingQr ? <Trans>Menyimpan…</Trans> : <Trans>Unduh QR</Trans>}
-						</Button>
-						<Button
-							variant="secondary"
-							className="h-9 text-xs"
-							disabled={!order.qrString}
-							onClick={() => void copyQr()}
-						>
-							<Trans>Salin kode QR</Trans>
-						</Button>
-					</div>
+					<Button variant="secondary" className="h-9 text-xs" disabled={savingQr} onClick={() => void downloadQr()}>
+						{savingQr ? <Trans>Menyimpan…</Trans> : <Trans>Unduh QR</Trans>}
+					</Button>
 					{qrError ? (
 						<p role="alert" className="text-[11px] text-danger-text">
 							<Trans>Gagal menyimpan QR. Coba lagi.</Trans>
