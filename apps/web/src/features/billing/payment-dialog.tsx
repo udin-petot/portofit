@@ -280,25 +280,14 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 				</div>
 			) : null}
 
-			<div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-sunken px-3 py-2">
-				<div className="flex items-center gap-1.5 text-xs text-warn-text">
-					<Icon name="clock" size={13} />
-					<Trans>Sisa waktu</Trans>
-					<Countdown
-						expiresAt={expiresAt}
-						onExpire={() => setExpired(true)}
-						className="font-medium text-warn-text tabular-nums"
-					/>
-				</div>
-				<Button
-					variant="ghost"
-					size="sm"
-					className="h-7 px-2 text-xs"
-					disabled={status.isFetching}
-					onClick={() => void status.refetch()}
-				>
-					{status.isFetching ? <Trans>Memeriksa…</Trans> : <Trans>Cek status</Trans>}
-				</Button>
+			<div className="flex items-center justify-center gap-1.5 rounded-lg border border-line bg-sunken px-3 py-2 text-xs text-warn-text">
+				<Icon name="clock" size={13} />
+				<Trans>Sisa waktu</Trans>
+				<Countdown
+					expiresAt={expiresAt}
+					onExpire={() => setExpired(true)}
+					className="font-medium text-warn-text tabular-nums"
+				/>
 			</div>
 
 			{gateway ? (
