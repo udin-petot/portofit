@@ -223,22 +223,45 @@ export function FreeNote({ signedIn }: { signedIn: boolean }) {
  * Cara bayar. Di ponsel ia informasi pendukung yang bisa dilipat, di desktop selalu terbuka
  * karena kolom kanan memang tempat membaca.
  */
-export function HowToPay({ collapsible = false }: { collapsible?: boolean }) {
+export function HowToPay({
+	gateway = "manual",
+	collapsible = false,
+}: {
+	gateway?: "manual" | "midtrans" | "paywuz";
+	collapsible?: boolean;
+}) {
 	const narrow = useNarrowScreen();
+	const automatic = gateway !== "manual";
 
 	const body = (
 		<>
 			<ol className="mt-3 grid gap-2 text-[13px] leading-5 text-ink-2">
-				<li>{t`1. Choose a package. The order opens straight away in a payment window.`}</li>
-				<li>{t`2. Scan the QRIS and pay the exact amount down to the last three digits.`}</li>
-				<li>{t`3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB.`}</li>
+				{automatic ? (
+					<>
+						<li>{t`1. Pilih paket. Jendela pembayaran langsung terbuka dengan QRIS khusus pesanan ini.`}</li>
+						<li>{t`2. Pindai dengan aplikasi bank atau e-wallet apa pun, lalu bayar persis nominal yang tertera.`}</li>
+						<li>{t`3. Kredit masuk otomatis setelah pembayaran diterima. Tidak ada bukti yang perlu diunggah.`}</li>
+					</>
+				) : (
+					<>
+						<li>{t`1. Choose a package. The order opens straight away in a payment window.`}</li>
+						<li>{t`2. Scan the QRIS and pay the exact amount down to the last three digits.`}</li>
+						<li>{t`3. Upload the proof in the same window. Credits land once an admin checks it, 06.00–22.00 WIB.`}</li>
+					</>
+				)}
 			</ol>
-			<p className="mt-3 rounded-lg border border-line bg-sunken px-3 py-2.5 text-[12px] leading-5 text-ink-2">
-				<Trans>
-					Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after hours
-					is checked the next morning.
-				</Trans>
-			</p>
+			{automatic ? (
+				<p className="mt-3 rounded-lg border border-line bg-sunken px-3 py-2.5 text-[12px] leading-5 text-ink-2">
+					<Trans>QR berlaku 60 menit. Lewat dari itu pesanan hangus sendiri dan tidak ada dana yang terpotong.</Trans>
+				</p>
+			) : (
+				<p className="mt-3 rounded-lg border border-line bg-sunken px-3 py-2.5 text-[12px] leading-5 text-ink-2">
+					<Trans>
+						Admin is online 06.00–22.00 WIB. Payment proofs are checked by hand in that window. Anything sent after
+						hours is checked the next morning.
+					</Trans>
+				</p>
+			)}
 			<p className="mt-3 text-[11.5px] leading-5 text-ink-3">
 				{t`One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire.`}
 			</p>
@@ -262,7 +285,11 @@ export function HowToPay({ collapsible = false }: { collapsible?: boolean }) {
 		return (
 			<details className="rounded-xl border border-line bg-surface">
 				<summary className="flex h-11 cursor-pointer list-none items-center justify-between px-4 text-[13px] font-medium text-ink">
-					<Trans>How to pay: scan, upload the proof, then an admin checks it</Trans>
+					{automatic ? (
+						<Trans>Cara bayar: pindai QRIS, kredit masuk otomatis</Trans>
+					) : (
+						<Trans>How to pay: scan, upload the proof, then an admin checks it</Trans>
+					)}
 					<Icon name="caret-down" size={14} className="text-ink-3" />
 				</summary>
 				<div className="px-4 pb-4">{body}</div>
@@ -281,11 +308,15 @@ export function HowToPay({ collapsible = false }: { collapsible?: boolean }) {
 }
 
 export function PricingBody({ signedIn, onOrder }: PricingPageProps) {
+	// Sama query key dengan daftar paket, jadi tidak ada permintaan kedua: yang dibaca hanya jalur bayarnya.
+	const plans = useQuery(orpc.billing.plans.queryOptions());
+	const gateway = plans.data?.gateway ?? "manual";
+
 	return (
 		<div className="grid gap-4">
 			<PlanList signedIn={signedIn} onOrder={onOrder} />
 			<FreeNote signedIn={signedIn} />
-			<HowToPay />
+			<HowToPay gateway={gateway} />
 		</div>
 	);
 }

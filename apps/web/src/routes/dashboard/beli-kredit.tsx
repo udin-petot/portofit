@@ -58,6 +58,8 @@ function BuyCreditsPage() {
 	const search = Route.useSearch();
 	const [orderId, setOrderId] = useState<string | null>(null);
 	const balances = useQuery(orpc.billing.balances.queryOptions());
+	const plans = useQuery(orpc.billing.plans.queryOptions());
+	const gateway = plans.data?.gateway ?? "manual";
 	const active = useQuery({ ...orpc.billing.activeOrder.queryOptions(), refetchInterval: 20_000 });
 	const createOrder = useMutation(orpc.billing.createOrder.mutationOptions());
 	const autoStarted = useRef(false);
@@ -156,13 +158,13 @@ function BuyCreditsPage() {
 
 				<aside className="hidden gap-3 xl:sticky xl:top-6 xl:grid">
 					<BalanceTiles data={balances.data} />
-					<HowToPay collapsible />
+					<HowToPay gateway={gateway} collapsible />
 				</aside>
 			</div>
 
 			{/* Ponsel: cara bayar di bawah paket, tertutup supaya tidak menutup halaman. */}
 			<div className="mt-4 xl:hidden">
-				<HowToPay collapsible />
+				<HowToPay gateway={gateway} collapsible />
 			</div>
 
 			<PaymentDialog key={orderId ?? "none"} orderId={orderId} onClose={closePayment} onRestart={setOrderId} />
