@@ -4310,6 +4310,10 @@ msgstr "Details"
 msgid "Details from the provider:"
 msgstr "Details from the provider:"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
+msgstr "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
+
 #: src/features/career/workspace/practise.tsx
 msgid "Dictation started"
 msgstr "Dictation started"
@@ -4333,6 +4337,10 @@ msgstr "Different currency, not compared"
 #: src/features/career/offers.tsx
 msgid "Different pay period, not compared"
 msgstr "Different pay period, not compared"
+
+#: src/features/settings/account/profile.tsx
+msgid "Dipakai sebagai data pembeli QRIS. Tidak ditampilkan di profil publik."
+msgstr "Dipakai sebagai data pembeli QRIS. Tidak ditampilkan di profil publik."
 
 #. Destructive action button to turn off two-factor authentication
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -5586,6 +5594,10 @@ msgstr "Full name"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/layout/pages.tsx
 msgid "Full Width"
 msgstr "Full Width"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Gagal menyimpan QR. Coba lagi."
+msgstr "Gagal menyimpan QR. Coba lagi."
 
 #: src/dialogs/resume/index.tsx
 msgid "Generate a random name"
@@ -7308,6 +7320,18 @@ msgstr "Medium"
 msgid "Mentor other designers"
 msgstr "Mentor other designers"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
+msgstr "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
+
+#: src/features/billing/pricing.tsx
+msgid "Menyiapkan…"
+msgstr "Menyiapkan…"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Menyimpan…"
+msgstr "Menyimpan…"
+
 #: src/features/assistant/conversation.tsx
 msgid "Message copied"
 msgstr "Message copied"
@@ -7382,10 +7406,6 @@ msgstr "Model: {label}"
 #: src/features/homepage/sheet.tsx
 msgid "Mono"
 msgstr "Mono"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "more"
-msgstr "more"
 
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -8029,6 +8049,14 @@ msgstr "No work-experience section was found."
 #: src/features/homepage/design.tsx
 msgid "No. {number} · {name}"
 msgstr "No. {number} · {name}"
+
+#: src/features/settings/account/profile.tsx
+msgid "Nomor HP"
+msgstr "Nomor HP"
+
+#: src/features/settings/account/profile.tsx
+msgid "Nomor HP gagal disimpan."
+msgstr "Nomor HP gagal disimpan."
 
 #. Receipt line amount for something PortoFit doesn't have, e.g. ads.
 #: src/features/homepage/sections.tsx
@@ -8733,6 +8761,10 @@ msgstr "Paid {0}"
 msgid "paid Coach messages left"
 msgstr "paid Coach messages left"
 
+#: src/features/settings/account/profile.tsx
+msgid "Pakai nomor Indonesia: 08xx, 62xx, atau +62."
+msgstr "Pakai nomor Indonesia: 08xx, 62xx, atau +62."
+
 #: src/features/resume/editor/design/style-groups.tsx
 msgid "Paper"
 msgstr "Paper"
@@ -9019,6 +9051,10 @@ msgstr "Picture"
 msgid "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
 msgstr "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
+msgstr "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Pipeline flow"
 msgstr "Pipeline flow"
@@ -9272,7 +9308,6 @@ msgid "Preparing your resume for printing..."
 msgstr "Preparing your resume for printing..."
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/features/career/workspace/prepare-bar.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -11347,6 +11382,10 @@ msgstr "Single-column with uppercase section headings and a primary-color top ru
 msgid "Single-column; polished and serious for senior or enterprise-level positions."
 msgstr "Single-column; polished and serious for senior or enterprise-level positions."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Sisa waktu"
+msgstr "Sisa waktu"
+
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Situation"
@@ -13199,6 +13238,10 @@ msgstr "Undo"
 msgid "Undo resume change"
 msgstr "Undo resume change"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Unduh QR"
+msgstr "Unduh QR"
+
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
 msgid "Unique code"
@@ -13541,10 +13584,6 @@ msgstr "Uses your browser’s voice"
 #: src/libs/locale.ts
 msgid "Uzbek"
 msgstr "Uzbek"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Valid for"
-msgstr "Valid for"
 
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"

@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { ORPCError } from "@orpc/server";
-import { and, asc, desc, eq, gt, gte, ilike, inArray, lt, or, sql } from "drizzle-orm";
+import { and, asc, desc, eq, gt, gte, ilike, inArray, isNotNull, lt, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import {
 	adminAudit,
@@ -25,6 +25,9 @@ import { proofRejection } from "./proof";
 export type CreditKind = "application" | "interview" | "coach";
 export type PlanKind = CreditKind | "bundle";
 export type PlanItem = { kind: CreditKind; credits: number };
+
+/** Nomor HP yang dikirim ke Paywuz saat pembeli belum pernah menyimpan nomornya. Metadata saja. */
+const DEFAULT_BUYER_PHONE = "080000000000";
 export type OrderStatus = "menunggu_bayar" | "menunggu_verifikasi" | "lunas" | "ditolak" | "hangus" | "refund";
 export type PaymentMethod = "qris" | "wa";
 /** Jalur pembayaran sebuah pesanan: manual (QRIS statis) atau lewat gateway. */
@@ -462,7 +465,21 @@ export const billingService = {
 	/** Data pembeli yang tersimpan di akun, dipakai popup harga untuk tahu apakah nomor HP masih perlu diminta. */
 	async buyerProfile(userId: string) {
 		const [me] = await db.select({ name: user.name, phone: user.phone }).from(user).where(eq(user.id, userId)).limit(1);
-		return { name: me?.name ?? null, phone: me?.phone ?? null };
+		if (me?.phone) return { name: me?.name ?? null, phone: me.phone };
+
+		// Akun lama belum punya nomor: pakai nomor dari pesanan terakhir dan simpan sekali, supaya
+		// profil tidak kosong hanya karena kolomnya baru ditambahkan.
+		const [last] = await db
+			.select({ phone: billingOrder.buyerPhone })
+			.from(billingOrder)
+			.where(and(eq(billingOrder.userId, userId), isNotNull(billingOrder.buyerPhone)))
+			.orderBy(desc(billingOrder.createdAt))
+			.limit(1);
+		const phone = last?.phone?.trim();
+		if (!phone || phone === DEFAULT_BUYER_PHONE) return { name: me?.name ?? null, phone: null };
+
+		await db.update(user).set({ phone }).where(eq(user.id, userId));
+		return { name: me?.name ?? null, phone };
 	},
 
 	async updateBuyerPhone(userId: string, phone: string) {
@@ -654,9 +671,10 @@ export const billingService = {
 			.where(eq(user.id, userId))
 			.limit(1);
 		const buyerName = input.buyerName?.trim() || customer?.name?.trim() || "";
-		// Nomor HP cukup diminta sekali; sesudah tersimpan, pembelian berikutnya tidak bertanya lagi.
+		// Nomor HP hanya metadata untuk Paywuz; pembeli tidak ditanya lagi. Nomor asli dipakai bila
+		// pernah tersimpan, selebihnya placeholder yang diterima provider.
 		const enteredPhone = input.buyerPhone?.trim() || "";
-		const buyerPhone = enteredPhone || customer?.phone?.trim() || "";
+		const buyerPhone = enteredPhone || customer?.phone?.trim() || DEFAULT_BUYER_PHONE;
 		const buyerEmail = customer?.email ?? "";
 		// Paywuz menolak QRIS tanpa nama, nomor HP, dan email pembeli, jadi tanpa data itu pesanan memakai jalur lain.
 		const usePaywuz = paywuzReady() && buyerName.length >= 2 && buyerPhone.length > 0 && buyerEmail.includes("@");
