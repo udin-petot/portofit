@@ -397,7 +397,8 @@ async function chargePaywuzOrder(
 
 		const [ready] = await db
 			.update(billingOrder)
-			.set({ providerTxId: tx.id, qrString: tx.qrString })
+			// Paywuz mengirim batas bayarnya sendiri; hitung mundur di popup harus memakai itu, bukan tebakan kita.
+			.set({ providerTxId: tx.id, qrString: tx.qrString, ...(tx.expiresAt ? { expiresAt: tx.expiresAt } : {}) })
 			.where(eq(billingOrder.id, order.id))
 			.returning();
 		return toOrderDto(ready ?? order, items);

@@ -198,7 +198,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 							: t`Finish the payment`;
 
 	const summary = order ? (
-		<div className="grid gap-0.5">
+		<div className="grid gap-0.5 text-center">
 			<p className="text-[11px] tracking-[0.06em] text-ink-3 uppercase">
 				{phase === "menunggu" || phase === "mengunggah" ? <Trans>Total to pay</Trans> : <Trans>Total</Trans>}
 			</p>
@@ -240,10 +240,10 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			)}
 
 			{gateway ? (
-				<p className="text-[13px] leading-5 text-ink-2">
+				<p className="text-center text-[13px] leading-5 text-ink-2">
 					<Trans>Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS.</Trans>{" "}
 					{order ? (
-						<span className="font-mono text-[11px] text-ink-3">· {order.id.slice(0, 8).toUpperCase()}</span>
+						<span className="mt-0.5 block font-mono text-[11px] text-ink-3">{order.id.slice(0, 8).toUpperCase()}</span>
 					) : null}
 				</p>
 			) : (
@@ -294,7 +294,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			</div>
 
 			{gateway ? (
-				<p className="text-[11px] leading-4 text-ink-3">
+				<p className="text-center text-[11px] leading-4 text-ink-3">
 					<Trans>Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos.</Trans>
 				</p>
 			) : (
@@ -598,7 +598,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 					className="max-h-[92svh] gap-2 pb-[env(safe-area-inset-bottom)]"
 				>
 					<SheetHeader>
-						<SheetTitle className="font-sans text-[17px] font-semibold">{title}</SheetTitle>
+						<SheetTitle className="pr-10 text-center font-sans text-[17px] font-semibold">{title}</SheetTitle>
 					</SheetHeader>
 					<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4">{body}</div>
 				</SheetContent>
@@ -609,7 +609,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 	return (
 		<Dialog open onOpenChange={handleOpenChange}>
 			<DialogContent showCloseButton={!proof.isPending} closeLabel={t`Close`} className="max-w-[460px] p-5">
-				<DialogTitle className="font-sans text-[17px] font-semibold">{title}</DialogTitle>
+				<DialogTitle className="text-center font-sans text-[17px] font-semibold">{title}</DialogTitle>
 				<div aria-live="polite" className="sr-only">
 					{title}
 				</div>
