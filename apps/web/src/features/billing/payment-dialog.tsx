@@ -608,7 +608,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	return (
 		<Dialog open onOpenChange={handleOpenChange}>
-			<DialogContent showCloseButton={!proof.isPending} closeLabel={t`Close`} className="max-w-[460px] p-5">
+			<DialogContent showCloseButton={!proof.isPending} closeLabel={t`Close`} className="no-scrollbar max-w-[460px] p-5">
 				<DialogTitle className="w-full text-center font-sans text-[17px] font-semibold">{title}</DialogTitle>
 				<div aria-live="polite" className="sr-only">
 					{title}

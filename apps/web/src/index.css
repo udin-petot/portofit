@@ -148,3 +148,11 @@ html[dir="rtl"] {
 		animation: var(--d2) var(--ease) both vt-pop-in;
 	}
 }
+
+/* Dialog desktop: roda mouse tetap menggulir, tapi batang scrollbar tidak digambar. */
+@utility no-scrollbar {
+	scrollbar-width: none;
+	&::-webkit-scrollbar {
+		display: none;
+	}
+}
