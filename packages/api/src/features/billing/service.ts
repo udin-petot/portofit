@@ -19,7 +19,7 @@ import { issueInvoice } from "../invoice/service";
 import { getStorageService, inferContentType } from "../storage/service";
 import { canAcceptProof, computeExpiry } from "./expiry";
 import { chargeQris, expireTransaction, fetchQrImage, MidtransError } from "./midtrans";
-import { cancelTransaction, createQrisTransaction, PaywuzError } from "./paywuz";
+import { cancelTransaction, createQrisTransaction, paywuzFeeIdr, PaywuzError } from "./paywuz";
 import { proofRejection } from "./proof";
 
 export type CreditKind = "application" | "interview" | "coach";
@@ -103,7 +103,7 @@ function startOfWibDay(date: Date) {
 	return new Date(wib.getTime() - WIB_OFFSET_MS);
 }
 
-function assertAdmin(role: string | null | undefined) {
+export function assertAdmin(role: string | null | undefined) {
 	if (role !== "admin") throw new ORPCError("FORBIDDEN", { message: "Butuh peran admin untuk tindakan ini." });
 }
 
@@ -819,10 +819,18 @@ export const billingService = {
 		const rows = where ? await query.where(where) : await query;
 		const items = await orderItemsFor(rows.map((row) => row.order));
 		return {
-			orders: rows.map((row) => ({
-				...toOrderDto(row.order, itemsOf(row.order, items)),
-				buyerEmail: row.buyerEmail ?? null,
-			})),
+			orders: rows.map((row) => {
+				// Biaya hanya bisa dihitung untuk Paywuz (tarif QRIS-nya tetap); jalur lain dibiarkan null
+				// supaya admin tidak membaca angka karangan.
+				const feeIdr = row.order.provider === "paywuz" ? paywuzFeeIdr(row.order.totalIdr) : null;
+				return {
+					...toOrderDto(row.order, itemsOf(row.order, items)),
+					buyerEmail: row.buyerEmail ?? null,
+					providerOrderId: row.order.providerOrderId ?? null,
+					feeIdr,
+					netIdr: feeIdr === null ? null : row.order.totalIdr - feeIdr,
+				};
+			}),
 		};
 	},
 
@@ -1019,6 +1027,25 @@ export const billingService = {
 			revenueMonthIdr: paid?.month ?? 0,
 			paidOrders: paid?.orders ?? 0,
 		};
+	},
+
+	/** Job yang dijalankan manual dari panel dicatat di audit supaya hasilnya bisa ditelusuri. */
+	async adminLogJob(input: {
+		role?: string | null | undefined;
+		actorId: string;
+		job: string;
+		status: string;
+		detail: unknown;
+	}) {
+		assertAdmin(input.role);
+		await db.insert(adminAudit).values({
+			actorId: input.actorId,
+			action: "job.run",
+			targetType: "billing_job",
+			targetId: input.job,
+			detail: { status: input.status, detail: input.detail },
+		});
+		return { ok: true as const };
 	},
 
 	async adminAnalytics(input: { role?: string | null | undefined; days?: number | undefined }) {

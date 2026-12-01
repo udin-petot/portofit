@@ -46,6 +46,8 @@ import { orpc } from "@/libs/orpc/client";
 
 type Analytics = RouterOutput["billing"]["adminAnalytics"];
 type AdminOrder = RouterOutput["billing"]["adminOrders"]["orders"][number];
+type AdminJobs = RouterOutput["billing"]["adminJobs"];
+type BillingJob = AdminJobs["jobs"][number]["job"];
 type AdminUser = RouterOutput["billing"]["adminUsers"]["users"][number];
 type Plan = RouterOutput["billing"]["plans"]["plans"][number];
 type CreditKind = "application" | "interview" | "coach";
@@ -128,10 +130,51 @@ const ACTION_LABEL: Record<string, string> = {
 	"order.reject": "Penolakan pesanan",
 	"credits.adjust": "Koreksi kredit",
 	"plan.update": "Ubah harga paket",
+	"job.run": "Jalankan job",
 	"finance.create": "Catat transaksi",
 	"finance.update": "Koreksi catatan",
 	"finance.delete": "Hapus catatan",
 };
+
+/** Jalur bayar sebagaimana dibaca admin: yang penting "otomatis" atau "manual", bukan nama teknis. */
+const PROVIDER_COPY: Record<string, { label: string; variant: "accent" | "neutral" | "warn" }> = {
+	paywuz: { label: "QRIS otomatis", variant: "accent" },
+	midtrans: { label: "Midtrans", variant: "accent" },
+	manual: { label: "Manual", variant: "neutral" },
+};
+
+const JOB_COPY: Record<BillingJob, { label: string; description: string }> = {
+	expiry: {
+		label: "Penyapu pesanan",
+		description: "Menghanguskan pesanan lewat batas bayar dan mengirim pengingat.",
+	},
+	reconcile: {
+		label: "Rekonsiliasi gateway",
+		description: "Mengecek pesanan gateway yang notifikasinya tidak masuk, lalu melunasi yang sudah dibayar.",
+	},
+};
+
+function describeJobDetail(job: BillingJob, detail: unknown): string | null {
+	if (!detail || typeof detail !== "object") return null;
+	const record = detail as Record<string, unknown>;
+	if (job === "expiry") {
+		const expired = typeof record.expired === "number" ? record.expired : null;
+		const reminded = typeof record.reminded === "number" ? record.reminded : null;
+		if (expired === null && reminded === null) return null;
+		return `${expired ?? 0} hangus · ${reminded ?? 0} pengingat`;
+	}
+	const parts: string[] = [];
+	for (const [provider, value] of Object.entries(record)) {
+		if (!value || typeof value !== "object") continue;
+		const result = value as Record<string, unknown>;
+		const settled = typeof result.settled === "number" ? result.settled : 0;
+		const checked = typeof result.checked === "number" ? result.checked : 0;
+		const failed = typeof result.failed === "number" ? result.failed : 0;
+		parts.push(`${provider}: ${settled} dilunasi dari ${checked} dicek${failed > 0 ? `, ${failed} gagal` : ""}`);
+	}
+	if (typeof record.error === "string") return record.error;
+	return parts.length > 0 ? parts.join(" · ") : null;
+}
 
 const dateShort = new Intl.DateTimeFormat("id-ID", { day: "2-digit", month: "short" });
 const timeShort = new Intl.DateTimeFormat("id-ID", { hour: "2-digit", minute: "2-digit" });
@@ -174,6 +217,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const search = useDeferredValue(query.trim());
 	const [priceDraft, setPriceDraft] = useState<Record<string, string>>({});
 	const [proofOrder, setProofOrder] = useState<AdminOrder | null>(null);
+	const [detailOrder, setDetailOrder] = useState<AdminOrder | null>(null);
 	const [rejectOrder, setRejectOrder] = useState<AdminOrder | null>(null);
 	const [rejectReason, setRejectReason] = useState("");
 	const [creditTarget, setCreditTarget] = useState<{ user: AdminUser; kind: CreditKind; delta: number } | null>(null);
@@ -188,11 +232,13 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const users = useQuery(orpc.billing.adminUsers.queryOptions({ input: { query: search || undefined, limit: 100 } }));
 	const plans = useQuery(orpc.billing.plans.queryOptions());
 	const audit = useQuery(orpc.billing.adminAudit.queryOptions({ input: { limit: 25 } }));
+	const jobs = useQuery(orpc.billing.adminJobs.queryOptions());
 
 	const verify = useMutation(orpc.billing.adminVerifyOrder.mutationOptions());
 	const reject = useMutation(orpc.billing.adminRejectOrder.mutationOptions());
 	const adjust = useMutation(orpc.billing.adminAdjustCredits.mutationOptions());
 	const updatePlan = useMutation(orpc.billing.adminUpdatePlan.mutationOptions());
+	const runJob = useMutation(orpc.billing.adminRunJob.mutationOptions());
 	const issueInvoice = useMutation(orpc.invoice.adminIssue.mutationOptions());
 	const resendInvoice = useMutation(orpc.invoice.adminResend.mutationOptions());
 	const exportCsv = useQuery({ ...orpc.billing.adminExportCsv.queryOptions(), enabled: false });
@@ -338,6 +384,20 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 		}
 	};
 
+	const runJobNow = async (job: BillingJob) => {
+		try {
+			const result = await runJob.mutateAsync({ job });
+			const summary = describeJobDetail(job, result.detail);
+			toast.add({
+				type: result.status === "sukses" ? "success" : "error",
+				description: `${JOB_COPY[job].label} ${result.status === "sukses" ? "selesai" : "gagal"}${summary ? ` — ${summary}` : "."}`,
+			});
+			await refresh();
+		} catch (error) {
+			fail(error, "Job tidak bisa dijalankan. Coba lagi.", true);
+		}
+	};
+
 	const goToUsers = (value: string) => {
 		setQuery(value);
 		setHeaderQuery(value);
@@ -420,6 +480,10 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 							onDays={setDays}
 							pendingOrders={pendingOrders}
 							recentOrders={orderList}
+							jobs={jobs.data}
+							jobsLoading={jobs.isLoading}
+							runningJob={runJob.isPending ? runJob.variables?.job : undefined}
+							onRunJob={runJobNow}
 							onOpenProof={setProofOrder}
 							onVerify={verifyNow}
 							onOpenReject={openReject}
@@ -438,6 +502,9 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 							filter={orderFilter}
 							onFilter={setOrderFilter}
 							onOpenProof={setProofOrder}
+							onOpenDetail={setDetailOrder}
+							onRunJob={runJobNow}
+							runningJob={runJob.isPending ? runJob.variables?.job : undefined}
 							onVerify={verifyNow}
 							onOpenReject={openReject}
 							onInvoice={openInvoice}
@@ -474,6 +541,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 				</div>
 			</main>
 
+			<OrderDetailDialog order={detailOrder} onClose={() => setDetailOrder(null)} />
 			<ProofDialog
 				order={proofOrder}
 				onClose={() => setProofOrder(null)}
@@ -578,6 +646,10 @@ function OverviewView({
 	onDays,
 	pendingOrders,
 	recentOrders,
+	jobs,
+	jobsLoading,
+	runningJob,
+	onRunJob,
 	onOpenProof,
 	onVerify,
 	onOpenReject,
@@ -590,6 +662,10 @@ function OverviewView({
 	onDays: (days: Days) => void;
 	pendingOrders: AdminOrder[];
 	recentOrders: AdminOrder[];
+	jobs: AdminJobs | undefined;
+	jobsLoading: boolean;
+	runningJob: BillingJob | undefined;
+	onRunJob: (job: BillingJob) => void;
 	onOpenProof: (order: AdminOrder) => void;
 	onVerify: (order: AdminOrder) => void;
 	onOpenReject: (order: AdminOrder) => void;
@@ -658,6 +734,8 @@ function OverviewView({
 					onClick={() => onSeeOrders("menunggu_verifikasi")}
 				/>
 			</section>
+
+			<JobsPanel jobs={jobs} loading={jobsLoading} runningJob={runningJob} onRun={onRunJob} />
 
 			<section className="grid gap-4 xl:grid-cols-[minmax(0,1fr)_340px]">
 				<Panel>
@@ -886,6 +964,9 @@ function OrdersView({
 	filter,
 	onFilter,
 	onOpenProof,
+	onOpenDetail,
+	onRunJob,
+	runningJob,
 	onVerify,
 	onOpenReject,
 	onInvoice,
@@ -896,6 +977,9 @@ function OrdersView({
 	filter: "semua" | keyof typeof STATUS_VARIANT;
 	onFilter: (filter: "semua" | keyof typeof STATUS_VARIANT) => void;
 	onOpenProof: (order: AdminOrder) => void;
+	onOpenDetail: (order: AdminOrder) => void;
+	onRunJob: (job: BillingJob) => void;
+	runningJob: BillingJob | undefined;
 	onVerify: (order: AdminOrder) => void;
 	onOpenReject: (order: AdminOrder) => void;
 	onInvoice: (order: AdminOrder) => void;
@@ -919,12 +1003,24 @@ function OrdersView({
 						</button>
 					))}
 				</div>
-				<p className="text-xs text-ink-3">{orders.length} pesanan</p>
+				<div className="flex items-center gap-2">
+					<p className="text-xs text-ink-3">{orders.length} pesanan</p>
+					<Button
+						size="sm"
+						variant="secondary"
+						loading={runningJob === "reconcile"}
+						onClick={() => onRunJob("reconcile")}
+					>
+						<Icon name="arrows-clockwise" size={15} />
+						Sinkronkan pembayaran
+					</Button>
+				</div>
 			</div>
 			<OrdersTable
 				orders={orders}
 				loading={loading}
 				onOpenProof={onOpenProof}
+				onOpenDetail={onOpenDetail}
 				onVerify={onVerify}
 				onOpenReject={onOpenReject}
 				onInvoice={onInvoice}
@@ -938,6 +1034,7 @@ function OrdersTable({
 	orders,
 	loading,
 	onOpenProof,
+	onOpenDetail,
 	onVerify,
 	onOpenReject,
 	onInvoice,
@@ -947,6 +1044,7 @@ function OrdersTable({
 	orders: AdminOrder[];
 	loading: boolean;
 	onOpenProof: (order: AdminOrder) => void;
+	onOpenDetail?: ((order: AdminOrder) => void) | undefined;
 	onVerify: (order: AdminOrder) => void;
 	onOpenReject: (order: AdminOrder) => void;
 	onInvoice: (order: AdminOrder) => void;
@@ -988,6 +1086,9 @@ function OrdersTable({
 						<th scope="col" className="px-4 py-2 font-medium">
 							Paket
 						</th>
+						<th scope="col" className="px-4 py-2 font-medium">
+							Jalur
+						</th>
 						<th scope="col" className="px-4 py-2 text-right font-medium">
 							Nominal
 						</th>
@@ -1014,6 +1115,16 @@ function OrdersTable({
 								<span className="block text-ink">{order.planName}</span>
 								<span className="block text-[11px] text-ink-3">{KIND_LABEL[order.kind]}</span>
 							</td>
+							<td className="px-4 py-2.5 whitespace-nowrap">
+								<Badge variant={PROVIDER_COPY[order.provider]?.variant ?? "neutral"}>
+									{PROVIDER_COPY[order.provider]?.label ?? order.provider}
+								</Badge>
+								{order.netIdr !== null ? (
+									<span className="mt-1 block text-[11px] text-ink-3 tabular-nums">
+										bersih {formatRupiah(order.netIdr)}
+									</span>
+								) : null}
+							</td>
 							<td className="px-4 py-2.5 text-right whitespace-nowrap">
 								<span className="block font-medium text-ink tabular-nums">{formatRupiah(order.totalIdr)}</span>
 								<span className="block text-[11px] text-ink-3 tabular-nums">kode {uniqueCode(order.uniqueCode)}</span>
@@ -1028,6 +1139,11 @@ function OrdersTable({
 							</td>
 							<td className="px-4 py-2.5">
 								<div className="flex items-center justify-end gap-1.5">
+									{!compact && onOpenDetail ? (
+										<Button size="sm" variant="ghost" onClick={() => onOpenDetail(order)}>
+											Detail
+										</Button>
+									) : null}
 									{order.proofPath ? (
 										<Button size="sm" variant="secondary" onClick={() => onOpenProof(order)}>
 											<Icon name="eye" size={15} />
@@ -1327,6 +1443,68 @@ function AuditView({
 	);
 }
 
+function JobsPanel({
+	jobs,
+	loading,
+	runningJob,
+	onRun,
+}: {
+	jobs: AdminJobs | undefined;
+	loading: boolean;
+	runningJob: BillingJob | undefined;
+	onRun: (job: BillingJob) => void;
+}) {
+	return (
+		<Panel>
+			<PanelHeader
+				title="Job otomatis"
+				description="Penyapu pesanan kedaluwarsa dan rekonsiliasi pembayaran gateway."
+				action={
+					<Badge variant={jobs?.schedulerEnabled ? "accent" : "neutral"}>
+						{jobs?.schedulerEnabled ? `Berjalan tiap ${jobs.intervalMinutes} menit` : "Cron di luar server"}
+					</Badge>
+				}
+			/>
+			<ul className="divide-y divide-line">
+				{(["expiry", "reconcile"] as const).map((job) => {
+					const run = jobs?.jobs.find((item) => item.job === job);
+					const summary = run ? describeJobDetail(job, run.detail) : null;
+					return (
+						<li key={job} className="grid gap-2 px-4 py-3 sm:flex sm:items-center sm:gap-3">
+							<div className="min-w-0 flex-1">
+								<p className="text-sm font-medium text-ink">{JOB_COPY[job].label}</p>
+								<p className="text-xs text-ink-3">{JOB_COPY[job].description}</p>
+								<p className="mt-1 text-[11px] text-ink-3">
+									{loading
+										? "Memuat…"
+										: run
+											? `Terakhir ${formatStamp(run.lastRunAt)}${summary ? ` · ${summary}` : ""}`
+											: "Belum pernah jalan di server ini"}
+								</p>
+							</div>
+							<div className="flex items-center gap-2 sm:shrink-0">
+								<Badge variant={run?.status === "gagal" ? "danger" : run ? "accent" : "neutral"}>
+									{run ? (run.status === "gagal" ? "Gagal" : "Sukses") : "Belum ada"}
+								</Badge>
+								<Button
+									size="sm"
+									variant="secondary"
+									className="flex-1 sm:flex-none"
+									loading={runningJob === job}
+									onClick={() => onRun(job)}
+								>
+									<Icon name="arrows-clockwise" size={15} />
+									Jalankan
+								</Button>
+							</div>
+						</li>
+					);
+				})}
+			</ul>
+		</Panel>
+	);
+}
+
 function StatCard({
 	label,
 	value,
@@ -1481,6 +1659,66 @@ function BalanceChip({ count, kind }: { count: number; kind: CreditKind }) {
 			/>
 			{count} {KIND_NOUN[kind]}
 		</span>
+	);
+}
+
+function OrderDetailDialog({ order, onClose }: { order: AdminOrder | null; onClose: () => void }) {
+	if (!order) return null;
+	const provider = PROVIDER_COPY[order.provider];
+	const amounts: Array<[string, string]> = [
+		["Harga paket", formatRupiah(order.amountIdr)],
+		["Kode unik", uniqueCode(order.uniqueCode)],
+		["Total dibayar", formatRupiah(order.totalIdr)],
+		["Biaya gateway", order.feeIdr === null ? "—" : formatRupiah(order.feeIdr)],
+		["Bersih diterima", order.netIdr === null ? "—" : formatRupiah(order.netIdr)],
+	];
+	return (
+		<Dialog open onOpenChange={(open) => (open ? undefined : onClose())}>
+			<DialogContent className="max-w-[440px] p-5">
+				<DialogHeader>
+					<DialogTitle className="font-sans text-[17px] font-semibold">Detail pesanan</DialogTitle>
+					<DialogDescription>
+						{order.planName} · {KIND_LABEL[order.kind]}
+					</DialogDescription>
+				</DialogHeader>
+				<div className="grid gap-3">
+					<div className="flex flex-wrap items-center gap-1.5">
+						<Badge variant={provider?.variant ?? "neutral"}>{provider?.label ?? order.provider}</Badge>
+						<Badge variant={STATUS_VARIANT[order.status] ?? "neutral"}>
+							{ORDER_STATUS_LABEL[order.status] ?? order.status}
+						</Badge>
+					</div>
+					<dl className="grid gap-1.5">
+						{amounts.map(([label, value]) => (
+							<div key={label} className="flex items-baseline justify-between gap-3">
+								<dt className="text-xs text-ink-3">{label}</dt>
+								<dd className="text-sm text-ink tabular-nums">{value}</dd>
+							</div>
+						))}
+					</dl>
+					<div className="grid gap-1 border-t border-line pt-3 text-xs text-ink-3">
+						<p>
+							ID provider: <span className="font-mono text-[11px] text-ink-2">{order.providerOrderId ?? "—"}</span>
+						</p>
+						<p>
+							Dibeli {formatStamp(order.createdAt)}
+							{order.expiresAt ? ` · batas bayar ${formatStamp(order.expiresAt)}` : ""}
+						</p>
+						{order.verifiedAt ? <p>Dilunasi {formatStamp(order.verifiedAt)}</p> : null}
+						<p>
+							Pembeli: {order.buyerName ?? "—"} · {order.buyerEmail ?? "—"}
+							{order.buyerPhone ? ` · ${order.buyerPhone}` : ""}
+						</p>
+						{order.rejectionReason ? <p>Alasan: {order.rejectionReason}</p> : null}
+					</div>
+				</div>
+				<DialogFooter>
+					<Button variant="secondary" onClick={onClose}>
+						Tutup
+					</Button>
+				</DialogFooter>
+			</DialogContent>
+		</Dialog>
 	);
 }
 

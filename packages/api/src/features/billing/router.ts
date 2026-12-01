@@ -1,8 +1,10 @@
 import type { User } from "better-auth";
 import { z } from "zod";
+import { env } from "@reactive-resume/env/server";
 import { protectedProcedure, publicProcedure } from "../../context";
 import { billingDto } from "../../dto/billing";
-import { billingService } from "./service";
+import { listJobRuns, runBillingJob } from "./jobs";
+import { assertAdmin, billingService } from "./service";
 
 function roleOf(user: User | null | undefined) {
 	return (user as { role?: string | null } | null | undefined)?.role ?? null;
@@ -180,6 +182,53 @@ export const billingRouter = {
 		.input(z.object({}).optional())
 		.output(billingDto.adminSummary.output)
 		.handler(({ context }) => billingService.adminSummary(roleOf(context.user))),
+
+	adminJobs: protectedProcedure
+		.route({
+			method: "GET",
+			path: "/admin/billing/jobs",
+			tags: ["Admin"],
+			operationId: "listBillingJobs",
+			summary: "Scheduled billing jobs status",
+			description: "Last run of the order expiry sweep and gateway reconciliation. Requires the admin role.",
+			successDescription: "Job heartbeats plus whether the in-process scheduler is enabled.",
+		})
+		.input(z.object({}).optional())
+		.output(billingDto.adminJobs.output)
+		.handler(async ({ context }) => {
+			assertAdmin(roleOf(context.user));
+			return {
+				schedulerEnabled: env.BILLING_JOBS_INTERNAL,
+				intervalMinutes: env.BILLING_JOBS_INTERVAL_MINUTES,
+				jobs: await listJobRuns(),
+			};
+		}),
+
+	adminRunJob: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/admin/billing/jobs/run",
+			tags: ["Admin"],
+			operationId: "runBillingJob",
+			summary: "Run a billing job now",
+			description: "Runs the expiry sweep or gateway reconciliation immediately and records it in the audit log.",
+			successDescription: "Job result with its counts.",
+		})
+		.input(billingDto.adminRunJob.input)
+		.output(billingDto.adminRunJob.output)
+		.handler(async ({ context, input }) => {
+			const role = roleOf(context.user);
+			assertAdmin(role);
+			const result = await runBillingJob(input.job);
+			await billingService.adminLogJob({
+				actorId: context.user.id,
+				role,
+				job: result.job,
+				status: result.status,
+				detail: result.detail,
+			});
+			return result;
+		}),
 
 	adminAnalytics: protectedProcedure
 		.route({

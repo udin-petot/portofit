@@ -171,6 +171,21 @@ export const billingCreditLedger = pg.pgTable(
 	(t) => [pg.index().on(t.userId, t.kind, t.createdAt), pg.index().on(t.orderId)],
 );
 
+/**
+ * Denyut job terjadwal: penyapu pesanan kedaluwarsa dan rekonsiliasi gateway. Admin membaca baris
+ * ini untuk tahu kapan terakhir jalan dan apakah gagal, tanpa menebak dari data pesanan.
+ */
+export const billingJobRun = pg.pgTable(
+	"billing_job_run",
+	{
+		job: pg.text("job").notNull().primaryKey(),
+		status: pg.text("status").notNull(),
+		detail: pg.jsonb("detail"),
+		lastRunAt: pg.timestamp("last_run_at", { withTimezone: true }).notNull().defaultNow(),
+	},
+	(t) => [pg.index().on(t.lastRunAt)],
+);
+
 /** Jejak tindakan admin: verifikasi, penolakan, koreksi kredit, perubahan paket. */
 export const adminAudit = pg.pgTable(
 	"admin_audit",

@@ -176,6 +176,10 @@ export const env = createEnv({
 			.optional(),
 		ENCRYPTION_SECRET: z.string().min(32, "ENCRYPTION_SECRET must be at least 32 characters").optional(),
 		CRON_SECRET: z.string().min(16, "CRON_SECRET must be at least 16 characters").optional(),
+		// Job billing di VPS ini: penyapu pesanan dan rekonsiliasi gateway berjalan di dalam proses.
+		// Matikan bila jadwalnya ditembak dari luar lewat rute cron.
+		BILLING_JOBS_INTERNAL: z.stringbool().default(false),
+		BILLING_JOBS_INTERVAL_MINUTES: z.coerce.number().int().min(1).max(60).default(5),
 
 		// Payment gateway (optional). Without both keys the manual QRIS flow stays the only path.
 		MIDTRANS_ENABLED: z.stringbool().default(false),

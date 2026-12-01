@@ -57,6 +57,16 @@ export const orderOutputSchema = z.object({
 
 export const adminOrderOutputSchema = orderOutputSchema.extend({
 	buyerEmail: z.string().nullable().describe("Email pembeli, supaya admin tahu siapa yang membayar."),
+	providerOrderId: z
+		.string()
+		.nullable()
+		.describe("Order id yang dikirim ke gateway; dipakai mencocokkan di dashboard provider."),
+	feeIdr: z
+		.number()
+		.int()
+		.nullable()
+		.describe("Perkiraan biaya gateway yang diserap merchant; null untuk pesanan manual."),
+	netIdr: z.number().int().nullable().describe("Perkiraan uang bersih setelah biaya; null untuk pesanan manual."),
 });
 
 export const balancesOutputSchema = z.object({
@@ -218,6 +228,32 @@ export const billingDto = {
 			revenueTodayIdr: z.number().int(),
 			revenueMonthIdr: z.number().int(),
 			paidOrders: z.number().int(),
+		}),
+	},
+	adminJobs: {
+		output: z.object({
+			schedulerEnabled: z.boolean().describe("Job berjalan sendiri di dalam proses server ini."),
+			intervalMinutes: z.number().int(),
+			jobs: z.array(
+				z.object({
+					job: z.enum(["expiry", "reconcile"]),
+					status: z.enum(["sukses", "gagal"]),
+					detail: z.unknown().nullable(),
+					lastRunAt: z.date(),
+				}),
+			),
+		}),
+	},
+	adminRunJob: {
+		input: z.object({
+			job: z
+				.enum(["expiry", "reconcile"])
+				.describe("Job yang dijalankan sekarang: penyapu kedaluwarsa atau rekonsiliasi gateway."),
+		}),
+		output: z.object({
+			job: z.enum(["expiry", "reconcile"]),
+			status: z.enum(["sukses", "gagal"]),
+			detail: z.unknown().nullable(),
 		}),
 	},
 	adminAnalytics: {

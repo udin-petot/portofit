@@ -208,3 +208,11 @@ export async function cancelTransaction(
 	const status = readString(((payload.data ?? payload) as TransactionPayload).status);
 	if (status !== "cancelled") throw new PaywuzError("Transaksi gagal dibatalkan.", 502, status);
 }
+
+/**
+ * Biaya QRIS yang diserap merchant: Rp290 tetap + 0,7%. Dipakai admin untuk membaca bersih per
+ * pesanan; angka sebenarnya tetap yang dikirim webhook (`amount`), ini hanya perkiraan tampilan.
+ */
+export function paywuzFeeIdr(totalIdr: number): number {
+	return 290 + Math.round((totalIdr * 70) / 10_000);
+}

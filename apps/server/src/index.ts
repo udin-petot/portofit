@@ -46,6 +46,14 @@ export async function main() {
 	const careerScheduler = startCareerScheduler();
 	const trashScheduler = startTrashScheduler();
 
+	// Penyapu pesanan dan rekonsiliasi gateway. Di VPS jadwal luar tidak ada, jadi default-nya
+	// berjalan di proses ini; BILLING_JOBS_INTERNAL=false mematikannya bila cron luar dipakai.
+	const billingScheduler = env.BILLING_JOBS_INTERNAL
+		? (await import("@reactive-resume/api/features/billing/jobs")).startBillingJobs(env.BILLING_JOBS_INTERVAL_MINUTES)
+		: { stop: () => {} };
+	if (env.BILLING_JOBS_INTERNAL)
+		console.info(`[billing] Jobs berjalan tiap ${env.BILLING_JOBS_INTERVAL_MINUTES} menit.`);
+
 	let shuttingDown = false;
 	const shutdown = () => {
 		if (shuttingDown) return;
@@ -57,11 +65,13 @@ export async function main() {
 				else resolve();
 			});
 		});
-		void Promise.allSettled([httpDrain, careerScheduler.stop(), trashScheduler.stop()]).then((results) => {
-			const failed = results.some((result) => result.status === "rejected");
-			if (failed) console.error("Failed to drain server work during shutdown.");
-			process.exit(failed ? 1 : 0);
-		});
+		void Promise.allSettled([httpDrain, careerScheduler.stop(), trashScheduler.stop(), billingScheduler.stop()]).then(
+			(results) => {
+				const failed = results.some((result) => result.status === "rejected");
+				if (failed) console.error("Failed to drain server work during shutdown.");
+				process.exit(failed ? 1 : 0);
+			},
+		);
 	};
 	process.once("SIGTERM", shutdown);
 	process.once("SIGINT", shutdown);
