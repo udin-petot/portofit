@@ -20,6 +20,7 @@ import { requestRunCancellation } from "../agent/cancellation";
 import { prepareRunAt } from "../career/scheduling";
 import { coverLetterService } from "../cover-letters/service";
 import { writeLetterVersion } from "../cover-letters/versions";
+import { TRASH_RETENTION_MS } from "../documents/retention";
 import { resumeService } from "../resume/service";
 import { writeVersion } from "../resume/version-history";
 import { getStorageService, uploadFile } from "../storage/service";
@@ -441,7 +442,7 @@ export const applicationService = {
 	list: async (input: { userId: string; status?: ApplicationStatus; tags?: string[]; trashed?: boolean }) => {
 		// A trashed application is kept for 30 days, then removed with its uploaded files and coaching.
 		if (input.trashed) {
-			const cutoff = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+			const cutoff = new Date(Date.now() - TRASH_RETENTION_MS);
 			const expired = await db
 				.select({ id: schema.application.id })
 				.from(schema.application)

@@ -17,7 +17,7 @@ export function startTrashScheduler() {
 		inFlight = Promise.resolve()
 			.then(() => documentsService.purgeExpiredAll())
 			.then((purged) => {
-				if (purged > 0) console.info(`[trash] Purged ${purged} expired document(s).`);
+				if (purged > 0) console.info(`[trash] Purged ${purged} expired trash item(s).`);
 			})
 			.catch(() => {
 				console.error("[trash] Scheduled purge failed. Remaining documents retry on a later tick.");

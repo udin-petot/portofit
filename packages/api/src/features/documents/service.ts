@@ -7,12 +7,10 @@ import { applicationService } from "../applications/service";
 import { coverLetterService } from "../cover-letters/service";
 import { resumeService } from "../resume/service";
 import { lockDocumentOwner } from "./ownership";
+import { TRASH_RETENTION_MS } from "./retention";
 
 type DocumentType = DocumentSummary["type"];
 type DocumentRef = { userId: string; type: DocumentType; id: string };
-
-// Trash keeps documents this long before deleting them for good.
-const TRASH_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
 
 // Resumes keep their existing error code, which API and MCP clients already handle.
 const locked = (type: DocumentType) =>
@@ -126,10 +124,11 @@ const PURGE_BATCH = 200;
 /**
  * Trash retention across every account. The authenticated `purgeExpired` only runs when a user opens
  * Trash, so without a server-side sweep the 30-day promise holds only for users who come back.
+ * Applications go through their own delete so their uploaded files and coaching go with them.
  */
 async function purgeExpiredAll(): Promise<number> {
 	const cutoff = new Date(Date.now() - TRASH_RETENTION_MS);
-	const [resumes, letters] = await Promise.all([
+	const [resumes, letters, applications] = await Promise.all([
 		db
 			.select({ id: schema.resume.id, userId: schema.resume.userId })
 			.from(schema.resume)
@@ -140,11 +139,17 @@ async function purgeExpiredAll(): Promise<number> {
 			.from(schema.coverLetter)
 			.where(lt(schema.coverLetter.trashedAt, cutoff))
 			.limit(PURGE_BATCH),
+		db
+			.select({ id: schema.application.id, userId: schema.application.userId })
+			.from(schema.application)
+			.where(lt(schema.application.trashedAt, cutoff))
+			.limit(PURGE_BATCH),
 	]);
 
 	const results = await Promise.allSettled([
 		...resumes.map(({ id, userId }) => deleteForGood({ userId, type: "resume" as const, id })),
 		...letters.map(({ id, userId }) => deleteForGood({ userId, type: "letter" as const, id })),
+		...applications.map(({ id, userId }) => applicationService.delete({ id, userId })),
 	]);
 	return results.filter((result) => result.status === "fulfilled").length;
 }

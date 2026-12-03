@@ -7,7 +7,7 @@ const resumeServiceMock = vi.hoisted(() => ({
 	delete: vi.fn(),
 	setLocked: vi.fn(),
 }));
-const applicationServiceMock = vi.hoisted(() => ({ update: vi.fn() }));
+const applicationServiceMock = vi.hoisted(() => ({ update: vi.fn(), delete: vi.fn() }));
 vi.mock("@reactive-resume/db/client", () => ({ db: dbMock }));
 vi.mock("../resume/service", () => ({ resumeService: resumeServiceMock }));
 vi.mock("../cover-letters/service", () => ({ coverLetterService: { getById: vi.fn(), update: vi.fn() } }));
@@ -61,6 +61,46 @@ describe("Trash", () => {
 		dbMock.select.mockReturnValueOnce(rows([{ isLocked: false, trashedAt: new Date() }]));
 		await documentsService.purge({ userId: "u1", type: "resume", id: "r1" });
 		expect(resumeServiceMock.delete).toHaveBeenCalledWith({ id: "r1", userId: "u1" });
+	});
+});
+
+describe("purgeExpiredAll", () => {
+	// `select().from().where().limit()` resolving to `rows`, in the order resumes, letters, applications.
+	const limited = (result: unknown[]) => ({ from: () => ({ where: () => ({ limit: async () => result }) }) });
+
+	it("deletes expired trashed applications for every account, with their files and coaching", async () => {
+		dbMock.select
+			.mockReturnValueOnce(limited([]))
+			.mockReturnValueOnce(limited([]))
+			.mockReturnValueOnce(
+				limited([
+					{ id: "a1", userId: "u1" },
+					{ id: "a2", userId: "u2" },
+				]),
+			);
+		applicationServiceMock.delete.mockResolvedValue(undefined);
+
+		await expect(documentsService.purgeExpiredAll()).resolves.toBe(2);
+		expect(applicationServiceMock.delete).toHaveBeenCalledWith({ id: "a1", userId: "u1" });
+		expect(applicationServiceMock.delete).toHaveBeenCalledWith({ id: "a2", userId: "u2" });
+	});
+
+	it("keeps going when one application cannot be deleted and counts only what went", async () => {
+		dbMock.select
+			.mockReturnValueOnce(limited([{ id: "r1", userId: "u1" }]))
+			.mockReturnValueOnce(limited([]))
+			.mockReturnValueOnce(
+				limited([
+					{ id: "a1", userId: "u1" },
+					{ id: "a2", userId: "u2" },
+				]),
+			);
+		resumeServiceMock.delete.mockResolvedValue(undefined);
+		applicationServiceMock.delete.mockRejectedValueOnce(new Error("storage down")).mockResolvedValueOnce(undefined);
+
+		await expect(documentsService.purgeExpiredAll()).resolves.toBe(2);
+		expect(resumeServiceMock.delete).toHaveBeenCalledWith({ id: "r1", userId: "u1" });
+		expect(applicationServiceMock.delete).toHaveBeenCalledTimes(2);
 	});
 });
 
