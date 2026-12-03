@@ -119,7 +119,7 @@ jobs:
       # rasterization and API rate-limit suites time out when several packages' Vitest
       # thread pools oversubscribe the runner at once.
       - name: Run Unit Tests
-        run: pnpm exec turbo run test:ci --concurrency=1
+        run: pnpm exec turbo run test:ci --concurrency=1 --continue=always
 
       - name: Build
         run: pnpm build
