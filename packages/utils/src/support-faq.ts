@@ -86,14 +86,14 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		topic: "pembayaran",
 		question: "Bagaimana cara membayar paket?",
 		answer:
-			"Pembayaran memakai QRIS. Klik Beli, lalu pindai QR yang muncul dengan aplikasi bank atau e-wallet apa pun yang mendukung QRIS. Tidak perlu mengunggah bukti; kredit masuk otomatis setelah pembayaran diterima.",
+			"Pembayaran memakai QRIS. Klik Beli, lalu pindai QR yang muncul dengan aplikasi bank atau dompet digital apa pun yang mendukung QRIS. Tidak perlu mengunggah bukti. Kredit masuk otomatis setelah pembayaran diterima.",
 	},
 	{
 		id: "bayar-qr",
 		topic: "pembayaran",
 		question: "Berapa lama QR pembayaran berlaku?",
 		answer:
-			"QRIS per pesanan berlaku 60 menit mengikuti penyedia QRIS, dan hitung mundurnya tampil di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong; buat pesanan baru untuk mendapatkan QR baru. Pesanan jalur manual (transfer atau QRIS statis) berlaku 30 menit.",
+			"QRIS per pesanan berlaku 60 menit mengikuti penyedia QRIS, dan hitung mundurnya tampil di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Buat pesanan baru untuk mendapatkan QR baru. Pesanan jalur manual (transfer atau QRIS statis) berlaku 30 menit.",
 	},
 	{
 		id: "bayar-otomatis",
@@ -121,7 +121,7 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		topic: "pembayaran",
 		question: "Berapa lama pembayaran diverifikasi?",
 		answer:
-			"QRIS per pesanan diverifikasi sistem secara otomatis. Jalur manual (transfer atau QRIS statis) diperiksa admin pada jam 06.00–22.00 WIB setelah bukti diunggah.",
+			"QRIS per pesanan diverifikasi sistem secara otomatis. Jalur manual (transfer atau QRIS statis) diperiksa admin pada jam 06.00 sampai 22.00 WIB setelah bukti diunggah.",
 	},
 	{
 		id: "bayar-bukti",
