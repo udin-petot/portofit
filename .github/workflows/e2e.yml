@@ -112,7 +112,7 @@ jobs:
       - name: Prepare OAuth Test Database
         run: |
           psql "$DATABASE_URL" -c "CREATE DATABASE oauth_test"
-          DATABASE_URL="$OAUTH_TEST_DATABASE_URL" pnpm db:migrate
+          DATABASE_URL="$OAUTH_TEST_DATABASE_URL" pnpm --filter @reactive-resume/db exec drizzle-kit migrate --ignore-conflicts
 
       # Runs every workspace package, not a hand-maintained filter list, so a package
       # cannot silently lose coverage by being left out. Serial execution: the PDF
