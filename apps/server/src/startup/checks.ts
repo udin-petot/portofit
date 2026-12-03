@@ -8,6 +8,7 @@ import { Pool } from "pg";
 import { env } from "@reactive-resume/env/server";
 import { getLocalDataDirectory } from "@reactive-resume/utils/monorepo.node";
 import { verifyMigratedSchema } from "./schema-check";
+import { warnIfNoTrustedProxies } from "./trusted-proxies";
 
 function resolveFromCurrentModule(relativePath: string) {
 	return fileURLToPath(new URL(relativePath, import.meta.url));
@@ -102,6 +103,7 @@ async function reapStaleAgentRuns() {
 }
 
 export async function runStartupChecks() {
+	warnIfNoTrustedProxies(process.env.NODE_ENV, env.TRUSTED_PROXIES);
 	await runDatabaseMigrations();
 	await validateLocalStoragePath();
 	await reapStaleAgentRuns();
