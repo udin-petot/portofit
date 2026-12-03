@@ -21,6 +21,7 @@ import { canAcceptProof, computeExpiry } from "./expiry";
 import { chargeQris, expireTransaction, fetchQrImage, MidtransError } from "./midtrans";
 import { cancelTransaction, createQrisTransaction, paywuzFeeIdr, PaywuzError } from "./paywuz";
 import { proofRejection } from "./proof";
+import { gatewaySettleAction } from "./settle-policy";
 
 export type CreditKind = "application" | "interview" | "coach";
 export type PlanKind = CreditKind | "bundle";
@@ -241,16 +242,28 @@ async function settleOrderInTx(tx: Tx, input: SettleInput) {
 	const [order] = await tx.select().from(billingOrder).where(eq(billingOrder.id, input.orderId)).limit(1);
 	if (!order) throw new ORPCError("NOT_FOUND", { message: "Order tidak ditemukan." });
 
-	// Notifikasi Midtrans bisa datang dua kali; yang kedua tidak boleh menambah saldo. Admin tetap diberi tahu.
-	if (order.status === "lunas") {
-		if (input.source === "admin") throw new ORPCError("BAD_REQUEST", { message: "Order ini sudah lunas." });
-		return { order, items: await orderItemsOf(tx, order), settled: false as const };
-	}
-
-	if (input.source === "admin" && order.status !== "menunggu_verifikasi") {
-		throw new ORPCError("BAD_REQUEST", {
-			message: `Order berstatus ${ORDER_STATUS_LABEL[order.status as OrderStatus]}. Bukti belum diunggah.`,
-		});
+	if (input.source === "admin") {
+		if (order.status === "lunas") throw new ORPCError("BAD_REQUEST", { message: "Order ini sudah lunas." });
+		if (order.status !== "menunggu_verifikasi") {
+			throw new ORPCError("BAD_REQUEST", {
+				message: `Order berstatus ${ORDER_STATUS_LABEL[order.status as OrderStatus]}. Bukti belum diunggah.`,
+			});
+		}
+	} else {
+		const action = gatewaySettleAction(order.status as OrderStatus);
+		// Notifikasi gateway bisa datang dua kali; yang kedua tidak boleh menambah saldo.
+		if (action === "duplicate") return { order, items: await orderItemsOf(tx, order), settled: false as const };
+		if (action === "ignore") {
+			// Pesanan yang sudah direfund tidak boleh dapat kredit lagi dari notifikasi ulang. Catat supaya admin tahu.
+			await tx.insert(adminAudit).values({
+				actorId: null,
+				action: "order.settle_ignored",
+				targetType: "billing_order",
+				targetId: order.id,
+				detail: { source: input.source, transactionId: input.transactionId ?? null, status: order.status },
+			});
+			return { order, items: await orderItemsOf(tx, order), settled: false as const };
+		}
 	}
 
 	const previousStatus = order.status as OrderStatus;
@@ -313,6 +326,7 @@ async function settleOrderInTx(tx: Tx, input: SettleInput) {
 						previousStatus,
 						// Uang yang masuk setelah pesanan hangus tetap dihormati, tapi harus kelihatan di audit.
 						lateSettlement: previousStatus === "hangus",
+						afterRejection: previousStatus === "ditolak",
 					}
 				: {}),
 		},
@@ -993,7 +1007,7 @@ export const billingService = {
 		reason: string;
 	}) {
 		assertAdmin(input.role);
-		return db.transaction(async (tx) => {
+		return await db.transaction(async (tx) => {
 			await tx.execute(sql`select id from billing_order where id = ${input.orderId} for update`);
 			const [order] = await tx.select().from(billingOrder).where(eq(billingOrder.id, input.orderId)).limit(1);
 			if (!order) throw new ORPCError("NOT_FOUND", { message: "Order tidak ditemukan." });

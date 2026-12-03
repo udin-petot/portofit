@@ -188,4 +188,53 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		expect(row?.status).toBe("lunas");
 		expect(row?.verifiedBy).toBeNull();
 	});
+
+	it("tidak memberi kredit lagi saat notifikasi lunas datang untuk pesanan yang sudah direfund", async () => {
+		await getDb().insert(tables.user).values({
+			id: "admin-1",
+			name: "Admin",
+			email: "admin@example.test",
+			username: "admin",
+			displayUsername: "admin",
+		});
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
+		await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+		await service.adminRefundOrder({ role: "admin", actorId: "admin-1", orderId: order.id, reason: "uang kembali" });
+
+		const replay = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+
+		expect(replay.settled).toBe(false);
+		const ledger = await getDb()
+			.select()
+			.from(tables.billingCreditLedger)
+			.where(eq(tables.billingCreditLedger.orderId, order.id));
+		expect(ledger.map((entry) => entry.delta).sort((a, b) => a - b)).toEqual([-1, 1]);
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.status).toBe("refund");
+		const invoices = await getDb().select().from(tables.invoice).where(eq(tables.invoice.orderId, order.id));
+		expect(invoices).toHaveLength(1);
+		const audit = await getDb().select().from(tables.adminAudit).where(eq(tables.adminAudit.targetId, order.id));
+		expect(audit.filter((entry) => entry.action === "order.settle_ignored")).toHaveLength(1);
+	});
+
+	it("tetap melunasi pesanan yang ditolak admin bila uangnya ternyata masuk", async () => {
+		await getDb().insert(tables.user).values({
+			id: "admin-1",
+			name: "Admin",
+			email: "admin@example.test",
+			username: "admin",
+			displayUsername: "admin",
+		});
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
+		await service.adminRejectOrder({ role: "admin", actorId: "admin-1", orderId: order.id, reason: "mencurigakan" });
+
+		const result = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+
+		expect(result.settled).toBe(true);
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.status).toBe("lunas");
+		const audit = await getDb().select().from(tables.adminAudit).where(eq(tables.adminAudit.targetId, order.id));
+		const settle = audit.find((entry) => entry.action === "order.settle");
+		expect(settle?.detail).toMatchObject({ previousStatus: "ditolak", afterRejection: true });
+	});
 });
