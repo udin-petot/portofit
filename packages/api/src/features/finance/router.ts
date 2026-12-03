@@ -1,5 +1,5 @@
 import type { User } from "better-auth";
-import { protectedProcedure } from "../../context";
+import { adminProcedure } from "../../context";
 import { financeDto } from "../../dto/finance";
 import { financeService } from "./service";
 
@@ -8,7 +8,7 @@ function roleOf(user: User | null | undefined) {
 }
 
 export const financeRouter = {
-	list: protectedProcedure
+	list: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/finance",
@@ -23,7 +23,7 @@ export const financeRouter = {
 		.output(financeDto.list.output)
 		.handler(({ context, input }) => financeService.list({ ...input, role: roleOf(context.user) })),
 
-	create: protectedProcedure
+	create: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/finance",
@@ -40,7 +40,7 @@ export const financeRouter = {
 			financeService.create({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	update: protectedProcedure
+	update: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/finance/{id}",
@@ -56,7 +56,7 @@ export const financeRouter = {
 			financeService.update({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	remove: protectedProcedure
+	remove: adminProcedure
 		.route({
 			method: "DELETE",
 			path: "/admin/finance/{id}",
@@ -72,14 +72,15 @@ export const financeRouter = {
 			financeService.remove({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	exportCsv: protectedProcedure
+	exportCsv: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/finance/export",
 			tags: ["Admin"],
 			operationId: "exportFinanceCsv",
 			summary: "Export the cash book as CSV",
-			description: "Returns the cash book for a range with income, expense and balance totals. Requires the admin role.",
+			description:
+				"Returns the cash book for a range with income, expense and balance totals. Requires the admin role.",
 			successDescription: "The CSV content.",
 		})
 		.input(financeDto.exportCsv.input)

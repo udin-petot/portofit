@@ -1,16 +1,17 @@
+import type { RequestAuthentication } from "../../context";
 import type { User } from "better-auth";
 import { ORPCError } from "@orpc/server";
 import { z } from "zod";
-import { protectedProcedure } from "../../context";
+import { adminProcedure, isAdminRole, protectedProcedure } from "../../context";
 import { downloadInvoice, issueInvoiceForOrder, listInvoices, previewInvoice, resendInvoiceEmail } from "./service";
 
 function assertAdmin(user: User | null | undefined) {
-	const role = (user as { role?: string | null } | null | undefined)?.role ?? null;
-	if (role !== "admin") throw new ORPCError("FORBIDDEN", { message: "Khusus admin." });
+	if (!isAdminRole(user)) throw new ORPCError("FORBIDDEN", { message: "Khusus admin." });
 }
 
-function isAdmin(user: User | null | undefined): boolean {
-	return ((user as { role?: string | null } | null | undefined)?.role ?? null) === "admin";
+// Reading another user's receipt is admin work, so it needs the same browser session as the admin console.
+function canReadAnyInvoice(authentication: RequestAuthentication | null | undefined): boolean {
+	return authentication?.method === "session" && isAdminRole(authentication.user);
 }
 
 export const invoiceRouter = {
@@ -54,10 +55,14 @@ export const invoiceRouter = {
 		.input(z.object({ invoiceId: z.string().min(1) }))
 		.output(z.object({ fileName: z.string(), pdf: z.string() }))
 		.handler(({ context, input }) =>
-			downloadInvoice({ userId: context.user.id, invoiceId: input.invoiceId, allowAny: isAdmin(context.user) }),
+			downloadInvoice({
+				userId: context.user.id,
+				invoiceId: input.invoiceId,
+				allowAny: canReadAnyInvoice(context.authentication),
+			}),
 		),
 
-	adminResend: protectedProcedure
+	adminResend: adminProcedure
 		.route({
 			method: "POST",
 			path: "/invoices/resend",
@@ -107,10 +112,14 @@ export const invoiceRouter = {
 			}),
 		)
 		.handler(({ context, input }) =>
-			previewInvoice({ userId: context.user.id, invoiceId: input.invoiceId, allowAny: isAdmin(context.user) }),
+			previewInvoice({
+				userId: context.user.id,
+				invoiceId: input.invoiceId,
+				allowAny: canReadAnyInvoice(context.authentication),
+			}),
 		),
 
-	adminIssue: protectedProcedure
+	adminIssue: adminProcedure
 		.route({
 			method: "POST",
 			path: "/invoices/issue",

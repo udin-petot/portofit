@@ -1,7 +1,7 @@
 import type { User } from "better-auth";
 import { z } from "zod";
 import { env } from "@reactive-resume/env/server";
-import { protectedProcedure, publicProcedure } from "../../context";
+import { adminProcedure, protectedProcedure, publicProcedure } from "../../context";
 import { billingDto } from "../../dto/billing";
 import { listJobRuns, runBillingJob } from "./jobs";
 import { assertAdmin, billingService } from "./service";
@@ -169,7 +169,7 @@ export const billingRouter = {
 		.output(billingDto.ledger.output)
 		.handler(({ context, input }) => billingService.ledger(context.user.id, input.limit)),
 
-	adminSummary: protectedProcedure
+	adminSummary: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/summary",
@@ -183,7 +183,7 @@ export const billingRouter = {
 		.output(billingDto.adminSummary.output)
 		.handler(({ context }) => billingService.adminSummary(roleOf(context.user))),
 
-	adminJobs: protectedProcedure
+	adminJobs: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/jobs",
@@ -204,7 +204,7 @@ export const billingRouter = {
 			};
 		}),
 
-	adminRunJob: protectedProcedure
+	adminRunJob: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/jobs/run",
@@ -230,7 +230,7 @@ export const billingRouter = {
 			return result;
 		}),
 
-	adminAnalytics: protectedProcedure
+	adminAnalytics: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/analytics",
@@ -245,7 +245,7 @@ export const billingRouter = {
 		.output(billingDto.adminAnalytics.output)
 		.handler(({ context, input }) => billingService.adminAnalytics({ ...input, role: roleOf(context.user) })),
 
-	adminOrders: protectedProcedure
+	adminOrders: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/orders",
@@ -259,7 +259,7 @@ export const billingRouter = {
 		.output(billingDto.adminListOrders.output)
 		.handler(({ context, input }) => billingService.adminListOrders({ ...input, role: roleOf(context.user) })),
 
-	adminOrderProof: protectedProcedure
+	adminOrderProof: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/orders/{orderId}/proof",
@@ -276,7 +276,7 @@ export const billingRouter = {
 			billingService.adminOrderProof({ orderId: input.orderId, role: roleOf(context.user) }),
 		),
 
-	adminVerifyOrder: protectedProcedure
+	adminVerifyOrder: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/orders/{orderId}/verify",
@@ -292,7 +292,7 @@ export const billingRouter = {
 			billingService.adminVerifyOrder({ orderId: input.orderId, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	adminRejectOrder: protectedProcedure
+	adminRejectOrder: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/orders/{orderId}/reject",
@@ -308,7 +308,7 @@ export const billingRouter = {
 			billingService.adminRejectOrder({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	adminRefundOrder: protectedProcedure
+	adminRefundOrder: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/orders/{orderId}/refund",
@@ -325,7 +325,7 @@ export const billingRouter = {
 			billingService.adminRefundOrder({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	adminUsers: protectedProcedure
+	adminUsers: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/users",
@@ -339,7 +339,7 @@ export const billingRouter = {
 		.output(billingDto.adminListUsers.output)
 		.handler(({ context, input }) => billingService.adminListUsers({ ...input, role: roleOf(context.user) })),
 
-	adminUserLedger: protectedProcedure
+	adminUserLedger: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/users/{userId}/ledger",
@@ -353,7 +353,7 @@ export const billingRouter = {
 		.output(billingDto.adminUserLedger.output)
 		.handler(({ context, input }) => billingService.adminUserLedger({ ...input, role: roleOf(context.user) })),
 
-	adminAdjustCredits: protectedProcedure
+	adminAdjustCredits: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/credits",
@@ -370,7 +370,7 @@ export const billingRouter = {
 			billingService.adminAdjustCredits({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	adminUpdatePlan: protectedProcedure
+	adminUpdatePlan: adminProcedure
 		.route({
 			method: "POST",
 			path: "/admin/billing/plans/{code}",
@@ -386,7 +386,7 @@ export const billingRouter = {
 			billingService.adminUpdatePlan({ ...input, actorId: context.user.id, role: roleOf(context.user) }),
 		),
 
-	adminExportCsv: protectedProcedure
+	adminExportCsv: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/export",
@@ -400,7 +400,7 @@ export const billingRouter = {
 		.output(billingDto.adminExportCsv.output)
 		.handler(({ context }) => billingService.adminExportCsv(roleOf(context.user))),
 
-	adminAudit: protectedProcedure
+	adminAudit: adminProcedure
 		.route({
 			method: "GET",
 			path: "/admin/billing/audit",

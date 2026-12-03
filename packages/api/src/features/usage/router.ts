@@ -1,5 +1,5 @@
 import type { User } from "better-auth";
-import { protectedProcedure, publicProcedure } from "../../context";
+import { adminProcedure, publicProcedure } from "../../context";
 import { usageDto } from "../../dto/usage";
 import { usageTrackRateLimit } from "../../middleware/rate-limit";
 import { usageService } from "./service";
@@ -25,7 +25,7 @@ export const usageRouter = {
 		.use(usageTrackRateLimit)
 		.handler(({ input }) => usageService.track(input)),
 
-	summary: protectedProcedure
+	summary: adminProcedure
 		.route({
 			method: "GET",
 			path: "/usage/summary",

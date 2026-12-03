@@ -150,3 +150,20 @@ export const protectedProcedure = publicProcedure
 			},
 		});
 	});
+
+export function isAdminRole(user: User | null | undefined): boolean {
+	return (user as { role?: string | null } | null | undefined)?.role === "admin";
+}
+
+/**
+ * Admin work only through a browser session: an API key or OAuth token held by an admin must not reach
+ * orders, credits, prices or exports if it leaks or was granted to a client the admin did not mean to trust.
+ */
+export const adminProcedure = protectedProcedure
+	.route({ spec: (operation) => ({ ...operation, security: [{ cookieAuth: [] }] }) })
+	.use(({ context, next }) => {
+		if (context.authentication?.method !== "session")
+			throw new ORPCError("FORBIDDEN", { message: "Admin actions need a browser session." });
+		if (!isAdminRole(context.user)) throw new ORPCError("FORBIDDEN", { message: "Admin role required." });
+		return next();
+	});
