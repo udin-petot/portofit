@@ -185,6 +185,9 @@ catalogs:
     '@orpc/server':
       specifier: ^1.15.6
       version: 1.15.6
+    '@playwright/test':
+      specifier: ^1.64.0
+      version: 1.64.0
     '@types/node':
       specifier: ^26.6.5
       version: 26.6.5
@@ -1649,6 +1652,9 @@ importers:
       '@phosphor-icons/react':
         specifier: ^2.1.10
         version: 2.1.10(react-dom@19.3.0(react@19.3.0))(react@19.3.0)
+      '@playwright/test':
+        specifier: 'catalog:'
+        version: 1.64.0
       '@reactive-resume/config':
         specifier: workspace:*
         version: link:../packages/config
