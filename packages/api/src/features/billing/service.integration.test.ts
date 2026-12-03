@@ -217,6 +217,43 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		expect(audit.filter((entry) => entry.action === "order.settle_ignored")).toHaveLength(1);
 	});
 
+	it("merekonsiliasi pesanan menunggu bayar lebih dulu, lalu pesanan hangus dalam 24 jam terakhir", async () => {
+		const { findReconcilableOrders } = await import("./reconcile-candidates");
+		const now = new Date("2026-12-04T12:00:00Z");
+		const hoursAgo = (hours: number) => new Date(now.getTime() - hours * 60 * 60_000);
+		const order = (id: string, status: string, provider: string, createdAt: Date, expiresAt: Date) => ({
+			id,
+			userId: "buyer-1",
+			planCode: "starter",
+			planName: "Starter",
+			kind: "application",
+			credits: 1,
+			amountIdr: 5000,
+			uniqueCode: 0,
+			totalIdr: 5000,
+			status,
+			provider,
+			providerOrderId: `PF-${id}`,
+			createdAt,
+			expiresAt,
+		});
+		await getDb()
+			.insert(tables.billingOrder)
+			.values([
+				order("late", "hangus", "paywuz", hoursAgo(3), hoursAgo(2)),
+				order("waiting", "menunggu_bayar", "paywuz", hoursAgo(0.5), hoursAgo(-0.5)),
+				order("too-old", "hangus", "paywuz", hoursAgo(26), hoursAgo(25)),
+				order("paid", "lunas", "paywuz", hoursAgo(3), hoursAgo(2)),
+				order("refunded", "refund", "paywuz", hoursAgo(3), hoursAgo(2)),
+				order("other-gateway", "hangus", "midtrans", hoursAgo(3), hoursAgo(2)),
+				order("just-made", "menunggu_bayar", "paywuz", hoursAgo(0), hoursAgo(-1)),
+			]);
+
+		const candidates = await findReconcilableOrders("paywuz", now, 20);
+
+		expect(candidates.map((candidate) => candidate.id)).toEqual(["waiting", "late"]);
+	});
+
 	it("tetap melunasi pesanan yang ditolak admin bila uangnya ternyata masuk", async () => {
 		await getDb().insert(tables.user).values({
 			id: "admin-1",

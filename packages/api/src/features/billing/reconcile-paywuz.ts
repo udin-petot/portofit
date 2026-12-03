@@ -1,12 +1,10 @@
-import { and, asc, eq, isNotNull, lte } from "drizzle-orm";
-import { db } from "@reactive-resume/db/client";
-import { billingOrder } from "@reactive-resume/db/schema";
 import { getTransactionStatus, mapStatus } from "./paywuz";
+import { findReconcilableOrders } from "./reconcile-candidates";
 import { billingService } from "./service";
 
 /**
  * Rekonsiliasi Paywuz: pengganti notifikasi yang hilang. Webhook bisa gagal sampai (tunnel mati,
- * URL salah, atau Paywuz mengulang saat server 5xx), jadi pesanan yang masih menunggu dicek
+ * URL salah, atau Paywuz mengulang saat server 5xx), jadi pesanan yang masih menunggu, atau baru hangus, dicek
  * langsung ke API. Sama seperti rekonsiliasi Midtrans, modul ini menerima dependensi supaya
  * kebijakannya bisa diuji tanpa Postgres maupun jaringan.
  */
@@ -36,30 +34,11 @@ export type PaywuzReconcileResult = {
 	failed: number;
 };
 
-/** Jeda supaya webhook yang masih di jalan diberi kesempatan lebih dulu. */
-const GRACE_MS = 2 * 60_000;
 const BATCH = 20;
 
 function defaultDeps(): PaywuzReconcileDeps {
 	return {
-		findPending: async (now, limit) => {
-			const rows = await db
-				.select({ id: billingOrder.id, providerOrderId: billingOrder.providerOrderId, totalIdr: billingOrder.totalIdr })
-				.from(billingOrder)
-				.where(
-					and(
-						eq(billingOrder.provider, "paywuz"),
-						eq(billingOrder.status, "menunggu_bayar"),
-						isNotNull(billingOrder.providerOrderId),
-						lte(billingOrder.createdAt, new Date(now.getTime() - GRACE_MS)),
-					),
-				)
-				.orderBy(asc(billingOrder.createdAt))
-				.limit(limit);
-			return rows.flatMap((row) =>
-				row.providerOrderId ? [{ id: row.id, providerOrderId: row.providerOrderId, totalIdr: row.totalIdr }] : [],
-			);
-		},
+		findPending: (now, limit) => findReconcilableOrders("paywuz", now, limit),
 		status: async (providerOrderId) => {
 			const remote = await getTransactionStatus(providerOrderId);
 			return { status: remote.status, totalPayment: remote.totalPayment, transactionId: remote.id };

@@ -19,6 +19,15 @@ function deps(overrides: Partial<PaywuzReconcileDeps> = {}): PaywuzReconcileDeps
 }
 
 describe("reconcilePaywuzOrders", () => {
+	it("melunasi pesanan hangus yang ternyata dibayar di menit terakhir", async () => {
+		const d = deps({ findPending: async () => [candidate({ id: "late-order", providerOrderId: "PF-late" })] });
+
+		const result = await reconcilePaywuzOrders(now, d);
+
+		expect(d.settle).toHaveBeenCalledWith({ orderId: "late-order", transactionId: "tx-1" });
+		expect(result.settled).toBe(1);
+	});
+
 	it("melunasi pesanan yang sudah settlement di Paywuz", async () => {
 		const d = deps();
 

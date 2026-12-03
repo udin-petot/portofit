@@ -1,12 +1,10 @@
-import { and, asc, eq, isNotNull, lte } from "drizzle-orm";
-import { db } from "@reactive-resume/db/client";
-import { billingOrder } from "@reactive-resume/db/schema";
 import { formatGrossAmount, getStatus, mapStatus, type MidtransTransactionStatus } from "./midtrans";
+import { findReconcilableOrders } from "./reconcile-candidates";
 import { billingService } from "./service";
 
 /**
  * Rekonsiliasi pengganti notifikasi yang hilang. Notifikasi Midtrans bisa gagal sampai (endpoint
- * mati, salah URL, atau diblokir), jadi pesanan yang masih menunggu dicek langsung ke sumbernya.
+ * mati, salah URL, atau diblokir), jadi pesanan yang masih menunggu, atau baru hangus, dicek langsung ke sumbernya.
  * Modul ini tidak menyentuh database sendiri supaya kebijakannya bisa diuji tanpa Postgres.
  */
 
@@ -35,30 +33,11 @@ export type ReconcileResult = {
 	failed: number;
 };
 
-/** Jeda supaya notifikasi yang masih di jalan diberi kesempatan lebih dulu; rekonsiliasi tidak balapan. */
-const GRACE_MS = 2 * 60_000;
 const BATCH = 20;
 
 function defaultDeps(): ReconcileDeps {
 	return {
-		findPending: async (now, limit) => {
-			const rows = await db
-				.select({ id: billingOrder.id, providerOrderId: billingOrder.providerOrderId, totalIdr: billingOrder.totalIdr })
-				.from(billingOrder)
-				.where(
-					and(
-						eq(billingOrder.provider, "midtrans"),
-						eq(billingOrder.status, "menunggu_bayar"),
-						isNotNull(billingOrder.providerOrderId),
-						lte(billingOrder.createdAt, new Date(now.getTime() - GRACE_MS)),
-					),
-				)
-				.orderBy(asc(billingOrder.createdAt))
-				.limit(limit);
-			return rows.flatMap((row) =>
-				row.providerOrderId ? [{ id: row.id, providerOrderId: row.providerOrderId, totalIdr: row.totalIdr }] : [],
-			);
-		},
+		findPending: (now, limit) => findReconcilableOrders("midtrans", now, limit),
 		status: (providerOrderId) => getStatus(providerOrderId),
 		settle: (input) => billingService.settleOrder(input),
 		reject: (orderId) => billingService.markRejectedByOrderId(orderId),
