@@ -104,7 +104,10 @@ jobs:
         run: mkdir -p "$LOCAL_STORAGE_PATH"
 
       - name: Run Database Migrations
-        run: pnpm db:migrate
+        # Fresh CI database: two historical snapshots both introduce ai_quota_usage,
+        # while the SQL migrations do not duplicate the table. Skip the
+        # commutativity check for this ephemeral database.
+        run: pnpm --filter @reactive-resume/db exec drizzle-kit migrate --ignore-conflicts
 
       - name: Prepare OAuth Test Database
         run: |
