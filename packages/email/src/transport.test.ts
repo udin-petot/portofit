@@ -45,9 +45,9 @@ describe("sendEmail", () => {
 		resetEnv();
 		process.env.NODE_ENV = "production";
 		const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
-		await expect(
-			sendEmail({ to: "user@example.com", subject: "Reset password", react: fakeReact }),
-		).resolves.toBeUndefined();
+		await expect(sendEmail({ to: "user@example.com", subject: "Reset password", react: fakeReact })).resolves.toBe(
+			false,
+		);
 		expect(infoSpy).toHaveBeenCalledWith("SMTP not configured; skipping email send.", {
 			to: "user@example.com",
 			subject: "Reset password",
@@ -59,9 +59,9 @@ describe("sendEmail", () => {
 		resetEnv();
 		process.env.NODE_ENV = "development";
 		const infoSpy = vi.spyOn(console, "info").mockImplementation(() => {});
-		await expect(
-			sendEmail({ to: "user@example.com", subject: "Reset password", react: fakeReact }),
-		).resolves.toBeUndefined();
+		await expect(sendEmail({ to: "user@example.com", subject: "Reset password", react: fakeReact })).resolves.toBe(
+			false,
+		);
 		expect(infoSpy).toHaveBeenCalledWith("SMTP not configured; skipping email send.", {
 			to: "user@example.com",
 			subject: "Reset password",
@@ -81,7 +81,7 @@ describe("sendEmail", () => {
 		sendMail.mockRejectedValueOnce(new Error("SMTP rejected password=secret reset-token=private"));
 
 		const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-		await expect(sendEmail({ to: "a@b.com", subject: "hi", react: fakeReact })).resolves.toBeUndefined();
+		await expect(sendEmail({ to: "a@b.com", subject: "hi", react: fakeReact })).resolves.toBe(false);
 		expect(errorSpy).toHaveBeenCalledExactlyOnceWith("There was an error sending mail.");
 		errorSpy.mockRestore();
 	});
