@@ -39,7 +39,7 @@ export interface OrderEmailProps {
 export const ORDER_SUBJECT: Record<OrderEmailKind, string> = {
 	dibuat: "Selesaikan pembayaran",
 	pengingat: "Waktu hampir habis",
-	hangus: "Pesanan hangus",
+	hangus: "Pesanan ditutup",
 };
 
 type Copy = {
@@ -74,23 +74,23 @@ const COPY: Record<OrderEmailKind, Copy> = {
 	pengingat: {
 		preview: "Sisa waktu pembayaran sebentar lagi",
 		heading: "Waktu hampir habis",
-		intro: "Waktu pembayaranmu hampir habis. Kalau sudah bayar, unggah buktinya sekarang supaya pesanan tidak hangus.",
+		intro: "Waktu pembayaranmu hampir habis. Kalau sudah bayar, unggah buktinya sekarang supaya pesanan tidak ditutup.",
 		action: "Unggah bukti",
 		automaticIntro:
 			"Waktu pembayaranmu hampir habis. Scan QRIS sekarang supaya pesanan tidak ditutup. Kalau sudah bayar, kredit masuk sendiri dan email ini bisa diabaikan.",
 		automaticAction: "Lanjutkan pembayaran",
-		badge: "Segera hangus",
+		badge: "Segera ditutup",
 		bar: "#B7791F",
 		badgeBg: "#F7E4C0",
 		badgeInk: "#7A4A0A",
 	},
 	hangus: {
 		preview: "Pesanan ditutup karena lewat batas waktu",
-		heading: "Pesanan hangus",
+		heading: "Pesanan ditutup",
 		intro:
 			"Batas waktu pembayaran sudah lewat, jadi pesanan ini kami tutup. Kredit tidak berkurang dan kamu bisa membuat pesanan baru kapan saja.",
 		action: "Buat pesanan baru",
-		badge: "Hangus",
+		badge: "Ditutup",
 		bar: "#A33A2A",
 		badgeBg: "#FBE7E2",
 		badgeInk: "#8C2F22",
@@ -174,9 +174,8 @@ export function OrderEmail({
 
 						<Section className="px-8 pt-6">
 							<Heading className="m-0 text-[24px] leading-8 font-bold tracking-tight text-ink">{copy.heading}</Heading>
-							<Text className="text-muted m-0 mt-3 text-sm leading-6">
-								Halo {name}, {intro}
-							</Text>
+							<Text className="text-muted m-0 mt-3 text-sm leading-6">Halo {name},</Text>
+							<Text className="text-muted m-0 mt-2 text-sm leading-6">{intro}</Text>
 						</Section>
 
 						{kind === "pengingat" ? (

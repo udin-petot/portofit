@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createElement } from "react";
 import { render } from "react-email";
-import { OrderEmail, type OrderEmailProps } from "./order";
+import { ORDER_SUBJECT, OrderEmail, type OrderEmailProps } from "./order";
 
 const base: OrderEmailProps = {
 	kind: "dibuat",
@@ -36,5 +36,22 @@ describe("OrderEmail", () => {
 
 		const reminder = await text({ kind: "pengingat", automatic: false, uniqueCode: 526 });
 		expect(reminder).toMatch(/Unggah bukti/);
+	});
+
+	it("memakai kata ditutup, sama seperti aplikasi, bukan hangus", async () => {
+		expect(Object.values(ORDER_SUBJECT).join(" ")).not.toMatch(/hangus/i);
+		for (const automatic of [true, false]) {
+			for (const kind of ["dibuat", "pengingat", "hangus"] as const) {
+				const body = await text({ kind, automatic, uniqueCode: automatic ? 0 : 526 });
+				expect(body).not.toMatch(/hangus/i);
+			}
+		}
+		expect(await text({ kind: "hangus" })).toMatch(/Pesanan ditutup/i);
+	});
+
+	it("sapaan berdiri sendiri, kalimat berikutnya tidak menempel setelah koma", async () => {
+		const body = await text({ kind: "dibuat" });
+		expect(body).toMatch(/Halo Rina,\s*\n/);
+		expect(body).not.toMatch(/Halo Rina, [A-Z]/);
 	});
 });
