@@ -266,10 +266,7 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 					<p className="border-b border-line bg-surface px-4 py-2 text-xs leading-5 text-ink-2 md:px-6">
 						{tabHint(tab)}
 					</p>
-					{application.resumeId &&
-					application.jobDescription &&
-					!application.sentResumeVersionId &&
-					!application.sentCoverLetterVersionId ? (
+					{!application.sentResumeVersionId && !application.sentCoverLetterVersionId ? (
 						<PrepareBar application={application} />
 					) : null}
 					{WORKSPACE_TABS.map((value) => (

@@ -6,6 +6,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { useDialogStore } from "@/dialogs/store";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
@@ -15,14 +16,17 @@ type PrepareBarProps = {
 
 /**
  * Satu tombol, satu kredit: CV disesuaikan, surat lamaran, dan skor kecocokan.
- * Tampil hanya kalau syaratnya sudah lengkap, supaya tombol yang tidak mungkin jalan tidak pernah muncul.
+ * Selalu tampil sampai lamaran dikirim, supaya pengguna tahu apa yang bisa dibeli di sini. Kalau CV atau lowongan
+ * belum ada, bar menyebut yang kurang dengan tombol untuk melengkapinya, bukan tombol Siapkan yang tidak mungkin jalan.
  */
 export function PrepareBar({ application }: PrepareBarProps) {
 	const navigate = useNavigate();
+	const openDialog = useDialogStore((state) => state.openDialog);
 	const balances = useQuery(orpc.billing.balances.queryOptions());
 	const prepare = useMutation(orpc.applications.ai.prepare.mutationOptions());
 
-	if (!application.resumeId || !application.jobDescription) return null;
+	const needsResume = !application.resumeId;
+	const needsPosting = !application.jobDescription;
 	const credits = balances.data?.application;
 
 	const run = async () => {
@@ -72,10 +76,44 @@ export function PrepareBar({ application }: PrepareBarProps) {
 					</>
 				) : null}
 			</p>
-			<Button size="sm" loading={prepare.isPending} onClick={() => void run()}>
-				<Icon name="sparkle" size={16} />
-				{prepare.isPending ? <Trans>Preparing…</Trans> : <Trans>Prepare this application</Trans>}
-			</Button>
+			{needsResume || needsPosting ? (
+				<div className="flex flex-wrap items-center gap-2">
+					<span className="text-xs text-ink-2">
+						<Trans>Still needed:</Trans>
+					</span>
+					{needsResume ? (
+						<Button
+							size="sm"
+							variant="secondary"
+							onClick={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
+						>
+							<Icon name="copy" size={16} />
+							<Trans>Link a resume</Trans>
+						</Button>
+					) : null}
+					{needsPosting ? (
+						<Button
+							size="sm"
+							variant="secondary"
+							onClick={() =>
+								void navigate({
+									to: "/dashboard/applications/$applicationId/{-$tab}",
+									params: { applicationId: application.id, tab: "apply" },
+									viewTransition: false,
+								})
+							}
+						>
+							<Icon name="clipboard-text" size={16} />
+							<Trans>Add the job posting</Trans>
+						</Button>
+					) : null}
+				</div>
+			) : (
+				<Button size="sm" loading={prepare.isPending} onClick={() => void run()}>
+					<Icon name="sparkle" size={16} />
+					{prepare.isPending ? <Trans>Preparing…</Trans> : <Trans>Prepare this application</Trans>}
+				</Button>
+			)}
 		</div>
 	);
 }
