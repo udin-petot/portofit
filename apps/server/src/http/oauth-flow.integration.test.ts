@@ -1,10 +1,29 @@
 import { createHash, randomBytes } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
+import { Pool } from "pg";
 
 vi.mock("@reactive-resume/email/transport", () => ({ sendEmail: vi.fn() }));
 
 // Run only against an explicitly supplied disposable database, after applying migrations.
 const databaseURL = process.env.OAUTH_TEST_DATABASE_URL;
+
+const cookieOf = (response: Response) =>
+	response.headers
+		.getSetCookie()
+		.map((value) => value.split(";", 1)[0])
+		.join("; ");
+
+// Sign-up no longer signs anyone in: the address has to be verified first. The test stands in for the link in
+// the email by marking the address verified in the disposable database, then signs in like the person would.
+async function markEmailVerified(email: string) {
+	const pool = new Pool({ connectionString: databaseURL, max: 1 });
+	try {
+		const result = await pool.query('UPDATE "user" SET email_verified = true WHERE email = $1', [email]);
+		expect(result.rowCount).toBe(1);
+	} finally {
+		await pool.end();
+	}
+}
 
 describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 	it("registers public clients, resumes login, and exchanges a resource-bound PKCE code", async () => {
@@ -63,19 +82,23 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		expect(callbackURL).toContain("resource=");
 
 		const unique = randomBytes(6).toString("hex");
+		const email = `oauth-${unique}@example.com`;
 		const signup = await handleAuth(
 			request("sign-up/email", {
 				name: "OAuth Test",
-				email: `oauth-${unique}@example.com`,
+				email,
 				username: `oauth-${unique}`,
 				password: "password123",
 			}),
 		);
 		expect(signup.status, await signup.clone().text()).toBe(200);
-		const cookie = signup.headers
-			.getSetCookie()
-			.map((value) => value.split(";", 1)[0])
-			.join("; ");
+		// Verification is required, so sign-up alone must not hand out a session.
+		expect(cookieOf(signup)).not.toContain("session_token");
+		await markEmailVerified(email);
+		const signin = await handleAuth(request("sign-in/email", { email, password: "password123" }));
+		expect(signin.status, await signin.clone().text()).toBe(200);
+		const cookie = cookieOf(signin);
+		expect(cookie).toContain("session_token");
 		const tamperedURL = new URL(`${origin}${callbackURL}`);
 		tamperedURL.searchParams.set("state", "tampered");
 		const tampered = await handleOAuth(new Request(tamperedURL, { headers: { cookie } }));
@@ -165,11 +188,6 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			process.env.AUTH_SECRET = "oauth-integration-test-secret-only";
 			const { handleAuth, handleOAuth } = await import("./auth");
 			const origin = process.env.APP_URL;
-			const cookieOf = (response: Response) =>
-				response.headers
-					.getSetCookie()
-					.map((value) => value.split(";", 1)[0])
-					.join("; ");
 			const post = (path: string, body: object, cookie = "") =>
 				handleAuth(
 					new Request(`${origin}/api/auth/${path}`, {
@@ -187,7 +205,11 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			};
 			const existingSignup = await post("sign-up/email", credentials);
 			expect(existingSignup.status).toBe(200);
-			const oldCookie = cookieOf(existingSignup);
+			await markEmailVerified(credentials.email);
+			const existingSignin = await post("sign-in/email", { email: credentials.email, password: credentials.password });
+			expect(existingSignin.status, await existingSignin.clone().text()).toBe(200);
+			const oldCookie = cookieOf(existingSignin);
+			expect(oldCookie).toContain("session_token");
 			const registration = await post("oauth2/register", {
 				client_name: "Reauth integration",
 				redirect_uris: ["http://127.0.0.1:33921/callback"],
@@ -217,18 +239,21 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			expect(loginURL.searchParams.get("reauthenticate")).toBe("true");
 			const callbackURL = new URL(loginURL.searchParams.get("callbackURL") ?? "", origin);
 			const oauth_query = callbackURL.search.slice(1);
-			const authenticated =
+			// `create` registers a new account, which must verify its address before it can sign in and continue.
+			const account =
 				mode === "create"
-					? await post(
-							"sign-up/email",
-							{ ...credentials, email: `new-${unique}@example.com`, username: `new-${unique}` },
-							oldCookie,
-						)
-					: await post(
-							"sign-in/email",
-							{ email: credentials.email, password: credentials.password, oauth_query },
-							oldCookie,
-						);
+					? { ...credentials, email: `new-${unique}@example.com`, username: `new-${unique}` }
+					: credentials;
+			if (mode === "create") {
+				const registered = await post("sign-up/email", account, oldCookie);
+				expect(registered.status, await registered.clone().text()).toBe(200);
+				await markEmailVerified(account.email);
+			}
+			const authenticated = await post(
+				"sign-in/email",
+				{ email: account.email, password: account.password, oauth_query },
+				oldCookie,
+			);
 			expect(authenticated.status, await authenticated.clone().text()).toBe(200);
 			const newCookie = cookieOf(authenticated);
 			expect(newCookie).not.toBe(oldCookie);
