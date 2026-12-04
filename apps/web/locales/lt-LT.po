@@ -1506,6 +1506,7 @@ msgid "Adds a reminder to Today if you haven't heard back by then."
 msgstr "Jei iki tol negausite atsakymo, skiltyje „Šiandien“ bus pridėtas priminimas."
 
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Admin"
 msgstr ""
 
@@ -1978,6 +1979,7 @@ msgstr "Paraiška atnaujinta."
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 msgid "Applications"
 msgstr "Paraiškos"
@@ -2529,6 +2531,7 @@ msgstr ""
 #: src/features/billing/transactions.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Buy credits"
@@ -2601,11 +2604,6 @@ msgstr ""
 #: src/features/billing/pricing.tsx
 msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
 msgstr ""
-
-#: src/routes/dashboard/-components/app-shell.tsx
-#: src/routes/dashboard/career/route.tsx
-msgid "Career"
-msgstr "Karjera"
 
 #: src/features/billing/pricing.tsx
 msgid "Career bundles"
@@ -4417,6 +4415,7 @@ msgstr "Dokumento tipas"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Documents"
 msgstr "Dokumentai"
 
@@ -9131,10 +9130,6 @@ msgstr ""
 msgid "Plan what to ask"
 msgstr "Suplanuoti, ko paklausti"
 
-#: src/routes/dashboard/career/route.tsx
-msgid "Plan your search, keep your evidence in one place, and decide between offers."
-msgstr "Planuokite paiešką, laikykite įrodymus vienoje vietoje ir rinkitės tarp pasiūlymų."
-
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "Planuojama jūsų savaitė"
@@ -9271,6 +9266,10 @@ msgstr "Praktika · Jūsų įžanga, apie 40 sekundžių garsiai"
 msgid "Practise another question"
 msgstr "Praktikuoti kitą klausimą"
 
+#: src/routes/dashboard/career/route.tsx
+msgid "Practise for interviews and keep your experience in one place."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Practise your introduction once. Keep it to about 90 seconds."
 msgstr "Vieną kartą repetuokite prisistatymą. Jis turėtų trukti apie 90 sekundžių."
@@ -9305,6 +9304,9 @@ msgstr "Pageidavimai"
 #: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
+#: src/routes/dashboard/career/route.tsx
 msgid "Prepare"
 msgstr "Pasiruošimas"
 
@@ -13045,6 +13047,7 @@ msgstr ""
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/trash-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Trash"

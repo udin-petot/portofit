@@ -1,0 +1,36 @@
+import { beforeEach, expect, it } from "vitest";
+import { i18n } from "@lingui/core";
+import { buildNavItems } from "./nav-items";
+
+const counts = { resume: 2, letter: 1, trash: 0 };
+const unread = { readAt: null };
+const read = { readAt: new Date("2026-10-08T10:00:00Z") };
+
+beforeEach(() => i18n.loadAndActivate({ locale: "en-US", messages: {} }));
+
+it("names the career routes Prepare and keeps them without a count", () => {
+	const { items } = buildNavItems({ counts, notifications: [unread, unread], isAdmin: false });
+	const prepare = items.find((item) => item.to === "/dashboard/career");
+
+	expect(prepare).toEqual({ to: "/dashboard/career", icon: "compass", label: "Prepare" });
+	expect(items.map((item) => item.label)).toEqual(["Documents", "Applications", "Prepare", "Buy credits"]);
+});
+
+it("counts unread notices on Applications, where Needs action lives, and nothing at zero", () => {
+	const applications = (notifications: { readAt: Date | null }[]) =>
+		buildNavItems({ counts, notifications, isAdmin: false }).items.find(
+			(item) => item.to === "/dashboard/applications",
+		);
+
+	expect(applications([unread, unread, read])?.count).toBe(2);
+	expect(applications([read])).not.toHaveProperty("count");
+	expect(applications([])).not.toHaveProperty("count");
+});
+
+it("adds Admin and Trash only when they apply", () => {
+	const { items, trash } = buildNavItems({ counts: { ...counts, trash: 3 }, notifications: [], isAdmin: true });
+
+	expect(items.at(-1)?.label).toBe("Admin");
+	expect(trash).toMatchObject({ to: "/dashboard/trash", count: 3 });
+	expect(buildNavItems({ counts, notifications: [], isAdmin: false }).trash).toBeNull();
+});

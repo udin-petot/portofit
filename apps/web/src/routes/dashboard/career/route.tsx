@@ -24,7 +24,7 @@ type Place = {
 	hint: string;
 };
 
-/** Career: Overview, Coach, Career Profile and Question bank under one header. The selected place's pill slides between them. */
+/** Prepare (the career routes): Overview, Coach, Career Profile and Question bank under one header. The selected place's pill slides between them. */
 function CareerLayout() {
 	const matchRoute = useMatchRoute();
 	const places: Place[] = [
@@ -64,14 +64,14 @@ function CareerLayout() {
 			<header className="relative z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 [view-transition-name:career-header]">
 				<div className="grid min-w-0 gap-1">
 					<h1 className="font-display text-[30px] leading-9 font-medium">
-						<Trans>Career</Trans>
+						<Trans>Prepare</Trans>
 					</h1>
 					<p className="text-sm text-ink-2">
-						<Trans>Plan your search, keep your evidence in one place, and decide between offers.</Trans>
+						<Trans>Practise for interviews and keep your experience in one place.</Trans>
 					</p>
 				</div>
 				<nav
-					aria-label={t`Career`}
+					aria-label={t`Prepare`}
 					className="-mx-4 flex max-w-[100vw] [scrollbar-width:none] overflow-x-auto px-4 md:mx-0 md:px-0"
 				>
 					<div className="flex min-w-0 shrink-0 gap-0.5 rounded-[9px] bg-sunken p-[3px]">

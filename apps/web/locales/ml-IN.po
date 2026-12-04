@@ -1506,6 +1506,7 @@ msgid "Adds a reminder to Today if you haven't heard back by then."
 msgstr "അപ്പോഴേക്കും മറുപടി ലഭിച്ചില്ലെങ്കിൽ “ഇന്ന്” എന്നതിൽ ഒരു ഓർമ്മപ്പെടുത്തൽ ചേർക്കുന്നു."
 
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Admin"
 msgstr ""
 
@@ -1978,6 +1979,7 @@ msgstr "അപേക്ഷ അപ്ഡേറ്റ് ചെയ്തു."
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 msgid "Applications"
 msgstr "അപേക്ഷകൾ"
@@ -2529,6 +2531,7 @@ msgstr ""
 #: src/features/billing/transactions.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Buy credits"
@@ -2601,11 +2604,6 @@ msgstr ""
 #: src/features/billing/pricing.tsx
 msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
 msgstr ""
-
-#: src/routes/dashboard/-components/app-shell.tsx
-#: src/routes/dashboard/career/route.tsx
-msgid "Career"
-msgstr "കരിയർ"
 
 #: src/features/billing/pricing.tsx
 msgid "Career bundles"
@@ -4417,6 +4415,7 @@ msgstr "പ്രമാണ തരം"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Documents"
 msgstr "പ്രമാണങ്ങൾ"
 
@@ -9131,10 +9130,6 @@ msgstr ""
 msgid "Plan what to ask"
 msgstr "എന്ത് ചോദിക്കണമെന്ന് പ്ലാൻ ചെയ്യുക"
 
-#: src/routes/dashboard/career/route.tsx
-msgid "Plan your search, keep your evidence in one place, and decide between offers."
-msgstr "നിങ്ങളുടെ ജോലി തിരയൽ പ്ലാൻ ചെയ്യുക, തെളിവുകൾ ഒരിടത്ത് സൂക്ഷിക്കുക, ഓഫറുകൾക്കിടയിൽ തീരുമാനിക്കുക."
-
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "നിങ്ങളുടെ ആഴ്ച പ്ലാൻ ചെയ്യുന്നു"
@@ -9271,6 +9266,10 @@ msgstr "പരിശീലിക്കുക · നിങ്ങളുടെ ആ�
 msgid "Practise another question"
 msgstr "മറ്റൊരു ചോദ്യം പരിശീലിക്കുക"
 
+#: src/routes/dashboard/career/route.tsx
+msgid "Practise for interviews and keep your experience in one place."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Practise your introduction once. Keep it to about 90 seconds."
 msgstr "നിങ്ങളുടെ സ്വയം പരിചയപ്പെടുത്തൽ ഒരിക്കൽ പരിശീലിക്കുക. ഏകദേശം 90 സെക്കൻഡിൽ ഒതുക്കുക."
@@ -9305,6 +9304,9 @@ msgstr "പ്രിഫറൻസുകൾ"
 #: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
+#: src/routes/dashboard/career/route.tsx
 msgid "Prepare"
 msgstr "തയ്യാറെടുപ്പ്"
 
@@ -13045,6 +13047,7 @@ msgstr ""
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/trash-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Trash"

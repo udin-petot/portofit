@@ -26,4 +26,12 @@ describe("coach product guide", () => {
 		expect(applications).toMatch(/Penawaran.*\/dashboard\/applications\/offers/);
 		expect(CAREER_PRODUCT_GUIDE).not.toMatch(/Today berisi/);
 	});
+
+	it("calls the career routes Persiapan, with the coach, Career Profile and question bank", () => {
+		const prepare = CAREER_PRODUCT_GUIDE.split("\n").find((line) => line.startsWith("- Persiapan (/dashboard/career)"));
+		expect(prepare).toMatch(/Coach/);
+		expect(prepare).toMatch(/Profil Karier/);
+		expect(prepare).toMatch(/Bank soal \(\/dashboard\/career\/bank\)/);
+		expect(CAREER_PRODUCT_GUIDE).not.toMatch(/^- Karier/m);
+	});
 });

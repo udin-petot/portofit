@@ -1507,6 +1507,7 @@ msgid "Adds a reminder to Today if you haven't heard back by then."
 msgstr "Menambahkan pengingat ke Hari ini jika Anda belum mendapat balasan saat itu."
 
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Admin"
 msgstr "Admin"
 
@@ -1979,6 +1980,7 @@ msgstr "Lamaran diperbarui."
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 msgid "Applications"
 msgstr "Lamaran"
@@ -2530,6 +2532,7 @@ msgstr "Beli pesan Coach"
 #: src/features/billing/transactions.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Buy credits"
@@ -2602,11 +2605,6 @@ msgstr "Dibatalkan"
 #: src/features/billing/pricing.tsx
 msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
 msgstr "Cara bayar: pindai QRIS, kredit masuk otomatis"
-
-#: src/routes/dashboard/-components/app-shell.tsx
-#: src/routes/dashboard/career/route.tsx
-msgid "Career"
-msgstr "Karier"
 
 #: src/features/billing/pricing.tsx
 msgid "Career bundles"
@@ -4418,6 +4416,7 @@ msgstr "Jenis dokumen"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Documents"
 msgstr "Dokumen"
 
@@ -9132,10 +9131,6 @@ msgstr "Susun rencana wawancara dengan daftar singkat dan pertanyaan untuk pewaw
 msgid "Plan what to ask"
 msgstr "Rencanakan yang perlu ditanyakan"
 
-#: src/routes/dashboard/career/route.tsx
-msgid "Plan your search, keep your evidence in one place, and decide between offers."
-msgstr "Rencanakan pencarian Anda, simpan bukti Anda di satu tempat, dan putuskan di antara penawaran."
-
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "Merencanakan minggu Anda"
@@ -9272,6 +9267,10 @@ msgstr "Latihan · Pembuka Anda, sekitar 40 detik jika diucapkan"
 msgid "Practise another question"
 msgstr "Latih pertanyaan lain"
 
+#: src/routes/dashboard/career/route.tsx
+msgid "Practise for interviews and keep your experience in one place."
+msgstr "Latihan wawancara dan simpan pengalamanmu di satu tempat."
+
 #: src/features/homepage/prepare.tsx
 msgid "Practise your introduction once. Keep it to about 90 seconds."
 msgstr "Latih perkenalan Anda sekali. Usahakan sekitar 90 detik."
@@ -9306,6 +9305,9 @@ msgstr "Preferensi"
 #: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
+#: src/routes/dashboard/career/route.tsx
 msgid "Prepare"
 msgstr "Persiapan"
 
@@ -13046,6 +13048,7 @@ msgstr "Diterjemahkan ke {languageCount} bahasa oleh sukarelawan."
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/trash-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Trash"

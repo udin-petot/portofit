@@ -1506,6 +1506,7 @@ msgid "Adds a reminder to Today if you haven't heard back by then."
 msgstr "如果届时仍未收到回复，会在“今天”中添加提醒。"
 
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Admin"
 msgstr ""
 
@@ -1978,6 +1979,7 @@ msgstr "申请已更新。"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 msgid "Applications"
 msgstr "申请"
@@ -2529,6 +2531,7 @@ msgstr ""
 #: src/features/billing/transactions.tsx
 #: src/features/documents/new-document-dialog.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Buy credits"
@@ -2601,11 +2604,6 @@ msgstr ""
 #: src/features/billing/pricing.tsx
 msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
 msgstr ""
-
-#: src/routes/dashboard/-components/app-shell.tsx
-#: src/routes/dashboard/career/route.tsx
-msgid "Career"
-msgstr "职业"
 
 #: src/features/billing/pricing.tsx
 msgid "Career bundles"
@@ -4417,6 +4415,7 @@ msgstr "文件类型"
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/documents-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 msgid "Documents"
 msgstr "文档"
 
@@ -9131,10 +9130,6 @@ msgstr ""
 msgid "Plan what to ask"
 msgstr "规划要问的问题"
 
-#: src/routes/dashboard/career/route.tsx
-msgid "Plan your search, keep your evidence in one place, and decide between offers."
-msgstr "规划求职、集中管理证据，并在录用通知之间做出选择。"
-
 #: src/features/career/shared.tsx
 msgid "Planning your week"
 msgstr "正在规划您的一周"
@@ -9271,6 +9266,10 @@ msgstr "练习 · 您的开场白，大声说约 40 秒"
 msgid "Practise another question"
 msgstr "练习另一个问题"
 
+#: src/routes/dashboard/career/route.tsx
+msgid "Practise for interviews and keep your experience in one place."
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Practise your introduction once. Keep it to about 90 seconds."
 msgstr "练习一次自我介绍，控制在 90 秒左右。"
@@ -9305,6 +9304,9 @@ msgstr "偏好"
 #: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
+#: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
+#: src/routes/dashboard/career/route.tsx
 msgid "Prepare"
 msgstr "准备"
 
@@ -13045,6 +13047,7 @@ msgstr ""
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/documents/trash-page.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
+#: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/applications/index.tsx
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Trash"
