@@ -5,6 +5,7 @@ import { useHotkey } from "@tanstack/react-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useMatchRoute, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
+import { createPortal } from "react-dom";
 import { Avatar, AvatarFallback, AvatarImage } from "@reactive-resume/ui/components/avatar";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -286,7 +287,7 @@ function RailTip({
  * Phones: Documents · Applications · Prepare · Buy credits · Other, with the create action on the Documents page.
  * Buying is the shortest path on a phone; past orders (Transaksi) sit under Other.
  */
-function MobileTabs() {
+export function MobileTabs() {
 	const isCurrent = useIsCurrent();
 	const { data: session } = authClient.useSession();
 	const isAdmin = ((session?.user as { role?: string | null } | undefined)?.role ?? "user") === "admin";
@@ -363,52 +364,57 @@ function MobileTabs() {
 				{tab("dots-three", t`Other`, moreCurrent)}
 			</button>
 
-			{moreOpen ? (
-				<>
-					<button
-						type="button"
-						aria-label={t`Tutup menu`}
-						className="fixed inset-0 z-40 bg-black/30"
-						onClick={() => setMoreOpen(false)}
-					/>
-					<div className="fixed inset-x-3 bottom-[calc(56px+env(safe-area-inset-bottom))] z-50 rounded-xl border border-line bg-surface p-2 shadow-lg">
-						<Link
-							to="/dashboard/jatah"
-							onClick={() => setMoreOpen(false)}
-							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-						>
-							<Icon name="chart-line-up" size={20} />
-							<Trans>AI allowance</Trans>
-						</Link>
-						<Link
-							to="/dashboard/akun"
-							onClick={() => setMoreOpen(false)}
-							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-						>
-							<Icon name="user-circle" size={20} />
-							<Trans>Account</Trans>
-						</Link>
-						<Link
-							to="/dashboard/transaksi"
-							onClick={() => setMoreOpen(false)}
-							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-						>
-							<Icon name="list-numbers" size={20} />
-							<Trans>Transactions</Trans>
-						</Link>
-						{isAdmin ? (
-							<Link
-								to="/admin"
+			{/* Portalled: inside the sticky tab bar's stacking context the floating Help button painted over the menu. Both
+			    layers share Help's z-50 and come later in the document, so they cover it. */}
+			{moreOpen
+				? createPortal(
+						<>
+							<button
+								type="button"
+								aria-label={t`Tutup menu`}
+								className="fixed inset-0 z-50 bg-black/30"
 								onClick={() => setMoreOpen(false)}
-								className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-							>
-								<Icon name="key" size={20} />
-								<Trans>Admin</Trans>
-							</Link>
-						) : null}
-					</div>
-				</>
-			) : null}
+							/>
+							<div className="fixed inset-x-3 bottom-[calc(56px+env(safe-area-inset-bottom))] z-50 rounded-xl border border-line bg-surface p-2 shadow-lg">
+								<Link
+									to="/dashboard/jatah"
+									onClick={() => setMoreOpen(false)}
+									className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+								>
+									<Icon name="chart-line-up" size={20} />
+									<Trans>AI allowance</Trans>
+								</Link>
+								<Link
+									to="/dashboard/akun"
+									onClick={() => setMoreOpen(false)}
+									className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+								>
+									<Icon name="user-circle" size={20} />
+									<Trans>Account</Trans>
+								</Link>
+								<Link
+									to="/dashboard/transaksi"
+									onClick={() => setMoreOpen(false)}
+									className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+								>
+									<Icon name="list-numbers" size={20} />
+									<Trans>Transactions</Trans>
+								</Link>
+								{isAdmin ? (
+									<Link
+										to="/admin"
+										onClick={() => setMoreOpen(false)}
+										className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+									>
+										<Icon name="key" size={20} />
+										<Trans>Admin</Trans>
+									</Link>
+								) : null}
+							</div>
+						</>,
+						document.body,
+					)
+				: null}
 		</nav>
 	);
 }
