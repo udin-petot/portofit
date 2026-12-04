@@ -59,7 +59,7 @@ it.each(["documents", "trash"])("keeps %s load failures distinct from empty stat
 	if (page === "documents") {
 		expect(screen.getByRole("link", { name: "Prepare an application" })).toHaveAttribute(
 			"href",
-			"/dashboard/applications",
+			"/dashboard/applications/start",
 		);
 	}
 	view.unmount();

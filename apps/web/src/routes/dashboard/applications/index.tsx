@@ -6,7 +6,7 @@ import { createFileRoute, Link, stripSearchParams, useNavigate } from "@tanstack
 import { useEffect, useState } from "react";
 import "@/libs/zod-config";
 import z from "zod";
-import { Button } from "@reactive-resume/ui/components/button";
+import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import {
 	DropdownMenu,
 	DropdownMenuContent,
@@ -227,11 +227,7 @@ function RouteComponent() {
 			)}
 
 			{isError && !applications ? null : empty && !roles ? (
-				<EmptyState
-					onAdd={openAdd}
-					onImport={() => setImporting(true)}
-					onFindRoles={() => setSearch({ view: "roles" })}
-				/>
+				<EmptyState onImport={() => setImporting(true)} onFindRoles={() => setSearch({ view: "roles" })} />
 			) : (
 				<>
 					<div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:items-center">
@@ -497,12 +493,11 @@ function FollowUpNudge({ applications }: { applications: Application[] }) {
 }
 
 type EmptyStateProps = {
-	onAdd: (stage: ApplicationStartStage) => void;
 	onImport: () => void;
 	onFindRoles: () => void;
 };
 
-function EmptyState({ onAdd, onImport, onFindRoles }: EmptyStateProps) {
+function EmptyState({ onImport, onFindRoles }: EmptyStateProps) {
 	return (
 		<div className="grid justify-items-center gap-3 py-20 text-center transition-[opacity,translate] duration-emphasized ease-enter starting:translate-y-2 starting:opacity-0">
 			<span className="grid size-12 place-items-center rounded-xl bg-sunken text-ink-2">
@@ -532,10 +527,10 @@ function EmptyState({ onAdd, onImport, onFindRoles }: EmptyStateProps) {
 				</li>
 			</ol>
 			<div className="flex flex-wrap justify-center gap-2">
-				<Button onClick={() => onAdd("saved")}>
+				<Link to="/dashboard/applications/start" className={buttonVariants()}>
 					<Icon name="plus" />
 					<Trans>Save a job</Trans>
-				</Button>
+				</Link>
 				<Button variant="secondary" onClick={onFindRoles}>
 					<Icon name="globe-simple" />
 					<Trans>Find openings automatically</Trans>

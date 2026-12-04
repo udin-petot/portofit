@@ -2,7 +2,7 @@ import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "@/libs/zod-config";
 import z from "zod";
-import { Button } from "@reactive-resume/ui/components/button";
+import { buttonVariants } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { StartPage } from "@/features/applications/start/start-page";
 
@@ -25,14 +25,14 @@ function RouteComponent() {
 						<Trans>See your match for free, then tailor your resume for one credit.</Trans>
 					</p>
 				</div>
-				<Button
-					variant="secondary"
-					nativeButton={false}
-					render={<Link to="/dashboard/applications" activeOptions={{ exact: true }} />}
+				<Link
+					to="/dashboard/applications"
+					activeOptions={{ exact: true }}
+					className={buttonVariants({ variant: "secondary" })}
 				>
 					<Icon name="arrow-left" />
 					<Trans>Back</Trans>
-				</Button>
+				</Link>
 			</header>
 			<StartPage applicationId={id} onChoose={(next) => void navigate({ search: { id: next }, replace: true })} />
 		</div>

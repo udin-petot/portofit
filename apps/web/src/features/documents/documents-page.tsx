@@ -363,7 +363,7 @@ function storeView(view: "grid" | "list") {
 
 /**
  * The first visit: import is the filled button here, and only here, framed as the first step towards a tailored
- * resume. One line above it points anyone who already has a job in mind to Applications, where the paid files are made.
+ * resume. One line above it points anyone who already has a job in mind to the start page, which scores the match before the paid files.
  */
 function FirstRun({ onChooseFile }: { onChooseFile: () => void }) {
 	const { startBlank, trySample, creating } = useStartDocument();
@@ -374,7 +374,7 @@ function FirstRun({ onChooseFile }: { onChooseFile: () => void }) {
 				<Trans>
 					Have a job in mind?{" "}
 					<Link
-						to="/dashboard/applications"
+						to="/dashboard/applications/start"
 						className="font-medium text-accent-text underline underline-offset-2 pointer-coarse:inline-block pointer-coarse:min-h-11 pointer-coarse:pt-3"
 					>
 						Prepare an application
