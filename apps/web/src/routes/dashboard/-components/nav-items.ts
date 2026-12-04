@@ -53,3 +53,12 @@ export function buildNavItems({ counts, notifications, isAdmin }: NavItemsInput)
 
 	return { items, trash };
 }
+
+// Pages under /dashboard/applications that are not one application's workspace.
+const APPLICATIONS_PAGES = new Set(["trash", "offers"]);
+
+/** An application's workspace is full screen on phones, with no tab bar; Trash and Offers keep it. */
+export function isApplicationWorkspacePath(pathname: string) {
+	const segment = /^\/dashboard\/applications\/([^/]+)/.exec(pathname)?.[1];
+	return segment !== undefined && !APPLICATIONS_PAGES.has(segment);
+}

@@ -1,6 +1,6 @@
 import { beforeEach, expect, it } from "vitest";
 import { i18n } from "@lingui/core";
-import { buildNavItems } from "./nav-items";
+import { buildNavItems, isApplicationWorkspacePath } from "./nav-items";
 
 const counts = { resume: 2, letter: 1, trash: 0 };
 const unread = { readAt: null };
@@ -33,4 +33,13 @@ it("adds Admin and Trash only when they apply", () => {
 	expect(items.at(-1)?.label).toBe("Admin");
 	expect(trash).toMatchObject({ to: "/dashboard/trash", count: 3 });
 	expect(buildNavItems({ counts, notifications: [], isAdmin: false }).trash).toBeNull();
+});
+
+it("hides the phone tab bar only inside one application's workspace", () => {
+	expect(isApplicationWorkspacePath("/dashboard/applications/app-1")).toBe(true);
+	expect(isApplicationWorkspacePath("/dashboard/applications/app-1/prepare")).toBe(true);
+	expect(isApplicationWorkspacePath("/dashboard/applications")).toBe(false);
+	expect(isApplicationWorkspacePath("/dashboard/applications/offers")).toBe(false);
+	expect(isApplicationWorkspacePath("/dashboard/applications/trash")).toBe(false);
+	expect(isApplicationWorkspacePath("/dashboard/career")).toBe(false);
 });
