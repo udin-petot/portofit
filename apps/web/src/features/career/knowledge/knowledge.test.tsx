@@ -35,9 +35,17 @@ vi.mock("@/libs/orpc/client", () => {
 	return {
 		orpc: {
 			career: Object.fromEntries(
-				["facts", "stories", "profile", "savedItems", "saveStory", "saveProfile", "saveFact", "updateFact"].map(
-					(name) => [name, endpoint(name)],
-				),
+				[
+					"facts",
+					"stories",
+					"profile",
+					"savedItems",
+					"saveStory",
+					"saveProfile",
+					"saveFact",
+					"updateFact",
+					"saveOffer",
+				].map((name) => [name, endpoint(name)]),
 			),
 		},
 		client: { career: { saveProfile: api.saveProfile } },
