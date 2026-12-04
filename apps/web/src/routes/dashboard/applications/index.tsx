@@ -37,6 +37,7 @@ import { useOverlayHistory } from "@/features/career/hooks";
 import { useNow } from "@/features/career/shared";
 import { NeedsYou, RolesView } from "@/features/career/today";
 import { ENTER_CLASS } from "@/libs/motion";
+import { orpc } from "@/libs/orpc/client";
 
 const VIEWS = ["list", "board", "insights", "calendar", "roles"] as const;
 type View = (typeof VIEWS)[number];
@@ -94,6 +95,9 @@ function RouteComponent() {
 	const [viewSwitched, setViewSwitched] = useState(false);
 
 	const { data: applications, isPending, isError, isFetching, refetch } = useQuery(applicationsListQueryOptions());
+	// Offers open from here once one is recorded, as Career did before.
+	const { data: offers } = useQuery(orpc.career.savedItems.queryOptions({ input: { kind: "offer" } }));
+	const hasOffer = offers?.some((item) => item.data.kind === "offer") ?? false;
 	const setSearch = (patch: Partial<Search>) =>
 		void navigate({ resetScroll: false, search: (prev: Search) => ({ ...prev, ...patch }) });
 	const onScheduleChange = (next: string | undefined) => {
@@ -149,6 +153,19 @@ function RouteComponent() {
 					<Trans>Applications</Trans>
 				</h1>
 				<div className="flex shrink-0 items-center gap-2">
+					{hasOffer && (
+						<Button
+							variant="secondary"
+							nativeButton={false}
+							aria-label={t`Offers`}
+							render={<Link to="/dashboard/applications/offers" />}
+						>
+							<Icon name="scales" />
+							<span className="max-sm:hidden">
+								<Trans>Offers</Trans>
+							</span>
+						</Button>
+					)}
 					<Button
 						variant="secondary"
 						nativeButton={false}

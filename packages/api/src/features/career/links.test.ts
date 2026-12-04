@@ -23,6 +23,7 @@ describe("coach product guide", () => {
 		expect(applications).toMatch(/Perlu tindakan/);
 		expect(applications).toMatch(/Lowongan/);
 		expect(applications).toMatch(/pencarian otomatis/);
+		expect(applications).toMatch(/Penawaran.*\/dashboard\/applications\/offers/);
 		expect(CAREER_PRODUCT_GUIDE).not.toMatch(/Today berisi/);
 	});
 });

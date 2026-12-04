@@ -817,7 +817,7 @@ function OffersList({ ids, className }: { ids: string[]; className: string }) {
 				const offer = data.find((item) => item.id === id);
 				return (
 					<li key={id}>
-						<Link to="/dashboard/career/offers" className={className}>
+						<Link to="/dashboard/applications/offers" className={className}>
 							{offer?.application ? `${offer.application.company} · ${offer.application.role}` : t`A saved offer`}
 						</Link>
 					</li>

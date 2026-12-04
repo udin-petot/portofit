@@ -6,3 +6,9 @@
 /** `/dashboard/career?schedule=<id>` → the saved search's sheet in Applications → Openings. */
 export const scheduleRedirect = (schedule: string) =>
 	({ to: "/dashboard/applications", search: { view: "roles", schedule } }) as const;
+
+type OfferPair = { a?: string | undefined; b?: string | undefined };
+
+/** `/dashboard/career/offers?a=&b=` → the same comparison under Applications. */
+export const offersRedirect = ({ a, b }: OfferPair) =>
+	({ to: "/dashboard/applications/offers", search: { a, b } }) as const;

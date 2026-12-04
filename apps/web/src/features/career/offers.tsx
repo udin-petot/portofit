@@ -61,7 +61,7 @@ export function OffersPage({ a, b }: OffersPageProps) {
 	const offers = query.data?.filter((item): item is Offer => item.data.kind === "offer");
 
 	const setPair = (next: { a: string | undefined; b: string | undefined }) =>
-		void navigate({ to: "/dashboard/career/offers", search: next });
+		void navigate({ to: "/dashboard/applications/offers", search: next });
 
 	// Fill the URL with a pair: the remembered one if it still exists, else the two newest from different jobs.
 	useEffect(() => {
@@ -79,7 +79,7 @@ export function OffersPage({ a, b }: OffersPageProps) {
 		const nextA = exists(a) ? a : first;
 		const next = { a: nextA, b: exists(b) && b !== nextA ? b : nextA === second ? first : second };
 		if (next.a !== a || next.b !== b)
-			void navigate({ to: "/dashboard/career/offers", search: { a: next.a, b: next.b }, replace: true });
+			void navigate({ to: "/dashboard/applications/offers", search: { a: next.a, b: next.b }, replace: true });
 	}, [query.data, a, b, navigate]);
 
 	if ((query.isError && !query.data) || (profileQuery.isError && !profileQuery.data))
@@ -131,54 +131,54 @@ export function OffersPage({ a, b }: OffersPageProps) {
 		<>
 			<div className="grid gap-5">
 				<div className="flex flex-wrap items-center justify-between gap-3">
-				<p className="text-sm text-ink-2">
-					<Trans>
-						Compared in their original currency and pay period. Comparing doesn't share anything with the coach.
-					</Trans>
-				</p>
-				<div className="flex gap-2">
-					<Button variant="secondary" onClick={() => setAdding(true)}>
-						<Icon name="plus" size={18} />
-						<Trans>Add offer</Trans>
-					</Button>
-					<Button variant="secondary" disabled={!left || !right} onClick={() => setPair({ a: b, b: a })}>
-						<Icon name="arrows-left-right" size={18} />
-						<Trans>Swap</Trans>
-					</Button>
-					<Button
-						onClick={() =>
-							void navigate({
-								to: "/dashboard/career/coach/{-$conversationId}",
-								params: { conversationId: undefined },
-								search: { offers: pair.map((offer) => offer.id) },
-							})
-						}
-					>
-						<Icon name="sparkle" size={18} />
-						<Trans>Plan what to ask</Trans>
-					</Button>
-				</div>
-			</div>
-
-			<ComparisonTable
-				offers={offers}
-				left={left}
-				right={right}
-				onChoose={(side, id) => setPair(side === "a" ? { a: id, b } : { a, b: id })}
-			/>
-
-			<div className="grid items-start gap-5 md:grid-cols-2">
-				<OpenQuestions offers={pair} />
-				<p className="flex gap-3 rounded-xl bg-warn-soft p-4 text-[13px] leading-[19px] text-warn-text">
-					<Icon name="info" size={18} className="mt-px shrink-0" />
-					<span>
+					<p className="text-sm text-ink-2">
 						<Trans>
-							<strong className="font-semibold">Totals aren't added up on purpose.</strong> Bonus and equity depend on
-							conditions, and equity value is uncertain for both. Read the original offer documents before comparing
-							totals.
+							Compared in their original currency and pay period. Comparing doesn't share anything with the coach.
 						</Trans>
-					</span>
-				</p>
+					</p>
+					<div className="flex gap-2">
+						<Button variant="secondary" onClick={() => setAdding(true)}>
+							<Icon name="plus" size={18} />
+							<Trans>Add offer</Trans>
+						</Button>
+						<Button variant="secondary" disabled={!left || !right} onClick={() => setPair({ a: b, b: a })}>
+							<Icon name="arrows-left-right" size={18} />
+							<Trans>Swap</Trans>
+						</Button>
+						<Button
+							onClick={() =>
+								void navigate({
+									to: "/dashboard/career/coach/{-$conversationId}",
+									params: { conversationId: undefined },
+									search: { offers: pair.map((offer) => offer.id) },
+								})
+							}
+						>
+							<Icon name="sparkle" size={18} />
+							<Trans>Plan what to ask</Trans>
+						</Button>
+					</div>
+				</div>
+
+				<ComparisonTable
+					offers={offers}
+					left={left}
+					right={right}
+					onChoose={(side, id) => setPair(side === "a" ? { a: id, b } : { a, b: id })}
+				/>
+
+				<div className="grid items-start gap-5 md:grid-cols-2">
+					<OpenQuestions offers={pair} />
+					<p className="flex gap-3 rounded-xl bg-warn-soft p-4 text-[13px] leading-[19px] text-warn-text">
+						<Icon name="info" size={18} className="mt-px shrink-0" />
+						<span>
+							<Trans>
+								<strong className="font-semibold">Totals aren't added up on purpose.</strong> Bonus and equity depend on
+								conditions, and equity value is uncertain for both. Read the original offer documents before comparing
+								totals.
+							</Trans>
+						</span>
+					</p>
 				</div>
 			</div>
 			<ManualOfferDialog open={adding} onOpenChange={setAdding} onSaved={(id) => setPair({ a: id, b })} />
