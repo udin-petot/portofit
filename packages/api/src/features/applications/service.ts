@@ -17,6 +17,7 @@ import { copyCoverLetterStyle } from "@reactive-resume/resume/cover-letter";
 import { coverLetterSchema } from "@reactive-resume/schema/cover-letter/data";
 import { generateId } from "@reactive-resume/utils/string";
 import { requestRunCancellation } from "../agent/cancellation";
+import { scheduleUrl } from "../career/links";
 import { prepareRunAt } from "../career/scheduling";
 import { coverLetterService } from "../cover-letters/service";
 import { writeLetterVersion } from "../cover-letters/versions";
@@ -376,7 +377,7 @@ async function followInterviewSchedules(
 		applicationId,
 		key: `interview-removed:${generateId()}`,
 		notice: { type: "briefing-paused" },
-		url: `/dashboard/career?schedule=${encodeURIComponent(schedules[0]?.id ?? "")}`,
+		url: scheduleUrl(schedules[0]?.id ?? ""),
 	});
 }
 

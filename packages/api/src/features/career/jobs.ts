@@ -12,15 +12,16 @@ import { aiProvidersService } from "../ai-providers/service";
 import { readOpenPosting, searchJobPostings } from "../applications/posting";
 import { webAccessService } from "../web-access/credentials";
 import { generateCareer } from "./generate";
+import { APPLICATIONS_URL, OPENINGS_URL, scheduleUrl } from "./links";
 import { matchPosting } from "./matching";
 import { noticeText } from "./notices";
 import { isCareerSchedulingEnabled } from "./runner";
 import { canonicalOpportunityUrl, nextCareerRun, parseListingTitle, plainSnippet, prepareRunAt } from "./scheduling";
 import { careerService, requireCareerApplication } from "./service";
 
-const CAREER_URL = "/dashboard/career";
+// A schedule with no application is a search for openings, so its notices open Applications → Openings.
 const workspaceUrl = (applicationId: string | null, tab?: string) =>
-	applicationId ? `/dashboard/applications/${encodeURIComponent(applicationId)}${tab ? `/${tab}` : ""}` : CAREER_URL;
+	applicationId ? `/dashboard/applications/${encodeURIComponent(applicationId)}${tab ? `/${tab}` : ""}` : OPENINGS_URL;
 
 function assertRunner() {
 	if (!isCareerSchedulingEnabled())
@@ -484,7 +485,7 @@ async function sendPendingEmail() {
 					to: owner.email,
 					subject: noticeText(notification.notice).title,
 					text: "You have a career update in PortoFit.",
-					url: new URL(notification.url ?? CAREER_URL, env.APP_URL).toString(),
+					url: new URL(notification.url ?? APPLICATIONS_URL, env.APP_URL).toString(),
 					key: notification.key,
 				});
 				if (!sent) throw new Error("SMTP unavailable");
@@ -499,7 +500,7 @@ async function sendPendingEmail() {
 						userId: notification.userId,
 						key: `email-failed:${notification.key}`,
 						notice: { type: "email-failed" },
-						url: CAREER_URL,
+						url: APPLICATIONS_URL,
 					})
 					.onConflictDoNothing();
 			}
@@ -532,7 +533,7 @@ export async function runCareerJobs() {
 				userId: job.userId,
 				key: `failed:${job.id}`,
 				notice: { type: "schedule-failed", reason: "stopped" },
-				url: `${CAREER_URL}?schedule=${encodeURIComponent(job.scheduleId)}`,
+				url: scheduleUrl(job.scheduleId),
 			})
 			.onConflictDoNothing();
 	await enqueue();
@@ -566,7 +567,7 @@ export async function runCareerJobs() {
 						userId: job.userId,
 						key: `failed:${job.id}`,
 						notice: { type: "schedule-failed", reason: "failed" },
-						url: `${CAREER_URL}?schedule=${encodeURIComponent(job.scheduleId)}`,
+						url: scheduleUrl(job.scheduleId),
 					})
 					.onConflictDoNothing();
 		}

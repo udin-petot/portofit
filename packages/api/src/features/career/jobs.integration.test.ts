@@ -404,7 +404,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 								notice: { type: "briefing-paused" },
 								applicationId: "alice-app",
 								title: "Interview briefing paused",
-								url: "/dashboard/career?schedule=interview-preparation",
+								url: "/dashboard/applications?view=roles&schedule=interview-preparation",
 							},
 						],
 			);
@@ -517,7 +517,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		expect(await jobs.opportunities("alice")).toEqual([]);
 		const notifications = await jobs.notifications("alice");
 		expect(notifications).toMatchObject([
-			{ title: "Career schedule needs attention", url: `/dashboard/career?schedule=${failing.id}` },
+			{ title: "Career schedule needs attention", url: `/dashboard/applications?view=roles&schedule=${failing.id}` },
 		]);
 		expect(JSON.stringify(notifications)).not.toContain("private-key-material");
 		expect(
