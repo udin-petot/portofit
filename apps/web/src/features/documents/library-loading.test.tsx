@@ -19,7 +19,7 @@ vi.mock("@/features/applications/queries", () => ({
 	applicationsListQueryOptions: () => ({ queryKey: ["applications"], queryFn: async () => [{ id: "application-1" }] }),
 }));
 vi.mock("@tanstack/react-router", () => ({
-	Link: ({ children }: { children: ReactNode }) => <a href="/dashboard">{children}</a>,
+	Link: ({ to, children }: { to?: string; children: ReactNode }) => <a href={to ?? "/dashboard"}>{children}</a>,
 }));
 vi.mock("@/features/resume/builder/draft", () => ({ isEditableElementFocused: () => false }));
 vi.mock("./document-actions", () => ({
@@ -56,6 +56,12 @@ it.each(["documents", "trash"])("keeps %s load failures distinct from empty stat
 		await screen.findByText(page === "documents" ? "Import your resume, then tailor it to a job" : "Trash is empty"),
 	).toBeVisible();
 	expect(screen.queryByRole("alert")).not.toBeInTheDocument();
+	if (page === "documents") {
+		expect(screen.getByRole("link", { name: "Prepare an application" })).toHaveAttribute(
+			"href",
+			"/dashboard/applications",
+		);
+	}
 	view.unmount();
 	queryClient.clear();
 });

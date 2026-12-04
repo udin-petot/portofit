@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { useQuery } from "@tanstack/react-query";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Checkbox } from "@reactive-resume/ui/components/checkbox";
@@ -360,12 +361,26 @@ function storeView(view: "grid" | "list") {
 	}
 }
 
-/** The first visit: import is the filled button here, and only here, framed as the first step towards a tailored resume. */
+/**
+ * The first visit: import is the filled button here, and only here, framed as the first step towards a tailored
+ * resume. One line above it points anyone who already has a job in mind to Applications, where the paid files are made.
+ */
 function FirstRun({ onChooseFile }: { onChooseFile: () => void }) {
 	const { startBlank, trySample, creating } = useStartDocument();
 
 	return (
 		<section className="grid max-w-xl gap-4 pt-4 transition-[opacity,translate] duration-emphasized ease-enter starting:translate-y-2 starting:opacity-0">
+			<p className="text-sm text-ink-2">
+				<Trans>
+					Have a job in mind?{" "}
+					<Link
+						to="/dashboard/applications"
+						className="font-medium text-accent-text underline underline-offset-2 pointer-coarse:inline-block pointer-coarse:min-h-11 pointer-coarse:pt-3"
+					>
+						Prepare an application
+					</Link>
+				</Trans>
+			</p>
 			<h2 className="font-display text-[26px] leading-8 font-medium">
 				<Trans>Import your resume, then tailor it to a job</Trans>
 			</h2>
