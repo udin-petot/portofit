@@ -193,7 +193,8 @@ function RouteComponent() {
 					</DropdownMenu>
 					<Button className="max-sm:px-3" aria-label={t`Add application`} onClick={() => openAdd("applied")}>
 						<Icon name="plus" />
-						<span className="max-[360px]:sr-only">
+						{/* Phones show the icon like Trash and CSV beside it, so the page title is not cut off. */}
+						<span className="max-sm:sr-only">
 							<Trans>Add application</Trans>
 						</span>
 					</Button>
