@@ -122,9 +122,10 @@ describe("OAuth callback after sign-in", () => {
 	);
 
 	it.each([
-		["Continue with Google", "google"],
+		["Google", "google"],
+		["GitHub", "github"],
 		["SSO", "custom"],
-	])("passes the callback to the %s sign-in", async (label, provider) => {
+	])("passes the callback to %s sign-in", async (label, provider) => {
 		renderLogin();
 		fireEvent.click(screen.getByRole("button", { name: label }));
 		await waitFor(() =>
@@ -134,12 +135,6 @@ describe("OAuth callback after sign-in", () => {
 				oauth_query: mocks.callbackURL.split("?")[1],
 			}),
 		);
-	});
-
-	it("offers no GitHub sign-in, even when the server lists it", async () => {
-		renderLogin();
-		await screen.findByRole("button", { name: "Continue with Google" });
-		expect(screen.queryByRole("button", { name: /github/i })).toBeNull();
 	});
 
 	it("carries the callback into two-factor verification", async () => {

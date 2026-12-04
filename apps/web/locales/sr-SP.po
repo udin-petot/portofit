@@ -2546,7 +2546,7 @@ msgid "Buy only what you need right now."
 msgstr ""
 
 #: src/features/auth/pages/register.tsx
-msgid "By continuing with Google, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgid "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 msgstr ""
 
 #: src/features/homepage/footer.tsx
@@ -3272,11 +3272,6 @@ msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Continue payment"
-msgstr ""
-
-#. Button that signs in or signs up with a Google account
-#: src/features/auth/components/social-auth.tsx
-msgid "Continue with Google"
 msgstr ""
 
 #: src/features/homepage/prepare.tsx
@@ -5681,6 +5676,11 @@ msgstr ""
 msgid "Get started"
 msgstr "Започните"
 
+#. Line on the sign-in and sign-up side panel
+#: src/features/auth/layout.tsx
+msgid "Get your next application ready."
+msgstr ""
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "Постаје дуго. Пробајте „Краће“ или исеците најмање одређени пасус."
@@ -5690,6 +5690,8 @@ msgid "Getting started"
 msgstr ""
 
 #. Authentication provider display name in account settings
+#. Brand name label for GitHub social sign-in button
+#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "GitHub"
 msgstr "ГитХаб"
@@ -5734,6 +5736,8 @@ msgid "Good luck out there. PortoFit stays free because people chip in."
 msgstr ""
 
 #. Authentication provider display name in account settings
+#. Brand name label for Google social sign-in button
+#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "Google"
 msgstr "Гугл"

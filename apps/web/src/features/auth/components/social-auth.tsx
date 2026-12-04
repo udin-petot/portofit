@@ -2,7 +2,7 @@ import type { RouterOutput } from "@/libs/orpc/client";
 import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { GoogleLogoIcon } from "@phosphor-icons/react";
+import { GithubLogoIcon, GoogleLogoIcon } from "@phosphor-icons/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearch } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -23,12 +23,18 @@ type SocialAuthProps = {
 	divider: boolean;
 };
 
-/** Google (and a configured custom provider) above the email form. Renders nothing when no provider is set up. */
+/** Google, GitHub (and a configured custom provider) above the email form. Renders nothing when none is set up. */
 export function SocialAuth({ note, divider }: SocialAuthProps) {
 	const { data: providers = {}, isLoading } = useQuery(orpc.auth.providers.list.queryOptions());
 
-	if (isLoading) return <Skeleton className="mb-6 h-11 w-full" />;
-	if (!("google" in providers) && !("custom" in providers)) return null;
+	if (isLoading)
+		return (
+			<div className="mb-6 grid grid-cols-2 gap-3">
+				<Skeleton className="h-11 w-full" />
+				<Skeleton className="h-11 w-full" />
+			</div>
+		);
+	if (!("google" in providers) && !("github" in providers) && !("custom" in providers)) return null;
 
 	return (
 		<div className="mb-6 grid gap-3">
@@ -78,8 +84,10 @@ function SocialAuthButtons({ providers }: SocialAuthButtonsProps) {
 		await router.invalidate();
 	};
 
+	const count = ["google", "github", "custom"].filter((key) => key in providers).length;
+
 	return (
-		<div className={cn(ENTER_CLASS, "grid gap-3")}>
+		<div className={cn(ENTER_CLASS, "grid gap-3", count > 1 && "grid-cols-2")}>
 			{"google" in providers && (
 				<Button
 					variant="secondary"
@@ -95,10 +103,27 @@ function SocialAuthButtons({ providers }: SocialAuthButtonsProps) {
 					}
 				>
 					<GoogleLogoIcon className="text-[#4285F4]" />
-					<Trans comment="Button that signs in or signs up with a Google account">Continue with Google</Trans>
+					<Trans comment="Brand name label for Google social sign-in button">Google</Trans>
 				</Button>
 			)}
-
+			{"github" in providers && (
+				<Button
+					variant="secondary"
+					className="h-11 w-full"
+					onClick={() =>
+						runSignIn(() =>
+							authClient.signIn.social({
+								provider: "github",
+								callbackURL: callbackURL ?? "/dashboard",
+								...getOAuthSignInOptions(callbackURL),
+							}),
+						)
+					}
+				>
+					<GithubLogoIcon />
+					<Trans comment="Brand name label for GitHub social sign-in button">GitHub</Trans>
+				</Button>
+			)}
 			{"custom" in providers && (
 				<Button
 					variant="secondary"

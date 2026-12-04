@@ -2542,8 +2542,8 @@ msgid "Buy only what you need right now."
 msgstr "Buy only what you need right now."
 
 #: src/features/auth/pages/register.tsx
-msgid "By continuing with Google, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-msgstr "By continuing with Google, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgid "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
 #: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
@@ -3269,11 +3269,6 @@ msgstr "Continue as a guest"
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Continue payment"
 msgstr "Continue payment"
-
-#. Button that signs in or signs up with a Google account
-#: src/features/auth/components/social-auth.tsx
-msgid "Continue with Google"
-msgstr "Continue with Google"
 
 #: src/features/homepage/prepare.tsx
 msgid "Contribution clear"
@@ -5677,6 +5672,11 @@ msgstr "Get help"
 msgid "Get started"
 msgstr "Get started"
 
+#. Line on the sign-in and sign-up side panel
+#: src/features/auth/layout.tsx
+msgid "Get your next application ready."
+msgstr "Get your next application ready."
+
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Getting long. Try “Shorter”, or cut the least specific paragraph."
 msgstr "Getting long. Try “Shorter”, or cut the least specific paragraph."
@@ -5686,6 +5686,8 @@ msgid "Getting started"
 msgstr "Getting started"
 
 #. Authentication provider display name in account settings
+#. Brand name label for GitHub social sign-in button
+#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "GitHub"
 msgstr "GitHub"
@@ -5730,6 +5732,8 @@ msgid "Good luck out there. PortoFit stays free because people chip in."
 msgstr "Good luck out there. PortoFit stays free because people chip in."
 
 #. Authentication provider display name in account settings
+#. Brand name label for Google social sign-in button
+#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "Google"
 msgstr "Google"

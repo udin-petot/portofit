@@ -131,7 +131,7 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 				note={
 					<p className="text-[12.5px] leading-5 text-ink-3">
 						<Trans>
-							By continuing with Google, you agree to the{" "}
+							By signing up with Google or GitHub, you agree to the{" "}
 							<a href="/syarat" className="underline underline-offset-4 hover:text-ink">
 								Terms of Service
 							</a>{" "}

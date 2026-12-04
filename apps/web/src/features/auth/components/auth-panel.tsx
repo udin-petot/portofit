@@ -21,7 +21,7 @@ export function AuthPanel({ title, description, footer, children }: Props) {
 			<div className="mt-6">{children}</div>
 
 			{footer ? (
-				<div data-auth-panel-footer className="mt-6 text-sm text-ink-2">
+				<div data-auth-panel-footer className="mt-6 text-center text-sm text-ink-2">
 					{footer}
 				</div>
 			) : null}
