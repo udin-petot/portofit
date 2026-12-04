@@ -164,7 +164,7 @@ export function ApplyTab({ application, version }: WorkspaceTabProps) {
 	return (
 		<div className="grid items-start gap-5 @3xl:grid-cols-[minmax(0,1fr)_280px] @5xl:grid-cols-[minmax(0,1fr)_320px]">
 			<div className="grid gap-4">
-				{!application.jobDescription && <PostingMissing application={application} />}
+				{!application.jobDescription && !readOnlyVersion && <PostingMissing application={application} />}
 				{application.status !== "saved" && (
 					<p className="flex gap-2.5 rounded-xl bg-accent-soft px-4 py-3 text-[13px] leading-[18px] text-accent-text">
 						<Icon name="check-circle" size={18} className="mt-px shrink-0" />
