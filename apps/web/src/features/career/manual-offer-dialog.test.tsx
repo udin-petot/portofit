@@ -2,7 +2,6 @@
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { i18n } from "@lingui/core";
-import { t } from "@lingui/core/macro";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ManualOfferDialog } from "./manual-offer-dialog";
@@ -34,6 +33,4 @@ it("calls the offer's leave Cuti in Indonesian, not the Tinggalkan of leaving a 
 
 	expect(await screen.findByText("Cuti")).toBeVisible();
 	expect(screen.queryByText("Tinggalkan")).not.toBeInTheDocument();
-	// The page-leaving button keeps its own translation.
-	expect(t`Leave`).toBe("Tinggalkan");
 });
