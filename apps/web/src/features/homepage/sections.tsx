@@ -219,8 +219,8 @@ export function Support() {
 	const lineItems = [
 		[t`Resume builder`, nothing],
 		[t`Templates × ${templates}`, nothing],
-		[t`Assistant`, nothing],
-		[t`Career coach`, nothing],
+		// Coach and the assistant are free only up to the weekly allowance, then paid in credits: never list them at Rp 0.
+		[t`Weekly AI allowance`, nothing],
 		[t`ATS checker`, nothing],
 		[t`Job tracker`, nothing],
 		[t`Ads`, none],
@@ -254,7 +254,7 @@ export function Support() {
 					</Trans>
 				</h2>
 				<p className="max-w-[28em] font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
-					{t`PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume tailored to one job and interview practice. No ads, no third-party trackers.`}
+					{t`PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume and cover letter tailored to one job, interview practice and Coach messages. No ads, no third-party trackers.`}
 				</p>
 				<ul className="flex flex-wrap gap-2">
 					{pills.map((pill) => (
