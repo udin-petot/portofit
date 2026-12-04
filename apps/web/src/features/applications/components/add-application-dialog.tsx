@@ -411,8 +411,7 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 				{parsed?.enrichmentWarning === "quota-exhausted" ? (
 					<p className="text-xs text-warn-text" role="status">
 						<Trans>
-							This week's free posting reads are used up. The posting is retained; complete the fields manually. They
-							come back on Monday.
+							This week's free AI posting reads are used up, so AI didn't read this posting. They come back on Monday.
 						</Trans>
 					</p>
 				) : parsed?.enrichmentWarning ? (
