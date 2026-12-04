@@ -203,7 +203,7 @@ export function ManualOfferDialog({ open, onOpenChange, onSaved }: ManualOfferDi
 						<Field label={t`Equity`} hint={t`Optional`}>
 							<Input value={equity} onChange={(event) => setEquity(event.target.value)} />
 						</Field>
-						<Field label={t`Learning budget`} hint={t`Per year, blank when unknown`}>
+						<Field label={t`Learning budget`} hint={t`Same pay period as the base salary, blank when unknown`}>
 							<Input
 								type="number"
 								min={0}

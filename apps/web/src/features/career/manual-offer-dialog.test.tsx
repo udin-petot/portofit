@@ -21,8 +21,8 @@ vi.mock("@/features/applications/queries", () => ({
 
 afterEach(cleanup);
 
-it("calls the offer's leave Cuti in Indonesian, not the Tinggalkan of leaving a page", async () => {
-	i18n.loadAndActivate(await getLocaleMessages("id-ID"));
+async function openDialog(locale: string) {
+	i18n.loadAndActivate(await getLocaleMessages(locale));
 	render(
 		<I18nProvider i18n={i18n}>
 			<QueryClientProvider client={new QueryClient()}>
@@ -30,6 +30,18 @@ it("calls the offer's leave Cuti in Indonesian, not the Tinggalkan of leaving a 
 			</QueryClientProvider>
 		</I18nProvider>,
 	);
+}
+
+it("asks for the learning budget in the offer's pay period, as the comparison shows it", async () => {
+	await openDialog("en-US");
+
+	const field = await screen.findByText("Learning budget");
+	expect(field.parentElement).toHaveTextContent("Same pay period as the base salary");
+	expect(field.parentElement).not.toHaveTextContent(/per year/i);
+});
+
+it("calls the offer's leave Cuti in Indonesian, not the Tinggalkan of leaving a page", async () => {
+	await openDialog("id-ID");
 
 	expect(await screen.findByText("Cuti")).toBeVisible();
 	expect(screen.queryByText("Tinggalkan")).not.toBeInTheDocument();
