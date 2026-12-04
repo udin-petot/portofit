@@ -41,12 +41,13 @@ export function TodayPage() {
 	const now = useNow();
 
 	return (
-		<div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start xl:grid-cols-[minmax(0,1fr)_380px]">
-			<div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-7">
+		// A row, not a grid: with no interview coming up, the cards take the full width instead of leaving a gap.
+		<div className="flex flex-col gap-6 lg:flex-row lg:items-start">
+			<div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-7">
 				<StartHere className="order-2 lg:order-none" />
 				<PrepareCards className="order-3 lg:order-none" />
 			</div>
-			<ComingUp now={now} className="order-1 lg:order-none" />
+			<ComingUp now={now} className="order-1 lg:order-none lg:w-80 lg:shrink-0 xl:w-[380px]" />
 		</div>
 	);
 }
@@ -725,7 +726,8 @@ function ComingUp({ now, className }: ComingUpProps) {
 				}}
 			/>
 		);
-	if (applicationQuery.isPending || briefingQuery.isPending) return <Skeleton className="h-36 rounded-xl" />;
+	if (applicationQuery.isPending || briefingQuery.isPending)
+		return <Skeleton className={cn("h-36 rounded-xl", className)} />;
 	const open = (applications ?? []).filter((application) => application.status !== "closed");
 	const next = upcomingInterviews(collectInterviews(open), now)[0];
 	if (!next) return null;
