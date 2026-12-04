@@ -83,7 +83,7 @@ function CareerLayout() {
 									to={place.to}
 									aria-current={selected ? "page" : undefined}
 									className={cn(
-										"touch-target relative flex h-[30px] shrink-0 items-center gap-1.5 rounded-sm px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-quick",
+										"touch-target relative flex h-[30px] shrink-0 items-center gap-1.5 rounded-sm px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-quick max-sm:px-2.5",
 										selected ? "text-ink" : "text-ink-2 hover:text-ink",
 									)}
 								>
@@ -94,7 +94,7 @@ function CareerLayout() {
 											className="absolute inset-0 rounded-sm bg-raised shadow-e1"
 										/>
 									)}
-									<Icon name={place.icon} size={18} className="relative" />
+									<Icon name={place.icon} size={18} className="relative max-sm:hidden" />
 									<span className="relative">{place.label}</span>
 								</Link>
 							);
