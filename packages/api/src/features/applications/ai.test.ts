@@ -9,7 +9,8 @@ vi.mock("ai", async (importOriginal) => ({
 }));
 vi.mock("../../context", async () => ({ protectedProcedure: (await import("@orpc/server")).os }));
 vi.mock("../../middleware/rate-limit", () => ({ aiRequestRateLimit: ({ next }: { next: () => unknown }) => next() }));
-vi.mock("../ai/service", () => ({ getModel: vi.fn() }));
+vi.mock("../ai/service", () => ({ getModel: vi.fn(), getModelWithFallback: vi.fn() }));
+vi.mock("../quota/service", () => ({ quotaService: { consume: vi.fn(), release: vi.fn() } }));
 vi.mock("../ai-providers/service", () => ({ aiProvidersService: { getDefaultRunnable: vi.fn() } }));
 vi.mock("../resume/service", () => ({ resumeService: { getById: vi.fn(), create: vi.fn() } }));
 vi.mock("../cover-letters/service", () => ({ coverLetterService: { create: vi.fn() } }));
@@ -25,6 +26,9 @@ vi.mock("./service", () => ({
 const { aiRouter, generateJson, generatePlainText } = await import("./ai");
 const { aiProvidersService } = await import("../ai-providers/service");
 const { fetchJobPosting } = await import("./posting");
+const { quotaService } = await import("../quota/service");
+const { applicationService } = await import("./service");
+const { resumeService } = await import("../resume/service");
 
 describe("copilot provider-failure translation", () => {
 	const schema = z.object({ summary: z.string() });
@@ -138,5 +142,75 @@ describe("posting import", () => {
 		expect(result.jobDescription).toBe(text.trim().slice(0, 20_000));
 		expect(result.postingSource).toMatchObject({ method: "paste", truncated: true, completeness: "incomplete" });
 		expect(generateText).not.toHaveBeenCalled();
+	});
+});
+
+describe("match score preview", () => {
+	const context = {
+		user: {
+			id: "u1",
+			name: "Test",
+			email: "test@example.com",
+			emailVerified: true,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+		},
+		locale: "en-US" as const,
+		reqHeaders: new Headers(),
+	};
+	const application = { id: "app-1", resumeId: "resume-1", jobDescription: "Frontend engineer, React" };
+
+	beforeEach(() => {
+		vi.mocked(generateText).mockReset();
+		vi.mocked(quotaService.consume).mockReset();
+		vi.mocked(quotaService.release).mockReset();
+		vi.mocked(applicationService.getById).mockResolvedValue(application as never);
+		vi.mocked(resumeService.getById).mockResolvedValue({ id: "resume-1", data: { basics: { name: "Demo" } } } as never);
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue({
+			provider: "openai",
+			model: "gpt-5",
+			apiKey: "test",
+		} as never);
+	});
+
+	it("spends one weekly job match before asking the model", async () => {
+		vi.mocked(generateText).mockResolvedValue({
+			text: '{"score":72,"gaps":["GraphQL"],"strengths":["React"]}',
+		} as never);
+
+		await expect(call(aiRouter.matchScore, { id: "app-1" }, { context })).resolves.toMatchObject({ score: 72 });
+
+		expect(quotaService.consume).toHaveBeenCalledWith({ userId: "u1", feature: "job_match" });
+		expect(vi.mocked(quotaService.consume).mock.invocationCallOrder[0]).toBeLessThan(
+			vi.mocked(generateText).mock.invocationCallOrder[0] ?? 0,
+		);
+		expect(quotaService.release).not.toHaveBeenCalled();
+	});
+
+	it("gives the job match back when the model fails", async () => {
+		vi.mocked(generateText).mockRejectedValue(new Error("provider down"));
+
+		await expect(call(aiRouter.matchScore, { id: "app-1" }, { context })).rejects.toBeDefined();
+
+		expect(quotaService.release).toHaveBeenCalledWith({ userId: "u1", feature: "job_match" });
+	});
+
+	it("does not ask the model once the weekly job matches are used up", async () => {
+		vi.mocked(quotaService.consume).mockRejectedValue(new Error("QUOTA_EXHAUSTED"));
+
+		await expect(call(aiRouter.matchScore, { id: "app-1" }, { context })).rejects.toBeDefined();
+
+		expect(generateText).not.toHaveBeenCalled();
+		expect(quotaService.release).not.toHaveBeenCalled();
+	});
+
+	it("spends nothing when the application has no resume or posting yet", async () => {
+		vi.mocked(applicationService.getById).mockResolvedValue({ ...application, jobDescription: null } as never);
+
+		await expect(call(aiRouter.matchScore, { id: "app-1" }, { context })).rejects.toMatchObject({
+			code: "BAD_REQUEST",
+		});
+
+		expect(quotaService.consume).not.toHaveBeenCalled();
 	});
 });

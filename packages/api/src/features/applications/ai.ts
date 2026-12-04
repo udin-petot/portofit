@@ -1,3 +1,4 @@
+import type { Locale } from "@reactive-resume/utils/locale";
 import { ORPCError } from "@orpc/client";
 import { APICallError, generateText, RetryError } from "ai";
 import z from "zod";
@@ -5,15 +6,15 @@ import { coverLetterTextToHtml } from "@reactive-resume/resume/cover-letter";
 import { postingSourceSchema } from "@reactive-resume/schema/applications/data";
 import { generateId, slugify } from "@reactive-resume/utils/string";
 import { protectedProcedure } from "../../context";
-import type { Locale } from "@reactive-resume/utils/locale";
 import { aiRequestRateLimit } from "../../middleware/rate-limit";
 import { aiProvidersService } from "../ai-providers/service";
-import { billingService } from "../billing/service";
-import { recordUsage } from "../usage/record";
 import { generateJson as sharedGenerateJson } from "../ai/generate-json";
 import { getModelWithFallback } from "../ai/service";
+import { billingService } from "../billing/service";
 import { coverLetterService } from "../cover-letters/service";
+import { quotaService } from "../quota/service";
 import { resumeService } from "../resume/service";
+import { recordUsage } from "../usage/record";
 import { webAccessService } from "../web-access/credentials";
 import {
 	fetchJobPosting,
@@ -168,8 +169,7 @@ type LoadedApplication = Awaited<ReturnType<typeof applicationService.getById>>;
 function assertDocumentsReplaceable(application: LoadedApplication) {
 	if (application.sentResumeVersionId || application.sentCoverLetterVersionId)
 		throw new ORPCError("PRECONDITION_FAILED", {
-			message:
-				"Recorded submitted documents cannot be replaced. Prepare from an application you haven't sent yet.",
+			message: "Recorded submitted documents cannot be replaced. Prepare from an application you haven't sent yet.",
 		});
 }
 
@@ -178,7 +178,8 @@ function assertDocumentsReplaceable(application: LoadedApplication) {
  * supaya kredit tidak terpotong untuk pekerjaan yang tidak mungkin dijalankan.
  */
 async function loadForAi(userId: string, application: LoadedApplication) {
-	if (!application.resumeId) throw new ORPCError("BAD_REQUEST", { message: "Link a resume to this application first." });
+	if (!application.resumeId)
+		throw new ORPCError("BAD_REQUEST", { message: "Link a resume to this application first." });
 	if (!application.jobDescription)
 		throw new ORPCError("BAD_REQUEST", { message: "Paste the job description into this application first." });
 
@@ -244,9 +245,7 @@ async function tailorResumeFor(userId: string, application: LoadedApplication, l
 /** Surat lamaran dari lamaran dan CV yang terikat, disimpan sebagai dokumen tersendiri. */
 async function writeCoverLetter(userId: string, application: LoadedApplication, resumeId: string | null) {
 	const model = await resolveModel(userId);
-	const resume = resumeId
-		? await resumeService.getById({ id: resumeId, userId }).catch(() => null)
-		: null;
+	const resume = resumeId ? await resumeService.getById({ id: resumeId, userId }).catch(() => null) : null;
 
 	const context_ = `ROLE: ${application.role} at ${application.company}${application.location ? ` (${application.location})` : ""}\nSENT: ${new Date(application.appliedAt).toISOString().slice(0, 10)}\n${application.jobDescription ? `JOB DESCRIPTION:\n${application.jobDescription}\n` : ""}${resume ? `CANDIDATE RESUME:\n${JSON.stringify(resume.data)}` : ""}`;
 
@@ -420,7 +419,7 @@ export const aiRouter = {
 			);
 		}),
 
-	// Score the linked resume against the application's job description.
+	// Score the linked resume against the application's job description: the free preview before a paid prepare.
 	matchScore: protectedProcedure
 		.route({
 			method: "POST",
@@ -434,7 +433,20 @@ export const aiRouter = {
 		.errors(aiErrors)
 		.handler(async ({ context, input }) => {
 			const application = await applicationService.getById({ id: input.id, userId: context.user.id });
-			return scoreMatch(context.user.id, application);
+			// Checked before the quota, so an incomplete application never spends a job match.
+			if (!application.resumeId)
+				throw new ORPCError("BAD_REQUEST", { message: "Link a resume to this application first." });
+			if (!application.jobDescription)
+				throw new ORPCError("BAD_REQUEST", { message: "Add the job posting to this application first." });
+
+			// Uses this week's free job matches (shared with the workspace fit check); a failed score gives it back.
+			await quotaService.consume({ userId: context.user.id, feature: "job_match" });
+			try {
+				return await scoreMatch(context.user.id, application);
+			} catch (error) {
+				await quotaService.release({ userId: context.user.id, feature: "job_match" }).catch(() => undefined);
+				throw error;
+			}
 		}),
 
 	// Generate a cover letter or recruiter follow-up from the application + resume context.
