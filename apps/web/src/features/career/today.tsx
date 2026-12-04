@@ -20,7 +20,7 @@ import { BankBrowseDialog } from "./bank-browse";
 import { CareerLoadError } from "./load-state";
 import { BANK_COUNT } from "./practice-bank";
 import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
-import { CollapseRow, Eyebrow, flash, InfoChip, Swap, useCareerTime, useNow, withUndo } from "./shared";
+import { CollapseRow, Eyebrow, InfoChip, Swap, useCareerTime, useNow, withUndo } from "./shared";
 import {
 	collectInterviews,
 	formatDuration,
@@ -35,45 +35,21 @@ import { safeHref } from "@/libs/safe-href";
 type Notification = RouterOutput["career"]["notifications"][number];
 type Opportunity = RouterOutput["career"]["opportunities"][number];
 
-type TodayPageProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
+type ScheduleProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
 
-/**
- * Career → Today: what needs you, roles found by discovery, the next interview and the schedules that produce them.
- * Below 1024px it's one column: Coming up, Needs you, New roles, Schedules.
- */
-export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
+/** Career → Overview: where to start, the next interview and the question bank. */
+export function TodayPage() {
 	const now = useNow();
-	const rolesRef = useRef<HTMLElement>(null);
-	const { deleted, deleteSchedule } = useDeletedSchedules();
-
-	const reviewRoles = () => {
-		const section = rolesRef.current;
-		if (!section) return;
-		for (const card of section.querySelectorAll("[data-role-card]")) flash(card);
-		// Last, so the section heading wins over each card's own scroll.
-		const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-		section.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
-	};
 
 	return (
 		<div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start xl:grid-cols-[minmax(0,1fr)_380px]">
 			<div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-7">
-				<StartHere className="order-1 lg:order-none" />
-				<NeedsYou now={now} onReview={reviewRoles} className="order-2 lg:order-none" />
-				<NewRoles
-					ref={rolesRef}
-					now={now}
-					deleted={deleted}
-					onOpenSchedule={onScheduleChange}
-					className="order-3 scroll-mt-6 lg:order-none"
-				/>
+				<StartHere className="order-2 lg:order-none" />
 			</div>
 			<div className="contents lg:flex lg:flex-col lg:gap-[18px]">
 				<ComingUp now={now} className="order-1 lg:order-none" />
-				<PracticeBankCard className="order-2 lg:order-none" />
-				<Schedules deleted={deleted} onOpenSchedule={onScheduleChange} className="order-4 lg:order-none" />
+				<PracticeBankCard className="order-3 lg:order-none" />
 			</div>
-			<ScheduleSheet schedule={schedule} onScheduleChange={onScheduleChange} onDelete={deleteSchedule} />
 		</div>
 	);
 }
@@ -99,7 +75,7 @@ function useDeletedSchedules() {
 	return { deleted, deleteSchedule };
 }
 
-type RolesViewProps = TodayPageProps & { className?: string };
+type RolesViewProps = ScheduleProps & { className?: string };
 
 /** Applications → Roles: roles found by discovery and the saved searches that find them. */
 export function RolesView({ schedule, onScheduleChange, className }: RolesViewProps) {

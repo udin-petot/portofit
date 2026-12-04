@@ -38,7 +38,7 @@ function CareerLayout() {
 			match: "/dashboard/career/",
 			icon: "tray",
 			label: t`Overview`,
-			hint: t`What needs your attention, new roles, and the searches you saved.`,
+			hint: t`Where to start, your next interview, and the interview question bank.`,
 		},
 		{
 			to: "/dashboard/career/coach/{-$conversationId}",

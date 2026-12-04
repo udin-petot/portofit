@@ -1,23 +1,14 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import "@/libs/zod-config";
 import z from "zod";
-import { useOverlayHistory } from "@/features/career/hooks";
+import { scheduleRedirect } from "@/features/career/legacy-links";
 import { TodayPage } from "@/features/career/today";
 
 export const Route = createFileRoute("/dashboard/career/")({
-	// `schedule`: a schedule's id or "new" opens the schedule sheet, so links from notifications can open it.
+	// `schedule`: saved searches moved to Applications; old notification and email links still carry this.
 	validateSearch: z.object({ schedule: z.string().min(1).optional().catch(undefined) }),
-	component: RouteComponent,
+	beforeLoad: ({ search }) => {
+		if (search.schedule) throw redirect({ ...scheduleRedirect(search.schedule), replace: true });
+	},
+	component: TodayPage,
 });
-
-function RouteComponent() {
-	const { schedule } = Route.useSearch();
-	const navigate = useNavigate({ from: Route.fullPath });
-	const overlay = useOverlayHistory();
-	const onScheduleChange = (next: string | undefined) => {
-		if (!next) return overlay.close(() => void navigate({ search: {}, replace: true }));
-		if (!schedule) overlay.open();
-		void navigate({ search: { schedule: next }, replace: Boolean(schedule) });
-	};
-	return <TodayPage schedule={schedule} onScheduleChange={onScheduleChange} />;
-}
