@@ -84,7 +84,7 @@ export function AddApplicationDialog({
 
 	return (
 		<Dialog open={open} onOpenChange={onOpenChange}>
-			<DialogContent className="max-h-[85svh] overflow-y-auto sm:max-w-[560px]">
+			<DialogContent className="max-h-[85svh] overflow-y-auto pb-0 sm:max-w-[560px]">
 				<AddApplicationForm
 					key={instance}
 					initialStage={initialStage}
@@ -573,7 +573,7 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 					</select>
 				</div>
 			)}
-			<DialogFooter className="sticky bottom-0 z-10 -mx-6 mt-2 -mb-6 border-t border-line bg-raised px-6 py-3">
+			<DialogFooter className="sticky bottom-0 z-10 -mx-6 mt-2 border-t border-line bg-raised px-6 py-3">
 				<Button
 					type="button"
 					variant={offerPrepare ? "secondary" : "primary"}
