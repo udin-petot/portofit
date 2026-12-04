@@ -29,7 +29,7 @@ vi.mock("../ai-providers/service", () => ({
 		getDefaultRunnable: async () => ({ id: "fixture", provider: "openai", model: "fixture", apiKey: "synthetic" }),
 	},
 }));
-vi.mock("../ai/service", () => ({ getModel: () => ({}) }));
+vi.mock("../ai/service", () => ({ getModel: () => ({}), getModelWithFallback: () => ({}) }));
 vi.mock("../storage/service", async () => {
 	const actual = await vi.importActual<typeof import("../storage/service")>("../storage/service");
 	return { ...actual, getStorageService: () => ({ delete: fixture.storageDelete }) };
