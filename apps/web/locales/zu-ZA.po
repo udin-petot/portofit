@@ -2595,11 +2595,6 @@ msgstr ""
 msgid "Cancel order"
 msgstr ""
 
-#: src/features/billing/transactions.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Cancelled"
-msgstr ""
-
 #: src/features/billing/payment-dialog.tsx
 msgid "Cancelling…"
 msgstr ""
@@ -2997,6 +2992,12 @@ msgstr ""
 #: src/features/applications/next-step.ts
 #: src/features/applications/stages.ts
 #: src/routes/dashboard/applications/index.tsx
+msgid "Closed"
+msgstr ""
+
+#: src/features/billing/transactions.tsx
+#: src/routes/dashboard/akun.tsx
+msgctxt "order status"
 msgid "Closed"
 msgstr ""
 
@@ -9683,10 +9684,6 @@ msgstr ""
 msgid "Put two offers side by side and compare pay, place and what you give up."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "QR berlaku 60 menit. Lewat dari itu pesanan hangus sendiri dan tidak ada dana yang terpotong."
-msgstr ""
-
 #: src/features/resume/share/link-tab.tsx
 msgid "QR code"
 msgstr ""
@@ -10094,6 +10091,7 @@ msgstr ""
 msgid "Reject"
 msgstr ""
 
+#: src/features/billing/transactions.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr ""
@@ -12642,6 +12640,10 @@ msgstr ""
 
 #: src/features/auth/pages/error.tsx
 msgid "The provider's response could not be verified. Please start again."
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "The QR is valid for 60 minutes. After that the order closes by itself and nothing is charged."
 msgstr ""
 
 #: src/features/applications/components/detail/close-dialog.tsx

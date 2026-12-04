@@ -13,6 +13,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { formatRupiah, ORDER_STATUS_LABEL, ORDER_STATUS_TONE } from "./config";
 import { Countdown } from "./countdown";
 import { InvoiceSheet } from "./invoice-sheet";
+import { displayStatus, showsUniqueCode } from "./order-display";
 import { PaymentDialog } from "./payment-dialog";
 import { getPlanCopy } from "./plan-copy";
 import { D2, EASE } from "@/libs/motion";
@@ -60,7 +61,7 @@ export function TransactionsPage({ selectedOrderId }: TransactionsPageProps) {
 			case "selesai":
 				return t`Paid`;
 			case "batal":
-				return t`Cancelled`;
+				return t({ context: "order status", message: "Closed" });
 		}
 	};
 
@@ -73,8 +74,9 @@ export function TransactionsPage({ selectedOrderId }: TransactionsPageProps) {
 			case "lunas":
 				return t`Paid`;
 			case "ditolak":
+				return t`Rejected`;
 			case "hangus":
-				return t`Cancelled`;
+				return t({ context: "order status", message: "Closed" });
 			default:
 				return ORDER_STATUS_LABEL[status] ?? status;
 		}
@@ -89,7 +91,12 @@ export function TransactionsPage({ selectedOrderId }: TransactionsPageProps) {
 	);
 
 	const term = query.trim();
-	const list = useMemo(() => orders.data?.orders ?? [], [orders.data]);
+	// The server sweeper closes overdue orders once a minute; the list says so as soon as the deadline passes.
+	const list = useMemo(
+		() =>
+			(orders.data?.orders ?? []).map((order) => ({ ...order, status: displayStatus(order, orders.dataUpdatedAt) })),
+		[orders.data, orders.dataUpdatedAt],
+	);
 	const loading = orders.isLoading;
 	const counts = useMemo(
 		() => ({
@@ -316,10 +323,14 @@ export function TransactionsPage({ selectedOrderId }: TransactionsPageProps) {
 														<span className="tabular-nums">
 															{new Date(order.createdAt).toLocaleDateString(i18n.locale)}
 														</span>
-														<span aria-hidden="true">·</span>
-														<span className="tabular-nums">
-															<Trans>code</Trans> {String(order.uniqueCode).padStart(3, "0")}
-														</span>
+														{showsUniqueCode(order) ? (
+															<>
+																<span aria-hidden="true">·</span>
+																<span className="tabular-nums">
+																	<Trans>code</Trans> {String(order.uniqueCode).padStart(3, "0")}
+																</span>
+															</>
+														) : null}
 														{invoice ? (
 															<>
 																<span aria-hidden="true">·</span>

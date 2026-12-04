@@ -2600,11 +2600,6 @@ msgstr "取消"
 msgid "Cancel order"
 msgstr ""
 
-#: src/features/billing/transactions.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Cancelled"
-msgstr ""
-
 #: src/features/billing/payment-dialog.tsx
 msgid "Cancelling…"
 msgstr ""
@@ -3004,6 +2999,12 @@ msgstr "关闭…"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Closed"
 msgstr "关闭"
+
+#: src/features/billing/transactions.tsx
+#: src/routes/dashboard/akun.tsx
+msgctxt "order status"
+msgid "Closed"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/career/today.tsx
@@ -9688,10 +9689,6 @@ msgstr "将插入符排成一行以改进它"
 msgid "Put two offers side by side and compare pay, place and what you give up."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "QR berlaku 60 menit. Lewat dari itu pesanan hangus sendiri dan tidak ada dana yang terpotong."
-msgstr ""
-
 #: src/features/resume/share/link-tab.tsx
 msgid "QR code"
 msgstr "二维码"
@@ -10099,6 +10096,7 @@ msgstr ""
 msgid "Reject"
 msgstr "拒绝"
 
+#: src/features/billing/transactions.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "被拒绝"
@@ -12648,6 +12646,10 @@ msgstr "提供商返回了无法阅读的评论。再试一次。"
 #: src/features/auth/pages/error.tsx
 msgid "The provider's response could not be verified. Please start again."
 msgstr "无法验证提供商的响应。请重新开始。"
+
+#: src/features/billing/pricing.tsx
+msgid "The QR is valid for 60 minutes. After that the order closes by itself and nothing is charged."
+msgstr ""
 
 #: src/features/applications/components/detail/close-dialog.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."

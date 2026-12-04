@@ -11,6 +11,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { formatRupiah } from "@/features/billing/config";
+import { displayStatus } from "@/features/billing/order-display";
 import { getPlanCopy } from "@/features/billing/plan-copy";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { orpc } from "@/libs/orpc/client";
@@ -78,7 +79,10 @@ function AccountPage() {
 	const list = orders.data?.orders ?? [];
 	const entries = (ledger.data?.entries ?? []).slice(0, 8);
 	const paid = list.filter((order) => order.status === "lunas").length;
-	const cancelled = list.filter((order) => order.status === "ditolak" || order.status === "hangus").length;
+	const closed = list.filter((order) => {
+		const status = displayStatus(order, orders.dataUpdatedAt);
+		return status === "ditolak" || status === "hangus";
+	}).length;
 	const joined = user?.createdAt
 		? new Intl.DateTimeFormat(i18n.locale, { month: "long", year: "numeric" }).format(new Date(user.createdAt))
 		: null;
@@ -294,9 +298,9 @@ function AccountPage() {
 							</div>
 							<div className="flex items-center justify-between gap-3 border-t border-line py-3">
 								<span className="text-sm text-ink">
-									<Trans>Cancelled</Trans>
+									<Trans context="order status">Closed</Trans>
 								</span>
-								<span className="text-sm text-ink tabular-nums">{orders.isLoading ? "—" : cancelled}</span>
+								<span className="text-sm text-ink tabular-nums">{orders.isLoading ? "—" : closed}</span>
 							</div>
 						</div>
 					</Section>

@@ -2600,11 +2600,6 @@ msgstr "취소"
 msgid "Cancel order"
 msgstr ""
 
-#: src/features/billing/transactions.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Cancelled"
-msgstr ""
-
 #: src/features/billing/payment-dialog.tsx
 msgid "Cancelling…"
 msgstr ""
@@ -3004,6 +2999,12 @@ msgstr "닫다…"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Closed"
 msgstr "닫은"
+
+#: src/features/billing/transactions.tsx
+#: src/routes/dashboard/akun.tsx
+msgctxt "order status"
+msgid "Closed"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/career/today.tsx
@@ -9688,10 +9689,6 @@ msgstr "개선하려면 캐럿을 한 줄에 넣으십시오."
 msgid "Put two offers side by side and compare pay, place and what you give up."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "QR berlaku 60 menit. Lewat dari itu pesanan hangus sendiri dan tidak ada dana yang terpotong."
-msgstr ""
-
 #: src/features/resume/share/link-tab.tsx
 msgid "QR code"
 msgstr "QR 코드"
@@ -10099,6 +10096,7 @@ msgstr ""
 msgid "Reject"
 msgstr "거부하다"
 
+#: src/features/billing/transactions.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "거부됨"
@@ -12648,6 +12646,10 @@ msgstr "제공업체에서 읽을 수 없는 리뷰를 반환했습니다. 다�
 #: src/features/auth/pages/error.tsx
 msgid "The provider's response could not be verified. Please start again."
 msgstr "공급자의 응답을 확인할 수 없습니다. 다시 시작해 주세요."
+
+#: src/features/billing/pricing.tsx
+msgid "The QR is valid for 60 minutes. After that the order closes by itself and nothing is charged."
+msgstr ""
 
 #: src/features/applications/components/detail/close-dialog.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."

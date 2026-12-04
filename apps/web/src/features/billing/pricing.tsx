@@ -259,7 +259,7 @@ export function HowToPay({
 					{automatic ? (
 						<p className="mt-3 rounded-lg border border-line bg-sunken px-3 py-2.5 text-[12px] leading-5 text-ink-2">
 							<Trans>
-								QR berlaku 60 menit. Lewat dari itu pesanan hangus sendiri dan tidak ada dana yang terpotong.
+								The QR is valid for 60 minutes. After that the order closes by itself and nothing is charged.
 							</Trans>
 						</p>
 					) : (

@@ -2600,11 +2600,6 @@ msgstr "Annuler"
 msgid "Cancel order"
 msgstr ""
 
-#: src/features/billing/transactions.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Cancelled"
-msgstr ""
-
 #: src/features/billing/payment-dialog.tsx
 msgid "Cancelling…"
 msgstr ""
@@ -3004,6 +2999,12 @@ msgstr "Fermer…"
 #: src/routes/dashboard/applications/index.tsx
 msgid "Closed"
 msgstr "Fermé"
+
+#: src/features/billing/transactions.tsx
+#: src/routes/dashboard/akun.tsx
+msgctxt "order status"
+msgid "Closed"
+msgstr ""
 
 #: src/features/career/coach.tsx
 #: src/features/career/today.tsx
@@ -9688,10 +9689,6 @@ msgstr "Mettez le curseur en ligne pour l'améliorer"
 msgid "Put two offers side by side and compare pay, place and what you give up."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "QR berlaku 60 menit. Lewat dari itu pesanan hangus sendiri dan tidak ada dana yang terpotong."
-msgstr ""
-
 #: src/features/resume/share/link-tab.tsx
 msgid "QR code"
 msgstr "Code QR"
@@ -10099,6 +10096,7 @@ msgstr ""
 msgid "Reject"
 msgstr "Rejeter"
 
+#: src/features/billing/transactions.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "Rejeté"
@@ -12648,6 +12646,10 @@ msgstr "Le fournisseur a renvoyé un avis qui n'a pas pu être lu. Essayer à no
 #: src/features/auth/pages/error.tsx
 msgid "The provider's response could not be verified. Please start again."
 msgstr "La réponse du fournisseur n'a pas pu être vérifiée. Veuillez recommencer."
+
+#: src/features/billing/pricing.tsx
+msgid "The QR is valid for 60 minutes. After that the order closes by itself and nothing is charged."
+msgstr ""
 
 #: src/features/applications/components/detail/close-dialog.tsx
 msgid "The reason is kept for Insights. Linked documents aren't touched."
