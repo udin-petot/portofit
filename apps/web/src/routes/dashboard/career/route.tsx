@@ -58,16 +58,18 @@ function CareerLayout() {
 		},
 	];
 	const current = places.find((place) => matchRoute({ to: place.match, fuzzy: place.match !== "/dashboard/career/" }));
+	// Coach has its own sidebar item, so its pages are titled Coach; the pills still lead there on phones.
+	const coach = current?.match === "/dashboard/career/coach";
 
 	return (
 		<div className="flex min-h-svh flex-col gap-6 px-4 py-5 md:px-10 md:py-7">
 			<header className="relative z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 [view-transition-name:career-header]">
 				<div className="grid min-w-0 gap-1">
 					<h1 className="font-display text-[30px] leading-9 font-medium">
-						<Trans>Prepare</Trans>
+						{coach ? <Trans>Coach</Trans> : <Trans>Prepare</Trans>}
 					</h1>
 					<p className="text-sm text-ink-2">
-						<Trans>Practise for interviews and keep your experience in one place.</Trans>
+						{coach ? current.hint : <Trans>Practise for interviews and keep your experience in one place.</Trans>}
 					</p>
 				</div>
 				<nav
@@ -81,6 +83,8 @@ function CareerLayout() {
 								<Link
 									key={place.to}
 									to={place.to}
+									// Exact, so the router's own active state (which also sets aria-current) never marks Overview on every page.
+									activeOptions={{ exact: true }}
 									aria-current={selected ? "page" : undefined}
 									className={cn(
 										"touch-target relative flex h-[30px] shrink-0 items-center gap-1.5 rounded-sm px-3 text-[13px] font-medium whitespace-nowrap transition-colors duration-quick max-sm:px-2.5",
@@ -101,7 +105,7 @@ function CareerLayout() {
 						})}
 					</div>
 				</nav>
-				{current ? (
+				{current && !coach ? (
 					<p className="max-w-[46ch] text-xs leading-[18px] text-ink-2 md:ml-auto md:text-end">{current.hint}</p>
 				) : null}
 			</header>
