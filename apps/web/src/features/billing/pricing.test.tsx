@@ -1,8 +1,9 @@
 // @vitest-environment happy-dom
-import { i18n } from "@lingui/core";
-import { I18nProvider } from "@lingui/react";
+
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
 
 i18n.loadAndActivate({ locale: "en", messages: {} });
 
@@ -28,7 +29,43 @@ vi.mock("@/libs/orpc/client", () => ({
 	},
 }));
 
-const { PlanList } = await import("./pricing");
+const { HowToPay, PlanList, PricingBody } = await import("./pricing");
+
+const renderInI18n = (node: React.ReactNode) => render(<I18nProvider i18n={i18n}>{node}</I18nProvider>);
+
+const manualSteps = [/down to the last three digits/, /Upload the proof/, /Payment proofs are checked by hand/];
+
+describe("HowToPay", () => {
+	it("does not promise a payment flow before the server says which one is active", () => {
+		renderInI18n(<HowToPay />);
+
+		for (const step of manualSteps) expect(screen.queryByText(step)).toBeNull();
+		expect(screen.queryByText(/Tidak ada bukti yang perlu diunggah/)).toBeNull();
+		expect(screen.getByRole("heading", { name: "How to pay" })).toBeTruthy();
+		expect(screen.getByText("Refund Policy")).toBeTruthy();
+	});
+
+	it("shows the manual steps when the server reports the manual flow", () => {
+		renderInI18n(<HowToPay gateway="manual" />);
+
+		for (const step of manualSteps) expect(screen.getByText(step)).toBeTruthy();
+	});
+
+	it("shows the automatic steps for a payment gateway", () => {
+		renderInI18n(<HowToPay gateway="paywuz" />);
+
+		expect(screen.getByText(/Tidak ada bukti yang perlu diunggah/)).toBeTruthy();
+		for (const step of manualSteps) expect(screen.queryByText(step)).toBeNull();
+	});
+});
+
+describe("PricingBody", () => {
+	it("leaves the manual steps out while the plans have not loaded, as in the prerendered page", () => {
+		renderInI18n(<PricingBody signedIn={false} />);
+
+		for (const step of manualSteps) expect(screen.queryByText(step)).toBeNull();
+	});
+});
 
 describe("PlanList", () => {
 	it("menampilkan pesan dan tombol coba lagi saat paket gagal dimuat", () => {

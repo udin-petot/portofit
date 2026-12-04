@@ -59,7 +59,7 @@ function BuyCreditsPage() {
 	const [orderId, setOrderId] = useState<string | null>(null);
 	const balances = useQuery(orpc.billing.balances.queryOptions());
 	const plans = useQuery(orpc.billing.plans.queryOptions());
-	const gateway = plans.data?.gateway ?? "manual";
+	const gateway = plans.data?.gateway;
 	const active = useQuery({ ...orpc.billing.activeOrder.queryOptions(), refetchInterval: 20_000 });
 	const createOrder = useMutation(orpc.billing.createOrder.mutationOptions());
 	const autoStarted = useRef(false);
