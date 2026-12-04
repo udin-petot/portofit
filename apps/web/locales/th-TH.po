@@ -1499,7 +1499,7 @@ msgid "Added to Prepare"
 msgstr "เพิ่มในแท็บเตรียมตัวแล้ว"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "added to your account."
+msgid "Added: {contents}."
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -1735,6 +1735,10 @@ msgstr "อัมฮาริค"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "Amount"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Amount paid"
 msgstr ""
 
 #: src/features/career/manual-offer-dialog.tsx
@@ -2323,8 +2327,9 @@ msgstr "รหัสสำรอง"
 msgid "Backup codes copied to clipboard."
 msgstr "รหัสสำรองถูกคัดลอกไปยังคลิปบอร์ดแล้ว"
 
+#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now"
+msgid "Balance now: {0}."
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2592,9 +2597,17 @@ msgstr "ซอฟต์แวร์สามารถอ่านเรซูเ
 msgid "Cancel"
 msgstr "ยกเลิก"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancel order"
+msgstr ""
+
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Cancelled"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancelling…"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -3000,11 +3013,15 @@ msgstr "โค้ช"
 msgid "Coach message"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/plan-copy.ts
 #: src/features/quota/page.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
+msgid "Coach messages"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgctxt "credit count"
 msgid "Coach messages"
 msgstr ""
 
@@ -3191,10 +3208,6 @@ msgstr "กำลังเชื่อมโยงข้อมูล"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Connection problem"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Connection problem. Your order is still saved, try loading its status again."
 msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
@@ -3416,6 +3429,10 @@ msgstr "แก้ไขข้อเท็จจริงนี้"
 msgid "Corrected {correctedOn} · original kept"
 msgstr "แก้ไขเมื่อ {correctedOn} · เก็บต้นฉบับไว้"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not cancel the order. Try again."
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Could not complete this connection. Restart the connection from your client and try again."
 msgstr "ไม่สามารถทำการเชื่อมต่อนี้ให้เสร็จสิ้นได้ เริ่มการเชื่อมต่อใหม่จากไคลเอนต์ของคุณแล้วลองอีกครั้ง"
@@ -3440,6 +3457,10 @@ msgstr "ไม่สามารถสร้างไฟล์ PDF ได้ ก
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "ไม่สามารถเตรียมเรซูเม่ของคุณสำหรับพิมพ์ได้ กรุณาลองอีกครั้ง"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not save the QR. Try again."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3967,10 +3988,6 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Credits land in your account the moment it passes."
-msgstr ""
-
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop and Upload"
 msgstr "ครอบตัดและอัปโหลด"
@@ -4341,10 +4358,6 @@ msgstr "รายละเอียด"
 msgid "Details from the provider:"
 msgstr "รายละเอียดจากผู้ให้บริการ:"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
-msgstr ""
-
 #: src/features/career/workspace/practise.tsx
 msgid "Dictation started"
 msgstr "เริ่มพิมพ์ด้วยเสียงแล้ว"
@@ -4443,7 +4456,6 @@ msgstr "อย่าส่ง {0}"
 msgid "Donate"
 msgstr "บริจาค"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Done"
 msgstr "เสร็จแล้ว"
@@ -4459,6 +4471,7 @@ msgstr "กำลังตรวจสอบซ้ำ"
 
 #. Action button to download two-factor backup codes as a text file
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/practise.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4485,10 +4498,6 @@ msgstr "ดาวน์โหลด CSV"
 msgid "Download failed."
 msgstr "การดาวน์โหลดล้มเหลว"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download invoice"
-msgstr ""
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/resume/public/public-resume.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4499,6 +4508,10 @@ msgstr "ดาวน์โหลด PDF"
 #: src/features/resume/share/download-tab.tsx
 msgid "Download PDF instead"
 msgstr "ดาวน์โหลด PDF แทน"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Download the QR"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
@@ -5630,10 +5643,6 @@ msgstr "ชื่อเต็ม"
 msgid "Full Width"
 msgstr "เต็มความกว้าง"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Gagal menyimpan QR. Coba lagi."
-msgstr ""
-
 #: src/dialogs/resume/index.tsx
 msgid "Generate a random name"
 msgstr "สร้างชื่อแบบสุ่ม"
@@ -6320,8 +6329,11 @@ msgid "Interviews and follow-ups by date."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
-#: src/features/billing/payment-dialog.tsx
 msgid "Invoice"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Invoice {invoiceNumber} is also in your email."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -7393,16 +7405,8 @@ msgstr "ปานกลาง"
 msgid "Mentor other designers"
 msgstr "เป็นพี่เลี้ยงให้นักออกแบบคนอื่น"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
-msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Menyiapkan…"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Menyimpan…"
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
@@ -8707,7 +8711,15 @@ msgid "Orange"
 msgstr "ส้ม"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order expired"
+msgid "Order cancelled. Nothing was charged."
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order closed"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order no."
 msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
@@ -8822,7 +8834,6 @@ msgstr "อ่านหน้าไม่จบ"
 msgid "Page view"
 msgstr "การดูหน้า"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Paid"
@@ -8835,6 +8846,10 @@ msgstr ""
 #. placeholder {0}: tanggal(data.snapshot.paidAt)
 #: src/features/billing/invoice-sheet.tsx
 msgid "Paid {0}"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Paid but the credits have not arrived?"
 msgstr ""
 
 #: src/features/quota/page.tsx
@@ -9145,10 +9160,6 @@ msgstr "รูปภาพ"
 
 #: src/features/career/coach-action-proposal.tsx
 msgid "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -9564,7 +9575,7 @@ msgid "Proof rejected"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning."
+msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning. Credits land in your account the moment it passes."
 msgstr ""
 
 #: src/features/billing/use-proof-upload.ts
@@ -10704,6 +10715,10 @@ msgstr "บันทึกไฟล์โดยให้ทุกหน้าต
 msgid "Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a match score."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
 msgstr "บันทึกเงื่อนไขข้อเสนอนี้เพื่อเปรียบเทียบ"
@@ -10819,6 +10834,7 @@ msgstr "กำลังบันทึก {0}/{username}/{slug}… การค�
 msgid "Saving is taking longer than expected. Your changes are still open."
 msgstr "การออมใช้เวลานานกว่าที่คาดไว้ การเปลี่ยนแปลงของคุณยังคงเปิดอยู่"
 
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -10828,6 +10844,10 @@ msgstr "กำลังบันทึก…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "พูดออกเสียง"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/features/billing/payment-steps.tsx
 msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
@@ -11508,10 +11528,6 @@ msgstr "รูปแบบคอลัมน์เดียว โดยใช�
 msgid "Single-column; polished and serious for senior or enterprise-level positions."
 msgstr "คอลัมน์เดียว มีความเรียบหรูและเป็นทางการ เหมาะสำหรับตำแหน่งผู้บริหารหรือระดับอาวุโส"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Sisa waktu"
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Situation"
@@ -11858,10 +11874,6 @@ msgstr "สถิติ"
 msgid "Status"
 msgstr "สถานะ"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Status could not be read"
-msgstr ""
-
 #: src/hooks/use-form-blocker.tsx
 msgid "Stay"
 msgstr "อยู่ต่อ"
@@ -11976,10 +11988,6 @@ msgstr "ความสำเร็จใน 90 วัน · ขั้นตอ�
 
 #: src/features/career/coach-action-proposal.tsx
 msgid "Sudah ada di lamaran"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Sudah bayar tapi kredit belum masuk?"
 msgstr ""
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
@@ -12428,10 +12436,6 @@ msgstr "โค้ชจะบันทึกข้อเท็จจริงท
 msgid "The copy is linked to the application, so Check and the assistant use its posting."
 msgstr "สำเนาเชื่อมโยงกับการสมัครงาน ดังนั้นเช็คและผู้ช่วยจึงใช้ประกาศรับสมัครงาน"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "The deadline passed before the proof arrived. This order is closed and cannot be paid again."
-msgstr ""
-
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "จุดสิ้นสุดอยู่ก่อนที่จะเริ่มต้น"
@@ -12470,10 +12474,6 @@ msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "The interview is over"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "The invoice is attached to the email we just sent."
 msgstr ""
 
 #: src/features/applications/start/start-page.tsx
@@ -12666,6 +12666,10 @@ msgstr "โควต้าการบริการหมดแล้ว"
 #: src/features/settings/ai/web-access.tsx
 msgid "The service rejected the credentials."
 msgstr "บริการปฏิเสธข้อมูลรับรอง"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "The status could not be loaded. Your order is still saved, so try again."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run."
@@ -12884,6 +12888,10 @@ msgstr "ค่านี้วัดว่าซอฟต์แวร์ดึง
 msgid "This month"
 msgstr "เดือนนี้"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This order can no longer be paid. Nothing was charged."
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "หน้านี้ถูกตัดหรือไม่สมบูรณ์ ตรวจสอบต้นฉบับก่อนใช้งาน"
@@ -13024,10 +13032,6 @@ msgstr "เวลา · {0}"
 #: src/features/career/schedule-sheet.tsx
 msgid "Time · {timeZone}"
 msgstr "เวลา · {timeZone}"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Time is up"
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Time, link, who, what you sent"
@@ -13390,10 +13394,6 @@ msgstr "เลิกทำ"
 msgid "Undo resume change"
 msgstr "เลิกทำการเปลี่ยนแปลงประวัติย่อ"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Unduh QR"
-msgstr ""
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
 msgid "Unique code"
@@ -13644,6 +13644,10 @@ msgstr "ใช้ตัวอย่าง"
 msgid "Use the standard heading"
 msgstr "ใช้ส่วนหัวมาตรฐาน"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Use them now"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "ใช้คำตอบเหล่านี้"
@@ -13718,6 +13722,10 @@ msgstr "ใช้เสียงของเบราว์เซอร์"
 #: src/libs/locale.ts
 msgid "Uzbek"
 msgstr "อุซเบก"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Valid for <0/>"
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
@@ -13863,6 +13871,10 @@ msgstr "การตั้งค่าเสียง"
 msgid "Volunteer"
 msgstr "อาสาสมัคร"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"
 msgstr "รอคุณอยู่"
@@ -13895,10 +13907,6 @@ msgstr "เราไม่สามารถอ่าน \"{0}\" ได้ ป�
 #: src/features/auth/pages/error.tsx
 msgid "We couldn't read your profile from the provider."
 msgstr "เราไม่สามารถอ่านโปรไฟล์ของคุณจากผู้ให้บริการได้"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "We email you the moment it is verified."
-msgstr ""
 
 #. placeholder {0}: dates.raw
 #: src/features/resume/editor/write/dates-field.tsx
@@ -14428,10 +14436,6 @@ msgstr "คุณตอบ: {answer}"
 msgid "You can close this and come back later."
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "You can close this any time; the order stays in Transactions."
-msgstr ""
-
 #: src/features/resume/editor/save-status.tsx
 msgid "You can keep editing. Changes sync when you're back online. Download and Share need a connection."
 msgstr "คุณสามารถแก้ไขต่อได้ เปลี่ยนการซิงค์เมื่อคุณกลับมาออนไลน์ ดาวน์โหลดและแบ่งปันจำเป็นต้องมีการเชื่อมต่อ"
@@ -14439,10 +14443,6 @@ msgstr "คุณสามารถแก้ไขต่อได้ เปล�
 #: src/features/career/workspace/apply.tsx
 msgid "You can keep up to 30 application questions."
 msgstr "คุณเก็บคำถามในใบสมัครได้สูงสุด 30 ข้อ"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "You can send another proof while this order is still open."
-msgstr ""
 
 #: src/hooks/use-sign-out.ts
 msgid "You can sign back in at any time."

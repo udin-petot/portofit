@@ -1499,7 +1499,7 @@ msgid "Added to Prepare"
 msgstr "Tayyorgarlikka qo'shildi"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "added to your account."
+msgid "Added: {contents}."
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -1735,6 +1735,10 @@ msgstr "Amxar tili"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "Amount"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Amount paid"
 msgstr ""
 
 #: src/features/career/manual-offer-dialog.tsx
@@ -2323,8 +2327,9 @@ msgstr "Zaxira kodi"
 msgid "Backup codes copied to clipboard."
 msgstr "Zaxira kodlari buferga nusxalandi."
 
+#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now"
+msgid "Balance now: {0}."
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2592,9 +2597,17 @@ msgstr "Dasturiy ta'minot sizning rezyumeingizni o'qiy oladimi?"
 msgid "Cancel"
 msgstr "Bekor qilish"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancel order"
+msgstr ""
+
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Cancelled"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancelling…"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -3000,11 +3013,15 @@ msgstr "Murabbiy"
 msgid "Coach message"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/plan-copy.ts
 #: src/features/quota/page.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
+msgid "Coach messages"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgctxt "credit count"
 msgid "Coach messages"
 msgstr ""
 
@@ -3191,10 +3208,6 @@ msgstr "Bog'liqliklar topilmoqda"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Connection problem"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Connection problem. Your order is still saved, try loading its status again."
 msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
@@ -3416,6 +3429,10 @@ msgstr "Bu faktni tuzatish"
 msgid "Corrected {correctedOn} · original kept"
 msgstr "{correctedOn} tuzatildi · asli saqlangan"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not cancel the order. Try again."
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Could not complete this connection. Restart the connection from your client and try again."
 msgstr "Bu ulanish tugallanmadi. Mijozdan ulanishni qayta yoqing va qaytadan urinib ko'ring."
@@ -3440,6 +3457,10 @@ msgstr "PDF faylini yaratib bo'lmadi. Iltimos, qayta urinib ko'ring."
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "Rezyumengizni chop etishga tayyorlab bo'lmadi. Iltimos, qayta urinib ko'ring."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not save the QR. Try again."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3967,10 +3988,6 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Credits land in your account the moment it passes."
-msgstr ""
-
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop and Upload"
 msgstr "Rasmni qirqish va yuklash"
@@ -4341,10 +4358,6 @@ msgstr "Tafsilotlar"
 msgid "Details from the provider:"
 msgstr "Provayderdan tafsilotlar:"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
-msgstr ""
-
 #: src/features/career/workspace/practise.tsx
 msgid "Dictation started"
 msgstr "Diktovka boshlandi"
@@ -4443,7 +4456,6 @@ msgstr "{0} yubormang"
 msgid "Donate"
 msgstr "Xayriya qiling"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Done"
 msgstr "Bajarildi"
@@ -4459,6 +4471,7 @@ msgstr "Qayta tekshirilmoqda"
 
 #. Action button to download two-factor backup codes as a text file
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/practise.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4485,10 +4498,6 @@ msgstr "CSV-ni yuklab oling"
 msgid "Download failed."
 msgstr "Yuklab olinmadi."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download invoice"
-msgstr ""
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/resume/public/public-resume.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4499,6 +4508,10 @@ msgstr "PDF yuklab olish"
 #: src/features/resume/share/download-tab.tsx
 msgid "Download PDF instead"
 msgstr "Buning o'rniga PDF yuklab oling"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Download the QR"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
@@ -5630,10 +5643,6 @@ msgstr "To'liq ism"
 msgid "Full Width"
 msgstr "To‘liq kenglik"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Gagal menyimpan QR. Coba lagi."
-msgstr ""
-
 #: src/dialogs/resume/index.tsx
 msgid "Generate a random name"
 msgstr "Tasodifiy ism yaratish"
@@ -6320,8 +6329,11 @@ msgid "Interviews and follow-ups by date."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
-#: src/features/billing/payment-dialog.tsx
 msgid "Invoice"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Invoice {invoiceNumber} is also in your email."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -7393,16 +7405,8 @@ msgstr "O'rta"
 msgid "Mentor other designers"
 msgstr "Boshqa dizaynerlarga mentorlik qilish"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
-msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Menyiapkan…"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Menyimpan…"
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
@@ -8707,7 +8711,15 @@ msgid "Orange"
 msgstr "To‘q sariq"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order expired"
+msgid "Order cancelled. Nothing was charged."
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order closed"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order no."
 msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
@@ -8822,7 +8834,6 @@ msgstr "Sahifani o'qish tugamadi."
 msgid "Page view"
 msgstr "Sahifa ko'rinishi"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Paid"
@@ -8835,6 +8846,10 @@ msgstr ""
 #. placeholder {0}: tanggal(data.snapshot.paidAt)
 #: src/features/billing/invoice-sheet.tsx
 msgid "Paid {0}"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Paid but the credits have not arrived?"
 msgstr ""
 
 #: src/features/quota/page.tsx
@@ -9145,10 +9160,6 @@ msgstr "Rasm"
 
 #: src/features/career/coach-action-proposal.tsx
 msgid "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -9564,7 +9575,7 @@ msgid "Proof rejected"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning."
+msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning. Credits land in your account the moment it passes."
 msgstr ""
 
 #: src/features/billing/use-proof-upload.ts
@@ -10704,6 +10715,10 @@ msgstr "Faylni barcha sahifalar toʻgʻri holatda boʻlgan holda saqlang."
 msgid "Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a match score."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
 msgstr "Solishtirish uchun bu taklif shartlarini saqlash"
@@ -10819,6 +10834,7 @@ msgstr "Saqlanmoqda {0}/{username}/{slug}… Saqlangandan keyin nusxa olish mumk
 msgid "Saving is taking longer than expected. Your changes are still open."
 msgstr "Saqlash kutilganidan ko'proq vaqt talab qilmoqda. Oʻzgartirishlaringiz hali ham ochiq."
 
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -10828,6 +10844,10 @@ msgstr "… saqlanmoqda"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "Ovoz chiqarib ayting"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/features/billing/payment-steps.tsx
 msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
@@ -11508,10 +11528,6 @@ msgstr "Har bir sahifada bosh harflar bilan yozilgan bo'lim sarlavhalari va asos
 msgid "Single-column; polished and serious for senior or enterprise-level positions."
 msgstr "Bir ustunli; sayqallangan va jiddiy, yuqori darajali yoki korporativ lavozimlar uchun."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Sisa waktu"
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Situation"
@@ -11858,10 +11874,6 @@ msgstr "Statistika"
 msgid "Status"
 msgstr "Holat"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Status could not be read"
-msgstr ""
-
 #: src/hooks/use-form-blocker.tsx
 msgid "Stay"
 msgstr "Qolish"
@@ -11976,10 +11988,6 @@ msgstr "90 kundagi muvaffaqiyat · keyingi qadam"
 
 #: src/features/career/coach-action-proposal.tsx
 msgid "Sudah ada di lamaran"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Sudah bayar tapi kredit belum masuk?"
 msgstr ""
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
@@ -12428,10 +12436,6 @@ msgstr "Murabbiy siz aytgan faktlarni saqlaydi va bu haqda xabar beradi. Buni be
 msgid "The copy is linked to the application, so Check and the assistant use its posting."
 msgstr "Nusxa ish uchun ariza bilan bog'langan, shuning uchun Check va yordamchi uning ish e'lonidan foydalanadi."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "The deadline passed before the proof arrived. This order is closed and cannot be paid again."
-msgstr ""
-
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Oxiri boshlanishidan oldin."
@@ -12470,10 +12474,6 @@ msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "The interview is over"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "The invoice is attached to the email we just sent."
 msgstr ""
 
 #: src/features/applications/start/start-page.tsx
@@ -12666,6 +12666,10 @@ msgstr "Xizmat kvotasi tugadi."
 #: src/features/settings/ai/web-access.tsx
 msgid "The service rejected the credentials."
 msgstr "Xizmat hisob ma'lumotlarini rad etdi."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "The status could not be loaded. Your order is still saved, so try again."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run."
@@ -12884,6 +12888,10 @@ msgstr "Bu dastur ushbu fayl matnini qanchalik aniq ajratib ola olishini o'lchay
 msgid "This month"
 msgstr "Bu oy"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This order can no longer be paid. Nothing was charged."
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "Bu sahifa kesilgan yoki toʻliq emas. Ishlatishdan oldin asl nusxasini tekshiring."
@@ -13024,10 +13032,6 @@ msgstr "Vaqt · {0}"
 #: src/features/career/schedule-sheet.tsx
 msgid "Time · {timeZone}"
 msgstr "Vaqt · {timeZone}"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Time is up"
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Time, link, who, what you sent"
@@ -13390,10 +13394,6 @@ msgstr "Bekor qilish"
 msgid "Undo resume change"
 msgstr "Rezyume o'zgarishini bekor qilish"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Unduh QR"
-msgstr ""
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
 msgid "Unique code"
@@ -13644,6 +13644,10 @@ msgstr "Namuna ishlatish"
 msgid "Use the standard heading"
 msgstr "Standart sarlavhadan foydalaning"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Use them now"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Bu javoblardan foydalanish"
@@ -13718,6 +13722,10 @@ msgstr "Brauzeringiz ovozidan foydalanadi"
 #: src/libs/locale.ts
 msgid "Uzbek"
 msgstr "O'zbek tili"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Valid for <0/>"
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
@@ -13863,6 +13871,10 @@ msgstr "Ovoz sozlamalari"
 msgid "Volunteer"
 msgstr "Ko‘ngillilar"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"
 msgstr "Sizni kutmoqda"
@@ -13895,10 +13907,6 @@ msgstr "Biz \"{0}\" ni o'qiy olmadik. Sanalarni tartiblash va izchil chop etish 
 #: src/features/auth/pages/error.tsx
 msgid "We couldn't read your profile from the provider."
 msgstr "Profilingizni provayderdan o‘qiy olmadik."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "We email you the moment it is verified."
-msgstr ""
 
 #. placeholder {0}: dates.raw
 #: src/features/resume/editor/write/dates-field.tsx
@@ -14428,10 +14436,6 @@ msgstr "Siz javob berdingiz: {answer}"
 msgid "You can close this and come back later."
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "You can close this any time; the order stays in Transactions."
-msgstr ""
-
 #: src/features/resume/editor/save-status.tsx
 msgid "You can keep editing. Changes sync when you're back online. Download and Share need a connection."
 msgstr "Tahrirlashni davom ettirishingiz mumkin. Qayta onlayn bo'lganingizda sinxronlashni o'zgartiradi. Yuklab olish va ulashish uchun ulanish kerak."
@@ -14439,10 +14443,6 @@ msgstr "Tahrirlashni davom ettirishingiz mumkin. Qayta onlayn bo'lganingizda sin
 #: src/features/career/workspace/apply.tsx
 msgid "You can keep up to 30 application questions."
 msgstr "30 tagacha ariza savolini saqlashingiz mumkin."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "You can send another proof while this order is still open."
-msgstr ""
 
 #: src/hooks/use-sign-out.ts
 msgid "You can sign back in at any time."

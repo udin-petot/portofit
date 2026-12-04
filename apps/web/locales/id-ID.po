@@ -1500,8 +1500,8 @@ msgid "Added to Prepare"
 msgstr "Ditambahkan ke Persiapan"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "added to your account."
-msgstr "ditambahkan ke akun Anda."
+msgid "Added: {contents}."
+msgstr "Ditambahkan: {contents}."
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Address"
@@ -1737,6 +1737,10 @@ msgstr "Amharik"
 #: src/features/billing/invoice-sheet.tsx
 msgid "Amount"
 msgstr "Jumlah"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Amount paid"
+msgstr "Dibayar"
 
 #: src/features/career/manual-offer-dialog.tsx
 msgid "Amounts must be zero or more."
@@ -2324,9 +2328,10 @@ msgstr "Kode cadangan"
 msgid "Backup codes copied to clipboard."
 msgstr "Kode cadangan disalin ke papan klip."
 
+#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now"
-msgstr "Saldo sekarang"
+msgid "Balance now: {0}."
+msgstr "Saldo sekarang: {0}."
 
 #: src/features/homepage/sheet.tsx
 msgid "Banner"
@@ -2593,10 +2598,18 @@ msgstr "Bisakah perangkat lunak membaca resume Anda?"
 msgid "Cancel"
 msgstr "Batalkan"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancel order"
+msgstr "Batalkan pesanan"
+
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Cancelled"
 msgstr "Dibatalkan"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancelling…"
+msgstr "Membatalkan…"
 
 #: src/features/billing/pricing.tsx
 msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
@@ -2811,7 +2824,7 @@ msgstr "Memeriksa preferensi Anda"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Checking your proof"
-msgstr "Memeriksa bukti Anda"
+msgstr "Memeriksa bukti kamu"
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Checking… Copy is available after saving."
@@ -3001,13 +3014,17 @@ msgstr "Coach"
 msgid "Coach message"
 msgstr "pesan Coach"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/plan-copy.ts
 #: src/features/quota/page.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
 msgstr "Pesan Coach"
+
+#: src/features/billing/payment-dialog.tsx
+msgctxt "credit count"
+msgid "Coach messages"
+msgstr "pesan Coach"
 
 #: src/features/billing/transactions.tsx
 msgid "code"
@@ -3193,10 +3210,6 @@ msgstr "Menghubungkan titik-titik"
 #: src/features/billing/payment-dialog.tsx
 msgid "Connection problem"
 msgstr "Masalah koneksi"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Connection problem. Your order is still saved, try loading its status again."
-msgstr "Masalah koneksi. Pesanan Anda tetap tersimpan, coba muat ulang statusnya."
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Connection saved"
@@ -3417,6 +3430,10 @@ msgstr "Koreksi fakta ini"
 msgid "Corrected {correctedOn} · original kept"
 msgstr "Dikoreksi {correctedOn} · versi asli disimpan"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not cancel the order. Try again."
+msgstr "Pesanan gagal dibatalkan. Coba lagi."
+
 #: src/features/auth/pages/consent.tsx
 msgid "Could not complete this connection. Restart the connection from your client and try again."
 msgstr "Koneksi ini tidak dapat diselesaikan. Mulai ulang koneksi dari klien Anda, lalu coba lagi."
@@ -3441,6 +3458,10 @@ msgstr "Tidak dapat membuat PDF. Silakan coba lagi."
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "Tidak dapat menyiapkan resume Anda untuk dicetak. Silakan coba lagi."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not save the QR. Try again."
+msgstr "Gagal menyimpan QR. Coba lagi."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3968,10 +3989,6 @@ msgstr "Riwayat kredit"
 msgid "Credits"
 msgstr "Kredit"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Credits land in your account the moment it passes."
-msgstr "Kredit masuk ke akun Anda begitu pembayaran lolos."
-
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop and Upload"
 msgstr "Pangkas dan Unggah"
@@ -4342,10 +4359,6 @@ msgstr "Detail"
 msgid "Details from the provider:"
 msgstr "Detail dari penyedia:"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
-msgstr "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
-
 #: src/features/career/workspace/practise.tsx
 msgid "Dictation started"
 msgstr "Dikte dimulai"
@@ -4444,7 +4457,6 @@ msgstr "Jangan kirim {0}"
 msgid "Donate"
 msgstr "Donasi"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Done"
 msgstr "Selesai"
@@ -4460,6 +4472,7 @@ msgstr "Memeriksa ulang"
 
 #. Action button to download two-factor backup codes as a text file
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/practise.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4486,10 +4499,6 @@ msgstr "Unduh CSV"
 msgid "Download failed."
 msgstr "Pengunduhan gagal."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download invoice"
-msgstr "Unduh invoice"
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/resume/public/public-resume.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4500,6 +4509,10 @@ msgstr "Unduh PDF"
 #: src/features/resume/share/download-tab.tsx
 msgid "Download PDF instead"
 msgstr "Unduh PDF sebagai gantinya"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Download the QR"
+msgstr "Unduh QR"
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
@@ -5631,10 +5644,6 @@ msgstr "Nama lengkap"
 msgid "Full Width"
 msgstr "Lebar Penuh"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Gagal menyimpan QR. Coba lagi."
-msgstr "Gagal menyimpan QR. Coba lagi."
-
 #: src/dialogs/resume/index.tsx
 msgid "Generate a random name"
 msgstr "Hasilkan nama acak"
@@ -6321,9 +6330,12 @@ msgid "Interviews and follow-ups by date."
 msgstr "Wawancara dan susulan menurut tanggal."
 
 #: src/features/billing/invoice-sheet.tsx
-#: src/features/billing/payment-dialog.tsx
 msgid "Invoice"
 msgstr "Invoice"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Invoice {invoiceNumber} is also in your email."
+msgstr "Invoice {invoiceNumber} juga dikirim ke email kamu."
 
 #: src/features/career/offers.tsx
 msgid "Is equity part of the offer?"
@@ -7394,17 +7406,9 @@ msgstr "Sedang"
 msgid "Mentor other designers"
 msgstr "Membimbing desainer lain"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
-msgstr "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
-
 #: src/features/billing/pricing.tsx
 msgid "Menyiapkan…"
 msgstr "Menyiapkan…"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Menyimpan…"
-msgstr "Menyimpan…"
 
 #: src/features/assistant/conversation.tsx
 msgid "Message copied"
@@ -8708,8 +8712,16 @@ msgid "Orange"
 msgstr "Oranye"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order expired"
-msgstr "Pesanan hangus"
+msgid "Order cancelled. Nothing was charged."
+msgstr "Pesanan dibatalkan. Tidak ada dana yang terpotong."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order closed"
+msgstr "Pesanan ditutup"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order no."
+msgstr "No. pesanan"
 
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Order waiting for payment"
@@ -8823,7 +8835,6 @@ msgstr "Pembacaan halaman belum selesai."
 msgid "Page view"
 msgstr "Tampilan halaman"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Paid"
@@ -8837,6 +8848,10 @@ msgstr "LUNAS"
 #: src/features/billing/invoice-sheet.tsx
 msgid "Paid {0}"
 msgstr "Dibayar {0}"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Paid but the credits have not arrived?"
+msgstr "Sudah bayar tapi kredit belum masuk?"
 
 #: src/features/quota/page.tsx
 msgid "paid Coach messages left"
@@ -9147,10 +9162,6 @@ msgstr "Gambar"
 #: src/features/career/coach-action-proposal.tsx
 msgid "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
 msgstr "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
-msgstr "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Pipeline flow"
@@ -9565,8 +9576,8 @@ msgid "Proof rejected"
 msgstr "Bukti ditolak"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning."
-msgstr "Bukti terkirim. Admin memeriksa manual, jam 06.00–22.00 WIB. Bukti yang masuk di luar jam itu dicek pagi berikutnya."
+msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning. Credits land in your account the moment it passes."
+msgstr "Bukti terkirim. Admin memeriksanya manual, 06.00–22.00 WIB. Bukti yang masuk di luar jam itu dicek pagi berikutnya. Kredit masuk ke akun kamu begitu lolos."
 
 #: src/features/billing/use-proof-upload.ts
 msgid "Proof sent. An admin checks it by hand, then the credits arrive automatically."
@@ -10705,6 +10716,10 @@ msgstr "Simpan file dengan setiap halaman tegak."
 msgid "Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a match score."
 msgstr "Simpan lowongan incaranmu beserta iklannya. PortoFit menyesuaikan resume-mu ke lowongan itu, lengkap dengan surat lamaran dan skor kecocokan."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgstr "Simpan QR-nya, lalu buka aplikasi bank atau e-wallet, pilih Scan, dan ambil dari galeri."
+
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
 msgstr "Simpan syarat penawaran ini untuk dibandingkan"
@@ -10820,6 +10835,7 @@ msgstr "Menyimpan {0}/{username}/{slug}… Salinan tersedia setelah disimpan."
 msgid "Saving is taking longer than expected. Your changes are still open."
 msgstr "Penghematan membutuhkan waktu lebih lama dari yang diperkirakan. Perubahan Anda masih terbuka."
 
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -10829,6 +10845,10 @@ msgstr "Menyimpan…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "Ucapkan dengan bersuara"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgstr "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 
 #: src/features/billing/payment-steps.tsx
 msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
@@ -11509,10 +11529,6 @@ msgstr "Tata letak satu kolom dengan judul bagian huruf kapital dan garis atas b
 msgid "Single-column; polished and serious for senior or enterprise-level positions."
 msgstr "Satu kolom; rapi dan serius untuk posisi tingkat senior atau level perusahaan."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Sisa waktu"
-msgstr "Sisa waktu"
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Situation"
@@ -11859,10 +11875,6 @@ msgstr "Statistik"
 msgid "Status"
 msgstr "Status"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Status could not be read"
-msgstr "Status tidak bisa dibaca"
-
 #: src/hooks/use-form-blocker.tsx
 msgid "Stay"
 msgstr "Tetap"
@@ -11978,10 +11990,6 @@ msgstr "Keberhasilan dalam 90 hari · langkah berikutnya"
 #: src/features/career/coach-action-proposal.tsx
 msgid "Sudah ada di lamaran"
 msgstr "Sudah ada di lamaran"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Sudah bayar tapi kredit belum masuk?"
-msgstr "Sudah bayar tapi kredit belum masuk?"
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Suggest again"
@@ -12429,10 +12437,6 @@ msgstr "Coach menyimpan pengalaman yang kamu sebutkan dan memberi tahu kamu. Kam
 msgid "The copy is linked to the application, so Check and the assistant use its posting."
 msgstr "Salinannya ditautkan ke lamaran pekerjaan, jadi Periksa dan asisten menggunakan postingan pekerjaannya."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "The deadline passed before the proof arrived. This order is closed and cannot be paid again."
-msgstr "Batas waktu lewat sebelum bukti diterima. Pesanan ini ditutup dan tidak bisa dibayar lagi."
-
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "Akhir adalah sebelum permulaan."
@@ -12472,10 +12476,6 @@ msgstr "Wawancara sudah dekat"
 #: src/features/career/workspace/shell.tsx
 msgid "The interview is over"
 msgstr "Wawancara sudah lewat"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "The invoice is attached to the email we just sent."
-msgstr "Invoice terlampir di email yang baru kami kirim."
 
 #: src/features/applications/start/start-page.tsx
 msgid "The job"
@@ -12667,6 +12667,10 @@ msgstr "Kuota layanan telah habis."
 #: src/features/settings/ai/web-access.tsx
 msgid "The service rejected the credentials."
 msgstr "Layanan menolak kredensial."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "The status could not be loaded. Your order is still saved, so try again."
+msgstr "Status gagal dimuat. Pesanan kamu tetap tersimpan, coba lagi."
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run."
@@ -12885,6 +12889,10 @@ msgstr "Ini mengukur seberapa setia perangkat lunak dapat mengekstrak teks dari 
 msgid "This month"
 msgstr "Bulan ini"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This order can no longer be paid. Nothing was charged."
+msgstr "Pesanan ini sudah tidak bisa dibayar. Tidak ada dana yang terpotong."
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "Halaman ini terpotong atau tidak lengkap. Periksa yang asli sebelum menggunakannya."
@@ -13025,10 +13033,6 @@ msgstr "Waktu · {0}"
 #: src/features/career/schedule-sheet.tsx
 msgid "Time · {timeZone}"
 msgstr "Waktu · {timeZone}"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Time is up"
-msgstr "Waktu habis"
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Time, link, who, what you sent"
@@ -13391,10 +13395,6 @@ msgstr "Urungkan"
 msgid "Undo resume change"
 msgstr "Membatalkan perubahan resume"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Unduh QR"
-msgstr "Unduh QR"
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
 msgid "Unique code"
@@ -13645,6 +13645,10 @@ msgstr "Gunakan contoh"
 msgid "Use the standard heading"
 msgstr "Gunakan judul standar"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Use them now"
+msgstr "Pakai sekarang"
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "Gunakan jawaban ini"
@@ -13719,6 +13723,10 @@ msgstr "Memakai suara browser Anda"
 #: src/libs/locale.ts
 msgid "Uzbek"
 msgstr "Uzbek"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Valid for <0/>"
+msgstr "Berlaku <0/> lagi"
 
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
@@ -13864,6 +13872,10 @@ msgstr "Pengaturan suara"
 msgid "Volunteer"
 msgstr "Relawan"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
+msgstr "Menunggu pembayaran. Kredit masuk sendiri begitu pembayaran berhasil."
+
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"
 msgstr "Menunggu Anda"
@@ -13896,10 +13908,6 @@ msgstr "Kami tidak dapat membaca \"{0}\". Masukkan tanggal agar terurut dan dice
 #: src/features/auth/pages/error.tsx
 msgid "We couldn't read your profile from the provider."
 msgstr "Kami tidak dapat membaca profil Anda dari penyedia."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "We email you the moment it is verified."
-msgstr "Kami email Anda begitu pembayaran terverifikasi."
 
 #. placeholder {0}: dates.raw
 #: src/features/resume/editor/write/dates-field.tsx
@@ -14429,10 +14437,6 @@ msgstr "Anda menjawab: {answer}"
 msgid "You can close this and come back later."
 msgstr "Boleh ditutup, bisa dibuka lagi nanti."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "You can close this any time; the order stays in Transactions."
-msgstr "Boleh ditutup kapan saja. Pesanan tetap ada di Transaksi."
-
 #: src/features/resume/editor/save-status.tsx
 msgid "You can keep editing. Changes sync when you're back online. Download and Share need a connection."
 msgstr "Anda dapat terus mengedit. Mengubah sinkronisasi saat Anda kembali online. Unduh dan Bagikan memerlukan koneksi."
@@ -14440,10 +14444,6 @@ msgstr "Anda dapat terus mengedit. Mengubah sinkronisasi saat Anda kembali onlin
 #: src/features/career/workspace/apply.tsx
 msgid "You can keep up to 30 application questions."
 msgstr "Anda dapat menyimpan hingga 30 pertanyaan lamaran."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "You can send another proof while this order is still open."
-msgstr "Anda bisa mengirim bukti lain selama pesanan ini masih terbuka."
 
 #: src/hooks/use-sign-out.ts
 msgid "You can sign back in at any time."

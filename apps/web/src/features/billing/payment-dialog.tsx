@@ -2,21 +2,23 @@ import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
+import { useNavigate } from "@tanstack/react-router";
 import { QRCodeCanvas } from "qrcode.react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Dialog, DialogContent, DialogTitle } from "@reactive-resume/ui/components/dialog";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@reactive-resume/ui/components/sheet";
+import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { formatRupiah, PROOF_ACCEPT, whatsappLink } from "./config";
 import { Countdown } from "./countdown";
-import { orderCreditItems } from "./credit-summary";
+import { orderCreditItems, type CreditItem } from "./credit-summary";
 import { savePdf } from "./invoice-sheet";
-import { paymentPhase } from "./payment-phase";
+import { paymentPhase, type PaymentPhase } from "./payment-phase";
+import { PaymentQr } from "./payment-qr";
 import { PaymentSteps } from "./payment-steps";
 import { getPlanCopy } from "./plan-copy";
-import { QrMorph } from "./qr-morph";
 import { useNarrowScreen } from "./use-narrow-screen";
 import { useProofUpload } from "./use-proof-upload";
 import { orpc } from "@/libs/orpc/client";
@@ -30,23 +32,39 @@ type PaymentDialogProps = {
 
 const CHIP = {
 	warn: "bg-warn-soft text-warn-text",
-	accent: "bg-accent-soft text-accent-text",
 	danger: "bg-danger-soft text-danger-text",
 } as const;
 
-/** Nama satuan kredit untuk satu jenis. Dipakai di ringkasan setelah pembayaran dan saldo. */
+/** Ikon kecil sebaris dengan judul untuk keadaan akhir. Diam: tanda keadaan, bukan hiasan yang bergerak. */
+const TITLE_ICON: Partial<
+	Record<PaymentPhase, { name: "check-circle" | "x-circle" | "warning-circle" | "clock"; ink: string }>
+> = {
+	lunas: { name: "check-circle", ink: "text-accent-text" },
+	kedaluwarsa: { name: "x-circle", ink: "text-ink-3" },
+	ditolak: { name: "x-circle", ink: "text-danger-text" },
+	galat: { name: "warning-circle", ink: "text-warn-text" },
+	menunggu_dicek: { name: "clock", ink: "text-warn-text" },
+};
+
+/** Nama satuan kredit untuk satu jenis. Dipakai di isi paket, yang ditambahkan, dan saldo. */
 function creditNoun(kind: string, count: number) {
 	if (kind === "interview") return count === 1 ? t`interview credit` : t`interview credits`;
-	if (kind === "coach") return count === 1 ? t`Coach message` : t`Coach messages`;
+	if (kind === "coach") {
+		// A count inside a sentence ("10 pesan Coach"), not the heading "Pesan Coach" used elsewhere.
+		return count === 1 ? t`Coach message` : t({ context: "credit count", message: "Coach messages" });
+	}
 	return count === 1 ? t`application credit` : t`application credits`;
+}
+
+/** "1 kredit lamaran · 10 pesan Coach" dalam satu baris. */
+function creditList(items: CreditItem[], count: (item: CreditItem) => number = (item) => item.credits) {
+	return items.map((item) => `${count(item)} ${creditNoun(item.kind, count(item))}`).join(" · ");
 }
 
 /** Satu chip status. Titiknya menandai keadaan yang nyata, bukan hiasan. */
 function StatusChip({ tone, children }: { tone: keyof typeof CHIP; children: ReactNode }) {
 	return (
-		<span
-			className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium", CHIP[tone])}
-		>
+		<span className={cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium", CHIP[tone])}>
 			<span className="size-1.5 rounded-full bg-current" />
 			{children}
 		</span>
@@ -59,8 +77,8 @@ function Detail({ rows }: { rows: Array<{ key: string; label: ReactNode; value: 
 		<dl className="divide-y divide-line rounded-lg border border-line">
 			{rows.map((row) => (
 				<div key={row.key} className="flex items-center justify-between gap-3 px-3 py-2.5">
-					<dt className="shrink-0 text-xs text-ink-3">{row.label}</dt>
-					<dd className="min-w-0 truncate text-right text-[13px] text-ink">{row.value}</dd>
+					<dt className="shrink-0 text-sm text-ink-2">{row.label}</dt>
+					<dd className="min-w-0 truncate text-right text-sm text-ink">{row.value}</dd>
 				</div>
 			))}
 		</dl>
@@ -68,11 +86,13 @@ function Detail({ rows }: { rows: Array<{ key: string; label: ReactNode; value: 
 }
 
 /**
- * Pembayaran manual di satu popup. Ponsel memakai lembar bawah, desktop memakai dialog tengah.
+ * Pembayaran di satu popup. Ponsel memakai lembar bawah, desktop memakai dialog tengah.
  * Menutup popup tidak membatalkan pesanan: status hidup di server dan bisa dibuka lagi kapan saja.
+ * Membatalkan adalah tombol tersendiri.
  */
 export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProps) {
 	const narrow = useNarrowScreen();
+	const navigate = useNavigate();
 	const { i18n } = useLingui();
 	const english = i18n.locale.startsWith("en");
 	const [expired, setExpired] = useState(false);
@@ -114,6 +134,7 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 	});
 
 	const createOrder = useMutation(orpc.billing.createOrder.mutationOptions());
+	const cancelOrder = useMutation(orpc.billing.cancelOrder.mutationOptions());
 	const downloadInvoice = useMutation(orpc.invoice.download.mutationOptions({ meta: { noInvalidate: true } }));
 
 	const plan = order
@@ -121,10 +142,12 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 		: null;
 	// Bundel punya beberapa jenis kredit. Jangan pernah menampilkan totalnya sebagai kredit lamaran.
 	const creditItems = orderCreditItems(order);
+	const contents = creditList(creditItems);
 	// Pesanan gateway tidak memakai kode unik, unggah bukti, atau konfirmasi WhatsApp: QR-nya
 	// per pesanan dan kredit masuk sendiri setelah gateway melapor.
 	const provider = order?.provider ?? "manual";
 	const gateway = provider === "midtrans" || provider === "paywuz";
+	const orderNumber = order ? order.id.slice(0, 8).toUpperCase() : "";
 
 	const copyAmount = async () => {
 		if (!order) return;
@@ -184,11 +207,33 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 		onRestart?.(next.id);
 	};
 
+	const cancel = async () => {
+		if (!order) return;
+		try {
+			await cancelOrder.mutateAsync({ orderId: order.id });
+			toast.add({ type: "success", description: t`Order cancelled. Nothing was charged.` });
+			onClose();
+		} catch {
+			toast.add({ type: "error", description: t`Could not cancel the order. Try again.` });
+			void status.refetch();
+		}
+	};
+
+	/** Kredit lamaran dipakai di lamaran; wawancara dan Coach dipakai di Persiapan. */
+	const openCredits = () => {
+		const target =
+			creditItems.length === 0 || creditItems.some((item) => item.kind === "application")
+				? "/dashboard/applications"
+				: "/dashboard/career";
+		onClose();
+		void navigate({ to: target });
+	};
+
 	const title =
 		phase === "lunas"
 			? t`Payment received`
 			: phase === "kedaluwarsa"
-				? t`Time is up`
+				? t`Order closed`
 				: phase === "ditolak"
 					? t`Proof rejected`
 					: phase === "galat"
@@ -197,36 +242,78 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 							? t`Checking your proof`
 							: t`Finish the payment`;
 
+	const titleIcon = TITLE_ICON[phase];
+	const heading = (
+		<>
+			{titleIcon ? <Icon name={titleIcon.name} size={20} className={cn("shrink-0", titleIcon.ink)} /> : null}
+			{title}
+		</>
+	);
+
 	const summary = order ? (
 		<div className="grid gap-0.5 text-center">
-			<p className="text-[11px] tracking-[0.06em] text-ink-3 uppercase">
-				{phase === "menunggu" || phase === "mengunggah" ? <Trans>Total to pay</Trans> : <Trans>Total</Trans>}
+			<p className="text-sm text-ink-2">
+				<Trans>Total to pay</Trans>
 			</p>
 			<p className="text-[30px] leading-9 font-semibold text-ink tabular-nums max-sm:text-[28px]">
 				{formatRupiah(order.totalIdr)}
 			</p>
-			<p className="truncate text-[13px] text-ink-3">{plan?.name}</p>
+			<p className="text-sm leading-5 text-ink-2">
+				<span className="font-medium text-ink">{plan?.name}</span>
+				{contents ? <span> · {contents}</span> : null}
+			</p>
 		</div>
 	) : (
-		<div className="grid gap-2" aria-hidden="true">
-			<span className="h-2.5 w-20 animate-pulse rounded-sm bg-sunken" />
+		<div className="grid justify-items-center gap-2" aria-hidden="true">
+			<span className="h-3 w-24 animate-pulse rounded-sm bg-sunken" />
 			<span className="h-8 w-40 animate-pulse rounded-sm bg-sunken" />
 		</div>
 	);
 
 	const planRow = { key: "plan", label: <Trans>Plan</Trans>, value: plan?.name };
-	const amountRow = {
+	const totalRow = {
 		key: "amount",
-		label: phase === "ditolak" ? <Trans>Total</Trans> : <Trans>Paid</Trans>,
+		label: <Trans>Total</Trans>,
 		value: <span className="tabular-nums">{formatRupiah(order?.totalIdr ?? 0)}</span>,
 	};
+
+	/** Nomor pesanan, batalkan, dan bantuan: sama untuk jalur QRIS otomatis dan manual. */
+	const orderFooter = order ? (
+		<div className="grid gap-1 border-t border-line pt-3 text-sm">
+			<div className="flex items-center justify-between gap-3">
+				<p className="text-ink-2">
+					<Trans>Order no.</Trans> <span className="font-mono text-ink">{orderNumber}</span>
+				</p>
+				<button
+					type="button"
+					disabled={cancelOrder.isPending}
+					onClick={() => void cancel()}
+					className="inline-flex min-h-10 items-center font-medium text-danger-text underline-offset-4 hover:underline disabled:opacity-50"
+				>
+					{cancelOrder.isPending ? <Trans>Cancelling…</Trans> : <Trans>Cancel order</Trans>}
+				</button>
+			</div>
+			{gateway ? (
+				<a
+					href={whatsappLink(
+						`Halo admin, pembayaran pesanan ${orderNumber} (${formatRupiah(order.totalIdr)}) sudah berhasil tapi kredit belum masuk.`,
+					)}
+					target="_blank"
+					rel="noreferrer"
+					className="inline-flex min-h-10 items-center justify-self-start font-medium text-accent-text underline-offset-4 hover:underline"
+				>
+					<Trans>Paid but the credits have not arrived?</Trans>
+				</a>
+			) : null}
+		</div>
+	) : null;
 
 	const waiting = (
 		<>
 			{gateway ? null : (
 				<div className="flex items-center justify-between gap-3 rounded-lg border border-line bg-sunken px-3 py-2.5">
 					<div>
-						<p className="text-[11px] text-ink-3">
+						<p className="text-sm text-ink-2">
 							<Trans>Unique code</Trans>
 						</p>
 						<p className="font-mono text-sm font-semibold tracking-[0.08em] text-ink">
@@ -240,23 +327,30 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			)}
 
 			{gateway ? (
-				<p className="text-center text-[13px] leading-5 text-ink-2">
-					<Trans>Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS.</Trans>{" "}
-					{order ? (
-						<span className="mt-0.5 block font-mono text-[11px] text-ink-3">{order.id.slice(0, 8).toUpperCase()}</span>
-					) : null}
+				<p className="text-center text-sm leading-5 text-balance text-ink-2">
+					{narrow ? (
+						<Trans>Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery.</Trans>
+					) : (
+						<Trans>Scan it with any bank or e-wallet app that supports QRIS.</Trans>
+					)}
 				</p>
 			) : (
 				<PaymentSteps />
 			)}
 
-			{/* QR per pesanan datang dari server kita, jadi tautan Midtrans tidak pernah sampai ke browser. */}
-			<QrMorph
-				phase={phase}
-				size={gateway ? 198 : 240}
-				src={gateway && provider === "midtrans" && order ? `/api/billing/qr/${order.id}` : undefined}
-				value={provider === "paywuz" && order?.qrString ? order.qrString : undefined}
-			/>
+			<div className="grid gap-2">
+				{/* QR per pesanan datang dari server kita, jadi tautan Midtrans tidak pernah sampai ke browser. */}
+				<PaymentQr
+					size={gateway ? 198 : 240}
+					src={gateway && provider === "midtrans" && order ? `/api/billing/qr/${order.id}` : undefined}
+					value={provider === "paywuz" && order?.qrString ? order.qrString : undefined}
+				/>
+				<p className="text-center text-sm text-ink-2">
+					<Trans>
+						Valid for <Countdown expiresAt={expiresAt} onExpire={() => setExpired(true)} className="font-medium" />
+					</Trans>
+				</p>
+			</div>
 
 			{provider === "paywuz" && order?.qrString ? (
 				<div className="hidden" aria-hidden="true">
@@ -266,53 +360,28 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 			{gateway && order ? (
 				<div className="grid gap-1.5">
-					<Button variant="secondary" className="h-11 text-xs" disabled={savingQr} onClick={() => void downloadQr()}>
-						{savingQr ? <Trans>Menyimpan…</Trans> : <Trans>Unduh QR</Trans>}
+					{/* Di HP QR di layar sendiri tidak bisa dipindai, jadi menyimpannya adalah langkah utama. */}
+					<Button
+						variant={narrow ? "primary" : "secondary"}
+						className="h-11 w-full"
+						disabled={savingQr}
+						onClick={() => void downloadQr()}
+					>
+						<Icon name="download-simple" size={16} />
+						{savingQr ? <Trans>Saving…</Trans> : <Trans>Download the QR</Trans>}
 					</Button>
 					{qrError ? (
-						<p role="alert" className="text-[11px] text-danger-text">
-							<Trans>Gagal menyimpan QR. Coba lagi.</Trans>
+						<p role="alert" className="text-center text-sm text-danger-text">
+							<Trans>Could not save the QR. Try again.</Trans>
 						</p>
 					) : null}
-					{/* Di HP petunjuk ini mubazir: pengguna memang sedang memegang HP-nya. */}
-					{narrow ? null : (
-						<p className="text-[11px] text-ink-3">
-							<Trans>Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet.</Trans>
-						</p>
-					)}
 				</div>
 			) : null}
 
-			<div className="flex items-center justify-center gap-1.5 rounded-lg border border-line bg-sunken px-3 py-2 text-xs text-warn-text">
-				<Icon name="clock" size={13} />
-				<Trans>Sisa waktu</Trans>
-				<Countdown
-					expiresAt={expiresAt}
-					onExpire={() => setExpired(true)}
-					className="font-medium text-warn-text tabular-nums"
-				/>
-			</div>
-
 			{gateway ? (
-				<div className="grid justify-items-center gap-1">
-					<p className="text-center text-[11px] leading-4 text-ink-3">
-						<Trans>
-							Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos.
-						</Trans>
-					</p>
-					{order ? (
-						<a
-							href={whatsappLink(
-								`Halo admin, pembayaran pesanan ${order.id.slice(0, 8).toUpperCase()} (${formatRupiah(order.totalIdr)}) sudah berhasil tapi kredit belum masuk.`,
-							)}
-							target="_blank"
-							rel="noreferrer"
-							className="text-[11px] font-medium text-accent-text underline-offset-4 hover:underline"
-						>
-							<Trans>Sudah bayar tapi kredit belum masuk?</Trans>
-						</a>
-					) : null}
-				</div>
+				<p className="text-center text-sm leading-5 text-balance text-ink-2">
+					<Trans>Waiting for the payment. Credits arrive by themselves once it goes through.</Trans>
+				</p>
 			) : (
 				<>
 					<div className="grid gap-2">
@@ -341,38 +410,29 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 					</div>
 
 					{proof.error ? (
-						<p role="alert" className="text-center text-xs text-danger-text">
+						<p role="alert" className="text-center text-sm text-danger-text">
 							{proof.error}
 						</p>
 					) : null}
 				</>
 			)}
 
-			{gateway ? null : (
-				<p className="text-center text-[11px] text-ink-3">
-					<Trans>You can close this any time; the order stays in Transactions.</Trans>
-				</p>
-			)}
+			{orderFooter}
 		</>
 	);
 
 	const reviewing = (
 		<>
-			<QrMorph phase={phase} />
-			<p className="mx-auto max-w-[330px] text-center text-[13px] leading-5 text-ink-2">
+			<p className="text-center text-sm leading-5 text-balance text-ink-2">
 				<Trans>
 					Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next
-					morning.
+					morning. Credits land in your account the moment it passes.
 				</Trans>
-				<br />
-				<span className="text-ink-3">
-					<Trans>Credits land in your account the moment it passes.</Trans>
-				</span>
 			</p>
 			<Detail
 				rows={[
 					planRow,
-					amountRow,
+					totalRow,
 					{
 						key: "status",
 						label: <Trans>Status</Trans>,
@@ -387,103 +447,68 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			<Button variant="secondary" className="h-11 w-full" onClick={onClose}>
 				<Trans>Close</Trans>
 			</Button>
-			<p className="text-center text-[11px] text-ink-3">
-				<Trans>We email you the moment it is verified.</Trans>
-			</p>
 		</>
 	);
 
+	// Saldo hanya ditulis bila berbeda dari yang baru ditambahkan; kalau sama, kalimat kedua mengulang yang pertama.
+	const showBalance = Boolean(balances) && creditItems.some((item) => (balances?.[item.kind] ?? 0) > item.credits);
+
 	const paid = (
 		<>
-			<QrMorph phase={phase} />
-			<p className="mx-auto max-w-[330px] text-center text-[13px] leading-5 text-ink-2">
-				{creditItems.length > 0 ? (
-					<>
-						{creditItems.map((item, index) => (
-							<span key={item.kind}>
-								{index > 0 ? " · " : null}
-								{item.credits} {creditNoun(item.kind, item.credits)}
-							</span>
-						))}{" "}
-						<Trans>added to your account.</Trans>
-					</>
-				) : null}
-				{balances && creditItems.length > 0 ? (
-					<>
-						<br />
-						<span className="text-ink-3">
-							<Trans>Balance now</Trans>{" "}
-							<span className="font-medium text-ink">
-								{creditItems.map((item, index) => (
-									<span key={item.kind}>
-										{index > 0 ? " · " : null}
-										{balances[item.kind]} {creditNoun(item.kind, balances[item.kind])}
-									</span>
-								))}
-								.
-							</span>
-						</span>
-					</>
-				) : null}
-			</p>
+			{creditItems.length > 0 ? (
+				<p className="text-center text-sm leading-5 text-balance text-ink-2">
+					<Trans>Added: {contents}.</Trans>
+					{showBalance ? (
+						<>
+							<br />
+							<Trans>Balance now: {creditList(creditItems, (item) => balances?.[item.kind] ?? 0)}.</Trans>
+						</>
+					) : null}
+				</p>
+			) : null}
 			<Detail
 				rows={[
 					planRow,
-					amountRow,
-					...(invoiceNumber
-						? [
-								{
-									key: "invoice",
-									label: <Trans>Invoice</Trans>,
-									value: <span className="font-medium tabular-nums">{invoiceNumber}</span>,
-								},
-							]
-						: []),
 					{
-						key: "status",
-						label: <Trans>Status</Trans>,
-						value: (
-							<StatusChip tone="accent">
-								<Trans>Paid</Trans>
-							</StatusChip>
-						),
+						key: "amount",
+						label: <Trans>Amount paid</Trans>,
+						value: <span className="tabular-nums">{formatRupiah(order?.totalIdr ?? 0)}</span>,
 					},
 				]}
 			/>
 			<div className="grid gap-2">
-				<Button className="h-11 w-full" onClick={onClose}>
-					<Trans>Done</Trans>
+				<Button className="h-11 w-full" onClick={openCredits}>
+					<Trans>Use them now</Trans>
 				</Button>
-				<Button
-					variant="secondary"
-					className="h-11 w-full"
-					disabled={!invoiceId || downloadInvoice.isPending}
-					onClick={async () => {
-						if (!invoiceId) return;
-						const result = await downloadInvoice.mutateAsync({ invoiceId });
-						savePdf(result.pdf, result.fileName);
-					}}
-				>
-					<Trans>Download invoice</Trans>
+				<Button variant="secondary" className="h-11 w-full" onClick={onClose}>
+					<Trans>Close</Trans>
 				</Button>
 			</div>
-			<p className="text-center text-[11px] text-ink-3">
-				<Trans>The invoice is attached to the email we just sent.</Trans>
-			</p>
+			{invoiceId ? (
+				<p className="text-center text-sm text-ink-2">
+					<Trans>Invoice {invoiceNumber} is also in your email.</Trans>{" "}
+					<button
+						type="button"
+						disabled={downloadInvoice.isPending}
+						onClick={async () => {
+							const result = await downloadInvoice.mutateAsync({ invoiceId });
+							savePdf(result.pdf, result.fileName);
+						}}
+						className="font-medium text-accent-text underline-offset-4 hover:underline disabled:opacity-50"
+					>
+						<Trans>Download</Trans>
+					</button>
+				</p>
+			) : null}
 		</>
 	);
 
 	const expiredBlock = (
 		<>
-			<QrMorph phase={phase} />
-			<div className="grid gap-1 text-center">
-				<p className="text-[17px] font-semibold text-ink">
-					<Trans>Order expired</Trans>
-				</p>
-				<p className="text-[13px] leading-5 text-ink-2">
-					<Trans>The deadline passed before the proof arrived. This order is closed and cannot be paid again.</Trans>
-				</p>
-			</div>
+			<p className="text-center text-sm leading-5 text-balance text-ink-2">
+				<Trans>This order can no longer be paid. Nothing was charged.</Trans>
+			</p>
+			<Detail rows={[planRow, totalRow]} />
 			<div className="grid gap-2">
 				<Button className="h-11 w-full" disabled={createOrder.isPending} onClick={() => void restart()}>
 					{createOrder.isPending ? <Trans>Preparing…</Trans> : <Trans>Create a new order</Trans>}
@@ -497,14 +522,13 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	const rejected = (
 		<>
-			<QrMorph phase={phase} />
-			<p className="rounded-lg bg-danger-soft px-3 py-2.5 text-center text-[13px] leading-5 text-danger-text">
+			<p className="rounded-lg bg-danger-soft px-3 py-2.5 text-center text-sm leading-5 text-danger-text">
 				{order?.rejectionReason ?? <Trans>The amount or the proof does not match this order.</Trans>}
 			</p>
 			<Detail
 				rows={[
 					planRow,
-					amountRow,
+					totalRow,
 					{
 						key: "status",
 						label: <Trans>Status</Trans>,
@@ -530,35 +554,23 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 				</Button>
 			</div>
 			{proof.error ? (
-				<p role="alert" className="text-center text-xs text-danger-text">
+				<p role="alert" className="text-center text-sm text-danger-text">
 					{proof.error}
 				</p>
 			) : null}
-			<p className="text-center text-[11px] text-ink-3">
-				<Trans>You can send another proof while this order is still open.</Trans>
-			</p>
 		</>
 	);
 
 	const failed = (
 		<>
-			<QrMorph phase={phase} />
-			<div className="grid gap-1 text-center">
-				<p className="text-[17px] font-semibold text-ink">
-					<Trans>Status could not be read</Trans>
-				</p>
-				<p className="text-[13px] leading-5 text-ink-2">
-					<Trans>Connection problem. Your order is still saved, try loading its status again.</Trans>
-				</p>
-			</div>
+			<p className="text-center text-sm leading-5 text-balance text-ink-2">
+				<Trans>The status could not be loaded. Your order is still saved, so try again.</Trans>
+			</p>
 			<Button className="h-11 w-full" onClick={() => void status.refetch()}>
 				<Trans>Try again</Trans>
 			</Button>
 		</>
 	);
-
-	/** Keadaan yang punya kotak rincian sendiri tidak perlu ringkasan nominal di atas. */
-	const showsSummary = phase === "menunggu" || phase === "mengunggah" || phase === "kedaluwarsa" || phase === "galat";
 
 	const body = (
 		<div className="grid gap-4">
@@ -577,15 +589,19 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			/>
 			{phase === "menyiapkan" ? (
 				<>
-					<div className="mx-auto size-[240px] animate-pulse rounded-xl bg-sunken" />
-					<p className="text-center text-xs text-ink-3">
+					<div className="mx-auto size-[198px] animate-pulse rounded-xl bg-sunken" />
+					<p className="text-center text-sm text-ink-2">
 						<Trans>Preparing your payment…</Trans>
 					</p>
 				</>
 			) : (
 				<>
-					{showsSummary ? summary : null}
-					{phase === "menunggu" || phase === "mengunggah" ? waiting : null}
+					{phase === "menunggu" || phase === "mengunggah" ? (
+						<>
+							{summary}
+							{waiting}
+						</>
+					) : null}
 					{phase === "menunggu_dicek" ? reviewing : null}
 					{phase === "lunas" ? paid : null}
 					{phase === "kedaluwarsa" ? expiredBlock : null}
@@ -598,9 +614,11 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	if (!orderId) return null;
 
+	const busy = proof.isPending || cancelOrder.isPending;
+
 	const handleOpenChange = (open: boolean) => {
 		if (open) return;
-		if (proof.isPending) return;
+		if (busy) return;
 		onClose();
 	};
 
@@ -609,12 +627,14 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 			<Sheet open onOpenChange={handleOpenChange}>
 				<SheetContent
 					side="bottom"
-					showCloseButton={!proof.isPending}
+					showCloseButton={!busy}
 					closeLabel={t`Close`}
 					className="max-h-[92svh] gap-2 pb-[env(safe-area-inset-bottom)]"
 				>
 					<SheetHeader className="pe-6">
-						<SheetTitle className="px-10 text-center font-sans text-[17px] font-semibold">{title}</SheetTitle>
+						<SheetTitle className="flex items-center justify-center gap-2 px-10 font-sans text-[17px] font-semibold">
+							{heading}
+						</SheetTitle>
 					</SheetHeader>
 					<div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-6 pb-4">{body}</div>
 				</SheetContent>
@@ -624,12 +644,10 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	return (
 		<Dialog open onOpenChange={handleOpenChange}>
-			<DialogContent
-				showCloseButton={!proof.isPending}
-				closeLabel={t`Close`}
-				className="no-scrollbar max-w-[460px] p-5"
-			>
-				<DialogTitle className="w-full text-center font-sans text-[17px] font-semibold">{title}</DialogTitle>
+			<DialogContent showCloseButton={!busy} closeLabel={t`Close`} className="no-scrollbar max-w-[460px] p-5">
+				<DialogTitle className="flex w-full items-center justify-center gap-2 font-sans text-[17px] font-semibold">
+					{heading}
+				</DialogTitle>
 				<div aria-live="polite" className="sr-only">
 					{title}
 				</div>

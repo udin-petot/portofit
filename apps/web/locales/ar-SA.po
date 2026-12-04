@@ -1499,7 +1499,7 @@ msgid "Added to Prepare"
 msgstr "أُضيف إلى التحضير"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "added to your account."
+msgid "Added: {contents}."
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -1735,6 +1735,10 @@ msgstr "الأمهرية"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "Amount"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Amount paid"
 msgstr ""
 
 #: src/features/career/manual-offer-dialog.tsx
@@ -2323,8 +2327,9 @@ msgstr "رمز النسخ الاحتياطي"
 msgid "Backup codes copied to clipboard."
 msgstr "تم نسخ رموز النسخ الاحتياطي إلى الحافظة."
 
+#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now"
+msgid "Balance now: {0}."
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2592,9 +2597,17 @@ msgstr "هل يستطيع البرنامج قراءة سيرتك الذاتية�
 msgid "Cancel"
 msgstr "إلغاء"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancel order"
+msgstr ""
+
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Cancelled"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Cancelling…"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -3000,11 +3013,15 @@ msgstr "المدرّب"
 msgid "Coach message"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/plan-copy.ts
 #: src/features/quota/page.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
+msgid "Coach messages"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgctxt "credit count"
 msgid "Coach messages"
 msgstr ""
 
@@ -3191,10 +3208,6 @@ msgstr "جارٍ ربط النقاط"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Connection problem"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Connection problem. Your order is still saved, try loading its status again."
 msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
@@ -3416,6 +3429,10 @@ msgstr "صحّح هذه الحقيقة"
 msgid "Corrected {correctedOn} · original kept"
 msgstr "صُحِّحت في {correctedOn} · الأصل محفوظ"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not cancel the order. Try again."
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Could not complete this connection. Restart the connection from your client and try again."
 msgstr "لا يمكن إكمال هذا الاتصال. أعد تشغيل الاتصال من العميل وحاول مرة أخرى."
@@ -3440,6 +3457,10 @@ msgstr "تعذّر إنشاء ملف PDF. يرجى المحاولة مرة أخ�
 #: src/features/resume/export/use-resume-export.ts
 msgid "Could not prepare your resume for printing. Please try again."
 msgstr "تعذّر تجهيز سيرتك الذاتية للطباعة. يرجى المحاولة مرة أخرى."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Could not save the QR. Try again."
+msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -3967,10 +3988,6 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Credits land in your account the moment it passes."
-msgstr ""
-
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop and Upload"
 msgstr "اقتصاص وتحميل"
@@ -4341,10 +4358,6 @@ msgstr "تفاصيل"
 msgid "Details from the provider:"
 msgstr "تفاصيل من المزوّد:"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Di HP? Unduh QR-nya, lalu pilih dari galeri di aplikasi bank atau e-wallet."
-msgstr ""
-
 #: src/features/career/workspace/practise.tsx
 msgid "Dictation started"
 msgstr "بدأ الإملاء الصوتي"
@@ -4443,7 +4456,6 @@ msgstr "لا ترسل {0}"
 msgid "Donate"
 msgstr "يتبرع"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Done"
 msgstr "منتهي"
@@ -4459,6 +4471,7 @@ msgstr "جارٍ التحقق المزدوج"
 
 #. Action button to download two-factor backup codes as a text file
 #: src/dialogs/auth/enable-two-factor.tsx
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/apply.tsx
 #: src/features/career/workspace/practise.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4485,10 +4498,6 @@ msgstr "قم بتنزيل ملف CSV"
 msgid "Download failed."
 msgstr "فشل التنزيل."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download invoice"
-msgstr ""
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/resume/public/public-resume.tsx
 #: src/routes/builder/$resumeId/-components/editor-bar.tsx
@@ -4499,6 +4508,10 @@ msgstr "تنزيل PDF"
 #: src/features/resume/share/download-tab.tsx
 msgid "Download PDF instead"
 msgstr "قم بتنزيل PDF بدلاً من ذلك"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Download the QR"
+msgstr ""
 
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
@@ -5630,10 +5643,6 @@ msgstr "الاسم الكامل"
 msgid "Full Width"
 msgstr "عرض كامل"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Gagal menyimpan QR. Coba lagi."
-msgstr ""
-
 #: src/dialogs/resume/index.tsx
 msgid "Generate a random name"
 msgstr "إنشاء اسم عشوائي"
@@ -6320,8 +6329,11 @@ msgid "Interviews and follow-ups by date."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
-#: src/features/billing/payment-dialog.tsx
 msgid "Invoice"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Invoice {invoiceNumber} is also in your email."
 msgstr ""
 
 #: src/features/career/offers.tsx
@@ -7393,16 +7405,8 @@ msgstr "واسطة"
 msgid "Mentor other designers"
 msgstr "توجيه مصممين آخرين"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Menunggu pembayaran. Halaman ini memeriksa otomatis, dan kredit masuk begitu pembayaran lolos."
-msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Menyiapkan…"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Menyimpan…"
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
@@ -8707,7 +8711,15 @@ msgid "Orange"
 msgstr "برتقالي"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order expired"
+msgid "Order cancelled. Nothing was charged."
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order closed"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order no."
 msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
@@ -8822,7 +8834,6 @@ msgstr "لم تنتهي قراءة الصفحة."
 msgid "Page view"
 msgstr "عرض الصفحة"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Paid"
@@ -8835,6 +8846,10 @@ msgstr ""
 #. placeholder {0}: tanggal(data.snapshot.paidAt)
 #: src/features/billing/invoice-sheet.tsx
 msgid "Paid {0}"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Paid but the credits have not arrived?"
 msgstr ""
 
 #: src/features/quota/page.tsx
@@ -9145,10 +9160,6 @@ msgstr "الصورة"
 
 #: src/features/career/coach-action-proposal.tsx
 msgid "Pilih yang cocok. Baru setelah kamu menekan Simpan, lowongan masuk ke lamaran."
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
@@ -9564,7 +9575,7 @@ msgid "Proof rejected"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning."
+msgid "Proof sent. An admin checks it by hand, 06.00–22.00 WIB. Anything sent after hours is checked the next morning. Credits land in your account the moment it passes."
 msgstr ""
 
 #: src/features/billing/use-proof-upload.ts
@@ -10704,6 +10715,10 @@ msgstr "احفظ الملف بحيث تكون كل صفحة في وضعها ال
 msgid "Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a match score."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
 msgstr "احفظ شروط هذا العرض للمقارنة"
@@ -10819,6 +10834,7 @@ msgstr "حفظ {0}/{username}/{slug}... النسخة متاحة بعد الحف�
 msgid "Saving is taking longer than expected. Your changes are still open."
 msgstr "يستغرق الادخار وقتًا أطول من المتوقع. التغييرات الخاصة بك لا تزال مفتوحة."
 
+#: src/features/billing/payment-dialog.tsx
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/resume/editor/save-status.tsx
 #: src/routes/builder/letter/-components/letter-bar.tsx
@@ -10828,6 +10844,10 @@ msgstr "جارٍ التوفير…"
 #: src/features/homepage/prepare.tsx
 msgid "Say it aloud"
 msgstr "قلها بصوت عالٍ"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/features/billing/payment-steps.tsx
 msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
@@ -11508,10 +11528,6 @@ msgstr "تصميم ذو عمود واحد مع عناوين أقسام بأحر�
 msgid "Single-column; polished and serious for senior or enterprise-level positions."
 msgstr "عمود واحد؛ مصقول ورسمي للوظائف العليا أو مناصب الشركات الكبرى."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Sisa waktu"
-msgstr ""
-
 #: src/features/career/knowledge/stories.tsx
 #: src/features/homepage/remember.tsx
 msgid "Situation"
@@ -11858,10 +11874,6 @@ msgstr "الإحصاءات"
 msgid "Status"
 msgstr "الحالة"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Status could not be read"
-msgstr ""
-
 #: src/hooks/use-form-blocker.tsx
 msgid "Stay"
 msgstr "البقاء"
@@ -11976,10 +11988,6 @@ msgstr "النجاح بعد 90 يومًا · الخطوة التالية"
 
 #: src/features/career/coach-action-proposal.tsx
 msgid "Sudah ada di lamaran"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Sudah bayar tapi kredit belum masuk?"
 msgstr ""
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
@@ -12428,10 +12436,6 @@ msgstr "يحفظ المدرّب الحقائق التي تذكرها، ويخب�
 msgid "The copy is linked to the application, so Check and the assistant use its posting."
 msgstr "يتم ربط النسخة بطلب الوظيفة، لذا يستخدم Check والمساعد إعلان الوظيفة الخاص به."
 
-#: src/features/billing/payment-dialog.tsx
-msgid "The deadline passed before the proof arrived. This order is closed and cannot be paid again."
-msgstr ""
-
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
 msgstr "النهاية هي قبل البداية."
@@ -12470,10 +12474,6 @@ msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "The interview is over"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "The invoice is attached to the email we just sent."
 msgstr ""
 
 #: src/features/applications/start/start-page.tsx
@@ -12666,6 +12666,10 @@ msgstr "تم استنفاد حصة الخدمة."
 #: src/features/settings/ai/web-access.tsx
 msgid "The service rejected the credentials."
 msgstr "رفضت الخدمة بيانات الاعتماد."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "The status could not be loaded. Your order is still saved, so try again."
+msgstr ""
 
 #: src/features/settings/ai/providers.tsx
 msgid "The test didn't run."
@@ -12884,6 +12888,10 @@ msgstr "يقيس هذا مدى دقّة استخراج البرامج لنص ه�
 msgid "This month"
 msgstr "هذا الشهر"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This order can no longer be paid. Nothing was charged."
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "هذه الصفحة مقطوعة أو غير مكتملة. تأكد من الأصل قبل استخدامه."
@@ -13024,10 +13032,6 @@ msgstr "الوقت · {0}"
 #: src/features/career/schedule-sheet.tsx
 msgid "Time · {timeZone}"
 msgstr "الوقت · {timeZone}"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Time is up"
-msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
 msgid "Time, link, who, what you sent"
@@ -13390,10 +13394,6 @@ msgstr "التراجع"
 msgid "Undo resume change"
 msgstr "التراجع عن تغيير السيرة الذاتية"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Unduh QR"
-msgstr ""
-
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
 msgid "Unique code"
@@ -13644,6 +13644,10 @@ msgstr "استخدم العينة"
 msgid "Use the standard heading"
 msgstr "استخدم العنوان القياسي"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Use them now"
+msgstr ""
+
 #: src/features/career/workspace/apply.tsx
 msgid "Use these answers"
 msgstr "استخدم هذه الإجابات"
@@ -13718,6 +13722,10 @@ msgstr "يستخدم صوت متصفحك"
 #: src/libs/locale.ts
 msgid "Uzbek"
 msgstr "الأوزبكية"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Valid for <0/>"
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
@@ -13863,6 +13871,10 @@ msgstr "إعدادات الصوت"
 msgid "Volunteer"
 msgstr "التطوع"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
+msgstr ""
+
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"
 msgstr "بانتظارك"
@@ -13895,10 +13907,6 @@ msgstr "لم نتمكن من قراءة \"{0}\". أدخل التواريخ بح�
 #: src/features/auth/pages/error.tsx
 msgid "We couldn't read your profile from the provider."
 msgstr "تعذّر علينا قراءة ملفك الشخصي من المزوّد."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "We email you the moment it is verified."
-msgstr ""
 
 #. placeholder {0}: dates.raw
 #: src/features/resume/editor/write/dates-field.tsx
@@ -14428,10 +14436,6 @@ msgstr "أجبت: {answer}"
 msgid "You can close this and come back later."
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "You can close this any time; the order stays in Transactions."
-msgstr ""
-
 #: src/features/resume/editor/save-status.tsx
 msgid "You can keep editing. Changes sync when you're back online. Download and Share need a connection."
 msgstr "يمكنك الاستمرار في التحرير. تتم مزامنة التغييرات عند معاودة الاتصال بالإنترنت. التنزيل والمشاركة بحاجة إلى اتصال."
@@ -14439,10 +14443,6 @@ msgstr "يمكنك الاستمرار في التحرير. تتم مزامنة �
 #: src/features/career/workspace/apply.tsx
 msgid "You can keep up to 30 application questions."
 msgstr "يمكنك الاحتفاظ بما يصل إلى 30 سؤالًا للطلب."
-
-#: src/features/billing/payment-dialog.tsx
-msgid "You can send another proof while this order is still open."
-msgstr ""
 
 #: src/hooks/use-sign-out.ts
 msgid "You can sign back in at any time."
