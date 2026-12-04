@@ -124,6 +124,20 @@ async function allocateUniqueUsername(email: string, preferredUsername?: string 
 	return appendUsernameSuffix(baseUsername, `-${generateId().slice(0, 8).toLowerCase()}`);
 }
 
+/**
+ * Email sign-up asks for a name, an email and a password only. The username (the public resume address) comes from
+ * the email, as it does for a social account, and can be changed in settings. A username the request already carries
+ * is left alone.
+ */
+export async function fillSignUpUsername(body: Record<string, unknown> | undefined): Promise<void> {
+	if (!body || typeof body.email !== "string") return;
+	if (typeof body.username === "string" && body.username.trim()) return;
+
+	const username = await allocateUniqueUsername(body.email);
+	body.username = username;
+	body.displayUsername = username;
+}
+
 async function findAvailableUsernameSuffix(baseUsername: string, index = 1): Promise<string | null> {
 	if (index > 999) return null;
 

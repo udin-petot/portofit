@@ -24,7 +24,7 @@ import { rateLimitConfig } from "@reactive-resume/utils/rate-limit";
 import { generateId, toUsername } from "@reactive-resume/utils/string";
 import { timezoneSchema } from "@reactive-resume/utils/timezone";
 import { isAllowedOAuthRedirectUri } from "@reactive-resume/utils/url-security.node";
-import { createGithubProfileMapper, createProfileMapper } from "./oauth-profile";
+import { createGithubProfileMapper, createProfileMapper, fillSignUpUsername } from "./oauth-profile";
 import { authRateLimitStorage } from "./rate-limit";
 import { getTrustedOrigins } from "./trusted-origins";
 
@@ -199,6 +199,7 @@ const getAuthConfig = () => {
 
 		hooks: {
 			before: createAuthMiddleware(async (ctx) => {
+				if (ctx.path === "/sign-up/email") await fillSignUpUsername(ctx.body);
 				if (ctx.path === "/sign-in/anonymous" && (!env.FLAG_ENABLE_GUEST_LOGIN || env.FLAG_DISABLE_SIGNUPS)) {
 					throw new APIError("FORBIDDEN", { message: "Guest login is disabled." });
 				}

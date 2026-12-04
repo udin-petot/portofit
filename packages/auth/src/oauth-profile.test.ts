@@ -33,7 +33,7 @@ vi.mock("@reactive-resume/db/client", () => ({
 	},
 }));
 
-const { createGithubProfileMapper, createProfileMapper } = await import("./oauth-profile");
+const { createGithubProfileMapper, createProfileMapper, fillSignUpUsername } = await import("./oauth-profile");
 
 beforeEach(() => {
 	dbMock.selectQueue.length = 0;
@@ -122,5 +122,47 @@ describe("createProfileMapper", () => {
 			displayUsername: "legacy.user",
 			emailVerified: false,
 		});
+	});
+});
+
+describe("fillSignUpUsername", () => {
+	it("gives an email sign-up the email's local part as its username", async () => {
+		dbMock.selectQueue.push([]);
+		const body: Record<string, unknown> = { name: "Rina", email: "Rina.Putri@example.com", password: "x".repeat(8) };
+
+		await fillSignUpUsername(body);
+
+		expect(body.username).toBe("rina.putri");
+		expect(body.displayUsername).toBe("rina.putri");
+	});
+
+	it("treats an empty username as none", async () => {
+		dbMock.selectQueue.push([]);
+		const body: Record<string, unknown> = { email: "budi@example.com", username: "" };
+
+		await fillSignUpUsername(body);
+
+		expect(body.username).toBe("budi");
+		expect(body.displayUsername).toBe("budi");
+	});
+
+	it("adds a number when that username is taken", async () => {
+		dbMock.selectQueue.push([{ id: "someone-else" }], []);
+		const body: Record<string, unknown> = { email: "rina@example.com" };
+
+		await fillSignUpUsername(body);
+
+		expect(body.username).toBe("rina-1");
+		expect(body.displayUsername).toBe("rina-1");
+	});
+
+	it("keeps a username the request already carries", async () => {
+		const body: Record<string, unknown> = { email: "rina@example.com", username: "chosen.name" };
+
+		await fillSignUpUsername(body);
+
+		expect(body.username).toBe("chosen.name");
+		expect(body).not.toHaveProperty("displayUsername");
+		expect(dbMock.select).not.toHaveBeenCalled();
 	});
 });
