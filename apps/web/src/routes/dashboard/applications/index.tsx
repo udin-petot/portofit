@@ -245,24 +245,24 @@ function RouteComponent() {
 								aria-label={t`View`}
 								className="flex w-full [scrollbar-width:none] justify-start overflow-x-auto sm:w-auto [&::-webkit-scrollbar]:hidden"
 							>
-								<TabsTrigger value="list" className="px-2.5">
-									<Icon name="rows" size={16} />
+								<TabsTrigger value="list" className="px-2.5 max-sm:px-2!">
+									<Icon name="rows" size={16} className="max-sm:hidden" />
 									<Trans>List</Trans>
 								</TabsTrigger>
-								<TabsTrigger value="board" className="px-2.5">
-									<Icon name="kanban" size={16} />
+								<TabsTrigger value="board" className="px-2.5 max-sm:px-2!">
+									<Icon name="kanban" size={16} className="max-sm:hidden" />
 									<Trans>Board</Trans>
 								</TabsTrigger>
-								<TabsTrigger value="insights" className="px-2.5">
-									<Icon name="chart-line-up" size={16} />
+								<TabsTrigger value="insights" className="px-2.5 max-sm:px-2!">
+									<Icon name="chart-line-up" size={16} className="max-sm:hidden" />
 									<Trans>Insights</Trans>
 								</TabsTrigger>
-								<TabsTrigger value="calendar" className="px-2.5">
-									<Icon name="calendar-dots" size={16} />
+								<TabsTrigger value="calendar" className="px-2.5 max-sm:px-2!">
+									<Icon name="calendar-dots" size={16} className="max-sm:hidden" />
 									<Trans>Calendar</Trans>
 								</TabsTrigger>
-								<TabsTrigger value="roles" className="px-2.5">
-									<Icon name="globe-simple" size={16} />
+								<TabsTrigger value="roles" className="px-2.5 max-sm:px-2!">
+									<Icon name="globe-simple" size={16} className="max-sm:hidden" />
 									<Trans>Openings</Trans>
 								</TabsTrigger>
 							</TabsList>
