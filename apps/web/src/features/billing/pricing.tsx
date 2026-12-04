@@ -273,7 +273,7 @@ export function HowToPay({
 				</>
 			) : null}
 			<p className="mt-3 text-[11.5px] leading-5 text-ink-3">
-				{t`One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire.`}
+				{t`One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire.`}
 			</p>
 			<p className="mt-2 text-[11.5px] text-ink-3">
 				<a href="/dashboard/jatah" className="underline underline-offset-4 hover:text-accent-text">
@@ -340,9 +340,9 @@ export function PricingPage({ signedIn }: { signedIn: boolean }) {
 			<div className="mx-auto w-full max-w-5xl px-5">
 				<header className="max-w-2xl">
 					<p className="font-mono text-xs tracking-widest text-ink-3 uppercase">{t`Pricing`}</p>
-					<h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">{t`Pay only for what you use`}</h1>
+					<h1 className="mt-3 text-4xl font-semibold tracking-tight text-ink">{t`Pay for each job you apply to`}</h1>
 					<p className="mt-4 text-base leading-relaxed text-ink-2">
-						{t`Start free to see whether software can read your resume. If you need a resume tailored to one job or interview practice, pay per document. No subscription, no promise of passing a selection.`}
+						{t`One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection.`}
 					</p>
 				</header>
 				<div className="mt-10">

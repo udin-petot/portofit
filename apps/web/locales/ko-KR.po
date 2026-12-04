@@ -1912,10 +1912,6 @@ msgstr ""
 msgid "Application credits left: {credits}."
 msgstr ""
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Application credits used up"
-msgstr ""
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Application date"
@@ -2986,10 +2982,6 @@ msgstr ""
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
-msgstr ""
-
-#: src/features/billing/credit-dialog.tsx
-msgid "Coach messages used up"
 msgstr ""
 
 #: src/features/billing/transactions.tsx
@@ -4644,6 +4636,10 @@ msgstr "네덜란드어"
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "피드백을 받은 답변은 모두 최신순으로 여기에 보관됩니다."
 
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
 msgstr "채용 공고의 각 요건을 지식에 있는 사실 및 스토리와 대조합니다. 빈 부분은 능력이 아니라 근거가 부족하다는 뜻으로만 표시됩니다."
@@ -5620,6 +5616,10 @@ msgstr "<0>{0}</0>에서 키를 받으세요. 암호화되어 저장되며 귀�
 msgid "Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went."
 msgstr "채용 공고와 내 스토리를 바탕으로 만든 면접 계획을 받으세요. 소리 내어 연습하고, 면접 후에는 어땠는지 기록하세요."
 
+#: src/features/billing/credit-dialog.tsx
+msgid "Get a tailored resume for this job"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "피드백 받기"
@@ -6190,10 +6190,6 @@ msgstr ""
 msgid "Interview credits"
 msgstr ""
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Interview credits used up"
-msgstr ""
-
 #: src/features/career/workspace/debrief.tsx
 msgid "Interview debrief"
 msgstr "면접 회고"
@@ -6514,6 +6510,10 @@ msgstr "계정 유지"
 #: src/features/career/schedule-sheet.tsx
 msgid "Keep editing"
 msgstr "계속 편집"
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Keep going with Coach"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Keep in Trash"
@@ -8372,7 +8372,11 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "몇 개의 입사 지원서를 보내고 나면 지원서의 도달 범위와 응답 속도가 얼마나 빠른지 알 수 있습니다."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire."
+msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
@@ -8947,11 +8951,7 @@ msgid "Paused schedules keep their settings."
 msgstr "일시 중지된 스케줄도 설정은 유지됩니다."
 
 #: src/features/billing/pricing.tsx
-msgid "Pay only for what you use"
-msgstr ""
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Pay per document. No subscription, and credits do not expire."
+msgid "Pay for each job you apply to"
 msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
@@ -9256,6 +9256,10 @@ msgstr "다른 질문 연습"
 
 #: src/routes/dashboard/career/route.tsx
 msgid "Practise for interviews and keep your experience in one place."
+msgstr ""
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Practise this interview with AI feedback"
 msgstr ""
 
 #: src/features/homepage/prepare.tsx
@@ -11692,10 +11696,6 @@ msgstr "각 항목을 구체적인 동사로 시작하세요: 구축했다, 이�
 
 #: src/features/billing/pricing.tsx
 msgid "Start free"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Start free to see whether software can read your resume. If you need a resume tailored to one job or interview practice, pay per document. No subscription, no promise of passing a selection."
 msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx

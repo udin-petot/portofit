@@ -9,7 +9,6 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@reactive-resume/ui/components/dialog";
-import { Icon } from "@reactive-resume/ui/components/icon";
 import { closeCreditDialog, useCreditGate } from "@/features/billing/credit-gate";
 import { orpc } from "@/libs/orpc/client";
 
@@ -17,8 +16,8 @@ const rupiah = (amount: number) =>
 	new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
 
 /**
- * Muncul saat aksi berbayar ditolak karena saldo kosong. Pengguna baru tahu
- * ada yang harus dibeli kalau diberi satu langkah jelas, bukan pesan galat lewat.
+ * Muncul saat aksi berbayar ditolak karena saldo kosong. Judulnya menyebut hasil yang didapat, bukan "habis",
+ * karena pengguna baru membeli kalau tahu apa yang dibeli; satu langkah jelas, bukan pesan galat lewat.
  */
 export function CreditDialog() {
 	const current = useCreditGate();
@@ -31,11 +30,11 @@ export function CreditDialog() {
 				<DialogHeader>
 					<DialogTitle>
 						{current.kind === "interview" ? (
-							<Trans>Interview credits used up</Trans>
+							<Trans>Practise this interview with AI feedback</Trans>
 						) : current.kind === "coach" ? (
-							<Trans>Coach messages used up</Trans>
+							<Trans>Keep going with Coach</Trans>
 						) : (
-							<Trans>Application credits used up</Trans>
+							<Trans>Get a tailored resume for this job</Trans>
 						)}
 					</DialogTitle>
 					<DialogDescription>
@@ -57,8 +56,7 @@ export function CreditDialog() {
 					</DialogDescription>
 				</DialogHeader>
 
-				<div className="flex items-start gap-2.5 rounded-lg bg-sunken px-3 py-2.5 text-[13px] leading-5 text-ink-2">
-					<Icon name="warning-circle" size={18} className="mt-px shrink-0 text-warn-text" />
+				<div className="rounded-lg bg-sunken px-3 py-2.5 text-[13px] leading-5 text-ink-2">
 					<span>
 						{plan ? (
 							<>

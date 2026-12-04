@@ -1913,10 +1913,6 @@ msgstr "Kredit lamaran"
 msgid "Application credits left: {credits}."
 msgstr "Sisa kredit lamaran: {credits}."
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Application credits used up"
-msgstr "Kredit lamaran habis"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Application date"
@@ -2988,10 +2984,6 @@ msgstr "pesan Coach"
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
 msgstr "Pesan Coach"
-
-#: src/features/billing/credit-dialog.tsx
-msgid "Coach messages used up"
-msgstr "Pesan Coach habis"
 
 #: src/features/billing/transactions.tsx
 msgid "code"
@@ -4645,6 +4637,10 @@ msgstr "Belanda"
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "Setiap jawaban yang mendapat masukan disimpan di sini, yang terbaru di atas."
 
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
+msgstr "Satu kredit untuk satu hasil: berkas lamaran yang disesuaikan, satu sesi latihan wawancara, atau satu pesan Coach. Tanpa langganan, dan kredit tidak kedaluwarsa."
+
 #: src/features/career/workspace/fit.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
 msgstr "Setiap persyaratan dalam lowongan diperiksa terhadap fakta dan cerita di Profil Karier Anda. Kekurangan ditampilkan sebagai bukti yang belum ada, bukan kemampuan yang tidak ada."
@@ -5621,6 +5617,10 @@ msgstr "Dapatkan kunci di <0>{0}</0>. Itu disimpan terenkripsi dan hanya digunak
 msgid "Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went."
 msgstr "Dapatkan rencana wawancara yang disusun dari lowongan dan cerita Anda sendiri. Berlatih dengan bersuara, lalu catat bagaimana hasilnya."
 
+#: src/features/billing/credit-dialog.tsx
+msgid "Get a tailored resume for this job"
+msgstr "Dapatkan resume yang disesuaikan untuk lowongan ini"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Dapatkan masukan"
@@ -6191,10 +6191,6 @@ msgstr "kredit wawancara"
 msgid "Interview credits"
 msgstr "Kredit sesi wawancara"
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Interview credits used up"
-msgstr "Kredit wawancara habis"
-
 #: src/features/career/workspace/debrief.tsx
 msgid "Interview debrief"
 msgstr "Evaluasi wawancara"
@@ -6515,6 +6511,10 @@ msgstr "Pertahankan akun"
 #: src/features/career/schedule-sheet.tsx
 msgid "Keep editing"
 msgstr "Lanjutkan mengedit"
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Keep going with Coach"
+msgstr "Lanjutkan bersama Coach"
 
 #: src/features/documents/document-actions.tsx
 msgid "Keep in Trash"
@@ -8373,8 +8373,12 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "Setelah Anda mengirimkan beberapa lamaran pekerjaan, ini menunjukkan seberapa jauh kemajuan mereka dan seberapa cepat orang membalas."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire."
-msgstr "Satu kredit lamaran menutup satu tombol Siapkan berkas lamaran: resume disesuaikan, surat lamaran, dan skor kecocokan untuk satu lowongan. Satu kredit wawancara menutup satu sesi latihan untuk satu wawancara. Kredit tidak kedaluwarsa."
+msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
+msgstr "Satu kredit lamaran menutup satu tombol Siapkan berkas lamaran: resume disesuaikan, surat lamaran, dan skor kecocokan untuk satu lowongan. Satu kredit wawancara menutup satu sesi latihan untuk satu wawancara. Satu kredit Coach menutup satu pesan setelah pesan gratis pekan ini terpakai. Kredit tidak kedaluwarsa."
+
+#: src/features/billing/pricing.tsx
+msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
+msgstr "Satu kredit lamaran memberimu resume dan surat lamaran yang disesuaikan ke satu lowongan, plus skor kecocokan. Latihan wawancara dan pesan Coach dibayar dengan cara yang sama. Mulai gratis, tanpa langganan, tanpa janji lolos seleksi."
 
 #: src/features/billing/credit-dialog.tsx
 msgid "One application package covers one set of files: a tailored resume, a cover letter, and a match score."
@@ -8948,12 +8952,8 @@ msgid "Paused schedules keep their settings."
 msgstr "Jadwal yang dijeda tetap menyimpan pengaturannya."
 
 #: src/features/billing/pricing.tsx
-msgid "Pay only for what you use"
-msgstr "Bayar hanya yang kamu pakai"
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Pay per document. No subscription, and credits do not expire."
-msgstr "Bayar per dokumen. Tanpa langganan, dan kredit tidak kedaluwarsa."
+msgid "Pay for each job you apply to"
+msgstr "Bayar per lowongan yang kamu lamar"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -9258,6 +9258,10 @@ msgstr "Latih pertanyaan lain"
 #: src/routes/dashboard/career/route.tsx
 msgid "Practise for interviews and keep your experience in one place."
 msgstr "Latihan wawancara dan simpan pengalamanmu di satu tempat."
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Practise this interview with AI feedback"
+msgstr "Latih wawancara ini dengan masukan AI"
 
 #: src/features/homepage/prepare.tsx
 msgid "Practise your introduction once. Keep it to about 90 seconds."
@@ -11694,10 +11698,6 @@ msgstr "Mulai setiap poin dengan kata kerja yang konkret: membangun, memimpin, m
 #: src/features/billing/pricing.tsx
 msgid "Start free"
 msgstr "Mulai gratis"
-
-#: src/features/billing/pricing.tsx
-msgid "Start free to see whether software can read your resume. If you need a resume tailored to one job or interview practice, pay per document. No subscription, no promise of passing a selection."
-msgstr "Mulai gratis untuk melihat apakah resume-mu terbaca sistem. Kalau butuh resume yang disesuaikan ke satu lowongan atau latihan wawancara, bayar per dokumen. Tidak ada langganan, tidak ada janji lolos seleksi."
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Start from"

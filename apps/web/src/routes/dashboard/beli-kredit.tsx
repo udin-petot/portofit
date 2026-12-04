@@ -104,7 +104,10 @@ function BuyCreditsPage() {
 						<Trans>Buy credits</Trans>
 					</h1>
 					<p className="mt-1 text-sm text-ink-2">
-						<Trans>Pay per document. No subscription, and credits do not expire.</Trans>
+						<Trans>
+							Each credit pays for one result: a tailored application, an interview practice session or a Coach message.
+							No subscription, and credits do not expire.
+						</Trans>
 					</p>
 				</div>
 				<Button variant="secondary" className="h-10" onClick={() => void navigate({ to: "/dashboard/transaksi" })}>

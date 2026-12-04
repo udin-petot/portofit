@@ -1908,10 +1908,6 @@ msgstr "Application credits"
 msgid "Application credits left: {credits}."
 msgstr "Application credits left: {credits}."
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Application credits used up"
-msgstr "Application credits used up"
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Application date"
@@ -2983,10 +2979,6 @@ msgstr "Coach message"
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
 msgstr "Coach messages"
-
-#: src/features/billing/credit-dialog.tsx
-msgid "Coach messages used up"
-msgstr "Coach messages used up"
 
 #: src/features/billing/transactions.tsx
 msgid "code"
@@ -4640,6 +4632,10 @@ msgstr "Dutch"
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "Each answer you get feedback on is kept here, newest first."
 
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
+msgstr "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
+
 #: src/features/career/workspace/fit.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
 msgstr "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
@@ -5616,6 +5612,10 @@ msgstr "Get a key at <0>{0}</0>. It's stored encrypted and used only for your re
 msgid "Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went."
 msgstr "Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went."
 
+#: src/features/billing/credit-dialog.tsx
+msgid "Get a tailored resume for this job"
+msgstr "Get a tailored resume for this job"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "Get feedback"
@@ -6186,10 +6186,6 @@ msgstr "interview credits"
 msgid "Interview credits"
 msgstr "Interview credits"
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Interview credits used up"
-msgstr "Interview credits used up"
-
 #: src/features/career/workspace/debrief.tsx
 msgid "Interview debrief"
 msgstr "Interview debrief"
@@ -6510,6 +6506,10 @@ msgstr "Keep account"
 #: src/features/career/schedule-sheet.tsx
 msgid "Keep editing"
 msgstr "Keep editing"
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Keep going with Coach"
+msgstr "Keep going with Coach"
 
 #: src/features/documents/document-actions.tsx
 msgid "Keep in Trash"
@@ -8368,8 +8368,12 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "Once you've sent a few applications, this shows how far they get and how quickly people reply."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire."
-msgstr "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire."
+msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
+msgstr "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
+
+#: src/features/billing/pricing.tsx
+msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
+msgstr "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 
 #: src/features/billing/credit-dialog.tsx
 msgid "One application package covers one set of files: a tailored resume, a cover letter, and a match score."
@@ -8943,12 +8947,8 @@ msgid "Paused schedules keep their settings."
 msgstr "Paused schedules keep their settings."
 
 #: src/features/billing/pricing.tsx
-msgid "Pay only for what you use"
-msgstr "Pay only for what you use"
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Pay per document. No subscription, and credits do not expire."
-msgstr "Pay per document. No subscription, and credits do not expire."
+msgid "Pay for each job you apply to"
+msgstr "Pay for each job you apply to"
 
 #: src/features/career/knowledge/preferences.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -9253,6 +9253,10 @@ msgstr "Practise another question"
 #: src/routes/dashboard/career/route.tsx
 msgid "Practise for interviews and keep your experience in one place."
 msgstr "Practise for interviews and keep your experience in one place."
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Practise this interview with AI feedback"
+msgstr "Practise this interview with AI feedback"
 
 #: src/features/homepage/prepare.tsx
 msgid "Practise your introduction once. Keep it to about 90 seconds."
@@ -11689,10 +11693,6 @@ msgstr "Start each one with a concrete verb: built, led, reduced, migrated."
 #: src/features/billing/pricing.tsx
 msgid "Start free"
 msgstr "Start free"
-
-#: src/features/billing/pricing.tsx
-msgid "Start free to see whether software can read your resume. If you need a resume tailored to one job or interview practice, pay per document. No subscription, no promise of passing a selection."
-msgstr "Start free to see whether software can read your resume. If you need a resume tailored to one job or interview practice, pay per document. No subscription, no promise of passing a selection."
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Start from"

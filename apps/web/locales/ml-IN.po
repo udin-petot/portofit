@@ -1912,10 +1912,6 @@ msgstr ""
 msgid "Application credits left: {credits}."
 msgstr ""
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Application credits used up"
-msgstr ""
-
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "Application date"
@@ -2986,10 +2982,6 @@ msgstr ""
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
-msgstr ""
-
-#: src/features/billing/credit-dialog.tsx
-msgid "Coach messages used up"
 msgstr ""
 
 #: src/features/billing/transactions.tsx
@@ -4644,6 +4636,10 @@ msgstr "ഡച്ച്"
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "ഫീഡ്‌ബാക്ക് ലഭിച്ച ഓരോ ഉത്തരവും ഏറ്റവും പുതിയത് ആദ്യം എന്ന ക്രമത്തിൽ ഇവിടെ സൂക്ഷിക്കുന്നു."
 
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
 msgstr "പോസ്റ്റിംഗിലെ ഓരോ ആവശ്യകതയും നിങ്ങളുടെ അറിവിലെ വസ്തുതകളുമായും കഥകളുമായും ഒത്തുനോക്കുന്നു. വിടവുകൾ തെളിവിന്റെ അഭാവമായാണ് കാണിക്കുന്നത്, ഒരിക്കലും കഴിവിന്റെ അഭാവമായല്ല."
@@ -5620,6 +5616,10 @@ msgstr "<0>{0}</0> എന്നതിൽ ഒരു കീ നേടുക. ഇ�
 msgid "Get a plan for the interview, built from the posting and your own stories. Practise out loud, then write down how it went."
 msgstr "പോസ്റ്റിംഗിൽ നിന്നും നിങ്ങളുടെ സ്വന്തം കഥകളിൽ നിന്നും തയ്യാറാക്കിയ ഒരു അഭിമുഖ പ്ലാൻ നേടുക. ഉറക്കെ പരിശീലിക്കുക, തുടർന്ന് അത് എങ്ങനെ പോയി എന്ന് എഴുതിവയ്ക്കുക."
 
+#: src/features/billing/credit-dialog.tsx
+msgid "Get a tailored resume for this job"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Get feedback"
 msgstr "ഫീഡ്‌ബാക്ക് നേടുക"
@@ -6190,10 +6190,6 @@ msgstr ""
 msgid "Interview credits"
 msgstr ""
 
-#: src/features/billing/credit-dialog.tsx
-msgid "Interview credits used up"
-msgstr ""
-
 #: src/features/career/workspace/debrief.tsx
 msgid "Interview debrief"
 msgstr "അഭിമുഖ അവലോകനം"
@@ -6514,6 +6510,10 @@ msgstr "അക്കൗണ്ട് സൂക്ഷിക്കുക"
 #: src/features/career/schedule-sheet.tsx
 msgid "Keep editing"
 msgstr "എഡിറ്റിംഗ് തുടരുക"
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Keep going with Coach"
+msgstr ""
 
 #: src/features/documents/document-actions.tsx
 msgid "Keep in Trash"
@@ -8372,7 +8372,11 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "നിങ്ങൾ കുറച്ച് ജോലി അപേക്ഷകൾ അയച്ചുകഴിഞ്ഞാൽ, അവർ എത്രത്തോളം എത്തുന്നുവെന്നും ആളുകൾ എത്ര വേഗത്തിൽ മറുപടി നൽകുന്നുവെന്നും ഇത് കാണിക്കുന്നു."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. Credits do not expire."
+msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
@@ -8947,11 +8951,7 @@ msgid "Paused schedules keep their settings."
 msgstr "താൽക്കാലികമായി നിർത്തിയ ഷെഡ്യൂളുകൾ അവയുടെ സെറ്റിംഗ്സ് നിലനിർത്തും."
 
 #: src/features/billing/pricing.tsx
-msgid "Pay only for what you use"
-msgstr ""
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Pay per document. No subscription, and credits do not expire."
+msgid "Pay for each job you apply to"
 msgstr ""
 
 #: src/features/career/knowledge/preferences.tsx
@@ -9256,6 +9256,10 @@ msgstr "മറ്റൊരു ചോദ്യം പരിശീലിക്ക�
 
 #: src/routes/dashboard/career/route.tsx
 msgid "Practise for interviews and keep your experience in one place."
+msgstr ""
+
+#: src/features/billing/credit-dialog.tsx
+msgid "Practise this interview with AI feedback"
 msgstr ""
 
 #: src/features/homepage/prepare.tsx
@@ -11692,10 +11696,6 @@ msgstr "ഓരോന്നും ഒരു വ്യക്തമായ ക്ര
 
 #: src/features/billing/pricing.tsx
 msgid "Start free"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Start free to see whether software can read your resume. If you need a resume tailored to one job or interview practice, pay per document. No subscription, no promise of passing a selection."
 msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
