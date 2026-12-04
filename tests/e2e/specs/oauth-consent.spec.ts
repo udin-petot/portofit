@@ -7,7 +7,8 @@ test("requires explicit OAuth consent before denying or allowing access", async 
 	expect(metadata.status()).toBe(200);
 	const advertisedResource = (await metadata.json()).resource;
 	expect(advertisedResource).toBe(origin);
-	const resource = `${origin}/mcp`;
+	// The REST API at the origin is the only protected resource; PortoFit no longer serves /mcp.
+	const resource = origin;
 	const callback = "http://127.0.0.1:33921/callback";
 	const registration = await page.request.post("/api/auth/oauth2/register", {
 		headers: { origin },
@@ -26,7 +27,6 @@ test("requires explicit OAuth consent before denying or allowing access", async 
 		resource,
 		state: "browser-consent-state",
 	});
-	query.append("resource", origin);
 	await page.route(`${callback}**`, (route) => route.fulfill({ body: "Client callback" }));
 	for (const accept of [false, true]) {
 		await page.goto(`/api/auth/oauth2/authorize?${query}`);
@@ -40,7 +40,7 @@ test("requires explicit OAuth consent before denying or allowing access", async 
 		await expect(page.getByRole("button", { name: "Allow access", exact: true })).toBeEnabled();
 		const before = await page.request.get("/api/auth/oauth2/get-consents");
 		expect(await before.json()).toEqual([]);
-		expect(new URL(page.url()).searchParams.getAll("resource")).toEqual([`${origin}/mcp`, origin]);
+		expect(new URL(page.url()).searchParams.getAll("resource")).toEqual([origin]);
 		await page.getByRole("button", { name: accept ? "Allow access" : "Deny", exact: true }).click();
 		await page.waitForURL(`${callback}**`);
 		const target = new URL(page.url());
@@ -68,27 +68,16 @@ test("requires explicit OAuth consent before denying or allowing access", async 
 		const tokenSet = await token.json();
 		const accessToken = tokenSet.access_token;
 		expect(accessToken).toBeTruthy();
-		const initializePayload = {
-			jsonrpc: "2.0",
-			id: "oauth-audience-check",
-			method: "initialize",
-			params: {
-				protocolVersion: "2025-11-25",
-				capabilities: {},
-				clientInfo: { name: "OAuth test", version: "1.0.0" },
-			},
-		};
-		const initialize = await page.request.post(`${origin}/mcp`, {
-			headers: { authorization: `Bearer ${accessToken}`, accept: "application/json, text/event-stream" },
-			data: initializePayload,
-		});
-		expect(initialize.status(), await initialize.text()).toBe(200);
-		expect(await initialize.json()).toHaveProperty("result.serverInfo");
+		// Plain fetch carries no browser cookies, so only the bearer token can authenticate these calls.
+		const listResumes = (authorization?: string) =>
+			fetch(`${origin}/api/openapi/resumes`, authorization ? { headers: { authorization } } : {});
+		const anonymous = await listResumes();
+		expect(anonymous.status).toBe(401);
+		const api = await listResumes(`Bearer ${accessToken}`);
+		expect(api.status, await api.clone().text()).toBe(200);
+		expect(Array.isArray(await api.json())).toBe(true);
 		expect(tokenSet.id_token).toBeTruthy();
-		const wrongAudience = await page.request.post(`${origin}/mcp`, {
-			headers: { authorization: `Bearer ${tokenSet.id_token}`, accept: "application/json, text/event-stream" },
-			data: initializePayload,
-		});
-		expect(wrongAudience.status()).toBe(401);
+		const wrongAudience = await listResumes(`Bearer ${tokenSet.id_token}`);
+		expect(wrongAudience.status).toBe(401);
 	}
 });
