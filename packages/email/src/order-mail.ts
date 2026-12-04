@@ -9,6 +9,7 @@ export type SendOrderEmailInput = {
 	planName: string;
 	total: string;
 	uniqueCode: number;
+	automatic: boolean;
 	deadline: string;
 	url: string;
 	/** Sisa waktu saat dikirim, misal "sekitar 5 menit". Dipakai pengingat. */

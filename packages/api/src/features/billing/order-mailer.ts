@@ -42,6 +42,7 @@ export async function processOrderEmails(limit = 20): Promise<{ sent: number; fa
 			planName: billingOrder.planName,
 			totalIdr: billingOrder.totalIdr,
 			uniqueCode: billingOrder.uniqueCode,
+			provider: billingOrder.provider,
 			expiresAt: billingOrder.expiresAt,
 			email: user.email,
 			name: user.name,
@@ -60,7 +61,10 @@ export async function processOrderEmails(limit = 20): Promise<{ sent: number; fa
 		const kind = row.kind as OrderEmailKind;
 
 		if (!shouldSendOrderEmail(kind, row.status)) {
-			await db.update(billingOrderEmail).set({ status: "sent", sentAt: new Date(), lastError: "dilewati: status berubah" }).where(eq(billingOrderEmail.id, row.emailId));
+			await db
+				.update(billingOrderEmail)
+				.set({ status: "sent", sentAt: new Date(), lastError: "dilewati: status berubah" })
+				.where(eq(billingOrderEmail.id, row.emailId));
 			continue;
 		}
 
@@ -72,6 +76,7 @@ export async function processOrderEmails(limit = 20): Promise<{ sent: number; fa
 				planName: row.planName,
 				total: rupiah(row.totalIdr),
 				uniqueCode: row.uniqueCode,
+				automatic: row.provider !== "manual",
 				deadline: deadlineText(row.expiresAt),
 				remaining: kind === "pengingat" ? remainingText(row.expiresAt) : undefined,
 				url: new URL(`/dashboard/transaksi?order=${row.orderId}`, env.APP_URL).toString(),

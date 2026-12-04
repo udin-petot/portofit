@@ -24,6 +24,8 @@ export interface OrderEmailProps {
 	planName: string;
 	total: string;
 	uniqueCode: number;
+	/** Pesanan QRIS lewat gateway: kredit masuk sendiri, tidak ada kode unik dan tidak ada bukti yang diunggah. */
+	automatic: boolean;
 	deadline: string;
 	url: string;
 	/** Sisa waktu saat email dikirim, misal "sekitar 5 menit". Hanya dipakai pengingat. */
@@ -45,6 +47,9 @@ type Copy = {
 	heading: string;
 	intro: string;
 	action: string;
+	/** Kalimat dan tombol untuk pesanan QRIS otomatis, bila berbeda dari jalur manual. */
+	automaticIntro?: string;
+	automaticAction?: string;
 	badge: string;
 	bar: string;
 	badgeBg: string;
@@ -58,6 +63,9 @@ const COPY: Record<OrderEmailKind, Copy> = {
 		intro:
 			"Pesananmu sudah dibuat. Bayar sesuai nominal di bawah sebelum waktu habis, lalu unggah bukti di halaman transaksi.",
 		action: "Buka transaksi",
+		automaticIntro:
+			"Pesananmu sudah dibuat. Scan QRIS di halaman pembayaran sebelum waktu habis. Kredit masuk sendiri begitu pembayaran diterima.",
+		automaticAction: "Lanjutkan pembayaran",
 		badge: "Menunggu bayar",
 		bar: "#B7791F",
 		badgeBg: "#FBF0DC",
@@ -66,9 +74,11 @@ const COPY: Record<OrderEmailKind, Copy> = {
 	pengingat: {
 		preview: "Sisa waktu pembayaran sebentar lagi",
 		heading: "Waktu hampir habis",
-		intro:
-			"Waktu pembayaranmu hampir habis. Kalau sudah bayar, unggah buktinya sekarang supaya pesanan tidak hangus.",
+		intro: "Waktu pembayaranmu hampir habis. Kalau sudah bayar, unggah buktinya sekarang supaya pesanan tidak hangus.",
 		action: "Unggah bukti",
+		automaticIntro:
+			"Waktu pembayaranmu hampir habis. Scan QRIS sekarang supaya pesanan tidak ditutup. Kalau sudah bayar, kredit masuk sendiri dan email ini bisa diabaikan.",
+		automaticAction: "Lanjutkan pembayaran",
 		badge: "Segera hangus",
 		bar: "#B7791F",
 		badgeBg: "#F7E4C0",
@@ -91,13 +101,27 @@ const COPY: Record<OrderEmailKind, Copy> = {
  * Tiga email pesanan memakai kerangka yang sama dengan email invoice: pita status,
  * kartu putih, tabel rincian, dan satu tombol. Bedanya hanya warna pita dan angka besar.
  */
-export function OrderEmail({ kind, name, planName, total, uniqueCode, deadline, url, remaining }: OrderEmailProps) {
+export function OrderEmail({
+	kind,
+	name,
+	planName,
+	total,
+	uniqueCode,
+	automatic,
+	deadline,
+	url,
+	remaining,
+}: OrderEmailProps) {
 	const copy = COPY[kind];
 	const expired = kind === "hangus";
+	const intro = (automatic && copy.automaticIntro) || copy.intro;
+	const action = (automatic && copy.automaticAction) || copy.action;
+	// Kode unik hanya berarti di jalur manual, tempat admin mencocokkan mutasi. QRIS otomatis menyimpan 0.
+	const showCode = !expired && !automatic;
 
 	const rows: Array<{ label: string; value: string }> = [
 		{ label: "Paket", value: planName },
-		...(expired ? [] : [{ label: "Kode unik", value: String(uniqueCode).padStart(3, "0") }]),
+		...(showCode ? [{ label: "Kode unik", value: String(uniqueCode).padStart(3, "0") }] : []),
 		{ label: expired ? "Batas bayar" : "Bayar sebelum", value: deadline },
 	];
 
@@ -133,13 +157,10 @@ export function OrderEmail({ kind, name, planName, total, uniqueCode, deadline, 
 							<Row>
 								<Column>
 									<Text className="m-0 text-sm font-bold tracking-[0.16em] text-ink">PORTOFIT</Text>
-									<Text className="m-0 mt-1 text-[11px] text-muted">www.portofit.tech</Text>
+									<Text className="text-muted m-0 mt-1 text-[11px]">www.portofit.tech</Text>
 								</Column>
 								<Column align="right">
-									<Section
-										className="rounded-full px-3 py-1"
-										style={{ backgroundColor: copy.badgeBg }}
-									>
+									<Section className="rounded-full px-3 py-1" style={{ backgroundColor: copy.badgeBg }}>
 										<Text
 											className="m-0 text-[10px] font-bold tracking-[0.14em] uppercase"
 											style={{ color: copy.badgeInk }}
@@ -152,11 +173,9 @@ export function OrderEmail({ kind, name, planName, total, uniqueCode, deadline, 
 						</Section>
 
 						<Section className="px-8 pt-6">
-							<Heading className="m-0 text-[24px] leading-8 font-bold tracking-tight text-ink">
-								{copy.heading}
-							</Heading>
-							<Text className="m-0 mt-3 text-sm leading-6 text-muted">
-								Halo {name}, {copy.intro}
+							<Heading className="m-0 text-[24px] leading-8 font-bold tracking-tight text-ink">{copy.heading}</Heading>
+							<Text className="text-muted m-0 mt-3 text-sm leading-6">
+								Halo {name}, {intro}
 							</Text>
 						</Section>
 
@@ -177,7 +196,7 @@ export function OrderEmail({ kind, name, planName, total, uniqueCode, deadline, 
 								className="rounded-lg border border-solid border-line px-5 py-4"
 								style={{ backgroundColor: expired ? "#FBE7E2" : "#FAF9F5" }}
 							>
-								<Text className="m-0 text-[10px] font-bold tracking-[0.14em] text-muted uppercase">
+								<Text className="text-muted m-0 text-[10px] font-bold tracking-[0.14em] uppercase">
 									{expired ? "Tidak dibayar" : "Total yang harus dibayar"}
 								</Text>
 								<Text
@@ -186,10 +205,14 @@ export function OrderEmail({ kind, name, planName, total, uniqueCode, deadline, 
 									{total}
 								</Text>
 								{expired ? (
-									<Text className="m-0 mt-1 text-xs text-muted">Tidak ada dana yang kami terima untuk pesanan ini.</Text>
+									<Text className="text-muted m-0 mt-1 text-xs">
+										Tidak ada dana yang kami terima untuk pesanan ini.
+									</Text>
 								) : (
-									<Text className="m-0 mt-1 text-xs text-muted">
-										Nominal sudah termasuk kode unik, bayar tepat sampai digit terakhir.
+									<Text className="text-muted m-0 mt-1 text-xs">
+										{automatic
+											? "Bayar tepat sesuai nominal ini lewat QRIS."
+											: "Nominal sudah termasuk kode unik, bayar tepat sampai digit terakhir."}
 									</Text>
 								)}
 							</Section>
@@ -200,30 +223,29 @@ export function OrderEmail({ kind, name, planName, total, uniqueCode, deadline, 
 								href={url}
 								className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white no-underline"
 							>
-								{copy.action}
+								{action}
 							</Button>
 						</Section>
 
-						<Section className="mt-6 px-8"><Section className="border-t border-solid border-line">
-							{rows.map((row) => (
-								<Row key={row.label} className="border-b border-solid border-line">
-									<Column className="py-2.5">
-										<Text className="m-0 text-[10px] tracking-[0.1em] text-muted uppercase">
-											{row.label}
-										</Text>
-									</Column>
-									<Column align="right" className="py-2.5">
-										<Text className="m-0 text-xs font-medium text-ink">{row.value}</Text>
-									</Column>
-								</Row>
-							))}
+						<Section className="mt-6 px-8">
+							<Section className="border-t border-solid border-line">
+								{rows.map((row) => (
+									<Row key={row.label} className="border-b border-solid border-line">
+										<Column className="py-2.5">
+											<Text className="text-muted m-0 text-[10px] tracking-[0.1em] uppercase">{row.label}</Text>
+										</Column>
+										<Column align="right" className="py-2.5">
+											<Text className="m-0 text-xs font-medium text-ink">{row.value}</Text>
+										</Column>
+									</Row>
+								))}
 							</Section>
 						</Section>
 
-						<Section className="px-8 pb-8 pt-6">
-							<Text className="m-0 text-[11px] leading-5 text-muted">
-								Email ini dikirim otomatis karena ada pesanan di akun PortoFit kamu. Butuh bantuan? Balas lewat
-								menu Bantuan di dasbor, atau WhatsApp 081939948769.
+						<Section className="px-8 pt-6 pb-8">
+							<Text className="text-muted m-0 text-[11px] leading-5">
+								Email ini dikirim otomatis karena ada pesanan di akun PortoFit kamu. Butuh bantuan? Balas lewat menu
+								Bantuan di dasbor, atau WhatsApp 081939948769.
 							</Text>
 						</Section>
 					</Container>
