@@ -136,7 +136,7 @@ export function OffersPage({ a, b }: OffersPageProps) {
 							Compared in their original currency and pay period. Comparing doesn't share anything with the coach.
 						</Trans>
 					</p>
-					<div className="flex gap-2">
+					<div className="flex flex-wrap gap-2">
 						<Button variant="secondary" onClick={() => setAdding(true)}>
 							<Icon name="plus" size={18} />
 							<Trans>Add offer</Trans>
