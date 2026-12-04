@@ -594,6 +594,48 @@ export const billingService = {
 		};
 	},
 
+	/**
+	 * The buyer closes an unpaid order themselves, the way the sweep closes one whose time ran out: it turns `hangus`,
+	 * so a payment that still lands is settled as a late settlement and reconciliation keeps checking it for a day.
+	 * Only `menunggu_bayar` can be cancelled; asking again for an order already `hangus` is a no-op.
+	 */
+	async cancelOrder(userId: string, orderId: string) {
+		const [order] = await db.select().from(billingOrder).where(eq(billingOrder.id, orderId)).limit(1);
+		if (!order || order.userId !== userId) throw new ORPCError("NOT_FOUND", { message: "Order tidak ditemukan." });
+		if (order.status === "hangus") return toOrderDto(order, await orderItemsOf(db, order));
+		if (order.status !== "menunggu_bayar") {
+			throw new ORPCError("BAD_REQUEST", { message: "Pesanan ini tidak bisa dibatalkan lagi." });
+		}
+
+		const now = new Date();
+		const [cancelled] = await db
+			.update(billingOrder)
+			.set({ status: "hangus", expiresAt: now, updatedAt: now })
+			// Only while still unpaid: a settlement or a sweep that got there first keeps its result.
+			.where(and(eq(billingOrder.id, order.id), eq(billingOrder.status, "menunggu_bayar")))
+			.returning();
+		if (!cancelled) throw new ORPCError("CONFLICT", { message: "Status pesanan berubah. Muat ulang halaman." });
+
+		// Close the QR at the gateway too, best effort. If it fails, a payment that still arrives is settled late.
+		if (cancelled.providerOrderId) {
+			const close =
+				cancelled.provider === "paywuz"
+					? cancelTransaction(cancelled.providerOrderId)
+					: cancelled.provider === "midtrans"
+						? expireTransaction(cancelled.providerOrderId)
+						: null;
+			await close?.catch((error: unknown) => {
+				console.error("[billing] QR gateway gagal ditutup saat pembeli membatalkan", {
+					orderId: cancelled.id,
+					provider: cancelled.provider,
+					message: error instanceof Error ? error.message : String(error),
+				});
+			});
+		}
+
+		return toOrderDto(cancelled, await orderItemsOf(db, cancelled));
+	},
+
 	/** Dipakai notifikasi Midtrans: order_id gateway disimpan per pesanan dan harus unik. */
 	async orderByProviderId(providerOrderId: string) {
 		const [order] = await db

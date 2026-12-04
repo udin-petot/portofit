@@ -274,4 +274,45 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		const settle = audit.find((entry) => entry.action === "order.settle");
 		expect(settle?.detail).toMatchObject({ previousStatus: "ditolak", afterRejection: true });
 	});
+
+	it("membatalkan pesanan yang belum dibayar, menutup QR-nya, dan tetap melunasi bila uangnya ternyata masuk", async () => {
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
+		const [created] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+
+		const cancelled = await service.cancelOrder("buyer-1", order.id);
+		const again = await service.cancelOrder("buyer-1", order.id);
+
+		expect(cancelled.status).toBe("hangus");
+		expect(again.status).toBe("hangus");
+		expect(fixture.expireTransaction).toHaveBeenCalledExactlyOnceWith(created?.providerOrderId);
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.status).toBe("hangus");
+		expect(row?.expiresAt?.getTime()).toBeLessThanOrEqual(Date.now());
+
+		const late = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+
+		expect(late.settled).toBe(true);
+		const [paid] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(paid?.status).toBe("lunas");
+	});
+
+	it("tidak membatalkan pesanan milik akun lain atau yang sudah lunas", async () => {
+		await getDb().insert(tables.user).values({
+			id: "buyer-2",
+			name: "Other",
+			email: "other@example.test",
+			username: "other",
+			displayUsername: "other",
+		});
+		const order = await service.createOrder("buyer-1", { planCode: "starter" });
+
+		await expect(service.cancelOrder("buyer-2", order.id)).rejects.toMatchObject({ code: "NOT_FOUND" });
+
+		await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
+
+		await expect(service.cancelOrder("buyer-1", order.id)).rejects.toMatchObject({ code: "BAD_REQUEST" });
+		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(row?.status).toBe("lunas");
+		expect(fixture.expireTransaction).not.toHaveBeenCalled();
+	});
 });

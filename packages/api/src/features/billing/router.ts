@@ -125,6 +125,21 @@ export const billingRouter = {
 		.output(billingDto.orderStatus.output)
 		.handler(({ context, input }) => billingService.orderStatus(context.user.id, input.orderId)),
 
+	cancelOrder: protectedProcedure
+		.route({
+			method: "POST",
+			path: "/billing/orders/{orderId}/cancel",
+			tags: ["Billing"],
+			operationId: "cancelBillingOrder",
+			summary: "Cancel an unpaid order",
+			description:
+				"Closes the caller's own order while it is still waiting for payment, and closes its QR at the gateway. A payment that still arrives is credited. Cancelling an order that is already expired changes nothing.",
+			successDescription: "The cancelled order.",
+		})
+		.input(billingDto.cancelOrder.input)
+		.output(billingDto.cancelOrder.output)
+		.handler(({ context, input }) => billingService.cancelOrder(context.user.id, input.orderId)),
+
 	attachProof: protectedProcedure
 		.route({
 			method: "POST",

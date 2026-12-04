@@ -130,6 +130,10 @@ export const billingDto = {
 			balances: balancesOutputSchema,
 		}),
 	},
+	cancelOrder: {
+		input: z.object({ orderId: z.string().min(1) }),
+		output: orderOutputSchema,
+	},
 	attachProof: {
 		input: z.object({
 			orderId: z.string().min(1),
