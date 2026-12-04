@@ -483,7 +483,7 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 					aria-labelledby={`${id}-stage`}
 					value={stage}
 					onValueChange={(value) => setStage(value as Stage)}
-					className="h-auto w-fit max-w-full flex-wrap"
+					className="h-auto w-fit max-w-full flex-wrap pointer-coarse:h-auto"
 				>
 					{STAGES.map((value) => (
 						<SegmentedControlItem
