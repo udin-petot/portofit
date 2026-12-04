@@ -351,11 +351,11 @@ export function Closing() {
 				className="font-anybody text-[clamp(48px,6vw,108px)] leading-none font-light tracking-[-.03em] text-balance text-ink"
 			>
 				<Trans>
-					Put it all on <em className="font-display font-normal text-accent-text italic">one page.</em>
+					One job, <em className="font-display font-normal text-accent-text italic">one resume.</em>
 				</Trans>
 			</h2>
 			<p className="max-w-[28em] font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
-				{t`Start from scratch or import what you have. It takes a few minutes, and you can come back to it anytime.`}
+				{t`Import the resume you have, paste a job posting and see how well you match. It takes a few minutes.`}
 			</p>
 			<CtaLink size="closing" />
 		</section>

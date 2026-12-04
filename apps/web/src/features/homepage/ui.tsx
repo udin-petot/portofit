@@ -11,7 +11,7 @@ export const labelClass =
 
 type CtaLinkProps = { size: "header" | "hero" | "closing"; className?: string };
 
-/** "Build your resume": the page's one call to action, in the header, the hero and the closing section. */
+/** "Tailor your resume": the page's one call to action, in the header, the hero and the closing section. */
 export function CtaLink({ size, className }: CtaLinkProps) {
 	return (
 		<Link
@@ -24,7 +24,7 @@ export function CtaLink({ size, className }: CtaLinkProps) {
 				className,
 			)}
 		>
-			<Trans>Build your resume</Trans>
+			<Trans>Tailor your resume</Trans>
 			{size !== "header" && <Icon name="arrow-right" size={20} />}
 		</Link>
 	);

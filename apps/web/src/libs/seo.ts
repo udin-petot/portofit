@@ -33,7 +33,7 @@ export const serializeJsonLd = (data: Record<string, unknown>) =>
 /** The homepage's title and description in the active locale. The prerendered page and the route share them. */
 export const getHomepageMeta = () => ({
 	title: `${appName} — ${t`Job preparation from resume to interview`}`,
-	description: t`PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads.`,
+	description: t`PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads.`,
 });
 
 /** The ATS checker's title and description in the active locale. The prerendered page and the route share them. */

@@ -115,7 +115,7 @@ const getFragments = () => [
 ];
 
 /**
- * 00 Hero, "Everything you've done, on one page." Career fragments float in, converge and become a page; the
+ * 00 Hero, "Your resume, fitted to the job you want." Career fragments float in, converge and become a page; the
  * headline splits to either side of it. The paragraph and CTA paint first, with no dependency on the scroll engine.
  */
 export function Hero() {
@@ -132,10 +132,22 @@ export function Hero() {
 	}, []);
 
 	const headline = [
-		t({ message: "Everything", comment: "Hero headline, line 1 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”" }),
-		t({ message: "you have", comment: "Hero headline, line 2 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”" }),
-		t({ message: "done,", comment: "Hero headline, line 3 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”" }),
-		t({ message: "on one page.", comment: "Hero headline, line 4 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”" }),
+		t({
+			message: "Your resume,",
+			comment: "Hero headline, line 1 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”",
+		}),
+		t({
+			message: "fitted",
+			comment: "Hero headline, line 2 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”",
+		}),
+		t({
+			message: "to the job",
+			comment: "Hero headline, line 3 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”",
+		}),
+		t({
+			message: "you want.",
+			comment: "Hero headline, line 4 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”",
+		}),
 	] as const;
 
 	return (
@@ -213,7 +225,7 @@ export function Hero() {
 				</div>
 
 				<h1 id="hero-title" className="sr-only">
-					{t`Everything you have done, on one page.`}
+					{t`Your resume, fitted to the job you want.`}
 				</h1>
 
 				{/* The headline, drawn as two halves either side of the page (below 900px, stacked above it). */}
@@ -248,7 +260,7 @@ export function Hero() {
 
 				<div className="absolute inset-x-(--gutter) bottom-[clamp(20px,4vh,40px)] z-2 flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
 					<p className="max-w-full font-display text-base leading-[1.45] text-pretty text-ink-2 min-[900px]:max-w-[min(25em,calc(50vw-var(--pw)/2-5vw))] min-[900px]:text-[clamp(17px,1.3vw,20px)]">
-						{t`PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to the job you want, then practise interviews. Start free, no ads.`}
+						{t`Paste the job you want. PortoFit tailors your resume and cover letter to it and shows how well you match. Start free, no ads.`}
 					</p>
 					<CtaLink size="hero" />
 				</div>

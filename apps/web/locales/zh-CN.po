@@ -2467,7 +2467,6 @@ msgstr "简报自动刷新已暂停"
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
 
-#: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "建立你的简历"
@@ -4446,11 +4445,6 @@ msgstr "完毕"
 msgid "Done · {0}"
 msgstr "已完成 · {0}"
 
-#. Hero headline, line 3 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "done,"
-msgstr ""
-
 #: src/features/career/shared.tsx
 msgid "Double-checking"
 msgstr "正在复核"
@@ -5010,11 +5004,6 @@ msgstr "招聘启事强调的每个术语都已经存在。"
 msgid "Every week"
 msgstr "每周"
 
-#. Hero headline, line 1 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "Everything"
-msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Everything for one job hunt, at a lower price."
 msgstr ""
@@ -5023,10 +5012,6 @@ msgstr ""
 #: src/features/career/workspace/saved.tsx
 msgid "Everything the coach wrote for {0}, newest first."
 msgstr "教练为 {0} 撰写的所有内容，最新的在前。"
-
-#: src/features/homepage/hero.tsx
-msgid "Everything you have done, on one page."
-msgstr ""
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Exit focus mode"
@@ -5365,6 +5350,11 @@ msgstr "适合 {authored} 页面：{details}"
 #: src/features/resume/editor/design/fit.ts
 msgid "Fits on one page: {details}"
 msgstr "适合一页：{details}"
+
+#. Hero headline, line 2 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "fitted"
+msgstr ""
 
 #: src/features/quota/page.tsx
 msgid "Five messages are free every week. After they run out, Coach uses paid messages from a Coach package. Paid messages do not expire and are not reset on Monday."
@@ -6090,6 +6080,10 @@ msgstr "导入进度"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import steps"
 msgstr "导入步骤"
+
+#: src/features/homepage/sections.tsx
+msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
@@ -8369,11 +8363,6 @@ msgstr "未注明到办公室天数"
 msgid "Offline · saved on this device"
 msgstr "离线 · 已保存在此设备上"
 
-#. Hero headline, line 4 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "on one page."
-msgstr ""
-
 #: src/features/resume/share/link-tab.tsx
 msgid "On. Anyone with the link can view. It isn't listed or indexed by search engines."
 msgstr "在。知道链接的任何人都可以查看。它不被搜索引擎列出或索引。"
@@ -8432,6 +8421,10 @@ msgstr "格式统一"
 
 #: src/features/billing/credit-dialog.tsx
 msgid "One interview package covers one practice session with AI feedback. Practising again for the same scheduled interview is free."
+msgstr ""
+
+#: src/features/homepage/sections.tsx
+msgid "One job, <0>one resume.</0>"
 msgstr ""
 
 #: src/features/auth/pages/consent.tsx
@@ -8908,6 +8901,10 @@ msgstr ""
 msgid "Paste the full job description here…"
 msgstr "在此粘贴完整的职位描述…"
 
+#: src/features/homepage/hero.tsx
+msgid "Paste the job you want. PortoFit tailors your resume and cover letter to it and shows how well you match. Start free, no ads."
+msgstr ""
+
 #: src/features/career/workspace/shell.tsx
 msgid "Paste the posting"
 msgstr ""
@@ -9158,11 +9155,7 @@ msgid "PortoFit is built by a student team as an entrepreneurship project on an 
 msgstr ""
 
 #: src/libs/seo.ts
-msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
-msgstr ""
-
-#: src/features/homepage/hero.tsx
-msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to the job you want, then practise interviews. Start free, no ads."
+msgid "PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads."
 msgstr ""
 
 #: src/features/documents/start-guide.tsx
@@ -9568,10 +9561,6 @@ msgstr "紫色"
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "在第一页顶部附近放一个纯文本的电子邮件地址。大多数系统正是用它来归档你的资料。"
-
-#: src/features/homepage/sections.tsx
-msgid "Put it all on <0>one page.</0>"
-msgstr "把所有内容放在<0>一页纸上。</0>"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Put the caret in a line to improve it"
@@ -11708,10 +11697,6 @@ msgstr ""
 msgid "Start from one you have and link the application."
 msgstr "从您拥有的一份工作申请开始并链接该工作申请。"
 
-#: src/features/homepage/sections.tsx
-msgid "Start from scratch or import what you have. It takes a few minutes, and you can come back to it anytime."
-msgstr "从零开始，或导入已有内容。只需几分钟，随时可以回来继续。"
-
 #: src/features/career/today.tsx
 msgid "Start here"
 msgstr ""
@@ -12061,6 +12046,10 @@ msgstr "适应职位描述"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Tailor to the {0} posting"
 msgstr "适应{0}职位发布"
+
+#: src/features/homepage/ui.tsx
+msgid "Tailor your resume"
+msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs. base resume"
@@ -12958,6 +12947,11 @@ msgstr "标题"
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "To"
 msgstr "到"
+
+#. Hero headline, line 3 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "to the job"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/resume/share/link-tab.tsx
@@ -14378,11 +14372,6 @@ msgstr "您还没有可以复制的简历。首先导入或创建一份简历，
 msgid "You forgot this before, so it wasn't saved again."
 msgstr "您之前忘记过这条，所以没有再次保存。"
 
-#. Hero headline, line 2 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "you have"
-msgstr ""
-
 #: src/hooks/use-form-blocker.tsx
 msgid "You have unsaved changes that will be lost."
 msgstr "你有未保存的更改，这些更改将会丢失。"
@@ -14406,6 +14395,11 @@ msgstr "由您用自己的邮箱发送。"
 #: src/features/career/workspace/apply.tsx
 msgid "You submit on the employer's site yourself. Marking it applied keeps the exact versions you sent."
 msgstr "您需要自行在雇主网站上提交。标记为已申请会保留您发送的确切版本。"
+
+#. Hero headline, line 4 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "you want."
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "You'll always see it in Today. Email depends on your server's mail setup."
@@ -14703,6 +14697,15 @@ msgstr "你的简历已更新。"
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "你的简历使用了“我”和“我的”这类词。"
+
+#. Hero headline, line 1 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "Your resume,"
+msgstr ""
+
+#: src/features/homepage/hero.tsx
+msgid "Your resume, fitted to the job you want."
+msgstr ""
 
 #: src/features/homepage/share.tsx
 msgid "Your resume, live at"

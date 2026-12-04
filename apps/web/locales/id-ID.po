@@ -2468,7 +2468,6 @@ msgstr "Penyegaran briefing dijeda"
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr "Bikin resume, cocokkan ke lowongan, latihan wawancara"
 
-#: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "Bangun resume Anda"
@@ -4447,11 +4446,6 @@ msgstr "Selesai"
 msgid "Done · {0}"
 msgstr "Selesai · {0}"
 
-#. Hero headline, line 3 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "done,"
-msgstr "kamu kerjakan,"
-
 #: src/features/career/shared.tsx
 msgid "Double-checking"
 msgstr "Memeriksa ulang"
@@ -5011,11 +5005,6 @@ msgstr "Setiap istilah yang ditekankan dalam lowongan pekerjaan sudah ada."
 msgid "Every week"
 msgstr "Setiap minggu"
 
-#. Hero headline, line 1 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "Everything"
-msgstr "Semua"
-
 #: src/features/billing/pricing.tsx
 msgid "Everything for one job hunt, at a lower price."
 msgstr "Semua kebutuhan satu pencarian kerja, dengan harga lebih hemat."
@@ -5024,10 +5013,6 @@ msgstr "Semua kebutuhan satu pencarian kerja, dengan harga lebih hemat."
 #: src/features/career/workspace/saved.tsx
 msgid "Everything the coach wrote for {0}, newest first."
 msgstr "Semua yang ditulis coach untuk {0}, yang terbaru di atas."
-
-#: src/features/homepage/hero.tsx
-msgid "Everything you have done, on one page."
-msgstr "Semua yang sudah kamu kerjakan, dalam satu halaman."
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Exit focus mode"
@@ -5366,6 +5351,11 @@ msgstr "Cocok pada halaman {authored}: {details}"
 #: src/features/resume/editor/design/fit.ts
 msgid "Fits on one page: {details}"
 msgstr "Muat pada satu halaman: {details}"
+
+#. Hero headline, line 2 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "fitted"
+msgstr "disesuaikan"
 
 #: src/features/quota/page.tsx
 msgid "Five messages are free every week. After they run out, Coach uses paid messages from a Coach package. Paid messages do not expire and are not reset on Monday."
@@ -6091,6 +6081,10 @@ msgstr "Impor kemajuan"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import steps"
 msgstr "Impor langkah-langkah"
+
+#: src/features/homepage/sections.tsx
+msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
+msgstr "Impor resume yang kamu punya, tempel lowongannya, lalu lihat seberapa cocok kamu. Cuma beberapa menit."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
@@ -8370,11 +8364,6 @@ msgstr "Hari di kantor tidak disebutkan"
 msgid "Offline · saved on this device"
 msgstr "Offline · disimpan di perangkat ini"
 
-#. Hero headline, line 4 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "on one page."
-msgstr "satu halaman."
-
 #: src/features/resume/share/link-tab.tsx
 msgid "On. Anyone with the link can view. It isn't listed or indexed by search engines."
 msgstr "Pada. Siapa pun yang memiliki tautan dapat melihatnya. Itu tidak terdaftar atau diindeks oleh mesin pencari."
@@ -8434,6 +8423,10 @@ msgstr "satu format"
 #: src/features/billing/credit-dialog.tsx
 msgid "One interview package covers one practice session with AI feedback. Practising again for the same scheduled interview is free."
 msgstr "Satu paket wawancara berlaku untuk satu sesi latihan dengan umpan balik AI. Latihan ulang untuk jadwal wawancara yang sama gratis."
+
+#: src/features/homepage/sections.tsx
+msgid "One job, <0>one resume.</0>"
+msgstr "Satu lowongan, <0>satu resume.</0>"
 
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
@@ -8909,6 +8902,10 @@ msgstr "Tempel deskripsi lowongan lengkap dari iklannya…"
 msgid "Paste the full job description here…"
 msgstr "Tempel deskripsi pekerjaan lengkap di sini…"
 
+#: src/features/homepage/hero.tsx
+msgid "Paste the job you want. PortoFit tailors your resume and cover letter to it and shows how well you match. Start free, no ads."
+msgstr "Tempel lowongan incaranmu. PortoFit menyesuaikan resume dan surat lamaranmu, lalu menunjukkan seberapa cocok kamu. Mulai gratis, tanpa iklan."
+
 #: src/features/career/workspace/shell.tsx
 msgid "Paste the posting"
 msgstr "Tempel lowongan"
@@ -9159,12 +9156,8 @@ msgid "PortoFit is built by a student team as an entrepreneurship project on an 
 msgstr "PortoFit dikembangkan kelompok mahasiswa sebagai proyek kewirausahaan, dengan fondasi open source berlisensi MIT. Versi dasarnya gratis, dan ada paket berbayar murah untuk resume dan surat lamaran yang disesuaikan ke satu lowongan, latihan wawancara, serta pesan Coach. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
 
 #: src/libs/seo.ts
-msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
-msgstr "PortoFit menyiapkan lamaran kerjamu dalam satu alur: bikin resume, periksa cara membacanya, cocokkan dengan lowongan, lalu latihan wawancara. Mulai gratis, tanpa iklan."
-
-#: src/features/homepage/hero.tsx
-msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to the job you want, then practise interviews. Start free, no ads."
-msgstr "PortoFit menyiapkan lamaran kerjamu dalam satu alur: bikin resume, periksa cara sistem membacanya, cocokkan dengan lowongan yang kamu incar, lalu latihan wawancara. Mulai gratis, tanpa iklan."
+msgid "PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads."
+msgstr "PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan incaran, menunjukkan skor kecocokan, lalu membantumu latihan wawancara. Mulai gratis, tanpa iklan."
 
 #: src/features/documents/start-guide.tsx
 msgid "PortoFit tracks each job from the posting to the interview."
@@ -9569,10 +9562,6 @@ msgstr "Ungu"
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Letakkan alamat email biasa di dekat bagian atas halaman pertama. Itulah yang dipakai kebanyakan sistem untuk mengelompokkan Anda."
-
-#: src/features/homepage/sections.tsx
-msgid "Put it all on <0>one page.</0>"
-msgstr "Muat semuanya dalam <0>satu halaman.</0>"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Put the caret in a line to improve it"
@@ -11709,10 +11698,6 @@ msgstr "Mulai dari contoh lengkap"
 msgid "Start from one you have and link the application."
 msgstr "Mulailah dari yang Anda miliki dan tautkan lamaran pekerjaan."
 
-#: src/features/homepage/sections.tsx
-msgid "Start from scratch or import what you have. It takes a few minutes, and you can come back to it anytime."
-msgstr "Mulai dari awal atau impor yang sudah Anda miliki. Hanya perlu beberapa menit, dan Anda bisa kembali kapan saja."
-
 #: src/features/career/today.tsx
 msgid "Start here"
 msgstr "Mulai dari sini"
@@ -12062,6 +12047,10 @@ msgstr "Sesuaikan dengan deskripsi pekerjaan"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Tailor to the {0} posting"
 msgstr "sesuaikan dengan lowongan {0}"
+
+#: src/features/homepage/ui.tsx
+msgid "Tailor your resume"
+msgstr "Sesuaikan resume-mu"
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs. base resume"
@@ -12959,6 +12948,11 @@ msgstr "Judul"
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "To"
 msgstr "Ke"
+
+#. Hero headline, line 3 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "to the job"
+msgstr "ke lowongan"
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/resume/share/link-tab.tsx
@@ -14379,11 +14373,6 @@ msgstr "Anda belum memiliki resume untuk disalin. Impor atau buat resume terlebi
 msgid "You forgot this before, so it wasn't saved again."
 msgstr "Anda sudah melupakan ini sebelumnya, jadi tidak disimpan lagi."
 
-#. Hero headline, line 2 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "you have"
-msgstr "yang sudah"
-
 #: src/hooks/use-form-blocker.tsx
 msgid "You have unsaved changes that will be lost."
 msgstr "Anda memiliki perubahan yang belum disimpan yang akan hilang."
@@ -14407,6 +14396,11 @@ msgstr "Anda mengirimnya dari email Anda sendiri."
 #: src/features/career/workspace/apply.tsx
 msgid "You submit on the employer's site yourself. Marking it applied keeps the exact versions you sent."
 msgstr "Anda sendiri yang mengirim di situs pemberi kerja. Menandainya sudah melamar akan menyimpan versi persis yang Anda kirim."
+
+#. Hero headline, line 4 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "you want."
+msgstr "incaranmu."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "You'll always see it in Today. Email depends on your server's mail setup."
@@ -14704,6 +14698,15 @@ msgstr "Resume Anda telah diperbarui."
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "Resume Anda menggunakan \"I\" dan \"my\"."
+
+#. Hero headline, line 1 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "Your resume,"
+msgstr "Resume-mu,"
+
+#: src/features/homepage/hero.tsx
+msgid "Your resume, fitted to the job you want."
+msgstr "Resume-mu, disesuaikan ke lowongan incaranmu."
 
 #: src/features/homepage/share.tsx
 msgid "Your resume, live at"

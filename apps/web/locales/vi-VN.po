@@ -2467,7 +2467,6 @@ msgstr "Đã tạm dừng làm mới bản tóm tắt"
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
 
-#: src/features/homepage/ui.tsx
 #: src/features/templates/gallery.tsx
 msgid "Build your resume"
 msgstr "Xây dựng sơ yếu lý lịch của bạn"
@@ -4446,11 +4445,6 @@ msgstr "Xong"
 msgid "Done · {0}"
 msgstr "Xong · {0}"
 
-#. Hero headline, line 3 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "done,"
-msgstr ""
-
 #: src/features/career/shared.tsx
 msgid "Double-checking"
 msgstr "Đang kiểm tra lại"
@@ -5010,11 +5004,6 @@ msgstr "Mọi từ khóa mà tin tuyển dụng nhấn mạnh đều đã có s�
 msgid "Every week"
 msgstr "Hằng tuần"
 
-#. Hero headline, line 1 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "Everything"
-msgstr ""
-
 #: src/features/billing/pricing.tsx
 msgid "Everything for one job hunt, at a lower price."
 msgstr ""
@@ -5023,10 +5012,6 @@ msgstr ""
 #: src/features/career/workspace/saved.tsx
 msgid "Everything the coach wrote for {0}, newest first."
 msgstr "Mọi thứ cố vấn đã viết cho {0}, mới nhất trước."
-
-#: src/features/homepage/hero.tsx
-msgid "Everything you have done, on one page."
-msgstr ""
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Exit focus mode"
@@ -5365,6 +5350,11 @@ msgstr "Phù hợp trên các trang {authored}: {details}"
 #: src/features/resume/editor/design/fit.ts
 msgid "Fits on one page: {details}"
 msgstr "Vừa trên một trang: {details}"
+
+#. Hero headline, line 2 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "fitted"
+msgstr ""
 
 #: src/features/quota/page.tsx
 msgid "Five messages are free every week. After they run out, Coach uses paid messages from a Coach package. Paid messages do not expire and are not reset on Monday."
@@ -6090,6 +6080,10 @@ msgstr "Tiến độ nhập"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import steps"
 msgstr "Các bước nhập"
+
+#: src/features/homepage/sections.tsx
+msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
+msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
@@ -8369,11 +8363,6 @@ msgstr "Chưa nêu số ngày lên văn phòng"
 msgid "Offline · saved on this device"
 msgstr "Ngoại tuyến · đã lưu trên thiết bị này"
 
-#. Hero headline, line 4 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "on one page."
-msgstr ""
-
 #: src/features/resume/share/link-tab.tsx
 msgid "On. Anyone with the link can view. It isn't listed or indexed by search engines."
 msgstr "TRÊN. Bất kỳ ai có liên kết đều có thể xem. Nó không được liệt kê hoặc lập chỉ mục bởi các công cụ tìm kiếm."
@@ -8432,6 +8421,10 @@ msgstr "một định dạng"
 
 #: src/features/billing/credit-dialog.tsx
 msgid "One interview package covers one practice session with AI feedback. Practising again for the same scheduled interview is free."
+msgstr ""
+
+#: src/features/homepage/sections.tsx
+msgid "One job, <0>one resume.</0>"
 msgstr ""
 
 #: src/features/auth/pages/consent.tsx
@@ -8908,6 +8901,10 @@ msgstr ""
 msgid "Paste the full job description here…"
 msgstr "Dán toàn bộ mô tả công việc vào đây…"
 
+#: src/features/homepage/hero.tsx
+msgid "Paste the job you want. PortoFit tailors your resume and cover letter to it and shows how well you match. Start free, no ads."
+msgstr ""
+
 #: src/features/career/workspace/shell.tsx
 msgid "Paste the posting"
 msgstr ""
@@ -9158,11 +9155,7 @@ msgid "PortoFit is built by a student team as an entrepreneurship project on an 
 msgstr ""
 
 #: src/libs/seo.ts
-msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to a job, then practise interviews. Start free, no ads."
-msgstr ""
-
-#: src/features/homepage/hero.tsx
-msgid "PortoFit prepares your job application in one flow: build a resume, check how systems read it, match it to the job you want, then practise interviews. Start free, no ads."
+msgid "PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads."
 msgstr ""
 
 #: src/features/documents/start-guide.tsx
@@ -9568,10 +9561,6 @@ msgstr "Tím"
 #: src/features/ats-checker/messages.ts
 msgid "Put a plain email address near the top of the first page. It is what most systems file you under."
 msgstr "Đặt một địa chỉ email đơn giản gần đầu trang một. Đây là thông tin mà hầu hết hệ thống dùng để lưu hồ sơ của bạn."
-
-#: src/features/homepage/sections.tsx
-msgid "Put it all on <0>one page.</0>"
-msgstr "Đưa tất cả vào <0>một trang.</0>"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Put the caret in a line to improve it"
@@ -11708,10 +11697,6 @@ msgstr ""
 msgid "Start from one you have and link the application."
 msgstr "Bắt đầu từ cái bạn có và liên kết đơn xin việc."
 
-#: src/features/homepage/sections.tsx
-msgid "Start from scratch or import what you have. It takes a few minutes, and you can come back to it anytime."
-msgstr "Bắt đầu từ đầu hoặc nhập những gì bạn đã có. Chỉ mất vài phút và bạn có thể quay lại bất cứ lúc nào."
-
 #: src/features/career/today.tsx
 msgid "Start here"
 msgstr ""
@@ -12061,6 +12046,10 @@ msgstr "Thích ứng với mô tả công việc"
 #: src/features/assistant/assistant-panel.tsx
 msgid "Tailor to the {0} posting"
 msgstr "thích ứng với tin tuyển dụng {0}"
+
+#: src/features/homepage/ui.tsx
+msgid "Tailor your resume"
+msgstr ""
 
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs. base resume"
@@ -12958,6 +12947,11 @@ msgstr "Tiêu đề"
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "To"
 msgstr "ĐẾN"
+
+#. Hero headline, line 3 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "to the job"
+msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 #: src/features/resume/share/link-tab.tsx
@@ -14378,11 +14372,6 @@ msgstr "Bạn chưa có sơ yếu lý lịch để sao chép. Nhập hoặc tạ
 msgid "You forgot this before, so it wasn't saved again."
 msgstr "Trước đây bạn đã cho quên điều này, nên nó không được lưu lại."
 
-#. Hero headline, line 2 of 4: “Semua / yang sudah / kamu kerjakan, / satu halaman.”
-#: src/features/homepage/hero.tsx
-msgid "you have"
-msgstr ""
-
 #: src/hooks/use-form-blocker.tsx
 msgid "You have unsaved changes that will be lost."
 msgstr "Bạn có thay đổi chưa lưu sẽ bị mất."
@@ -14406,6 +14395,11 @@ msgstr "Bạn gửi nó từ email của chính mình."
 #: src/features/career/workspace/apply.tsx
 msgid "You submit on the employer's site yourself. Marking it applied keeps the exact versions you sent."
 msgstr "Bạn tự nộp trên trang của nhà tuyển dụng. Đánh dấu đã ứng tuyển sẽ giữ đúng các phiên bản bạn đã gửi."
+
+#. Hero headline, line 4 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "you want."
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "You'll always see it in Today. Email depends on your server's mail setup."
@@ -14703,6 +14697,15 @@ msgstr "Sơ yếu lý lịch của bạn đã được cập nhật."
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."
 msgstr "Sơ yếu lý lịch của bạn sử dụng \"tôi\" và \"của tôi\"."
+
+#. Hero headline, line 1 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
+#: src/features/homepage/hero.tsx
+msgid "Your resume,"
+msgstr ""
+
+#: src/features/homepage/hero.tsx
+msgid "Your resume, fitted to the job you want."
+msgstr ""
 
 #: src/features/homepage/share.tsx
 msgid "Your resume, live at"

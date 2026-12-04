@@ -144,7 +144,7 @@ const ROOT_TITLE = "PortoFit — Job preparation from resume to interview";
 // Fallback copy for a build without prerendered pages; a prerendered page carries its own locale's title and
 // description, and the social cards reuse them.
 const ROOT_DESCRIPTION =
-	"PortoFit prepares your job application in one flow: build a resume, match it to a job, then practise interviews. Start free, no ads.";
+	"PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads.";
 const ATS_CHECKER_TITLE = "Free ATS resume checker — PortoFit";
 const ATS_CHECKER_DESCRIPTION =
 	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
