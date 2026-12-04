@@ -23,6 +23,7 @@ vi.mock("@reactive-resume/ui/components/dropdown-menu", () => {
 		DropdownMenu: Passthrough,
 		DropdownMenuContent: Passthrough,
 		DropdownMenuGroup: Passthrough,
+		DropdownMenuLabel: Passthrough,
 		DropdownMenuRadioGroup: Passthrough,
 		DropdownMenuRadioItem: Passthrough,
 		DropdownMenuSeparator: () => null,
