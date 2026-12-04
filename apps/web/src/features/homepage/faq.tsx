@@ -29,9 +29,20 @@ function useQuestions(): Question[] {
 			answer: t`For students and graduates from every level and field in Indonesia, from SD and SMP to SMK, SMA, D1 to S3, including people doing an internship or PKL.`,
 		},
 		{
+			id: "ai",
+			question: t`What does PortoFit's AI do?`,
+			answer: t`Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. Coach helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature.`,
+		},
+		{
 			id: "free",
 			question: t`Is PortoFit free?`,
-			answer: t`Partly. Building a resume, checking PDF readability, and saving applications are free. For a resume and cover letter tailored to one job, plus interview practice sessions, there are low-cost paid packages. No ads, no third-party trackers.`,
+			answer: t`Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more Coach messages come in low-cost paid packages. No ads, no third-party trackers.`,
+			link: { label: t`See the prices`, href: "/harga" },
+		},
+		{
+			id: "interviews",
+			question: t`Can it help me practise interviews?`,
+			answer: t`Yes. Every job you save gets its own workspace: check the match against the posting, draft answers from stories you write once, a short plan before the interview, spoken practice with feedback, and notes after the interview.`,
 		},
 		{
 			id: "ats",
@@ -40,39 +51,30 @@ function useQuestions(): Question[] {
 			link: { label: t`Try the ATS checker`, to: "/ats-checker" },
 		},
 		{
-			id: "privacy",
-			question: t`Who can see my resume?`,
-			answer: t`Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it.`,
-		},
-		{
 			id: "import",
 			question: t`Can I import an existing resume?`,
 			answer: t`Yes. Import a PDF, a LinkedIn data export, JSON Resume, or a PortoFit export, then continue from there. Word files work too.`,
 		},
 		{
+			id: "privacy",
+			question: t`Who can see my resume?`,
+			answer: t`Only you, until you share it. A resume can stay private, go live at a public link, or be protected with a password, and you can change that at any time. Deleting your account deletes your resumes with it.`,
+		},
+		{
 			id: "export",
 			question: t`What formats can I download?`,
-			answer: t`PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any PortoFit, including one you host yourself, so your data is never locked in.`,
+			answer: t`PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into PortoFit, so your data is never locked in.`,
 		},
 		{
-			id: "ai",
-			question: t`Does it use AI?`,
-			answer: t`Yes, to suggest sharper wording, tailor a resume to one job posting, and practise interviews. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature.`,
-		},
-		{
-			id: "interviews",
-			question: t`Can it help me practise interviews?`,
-			answer: t`Yes. Every job you save gets its own workspace: check the match against the posting, draft answers from stories you write once, a short plan before the interview, spoken practice with feedback, and notes after the interview.`,
-		},
-		{
-			id: "self-host",
-			question: t`Can I host it myself?`,
-			answer: t`Yes. PortoFit is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage.`,
+			id: "open-source",
+			question: t`Is PortoFit open source?`,
+			answer: t`Yes. PortoFit is built on Reactive Resume, an open source resume builder by Amruth Pillai, and both are released under the MIT License.`,
+			link: { label: t`Read the license`, href: "/lisensi" },
 		},
 		{
 			id: "languages",
 			question: t`Which languages does it speak?`,
-			answer: t`The app is translated into ${languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew.`,
+			answer: t`The app is translated into ${languages} languages, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew.`,
 		},
 	];
 }

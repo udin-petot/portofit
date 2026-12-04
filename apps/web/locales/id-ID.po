@@ -2557,10 +2557,6 @@ msgid "Calendar"
 msgstr "Kalender"
 
 #: src/features/homepage/faq.tsx
-msgid "Can I host it myself?"
-msgstr "Bisakah saya menyimpannya sendiri?"
-
-#: src/features/homepage/faq.tsx
 msgid "Can I import an existing resume?"
 msgstr "Bisa impor resume yang sudah ada?"
 
@@ -4422,10 +4418,6 @@ msgstr "Dokumen untuk pekerjaan ini"
 #: src/features/settings/account/data.tsx
 msgid "Documents, applications, and payment records as JSON, in one zip"
 msgstr "Dokumen, lamaran, dan catatan pembayaran sebagai JSON, dalam satu zip"
-
-#: src/features/homepage/faq.tsx
-msgid "Does it use AI?"
-msgstr "Apakah memakai AI?"
 
 #. placeholder {0}: chip.label
 #: src/features/assistant/conversation.tsx
@@ -6302,6 +6294,10 @@ msgstr "Apakah ekuitas termasuk dalam penawaran?"
 #: src/features/homepage/faq.tsx
 msgid "Is PortoFit free?"
 msgstr "Apakah PortoFit gratis?"
+
+#: src/features/homepage/faq.tsx
+msgid "Is PortoFit open source?"
+msgstr "Apakah PortoFit open source?"
 
 #: src/features/career/offers.tsx
 msgid "Is there a bonus, and what does it depend on?"
@@ -8816,8 +8812,8 @@ msgid "Partly supported"
 msgstr "Didukung sebagian"
 
 #: src/features/homepage/faq.tsx
-msgid "Partly. Building a resume, checking PDF readability, and saving applications are free. For a resume and cover letter tailored to one job, plus interview practice sessions, there are low-cost paid packages. No ads, no third-party trackers."
-msgstr "Sebagian. Membuat resume, memeriksa keterbacaan PDF, dan menyimpan lamaran gratis. Untuk resume beserta surat lamaran yang disesuaikan ke satu lowongan, serta sesi latihan wawancara, ada paket berbayar murah. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
+msgid "Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more Coach messages come in low-cost paid packages. No ads, no third-party trackers."
+msgstr "Sebagian. Membuat resume, memeriksa keterbacaan PDF, dan menyimpan lamaran gratis, plus jatah AI gratis setiap minggu. Resume dan surat lamaran yang disesuaikan ke satu lowongan, sesi latihan wawancara, dan tambahan pesan Coach tersedia dalam paket berbayar murah. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
 
 #. Authentication provider display name in account settings
 #: src/features/settings/account/auth-hooks.ts
@@ -8868,6 +8864,10 @@ msgstr "Kata sandi tidak cocok."
 #: src/features/assistant/assistant-panel.tsx
 msgid "Past conversations"
 msgstr "Percakapan masa lalu"
+
+#: src/features/homepage/faq.tsx
+msgid "Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. Coach helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
+msgstr "Tempel lowongan, lalu PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan itu, memberi skor kecocokan, dan mengajakmu latihan wawancara. Coach membantu strategi cari kerja dan membedah jawaban wawancaramu. Layanan AI sudah disiapkan PortoFit, jadi kamu tidak perlu kunci API sendiri. Isi lamaranmu hanya dikirim ke layanan AI saat kamu memakai fitur itu."
 
 #: src/features/homepage/tailor.tsx
 msgid "Paste a job posting once. It feeds a tailored copy of your resume, a match score, a cover letter draft and a place to track the role."
@@ -8986,8 +8986,8 @@ msgid "PDF styles support a subset of CSS. Rotation, dashed and dotted borders, 
 msgstr "Gaya PDF mendukung subset CSS. Rotasi, batas putus-putus dan putus-putus, serta beberapa properti tata letak diabaikan."
 
 #: src/features/homepage/faq.tsx
-msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into any PortoFit, including one you host yourself, so your data is never locked in."
-msgstr "PDF, Word (DOCX), Markdown, dan JSON. Ekspor JSON bisa diimpor balik ke PortoFit mana pun, termasuk yang kamu host sendiri, jadi datamu tidak terkunci."
+msgid "PDF, Word (DOCX), Markdown and JSON. The JSON export imports back into PortoFit, so your data is never locked in."
+msgstr "PDF, Word (DOCX), Markdown, dan JSON. Ekspor JSON bisa diimpor balik ke PortoFit, jadi datamu tidak terkunci."
 
 #: src/features/documents/documents-page.tsx
 msgid "PDF, Word or JSON. We'll build a resume from it."
@@ -9708,6 +9708,10 @@ msgstr "Baca tautan pekerjaan yang Anda simpan. Menyimpan dan menyiapkan lamaran
 #: src/features/assistant/conversation.tsx
 msgid "Read the letter"
 msgstr "Baca surat itu"
+
+#: src/features/homepage/faq.tsx
+msgid "Read the license"
+msgstr "Baca lisensinya"
 
 #: src/features/assistant/conversation.tsx
 msgid "Read the page"
@@ -10947,6 +10951,10 @@ msgstr "Lihat paket"
 #: src/features/billing/transactions.tsx
 msgid "See the plans"
 msgstr "Lihat paket"
+
+#: src/features/homepage/faq.tsx
+msgid "See the prices"
+msgstr "Lihat harga"
 
 #: src/features/billing/pricing.tsx
 msgid "See what is left of this week's AI allowance"
@@ -12276,8 +12284,8 @@ msgid "The amount or the proof does not match this order."
 msgstr "Jumlah atau bukti tidak cocok dengan pesanan ini."
 
 #: src/features/homepage/faq.tsx
-msgid "The app is translated into {languages} languages by volunteers, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
-msgstr "Aplikasi ini diterjemahkan ke dalam bahasa {languages} oleh para sukarelawan, dan resume dapat ditulis dalam bahasa apa pun, termasuk skrip kanan-ke-kiri seperti Arab dan Ibrani."
+msgid "The app is translated into {languages} languages, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew."
+msgstr "Aplikasinya tersedia dalam {languages} bahasa, dan resume bisa ditulis dalam bahasa apa pun, termasuk aksara kanan-ke-kiri seperti Arab dan Ibrani."
 
 #: src/features/auth/pages/error.tsx
 msgid "The application that sent you here made an invalid authorization request."
@@ -13928,6 +13936,10 @@ msgid "What do you want to rename this section to?"
 msgstr "Apa yang ingin Anda ganti nama bagian ini menjadi?"
 
 #: src/features/homepage/faq.tsx
+msgid "What does PortoFit's AI do?"
+msgstr "AI PortoFit bisa apa saja?"
+
+#: src/features/homepage/faq.tsx
 msgid "What formats can I download?"
 msgstr "Format apa yang bisa saya unduh?"
 
@@ -14300,10 +14312,6 @@ msgid "Written offer"
 msgstr "Penawaran tertulis"
 
 #: src/features/homepage/faq.tsx
-msgid "Yes, to suggest sharper wording, tailor a resume to one job posting, and practise interviews. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
-msgstr "Ya, untuk menyarankan perbaikan kalimat, menyesuaikan resume ke satu iklan lowongan, dan latihan wawancara. Layanan AI sudah disiapkan PortoFit, jadi kamu tidak perlu kunci API sendiri. Isi lamaranmu hanya dikirim ke layanan AI saat kamu memakai fitur itu."
-
-#: src/features/homepage/faq.tsx
 msgid "Yes. Every job you save gets its own workspace: check the match against the posting, draft answers from stories you write once, a short plan before the interview, spoken practice with feedback, and notes after the interview."
 msgstr "Bisa. Tiap lowongan yang kamu simpan punya ruang kerja sendiri: cek kecocokan dengan iklan, susun jawaban dari cerita yang kamu tulis sekali, rencana singkat sebelum wawancara, latihan bicara dengan umpan balik, lalu catatan setelah wawancara."
 
@@ -14312,8 +14320,8 @@ msgid "Yes. Import a PDF, a LinkedIn data export, JSON Resume, or a PortoFit exp
 msgstr "Bisa. Impor PDF, berkas ekspor data LinkedIn, JSON Resume, atau ekspor PortoFit, lalu lanjutkan dari sana. Berkas Word juga terbaca."
 
 #: src/features/homepage/faq.tsx
-msgid "Yes. PortoFit is open source under the MIT License and ships as a Docker image, so it runs on your own server with your own database and storage."
-msgstr "Ya. PortoFit bersumber terbuka dengan Lisensi MIT dan tersedia sebagai image Docker, jadi bisa jalan di servermu dengan basis data dan penyimpanan sendiri."
+msgid "Yes. PortoFit is built on Reactive Resume, an open source resume builder by Amruth Pillai, and both are released under the MIT License."
+msgstr "Ya. PortoFit dibangun di atas Reactive Resume, pembuat resume open source karya Amruth Pillai, dan keduanya dirilis dengan Lisensi MIT."
 
 #: src/features/career/coach-thread.tsx
 msgid "Yesterday"
