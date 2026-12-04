@@ -509,29 +509,32 @@ function EmptyState({ onAdd, onImport, onFindRoles }: EmptyStateProps) {
 				<Icon name="briefcase" size={26} />
 			</span>
 			<h2 className="text-lg font-semibold">
-				<Trans>Track your first application</Trans>
+				<Trans>Prepare your first application</Trans>
 			</h2>
 			<p className="max-w-md text-sm text-ink-2">
 				<Trans>
-					Already applied? Record it here. Still looking? Save the job first, then mark it applied when you send your
-					application.
+					Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a
+					match score.
 				</Trans>
 			</p>
 			<ol className="grid max-w-md gap-1.5 text-left text-[13px] text-ink-2">
 				<li>
-					1. <Trans>Save a job or record one you already applied to.</Trans>
+					1. <Trans>Save a job with its posting, or record one you already applied to.</Trans>
 				</li>
 				<li>
-					2. <Trans>Attach the resume and cover letter you sent.</Trans>
+					2.{" "}
+					<Trans>
+						Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score.
+					</Trans>
 				</li>
 				<li>
 					3. <Trans>Update the stage when the company replies.</Trans>
 				</li>
 			</ol>
 			<div className="flex flex-wrap justify-center gap-2">
-				<Button onClick={() => onAdd("applied")}>
+				<Button onClick={() => onAdd("saved")}>
 					<Icon name="plus" />
-					<Trans>Record an application</Trans>
+					<Trans>Save a job</Trans>
 				</Button>
 				<Button variant="secondary" onClick={onFindRoles}>
 					<Icon name="globe-simple" />

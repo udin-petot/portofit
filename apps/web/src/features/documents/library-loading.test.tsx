@@ -49,10 +49,12 @@ it.each(["documents", "trash"])("keeps %s load failures distinct from empty stat
 	);
 
 	expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't load documents");
-	expect(screen.queryByText("Start with what you have")).not.toBeInTheDocument();
+	expect(screen.queryByText("Import your resume, then tailor it to a job")).not.toBeInTheDocument();
 	expect(screen.queryByText("Trash is empty")).not.toBeInTheDocument();
 	fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-	expect(await screen.findByText(page === "documents" ? "Start with what you have" : "Trash is empty")).toBeVisible();
+	expect(
+		await screen.findByText(page === "documents" ? "Import your resume, then tailor it to a job" : "Trash is empty"),
+	).toBeVisible();
 	expect(screen.queryByRole("alert")).not.toBeInTheDocument();
 	view.unmount();
 	queryClient.clear();

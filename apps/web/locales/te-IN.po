@@ -1678,10 +1678,6 @@ msgstr "మీ బుల్లెట్లలో దాదాపు ఏవీ �
 msgid "Already applied"
 msgstr "ఇప్పటికే దరఖాస్తు చేసుకున్నారు"
 
-#: src/routes/dashboard/applications/index.tsx
-msgid "Already applied? Record it here. Still looking? Save the job first, then mark it applied when you send your application."
-msgstr ""
-
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Already covered"
 msgstr "ఇప్పటికే కవర్ చేయబడింది"
@@ -2208,10 +2204,6 @@ msgstr "బదులుగా ఫైల్‌ను అటాచ్ చేయం
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF)"
 msgstr "రెజ్యూమే ఫైల్‌ను జతచేయండి (PDF)"
-
-#: src/routes/dashboard/applications/index.tsx
-msgid "Attach the resume and cover letter you sent."
-msgstr ""
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
@@ -6040,10 +6032,6 @@ msgstr "రెజ్యూమెను దిగుమతి చేయండి"
 msgid "Import a resume, copy one for a job, or start blank."
 msgstr "రెజ్యూమ్‌ని దిగుమతి చేయండి, ఉద్యోగం కోసం ఒకదాన్ని కాపీ చేయండి లేదా ఖాళీగా ప్రారంభించండి."
 
-#: src/features/documents/documents-page.tsx
-msgid "Import a resume, or start fresh."
-msgstr ""
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Import failed. Check the CSV and try again."
 msgstr "దిగుమతి విఫలమైంది. CSVని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
@@ -6079,6 +6067,10 @@ msgstr ""
 
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
+msgstr ""
+
+#: src/features/documents/documents-page.tsx
+msgid "Import your resume, then tailor it to a job"
 msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
@@ -6908,6 +6900,10 @@ msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Link a PortoFit to use AI match scoring and tailoring."
+msgstr ""
+
+#: src/routes/dashboard/applications/index.tsx
+msgid "Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score."
 msgstr ""
 
 #: src/features/resume/editor/write/basics-card.tsx
@@ -9162,6 +9158,10 @@ msgstr ""
 msgid "PortoFit tracks each job from the posting to the interview."
 msgstr ""
 
+#: src/features/documents/documents-page.tsx
+msgid "PortoFit uses it to make a version for each job you apply to. No resume yet? Start blank."
+msgstr ""
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -9320,6 +9320,10 @@ msgstr "నన్ను ఇంటర్వ్యూకి సిద్ధం చ
 
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Prepare this application"
+msgstr ""
+
+#: src/routes/dashboard/applications/index.tsx
+msgid "Prepare your first application"
 msgstr ""
 
 #: src/features/resume/share/download-tab.tsx
@@ -9850,10 +9854,6 @@ msgstr ""
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "మళ్లీ రికార్డ్ చేయి"
-
-#: src/routes/dashboard/applications/index.tsx
-msgid "Record an application"
-msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Record an offer from an application, then compare pay, place and what you give up here."
@@ -10535,6 +10535,7 @@ msgid "Save {savings}%"
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/routes/dashboard/applications/index.tsx
 msgid "Save a job"
 msgstr "ఉద్యోగాన్ని ఆదా చేయండి"
 
@@ -10543,7 +10544,7 @@ msgid "Save a job or record an application"
 msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
-msgid "Save a job or record one you already applied to."
+msgid "Save a job with its posting, or record one you already applied to."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -10625,6 +10626,10 @@ msgstr "కథను సేవ్ చేయి"
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
 msgstr "ప్రతి పేజీ నిటారుగా ఉండేలా ఫైల్‌ను సేవ్ చేయండి."
+
+#: src/routes/dashboard/applications/index.tsx
+msgid "Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a match score."
+msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
@@ -11745,10 +11750,6 @@ msgstr ""
 #: src/features/resume/editor/write/add-section.tsx
 msgid "Start with the sections most resumes have."
 msgstr "చాలా రెజ్యూమెలు కలిగి ఉన్న విభాగాలతో ప్రారంభించండి."
-
-#: src/features/documents/documents-page.tsx
-msgid "Start with what you have"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Started"
@@ -13010,10 +13011,6 @@ msgstr ""
 #: src/features/career/today.tsx
 msgid "Track in Applications"
 msgstr "దరఖాస్తులలో ట్రాక్ చేయి"
-
-#: src/routes/dashboard/applications/index.tsx
-msgid "Track your first application"
-msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"

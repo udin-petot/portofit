@@ -1679,10 +1679,6 @@ msgstr "Hampir tidak ada poin Anda yang memuat angka."
 msgid "Already applied"
 msgstr "Sudah melamar"
 
-#: src/routes/dashboard/applications/index.tsx
-msgid "Already applied? Record it here. Still looking? Save the job first, then mark it applied when you send your application."
-msgstr "Sudah melamar? Catat di sini. Masih mencari? Simpan lowongannya dulu, lalu tandai sudah dilamar saat kamu mengirim lamaran."
-
 #: src/features/ats-checker/report/jd-coverage.tsx
 msgid "Already covered"
 msgstr "Sudah tercakup"
@@ -2209,10 +2205,6 @@ msgstr "Lampirkan file sebagai gantinya"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Attach a resume file (PDF)"
 msgstr "Lampirkan file resume (PDF)"
-
-#: src/routes/dashboard/applications/index.tsx
-msgid "Attach the resume and cover letter you sent."
-msgstr "Lampirkan CV dan surat lamaran yang kamu kirim."
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
@@ -6041,10 +6033,6 @@ msgstr "Impor resume"
 msgid "Import a resume, copy one for a job, or start blank."
 msgstr "Impor resume, salin resume untuk suatu pekerjaan, atau mulai dengan blanko."
 
-#: src/features/documents/documents-page.tsx
-msgid "Import a resume, or start fresh."
-msgstr "Impor resume, atau mulai dari awal."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Import failed. Check the CSV and try again."
 msgstr "Impor gagal. Periksa CSV dan coba lagi."
@@ -6081,6 +6069,10 @@ msgstr "Impor resume yang kamu punya, tempel lowongannya, lalu lihat seberapa co
 #: src/features/ats-checker/checker.tsx
 msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
 msgstr "Impor berkas ini ke PortoFit gratis. Semua temuan menantimu di Pemeriksaan."
+
+#: src/features/documents/documents-page.tsx
+msgid "Import your resume, then tailor it to a job"
+msgstr "Impor CV-mu, lalu sesuaikan ke lowongan"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/features/resume/share/format.ts
@@ -6910,6 +6902,10 @@ msgstr "Tautkan PortoFit (disarankan)"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Link a PortoFit to use AI match scoring and tailoring."
 msgstr "Tautkan akun PortoFit untuk skor kecocokan AI dan penyesuaian resume."
+
+#: src/routes/dashboard/applications/index.tsx
+msgid "Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score."
+msgstr "Tautkan resume, lalu siapkan berkasnya: satu kredit untuk resume yang disesuaikan, surat lamaran, dan skor kecocokan."
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -9163,6 +9159,10 @@ msgstr "PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan incaran, me
 msgid "PortoFit tracks each job from the posting to the interview."
 msgstr "PortoFit mencatat tiap lowongan dari iklan sampai wawancara."
 
+#: src/features/documents/documents-page.tsx
+msgid "PortoFit uses it to make a version for each job you apply to. No resume yet? Start blank."
+msgstr "Dari situ PortoFit membuat versi khusus untuk tiap lowongan yang kamu lamar. Belum punya CV? Mulai kosong."
+
 #. Preset button for setting picture aspect ratio to portrait orientation
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Portrait"
@@ -9322,6 +9322,10 @@ msgstr "Persiapkan saya untuk wawancara"
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Prepare this application"
 msgstr "Siapkan berkas lamaran"
+
+#: src/routes/dashboard/applications/index.tsx
+msgid "Prepare your first application"
+msgstr "Siapkan lamaran pertamamu"
 
 #: src/features/resume/share/download-tab.tsx
 msgid "Preparing {label} file…"
@@ -9851,10 +9855,6 @@ msgstr "Catat lowongan yang sudah kamu lamari, termasuk tanggal dan berkas yang 
 #: src/features/career/workspace/practise.tsx
 msgid "Record again"
 msgstr "Rekam lagi"
-
-#: src/routes/dashboard/applications/index.tsx
-msgid "Record an application"
-msgstr "Catat lamaran"
 
 #: src/features/career/offers.tsx
 msgid "Record an offer from an application, then compare pay, place and what you give up here."
@@ -10536,6 +10536,7 @@ msgid "Save {savings}%"
 msgstr "Hemat {savings}%"
 
 #: src/features/applications/components/add-application-dialog.tsx
+#: src/routes/dashboard/applications/index.tsx
 msgid "Save a job"
 msgstr "Simpan lowongan"
 
@@ -10544,8 +10545,8 @@ msgid "Save a job or record an application"
 msgstr "Simpan lowongan atau catat lamaran"
 
 #: src/routes/dashboard/applications/index.tsx
-msgid "Save a job or record one you already applied to."
-msgstr "Simpan lowongan atau catat lamaran yang sudah kamu kirim."
+msgid "Save a job with its posting, or record one you already applied to."
+msgstr "Simpan lowongan beserta iklannya, atau catat lamaran yang sudah kamu kirim."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Save a job you have not applied to yet. It stays out of your applications until you mark it applied."
@@ -10626,6 +10627,10 @@ msgstr "Simpan cerita"
 #: src/features/ats-checker/messages.ts
 msgid "Save the file with every page upright."
 msgstr "Simpan file dengan setiap halaman tegak."
+
+#: src/routes/dashboard/applications/index.tsx
+msgid "Save the job you want with its posting. PortoFit makes your resume fit that job, with a cover letter and a match score."
+msgstr "Simpan lowongan incaranmu beserta iklannya. PortoFit menyesuaikan resume-mu ke lowongan itu, lengkap dengan surat lamaran dan skor kecocokan."
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
@@ -11746,10 +11751,6 @@ msgstr "Mulai dari lowongan yang sedang kamu kejar."
 #: src/features/resume/editor/write/add-section.tsx
 msgid "Start with the sections most resumes have."
 msgstr "Mulailah dengan bagian yang dimiliki sebagian besar resume."
-
-#: src/features/documents/documents-page.tsx
-msgid "Start with what you have"
-msgstr "Mulai dari yang sudah kamu punya"
 
 #: src/features/career/shared.tsx
 msgid "Started"
@@ -13011,10 +13012,6 @@ msgstr "Lacak setiap lamaran dan lihat langkah berikutnya."
 #: src/features/career/today.tsx
 msgid "Track in Applications"
 msgstr "Lacak di Lamaran"
-
-#: src/routes/dashboard/applications/index.tsx
-msgid "Track your first application"
-msgstr "Lacak lamaran pertamamu"
 
 #: src/features/homepage/sections.tsx
 msgid "Tracking"
