@@ -16,7 +16,6 @@ import { Switch } from "@reactive-resume/ui/components/switch";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
-import { BankBrowseDialog } from "./bank-browse";
 import { CareerLoadError } from "./load-state";
 import { BANK_COUNT } from "./practice-bank";
 import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
@@ -37,7 +36,7 @@ type Opportunity = RouterOutput["career"]["opportunities"][number];
 
 type ScheduleProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
 
-/** Career → Overview: where to start, the next interview and the question bank. */
+/** Career → Overview: where to start, the three places to prepare in, and the next interview. */
 export function TodayPage() {
 	const now = useNow();
 
@@ -45,12 +44,51 @@ export function TodayPage() {
 		<div className="flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start xl:grid-cols-[minmax(0,1fr)_380px]">
 			<div className="contents lg:flex lg:min-w-0 lg:flex-col lg:gap-7">
 				<StartHere className="order-2 lg:order-none" />
+				<PrepareCards className="order-3 lg:order-none" />
 			</div>
-			<div className="contents lg:flex lg:flex-col lg:gap-[18px]">
-				<ComingUp now={now} className="order-1 lg:order-none" />
-				<PracticeBankCard className="order-3 lg:order-none" />
-			</div>
+			<ComingUp now={now} className="order-1 lg:order-none" />
 		</div>
+	);
+}
+
+/** One card per place to prepare in, each with one line on what it is for. */
+export function PrepareCards({ className }: { className?: string }) {
+	const cards = [
+		{
+			to: "/dashboard/career/coach/{-$conversationId}" as const,
+			icon: "sparkle" as const,
+			title: t`Coach`,
+			hint: t`Ask about a CV, a posting or an interview you have coming up.`,
+		},
+		{
+			to: "/dashboard/career/knowledge/facts" as const,
+			icon: "books" as const,
+			title: t`Career Profile`,
+			hint: t`Your experience and stories, so answers sound like you.`,
+		},
+		{
+			to: "/dashboard/career/bank" as const,
+			icon: "question" as const,
+			title: t`Question bank`,
+			hint: t`${BANK_COUNT} interview questions with what is scored.`,
+		},
+	];
+
+	return (
+		<ul aria-label={t`Prepare`} className={cn("grid gap-3 sm:grid-cols-3", className)}>
+			{cards.map((card) => (
+				<li key={card.to}>
+					<Link
+						to={card.to}
+						className="flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition-colors hover:bg-hover"
+					>
+						<Icon name={card.icon} size={20} className="text-ink-2" />
+						<span className="text-sm font-semibold">{card.title}</span>
+						<span className="text-[13px] leading-5 text-ink-2">{card.hint}</span>
+					</Link>
+				</li>
+			))}
+		</ul>
 	);
 }
 
@@ -174,32 +212,6 @@ function StartHere({ className }: { className?: string }) {
 				<Icon name="plus" size={16} />
 				<Trans>Add my first job</Trans>
 			</Link>
-		</section>
-	);
-}
-
-/** Browse the interview bank with no application; practice with AI stays in an application. */
-function PracticeBankCard({ className }: { className?: string }) {
-	const [open, setOpen] = useState(false);
-
-	return (
-		<section className={cn("rounded-xl border border-line bg-surface p-4", className)}>
-			<div className="flex items-baseline justify-between gap-3">
-				<h2 className="text-sm font-semibold">
-					<Trans>Interview question bank</Trans>
-				</h2>
-				<span className="font-mono text-xs font-medium tracking-[0.04em] text-ink-3 uppercase">
-					<Trans>{BANK_COUNT} questions</Trans>
-				</span>
-			</div>
-			<p className="mt-1 text-[13px] leading-5 text-ink-2">
-				<Trans>Independent practice with rubrics. AI feedback is available on the application page.</Trans>
-			</p>
-			<Button size="sm" variant="secondary" className="mt-3" onClick={() => setOpen(true)}>
-				<Icon name="books" size={16} />
-				<Trans>Open the question bank</Trans>
-			</Button>
-			<BankBrowseDialog open={open} onOpenChange={setOpen} />
 		</section>
 	);
 }

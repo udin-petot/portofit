@@ -12,7 +12,11 @@ export const Route = createFileRoute("/dashboard/career")({
 });
 
 type Place = {
-	to: "/dashboard/career" | "/dashboard/career/coach/{-$conversationId}" | "/dashboard/career/knowledge/facts";
+	to:
+		| "/dashboard/career"
+		| "/dashboard/career/coach/{-$conversationId}"
+		| "/dashboard/career/knowledge/facts"
+		| "/dashboard/career/bank";
 	match: string;
 	icon: IconName;
 	label: string;
@@ -20,14 +24,14 @@ type Place = {
 	hint: string;
 };
 
-/** Career: Overview, Coach and Knowledge under one header. The selected place's pill slides between them. */
+/** Career: Overview, Coach, Career Profile and Question bank under one header. The selected place's pill slides between them. */
 function CareerLayout() {
 	const matchRoute = useMatchRoute();
 	const places: Place[] = [
 		{
 			to: "/dashboard/career",
 			match: "/dashboard/career/",
-			icon: "tray",
+			icon: "squares-four",
 			label: t`Overview`,
 			hint: t`Where to start, your next interview, and the interview question bank.`,
 		},
@@ -44,6 +48,13 @@ function CareerLayout() {
 			icon: "books",
 			label: t`Career Profile`,
 			hint: t`Your experience, stories and work preferences. The coach and interview practice use them.`,
+		},
+		{
+			to: "/dashboard/career/bank",
+			match: "/dashboard/career/bank",
+			icon: "question",
+			label: t`Question bank`,
+			hint: t`Interview questions with what is scored. Practise with AI feedback inside an application.`,
 		},
 	];
 	const current = places.find((place) => matchRoute({ to: place.match, fuzzy: place.match !== "/dashboard/career/" }));

@@ -457,14 +457,14 @@ msgid "{applicationCount, plural, one {# application} other {# applications}}"
 msgstr "{applicationCount, plural, one {# 职位申请} other {# 职位申请}}"
 
 #: src/features/career/today.tsx
-msgid "{BANK_COUNT} questions"
+msgid "{BANK_COUNT} interview questions with what is scored."
 msgstr ""
 
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "{BANK_COUNT} questions asked in real technical and HR interviews, with what is scored on each. Pick one to start practising."
 msgstr ""
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "{BANK_COUNT} technical and HR interview questions with rubrics. Open one to see what is scored and the follow-up questions."
 msgstr ""
 
@@ -2074,6 +2074,10 @@ msgstr "问"
 msgid "Ask {0}"
 msgstr "询问 {0}"
 
+#: src/features/career/today.tsx
+msgid "Ask about a CV, a posting or an interview you have coming up."
+msgstr ""
+
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Ask about this application…"
 msgstr "询问有关此申请的问题…"
@@ -2611,6 +2615,7 @@ msgstr ""
 msgid "Career coach"
 msgstr ""
 
+#: src/features/career/today.tsx
 #: src/routes/dashboard/career/knowledge/route.tsx
 #: src/routes/dashboard/career/route.tsx
 msgid "Career Profile"
@@ -2982,6 +2987,7 @@ msgid "Closed"
 msgstr "关闭"
 
 #: src/features/career/coach.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/career/route.tsx
@@ -6151,10 +6157,6 @@ msgstr "增加行距，避免两行文字被合并成一行。"
 msgid "Indent"
 msgstr "增加缩进"
 
-#: src/features/career/today.tsx
-msgid "Independent practice with rubrics. AI feedback is available on the application page."
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "印尼语"
@@ -6258,8 +6260,8 @@ msgstr "面试开场白"
 msgid "Interview preparation"
 msgstr "面试准备"
 
-#: src/features/career/today.tsx
-msgid "Interview question bank"
+#: src/routes/dashboard/career/route.tsx
+msgid "Interview questions with what is scored. Practise with AI feedback inside an application."
 msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
@@ -6371,7 +6373,7 @@ msgstr "在没有人工智能的情况下，问题和工作匹配仍然有效。
 msgid "It has entries but isn't placed on a page."
 msgstr "它有条目但未放置在页面上。"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "IT interview question bank"
 msgstr ""
@@ -8563,10 +8565,6 @@ msgid "Open the exported file and confirm you can select and copy every part of 
 msgstr "打开导出的文件，确认你可以选取并复制其中的每一部分。"
 
 #: src/features/career/today.tsx
-msgid "Open the question bank"
-msgstr ""
-
-#: src/features/career/today.tsx
 msgid "Open the schedule"
 msgstr "打开定时任务"
 
@@ -9198,7 +9196,7 @@ msgstr "葡萄牙语（葡萄牙）"
 msgid "Position"
 msgstr "职位"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "Possible follow-ups"
 msgstr ""
 
@@ -9304,6 +9302,7 @@ msgstr "偏好"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
@@ -9605,7 +9604,9 @@ msgstr "第 {position} 题，共 {total} 题"
 msgid "Question 1 of 4 · Practice"
 msgstr "第 1 题，共 4 题 · 练习"
 
+#: src/features/career/today.tsx
 #: src/features/career/workspace/practise.tsx
+#: src/routes/dashboard/career/route.tsx
 msgid "Question bank"
 msgstr ""
 
@@ -14040,7 +14041,7 @@ msgstr "您发送的内容 · {0}"
 msgid "What you're looking for"
 msgstr "您在寻找什么"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/practise.tsx
 msgid "What's scored"
 msgstr ""
@@ -14534,6 +14535,10 @@ msgstr "您的电子邮件地址未在提供商处验证。"
 #: src/features/career/workspace/fit.tsx
 msgid "Your evidence"
 msgstr "您的证据"
+
+#: src/features/career/today.tsx
+msgid "Your experience and stories, so answers sound like you."
+msgstr ""
 
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Your experience, stories and work preferences can be sent to your AI connection when you use coaching tools or scheduled interview preparation. In chat, the Career Profile switch controls what is added to each message."

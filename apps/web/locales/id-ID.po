@@ -458,14 +458,14 @@ msgid "{applicationCount, plural, one {# application} other {# applications}}"
 msgstr "{applicationCount, plural, one {Lamaran pekerjaan #} other {Lamaran pekerjaan #}}"
 
 #: src/features/career/today.tsx
-msgid "{BANK_COUNT} questions"
-msgstr "{BANK_COUNT} soal"
+msgid "{BANK_COUNT} interview questions with what is scored."
+msgstr "{BANK_COUNT} soal wawancara beserta yang dinilai."
 
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "{BANK_COUNT} questions asked in real technical and HR interviews, with what is scored on each. Pick one to start practising."
 msgstr "{BANK_COUNT} pertanyaan yang benar-benar ditanyakan di wawancara teknis dan HR, lengkap dengan apa yang dinilai. Pilih satu untuk mulai latihan."
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "{BANK_COUNT} technical and HR interview questions with rubrics. Open one to see what is scored and the follow-up questions."
 msgstr "{BANK_COUNT} pertanyaan wawancara teknis dan HR, lengkap dengan rubrik. Klik satu soal untuk melihat apa yang dinilai dan pertanyaan lanjutannya."
 
@@ -2075,6 +2075,10 @@ msgstr "Bertanya"
 msgid "Ask {0}"
 msgstr "Tanya {0}"
 
+#: src/features/career/today.tsx
+msgid "Ask about a CV, a posting or an interview you have coming up."
+msgstr "Tanya soal CV, lowongan, atau wawancara yang akan datang."
+
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Ask about this application…"
 msgstr "Tanyakan tentang lamaran ini…"
@@ -2612,6 +2616,7 @@ msgstr "Bundel karier"
 msgid "Career coach"
 msgstr "Coach karier"
 
+#: src/features/career/today.tsx
 #: src/routes/dashboard/career/knowledge/route.tsx
 #: src/routes/dashboard/career/route.tsx
 msgid "Career Profile"
@@ -2983,6 +2988,7 @@ msgid "Closed"
 msgstr "Tertutup"
 
 #: src/features/career/coach.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/career/route.tsx
@@ -6152,10 +6158,6 @@ msgstr "Tambah spasi antar baris agar dua baris tidak menyatu menjadi satu."
 msgid "Indent"
 msgstr "Tambah indentasi"
 
-#: src/features/career/today.tsx
-msgid "Independent practice with rubrics. AI feedback is available on the application page."
-msgstr "Latihan mandiri dengan rubrik. Umpan balik AI tersedia di halaman lamaran."
-
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Indonesia"
@@ -6259,9 +6261,9 @@ msgstr "Pembuka wawancara"
 msgid "Interview preparation"
 msgstr "Persiapan wawancara"
 
-#: src/features/career/today.tsx
-msgid "Interview question bank"
-msgstr "Bank soal wawancara"
+#: src/routes/dashboard/career/route.tsx
+msgid "Interview questions with what is scored. Practise with AI feedback inside an application."
+msgstr "Soal wawancara beserta yang dinilai. Latihan dengan umpan balik AI ada di dalam lamaran."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Interview saved"
@@ -6372,7 +6374,7 @@ msgstr "Temuan dan pencocokan lowongan tetap berfungsi tanpa AI."
 msgid "It has entries but isn't placed on a page."
 msgstr "Ini memiliki entri tetapi tidak ditempatkan pada halaman."
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "IT interview question bank"
 msgstr "Bank soal wawancara IT"
@@ -8564,10 +8566,6 @@ msgid "Open the exported file and confirm you can select and copy every part of 
 msgstr "Buka file yang diekspor dan pastikan Anda dapat memilih dan menyalin setiap bagiannya."
 
 #: src/features/career/today.tsx
-msgid "Open the question bank"
-msgstr "Buka bank soal"
-
-#: src/features/career/today.tsx
 msgid "Open the schedule"
 msgstr "Buka jadwal"
 
@@ -9199,7 +9197,7 @@ msgstr "Portugis (Portugal)"
 msgid "Position"
 msgstr "Posisi"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "Possible follow-ups"
 msgstr "Kemungkinan lanjutan"
 
@@ -9305,6 +9303,7 @@ msgstr "Preferensi"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
@@ -9606,7 +9605,9 @@ msgstr "Pertanyaan {position} dari {total}"
 msgid "Question 1 of 4 · Practice"
 msgstr "Pertanyaan 1 dari 4 · Latihan"
 
+#: src/features/career/today.tsx
 #: src/features/career/workspace/practise.tsx
+#: src/routes/dashboard/career/route.tsx
 msgid "Question bank"
 msgstr "Bank soal"
 
@@ -14041,7 +14042,7 @@ msgstr "Yang Anda kirim · {0}"
 msgid "What you're looking for"
 msgstr "Yang Anda cari"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/practise.tsx
 msgid "What's scored"
 msgstr "Yang dinilai"
@@ -14535,6 +14536,10 @@ msgstr "Alamat email Anda belum diverifikasi dengan penyedia."
 #: src/features/career/workspace/fit.tsx
 msgid "Your evidence"
 msgstr "Bukti Anda"
+
+#: src/features/career/today.tsx
+msgid "Your experience and stories, so answers sound like you."
+msgstr "Pengalaman dan ceritamu, supaya jawaban terdengar seperti kamu."
 
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Your experience, stories and work preferences can be sent to your AI connection when you use coaching tools or scheduled interview preparation. In chat, the Career Profile switch controls what is added to each message."

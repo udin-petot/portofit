@@ -457,14 +457,14 @@ msgid "{applicationCount, plural, one {# application} other {# applications}}"
 msgstr "{applicationCount, plural, one {Đơn xin việc #} other {Đơn xin việc #}}"
 
 #: src/features/career/today.tsx
-msgid "{BANK_COUNT} questions"
+msgid "{BANK_COUNT} interview questions with what is scored."
 msgstr ""
 
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "{BANK_COUNT} questions asked in real technical and HR interviews, with what is scored on each. Pick one to start practising."
 msgstr ""
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "{BANK_COUNT} technical and HR interview questions with rubrics. Open one to see what is scored and the follow-up questions."
 msgstr ""
 
@@ -2074,6 +2074,10 @@ msgstr "Hỏi"
 msgid "Ask {0}"
 msgstr "Hỏi {0}"
 
+#: src/features/career/today.tsx
+msgid "Ask about a CV, a posting or an interview you have coming up."
+msgstr ""
+
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Ask about this application…"
 msgstr "Hỏi về hồ sơ ứng tuyển này…"
@@ -2611,6 +2615,7 @@ msgstr ""
 msgid "Career coach"
 msgstr ""
 
+#: src/features/career/today.tsx
 #: src/routes/dashboard/career/knowledge/route.tsx
 #: src/routes/dashboard/career/route.tsx
 msgid "Career Profile"
@@ -2982,6 +2987,7 @@ msgid "Closed"
 msgstr "Đã đóng"
 
 #: src/features/career/coach.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/career/route.tsx
@@ -6151,10 +6157,6 @@ msgstr "Tăng khoảng cách dòng để hai dòng không bị hợp nhất thà
 msgid "Indent"
 msgstr "Tăng thụt lề"
 
-#: src/features/career/today.tsx
-msgid "Independent practice with rubrics. AI feedback is available on the application page."
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "Tiếng Indonesia"
@@ -6258,8 +6260,8 @@ msgstr "Phần mở đầu phỏng vấn"
 msgid "Interview preparation"
 msgstr "Chuẩn bị phỏng vấn"
 
-#: src/features/career/today.tsx
-msgid "Interview question bank"
+#: src/routes/dashboard/career/route.tsx
+msgid "Interview questions with what is scored. Practise with AI feedback inside an application."
 msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
@@ -6371,7 +6373,7 @@ msgstr "Sự cố và kết quả tìm việc vẫn hoạt động mà không c�
 msgid "It has entries but isn't placed on a page."
 msgstr "Nó có các mục nhưng không được đặt trên một trang."
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "IT interview question bank"
 msgstr ""
@@ -8563,10 +8565,6 @@ msgid "Open the exported file and confirm you can select and copy every part of 
 msgstr "Mở tệp đã xuất và xác nhận bạn có thể chọn và sao chép mọi phần của nó."
 
 #: src/features/career/today.tsx
-msgid "Open the question bank"
-msgstr ""
-
-#: src/features/career/today.tsx
 msgid "Open the schedule"
 msgstr "Mở lịch trình"
 
@@ -9198,7 +9196,7 @@ msgstr "Bồ Đào Nha (Bồ Đào Nha)"
 msgid "Position"
 msgstr "Vị trí"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "Possible follow-ups"
 msgstr ""
 
@@ -9304,6 +9302,7 @@ msgstr "Mong muốn"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
@@ -9605,7 +9604,9 @@ msgstr "Câu hỏi {position}/{total}"
 msgid "Question 1 of 4 · Practice"
 msgstr "Câu hỏi 1/4 · Luyện tập"
 
+#: src/features/career/today.tsx
 #: src/features/career/workspace/practise.tsx
+#: src/routes/dashboard/career/route.tsx
 msgid "Question bank"
 msgstr ""
 
@@ -14040,7 +14041,7 @@ msgstr "Những gì bạn đã gửi · {0}"
 msgid "What you're looking for"
 msgstr "Bạn đang tìm gì"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/practise.tsx
 msgid "What's scored"
 msgstr ""
@@ -14534,6 +14535,10 @@ msgstr "Địa chỉ email của bạn chưa được xác minh với nhà cung 
 #: src/features/career/workspace/fit.tsx
 msgid "Your evidence"
 msgstr "Bằng chứng của bạn"
+
+#: src/features/career/today.tsx
+msgid "Your experience and stories, so answers sound like you."
+msgstr ""
 
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Your experience, stories and work preferences can be sent to your AI connection when you use coaching tools or scheduled interview preparation. In chat, the Career Profile switch controls what is added to each message."

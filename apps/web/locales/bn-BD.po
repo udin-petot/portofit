@@ -457,14 +457,14 @@ msgid "{applicationCount, plural, one {# application} other {# applications}}"
 msgstr "{applicationCount, plural, one {# চাকরির আবেদন} other {# চাকরির আবেদন}}"
 
 #: src/features/career/today.tsx
-msgid "{BANK_COUNT} questions"
+msgid "{BANK_COUNT} interview questions with what is scored."
 msgstr ""
 
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "{BANK_COUNT} questions asked in real technical and HR interviews, with what is scored on each. Pick one to start practising."
 msgstr ""
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "{BANK_COUNT} technical and HR interview questions with rubrics. Open one to see what is scored and the follow-up questions."
 msgstr ""
 
@@ -2074,6 +2074,10 @@ msgstr "জিজ্ঞাসা করুন"
 msgid "Ask {0}"
 msgstr "{0}-কে জিজ্ঞাসা করুন"
 
+#: src/features/career/today.tsx
+msgid "Ask about a CV, a posting or an interview you have coming up."
+msgstr ""
+
 #: src/features/career/workspace/coach-sheet.tsx
 msgid "Ask about this application…"
 msgstr "এই আবেদন সম্পর্কে জিজ্ঞাসা করুন…"
@@ -2611,6 +2615,7 @@ msgstr ""
 msgid "Career coach"
 msgstr ""
 
+#: src/features/career/today.tsx
 #: src/routes/dashboard/career/knowledge/route.tsx
 #: src/routes/dashboard/career/route.tsx
 msgid "Career Profile"
@@ -2982,6 +2987,7 @@ msgid "Closed"
 msgstr "বন্ধ"
 
 #: src/features/career/coach.tsx
+#: src/features/career/today.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/routes/dashboard/akun.tsx
 #: src/routes/dashboard/career/route.tsx
@@ -6151,10 +6157,6 @@ msgstr "লাইন স্পেসিং বাড়ান, যাতে দ�
 msgid "Indent"
 msgstr "ইন্ডেন্ট বাড়ান"
 
-#: src/features/career/today.tsx
-msgid "Independent practice with rubrics. AI feedback is available on the application page."
-msgstr ""
-
 #: src/libs/locale.ts
 msgid "Indonesian"
 msgstr "ইন্দোনেশিয়ান"
@@ -6258,8 +6260,8 @@ msgstr "ইন্টারভিউয়ের সূচনা বক্তব�
 msgid "Interview preparation"
 msgstr "ইন্টারভিউয়ের প্রস্তুতি"
 
-#: src/features/career/today.tsx
-msgid "Interview question bank"
+#: src/routes/dashboard/career/route.tsx
+msgid "Interview questions with what is scored. Practise with AI feedback inside an application."
 msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
@@ -6371,7 +6373,7 @@ msgstr "ইস্যু এবং কাজের মিল এখনও AI ছ�
 msgid "It has entries but isn't placed on a page."
 msgstr "এটিতে এন্ট্রি আছে কিন্তু একটি পৃষ্ঠায় স্থাপন করা হয় না।"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/bank-dialog.tsx
 msgid "IT interview question bank"
 msgstr ""
@@ -8563,10 +8565,6 @@ msgid "Open the exported file and confirm you can select and copy every part of 
 msgstr "এক্সপোর্ট করা ফাইলটি খুলে নিশ্চিত করুন যে আপনি এর প্রতিটি অংশ নির্বাচন ও কপি করতে পারছেন।"
 
 #: src/features/career/today.tsx
-msgid "Open the question bank"
-msgstr ""
-
-#: src/features/career/today.tsx
 msgid "Open the schedule"
 msgstr "সময়সূচি খুলুন"
 
@@ -9198,7 +9196,7 @@ msgstr "পর্তুগিজ (পর্তুগাল)"
 msgid "Position"
 msgstr "পদবি"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 msgid "Possible follow-ups"
 msgstr ""
 
@@ -9304,6 +9302,7 @@ msgstr "পছন্দসমূহ"
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/shared.tsx
+#: src/features/career/today.tsx
 #: src/features/homepage/header.tsx
 #: src/features/homepage/prepare.tsx
 msgid "Prepare"
@@ -9605,7 +9604,9 @@ msgstr "{total}টির মধ্যে {position} নম্বর প্রশ
 msgid "Question 1 of 4 · Practice"
 msgstr "4টির মধ্যে 1 নম্বর প্রশ্ন · অনুশীলন"
 
+#: src/features/career/today.tsx
 #: src/features/career/workspace/practise.tsx
+#: src/routes/dashboard/career/route.tsx
 msgid "Question bank"
 msgstr ""
 
@@ -14040,7 +14041,7 @@ msgstr "আপনি যা পাঠিয়েছেন · {0}"
 msgid "What you're looking for"
 msgstr "আপনি যা খুঁজছেন"
 
-#: src/features/career/bank-browse.tsx
+#: src/features/career/bank.tsx
 #: src/features/career/workspace/practise.tsx
 msgid "What's scored"
 msgstr ""
@@ -14534,6 +14535,10 @@ msgstr "আপনার ইমেল ঠিকানা প্রদানকা
 #: src/features/career/workspace/fit.tsx
 msgid "Your evidence"
 msgstr "আপনার প্রমাণ"
+
+#: src/features/career/today.tsx
+msgid "Your experience and stories, so answers sound like you."
+msgstr ""
 
 #: src/routes/dashboard/career/knowledge/route.tsx
 msgid "Your experience, stories and work preferences can be sent to your AI connection when you use coaching tools or scheduled interview preparation. In chat, the Career Profile switch controls what is added to each message."

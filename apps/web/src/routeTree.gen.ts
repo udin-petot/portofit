@@ -55,6 +55,7 @@ import { Route as DashboardApplicationsIndexRouteImport } from "./routes/dashboa
 import { Route as DashboardApplicationsOffersRouteImport } from "./routes/dashboard/applications/offers";
 import { Route as DashboardApplicationsTrashRouteImport } from "./routes/dashboard/applications/trash";
 import { Route as DashboardCareerIndexRouteImport } from "./routes/dashboard/career/index";
+import { Route as DashboardCareerBankRouteImport } from "./routes/dashboard/career/bank";
 import { Route as DashboardCareerKnowledgeRouteRouteImport } from "./routes/dashboard/career/knowledge/route";
 import { Route as DashboardCareerOffersRouteImport } from "./routes/dashboard/career/offers";
 import { Route as DashboardResumesIndexRouteImport } from "./routes/dashboard/resumes/index";
@@ -307,6 +308,11 @@ const DashboardCareerIndexRoute = DashboardCareerIndexRouteImport.update({
   path: "/",
   getParentRoute: () => DashboardCareerRouteRoute,
 } as any);
+const DashboardCareerBankRoute = DashboardCareerBankRouteImport.update({
+  id: "/bank",
+  path: "/bank",
+  getParentRoute: () => DashboardCareerRouteRoute,
+} as any);
 const DashboardCareerKnowledgeRouteRoute =
   DashboardCareerKnowledgeRouteRouteImport.update({
     id: "/knowledge",
@@ -457,6 +463,7 @@ export interface FileRoutesByFullPath {
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/applications/offers": typeof DashboardApplicationsOffersRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
+  "/dashboard/career/bank": typeof DashboardCareerBankRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
   "/dashboard/settings/account": typeof DashboardSettingsAccountRoute;
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
@@ -515,6 +522,7 @@ export interface FileRoutesByTo {
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/applications/offers": typeof DashboardApplicationsOffersRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
+  "/dashboard/career/bank": typeof DashboardCareerBankRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
   "/dashboard/settings/account": typeof DashboardSettingsAccountRoute;
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
@@ -582,6 +590,7 @@ export interface FileRoutesById {
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/applications/offers": typeof DashboardApplicationsOffersRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
+  "/dashboard/career/bank": typeof DashboardCareerBankRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
   "/dashboard/settings/account": typeof DashboardSettingsAccountRoute;
   "/dashboard/settings/ai": typeof DashboardSettingsAiRoute;
@@ -649,6 +658,7 @@ export interface FileRouteTypes {
     | "/builder/letter/$coverLetterId"
     | "/dashboard/applications/offers"
     | "/dashboard/applications/trash"
+    | "/dashboard/career/bank"
     | "/dashboard/career/offers"
     | "/dashboard/settings/account"
     | "/dashboard/settings/ai"
@@ -707,6 +717,7 @@ export interface FileRouteTypes {
     | "/builder/letter/$coverLetterId"
     | "/dashboard/applications/offers"
     | "/dashboard/applications/trash"
+    | "/dashboard/career/bank"
     | "/dashboard/career/offers"
     | "/dashboard/settings/account"
     | "/dashboard/settings/ai"
@@ -773,6 +784,7 @@ export interface FileRouteTypes {
     | "/builder/letter/$coverLetterId"
     | "/dashboard/applications/offers"
     | "/dashboard/applications/trash"
+    | "/dashboard/career/bank"
     | "/dashboard/career/offers"
     | "/dashboard/settings/account"
     | "/dashboard/settings/ai"
@@ -1130,6 +1142,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardCareerIndexRouteImport;
       parentRoute: typeof DashboardCareerRouteRoute;
     };
+    "/dashboard/career/bank": {
+      id: "/dashboard/career/bank";
+      path: "/bank";
+      fullPath: "/dashboard/career/bank";
+      preLoaderRoute: typeof DashboardCareerBankRouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
     "/dashboard/career/knowledge": {
       id: "/dashboard/career/knowledge";
       path: "/knowledge";
@@ -1355,6 +1374,7 @@ const DashboardCareerKnowledgeRouteRouteWithChildren =
 
 interface DashboardCareerRouteRouteChildren {
   DashboardCareerKnowledgeRouteRoute: typeof DashboardCareerKnowledgeRouteRouteWithChildren;
+  DashboardCareerBankRoute: typeof DashboardCareerBankRoute;
   DashboardCareerOffersRoute: typeof DashboardCareerOffersRoute;
   DashboardCareerIndexRoute: typeof DashboardCareerIndexRoute;
   DashboardCareerCoachChar123ConversationIdChar125Route: typeof DashboardCareerCoachChar123ConversationIdChar125Route;
@@ -1363,6 +1383,7 @@ interface DashboardCareerRouteRouteChildren {
 const DashboardCareerRouteRouteChildren: DashboardCareerRouteRouteChildren = {
   DashboardCareerKnowledgeRouteRoute:
     DashboardCareerKnowledgeRouteRouteWithChildren,
+  DashboardCareerBankRoute: DashboardCareerBankRoute,
   DashboardCareerOffersRoute: DashboardCareerOffersRoute,
   DashboardCareerIndexRoute: DashboardCareerIndexRoute,
   DashboardCareerCoachChar123ConversationIdChar125Route:
