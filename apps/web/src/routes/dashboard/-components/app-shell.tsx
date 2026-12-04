@@ -289,7 +289,10 @@ function RailTip({
 	);
 }
 
-/** Phones: Documents · Applications · Prepare · Transaksi · Other, with the create action on the Documents page. */
+/**
+ * Phones: Documents · Applications · Prepare · Buy credits · Other, with the create action on the Documents page.
+ * Buying is the shortest path on a phone; past orders (Transaksi) sit under Other.
+ */
 function MobileTabs() {
 	const isCurrent = useIsCurrent();
 	const { data: session } = authClient.useSession();
@@ -299,7 +302,7 @@ function MobileTabs() {
 		isCurrent("/dashboard/akun") ||
 		isCurrent("/dashboard/settings") ||
 		isCurrent("/dashboard/jatah") ||
-		isCurrent("/dashboard/beli-kredit") ||
+		isCurrent("/dashboard/transaksi") ||
 		isCurrent("/admin");
 
 	const tab = (icon: IconName, label: string, current: boolean) => (
@@ -324,6 +327,7 @@ function MobileTabs() {
 		>
 			<Link
 				to="/dashboard"
+				activeOptions={{ exact: true }}
 				aria-current={isCurrent("/dashboard") ? "page" : undefined}
 				viewTransition={false}
 				className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 transition-[scale] duration-quick ease-enter active:scale-[0.97]"
@@ -332,6 +336,7 @@ function MobileTabs() {
 			</Link>
 			<Link
 				to="/dashboard/applications"
+				activeOptions={{ exact: true }}
 				aria-current={isCurrent("/dashboard/applications") ? "page" : undefined}
 				viewTransition={false}
 				className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 transition-[scale] duration-quick ease-enter active:scale-[0.97]"
@@ -340,6 +345,7 @@ function MobileTabs() {
 			</Link>
 			<Link
 				to="/dashboard/career"
+				activeOptions={{ exact: true }}
 				aria-current={isCurrent("/dashboard/career") ? "page" : undefined}
 				viewTransition={false}
 				className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 transition-[scale] duration-quick ease-enter active:scale-[0.97]"
@@ -347,12 +353,13 @@ function MobileTabs() {
 				{tab("compass", t`Prepare`, isCurrent("/dashboard/career"))}
 			</Link>
 			<Link
-				to="/dashboard/transaksi"
-				aria-current={isCurrent("/dashboard/transaksi") ? "page" : undefined}
+				to="/dashboard/beli-kredit"
+				activeOptions={{ exact: true }}
+				aria-current={isCurrent("/dashboard/beli-kredit") ? "page" : undefined}
 				viewTransition={false}
 				className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 transition-[scale] duration-quick ease-enter active:scale-[0.97]"
 			>
-				{tab("list-numbers", t`Transactions`, isCurrent("/dashboard/transaksi"))}
+				{tab("tag", t`Buy credits`, isCurrent("/dashboard/beli-kredit"))}
 			</Link>
 			<button
 				type="button"
@@ -389,12 +396,12 @@ function MobileTabs() {
 							<Trans>Account</Trans>
 						</Link>
 						<Link
-							to="/dashboard/beli-kredit"
+							to="/dashboard/transaksi"
 							onClick={() => setMoreOpen(false)}
 							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
 						>
-							<Icon name="tag" size={20} />
-							<Trans>Buy credits</Trans>
+							<Icon name="list-numbers" size={20} />
+							<Trans>Transactions</Trans>
 						</Link>
 						{isAdmin ? (
 							<Link
