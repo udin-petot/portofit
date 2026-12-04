@@ -14,6 +14,10 @@ const { loadDocuments } = vi.hoisted(() => ({ loadDocuments: vi.fn() }));
 vi.mock("@/libs/orpc/client", () => ({
 	orpc: { documents: { list: { queryOptions: () => ({ queryKey: ["documents"], queryFn: loadDocuments }) } } },
 }));
+// The start guide below the library reads applications; one existing application keeps it out of these checks.
+vi.mock("@/features/applications/queries", () => ({
+	applicationsListQueryOptions: () => ({ queryKey: ["applications"], queryFn: async () => [{ id: "application-1" }] }),
+}));
 vi.mock("@tanstack/react-router", () => ({
 	Link: ({ children }: { children: ReactNode }) => <a href="/dashboard">{children}</a>,
 }));
