@@ -67,3 +67,17 @@ test("a fit check's missing evidence is saved to Knowledge from the table", asyn
 	await page.goto("/dashboard/career/knowledge/facts");
 	await expect(page.getByText(evidence, { exact: true })).toBeVisible();
 });
+
+test("old career links open their new places under Applications", async ({ authPage: page }) => {
+	// Notifications and emails already stored still carry these addresses.
+	await page.goto("/dashboard/career?schedule=new");
+	await expect(page).toHaveURL(/\/dashboard\/applications\?view=roles&schedule=new$/);
+
+	await page.goto("/dashboard/career/offers");
+	await expect(page).toHaveURL(/\/dashboard\/applications\/offers$/);
+	await expect(page.getByRole("heading", { name: "Offers", level: 1 })).toBeVisible();
+
+	await page.goto("/dashboard/career");
+	await expect(page.getByRole("heading", { name: "Prepare", level: 1 })).toBeVisible();
+	await expect(page.getByRole("link", { name: /Question bank/ }).first()).toBeVisible();
+});
