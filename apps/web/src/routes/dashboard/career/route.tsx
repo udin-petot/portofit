@@ -101,7 +101,9 @@ function CareerLayout() {
 						})}
 					</div>
 				</nav>
-				{current ? <p className="max-w-[46ch] text-xs leading-[18px] text-ink-2 md:text-end">{current.hint}</p> : null}
+				{current ? (
+					<p className="max-w-[46ch] text-xs leading-[18px] text-ink-2 md:ml-auto md:text-end">{current.hint}</p>
+				) : null}
 			</header>
 			<Outlet />
 		</div>
