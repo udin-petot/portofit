@@ -44,23 +44,7 @@ type TodayPageProps = { schedule: string | undefined; onScheduleChange: (schedul
 export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 	const now = useNow();
 	const rolesRef = useRef<HTMLElement>(null);
-	// Deleted schedules stay hidden locally until the Undo toast closes; any mutation refetches every query.
-	const [deleted, setDeleted] = useState<string[]>([]);
-	const remove = useMutation({
-		...orpc.career.deleteSchedule.mutationOptions(),
-		onError: (error, { id }) => {
-			setDeleted((current) => current.filter((item) => item !== id));
-			failed(error, t`Couldn't delete this schedule.`);
-		},
-	});
-	const deleteSchedule = (id: string) => {
-		setDeleted((current) => [...current, id]);
-		withUndo({
-			description: t`Schedule deleted`,
-			commit: () => remove.mutate({ id }),
-			onUndo: () => setDeleted((current) => current.filter((item) => item !== id)),
-		});
-	};
+	const { deleted, deleteSchedule } = useDeletedSchedules();
 
 	const reviewRoles = () => {
 		const section = rolesRef.current;
@@ -89,6 +73,49 @@ export function TodayPage({ schedule, onScheduleChange }: TodayPageProps) {
 				<PracticeBankCard className="order-2 lg:order-none" />
 				<Schedules deleted={deleted} onOpenSchedule={onScheduleChange} className="order-4 lg:order-none" />
 			</div>
+			<ScheduleSheet schedule={schedule} onScheduleChange={onScheduleChange} onDelete={deleteSchedule} />
+		</div>
+	);
+}
+
+/** Deleted schedules stay hidden locally until the Undo toast closes; any mutation refetches every query. */
+function useDeletedSchedules() {
+	const [deleted, setDeleted] = useState<string[]>([]);
+	const remove = useMutation({
+		...orpc.career.deleteSchedule.mutationOptions(),
+		onError: (error, { id }) => {
+			setDeleted((current) => current.filter((item) => item !== id));
+			failed(error, t`Couldn't delete this schedule.`);
+		},
+	});
+	const deleteSchedule = (id: string) => {
+		setDeleted((current) => [...current, id]);
+		withUndo({
+			description: t`Schedule deleted`,
+			commit: () => remove.mutate({ id }),
+			onUndo: () => setDeleted((current) => current.filter((item) => item !== id)),
+		});
+	};
+	return { deleted, deleteSchedule };
+}
+
+type RolesViewProps = TodayPageProps & { className?: string };
+
+/** Applications → Roles: roles found by discovery and the saved searches that find them. */
+export function RolesView({ schedule, onScheduleChange, className }: RolesViewProps) {
+	const now = useNow();
+	const rolesRef = useRef<HTMLElement>(null);
+	const { deleted, deleteSchedule } = useDeletedSchedules();
+
+	return (
+		<div
+			className={cn(
+				"flex flex-col gap-6 lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start xl:grid-cols-[minmax(0,1fr)_380px]",
+				className,
+			)}
+		>
+			<NewRoles ref={rolesRef} now={now} deleted={deleted} onOpenSchedule={onScheduleChange} className="min-w-0" />
+			<Schedules deleted={deleted} onOpenSchedule={onScheduleChange} />
 			<ScheduleSheet schedule={schedule} onScheduleChange={onScheduleChange} onDelete={deleteSchedule} />
 		</div>
 	);
@@ -242,9 +269,15 @@ const notificationKind = (kind: Notification["notice"]["type"]): { icon: IconNam
 	return { icon: "info", tone: "bg-warn-soft text-warn-text", action: t`Open` };
 };
 
-type NeedsYouProps = { now: Date; onReview: () => void; className?: string };
+type NeedsYouProps = {
+	now: Date;
+	onReview: () => void;
+	/** Applications shows the section only while something waits: no empty card, no placeholder. */
+	hideWhenEmpty?: boolean;
+	className?: string;
+};
 
-function NeedsYou({ now, onReview, className }: NeedsYouProps) {
+export function NeedsYou({ now, onReview, hideWhenEmpty = false, className }: NeedsYouProps) {
 	const queryClient = useQueryClient();
 	const router = useRouter();
 	const { time, when, locale } = useCareerTime();
@@ -305,6 +338,8 @@ function NeedsYou({ now, onReview, className }: NeedsYouProps) {
 		if (row.notice.type === "opportunities") onReview();
 		else if (row.url) router.history.push(row.url);
 	};
+
+	if (hideWhenEmpty && !isError && !applicationQuery.isError && unread.length === 0) return null;
 
 	return (
 		<section aria-labelledby="needs-you" className={cn("flex flex-col gap-2.5", className)}>

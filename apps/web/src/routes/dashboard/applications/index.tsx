@@ -33,9 +33,12 @@ import { ApplicationInsights, InsightsSkeleton } from "@/features/applications/c
 import { ApplicationList } from "@/features/applications/components/list-view";
 import { getNextStep } from "@/features/applications/next-step";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
+import { useOverlayHistory } from "@/features/career/hooks";
+import { useNow } from "@/features/career/shared";
+import { NeedsYou, RolesView } from "@/features/career/today";
 import { ENTER_CLASS } from "@/libs/motion";
 
-const VIEWS = ["list", "board", "insights", "calendar"] as const;
+const VIEWS = ["list", "board", "insights", "calendar", "roles"] as const;
 type View = (typeof VIEWS)[number];
 
 const searchSchema = z.object({
@@ -47,6 +50,8 @@ const searchSchema = z.object({
 	// Deep links: open Add, or one application.
 	create: z.boolean().default(false).catch(false),
 	applicationId: z.string().optional().catch(undefined),
+	// A saved search's id or "new" opens its sheet in the Roles view, so links from notifications can open it.
+	schedule: z.string().min(1).optional().catch(undefined),
 });
 type Search = z.output<typeof searchSchema>;
 const defaultSearch: Search = { q: "", view: "list", closed: false, saved: false, create: false };
@@ -73,8 +78,10 @@ function matches(application: Application, query: string) {
 }
 
 function RouteComponent() {
-	const { q, view, closed, saved, create, applicationId } = Route.useSearch();
+	const { q, view, closed, saved, create, applicationId, schedule } = Route.useSearch();
 	const navigate = useNavigate({ from: Route.fullPath });
+	const now = useNow();
+	const overlay = useOverlayHistory();
 	// Typing filters at once; the URL only seeds the search.
 	const [query, setQuery] = useState(q);
 	const [adding, setAdding] = useState(false);
@@ -89,6 +96,15 @@ function RouteComponent() {
 	const { data: applications, isPending, isError, isFetching, refetch } = useQuery(applicationsListQueryOptions());
 	const setSearch = (patch: Partial<Search>) =>
 		void navigate({ resetScroll: false, search: (prev: Search) => ({ ...prev, ...patch }) });
+	const onScheduleChange = (next: string | undefined) => {
+		if (!next) return overlay.close(() => setSearch({ schedule: undefined }));
+		if (!schedule) overlay.open();
+		void navigate({
+			resetScroll: false,
+			replace: Boolean(schedule),
+			search: (prev: Search) => ({ ...prev, view: "roles", schedule: next }),
+		});
+	};
 	const openAdd = (stage: ApplicationStartStage) => {
 		setAddingStage(stage);
 		setAdding(true);
@@ -119,8 +135,9 @@ function RouteComponent() {
 	const visible = (applications ?? []).filter((application) => saved || application.status !== "saved");
 	const filtered = visible.filter((application) => matches(application, text));
 	const selected = applications?.find((application) => application.id === selectedId) ?? null;
-	// Phones keep all four views; the board scrolls sideways and the calendar stacks.
-	const shown: View = view;
+	// Phones keep every view; the board scrolls sideways and the calendar stacks. A schedule link opens Roles.
+	const shown: View = schedule ? "roles" : view;
+	const roles = shown === "roles";
 	const empty = !!applications && applications.length === 0;
 	const noMatches = !!applications && !empty && text && filtered.length === 0;
 	const allHidden = !!applications && !empty && !text && !saved && savedCount > 0 && filtered.length === 0;
@@ -168,6 +185,15 @@ function RouteComponent() {
 
 			{applications && <FollowUpNudge applications={applications} />}
 
+			<NeedsYou
+				now={now}
+				hideWhenEmpty
+				onReview={() => {
+					setViewSwitched(true);
+					setSearch({ view: "roles" });
+				}}
+			/>
+
 			{isError && (
 				<div
 					role="alert"
@@ -182,8 +208,12 @@ function RouteComponent() {
 				</div>
 			)}
 
-			{isError && !applications ? null : empty ? (
-				<EmptyState onAdd={openAdd} onImport={() => setImporting(true)} />
+			{isError && !applications ? null : empty && !roles ? (
+				<EmptyState
+					onAdd={openAdd}
+					onImport={() => setImporting(true)}
+					onFindRoles={() => setSearch({ view: "roles" })}
+				/>
 			) : (
 				<>
 					<div className="grid gap-2 sm:grid-cols-[auto_minmax(0,1fr)_auto_auto] sm:items-center">
@@ -196,7 +226,7 @@ function RouteComponent() {
 						>
 							<TabsList
 								aria-label={t`View`}
-								className="grid w-full [scrollbar-width:none] grid-cols-4 sm:flex sm:w-auto"
+								className="flex w-full [scrollbar-width:none] justify-start overflow-x-auto sm:w-auto [&::-webkit-scrollbar]:hidden"
 							>
 								<TabsTrigger value="list" className="px-2.5">
 									<Icon name="rows" size={16} />
@@ -214,10 +244,14 @@ function RouteComponent() {
 									<Icon name="calendar-dots" size={16} />
 									<Trans>Calendar</Trans>
 								</TabsTrigger>
+								<TabsTrigger value="roles" className="px-2.5">
+									<Icon name="globe-simple" size={16} />
+									<Trans>Openings</Trans>
+								</TabsTrigger>
 							</TabsList>
 						</Tabs>
 
-						<div className="relative min-w-0 sm:max-w-72">
+						<div className={cn("relative min-w-0 sm:max-w-72", roles && "hidden")}>
 							<Icon
 								name="magnifying-glass"
 								size={18}
@@ -234,7 +268,7 @@ function RouteComponent() {
 						</div>
 
 						<div className="flex min-w-0 flex-wrap gap-2 sm:contents">
-							{savedCount > 0 && (
+							{savedCount > 0 && !roles && (
 								<Button
 									variant="secondary"
 									aria-pressed={saved}
@@ -253,7 +287,7 @@ function RouteComponent() {
 								</Button>
 							)}
 
-							{shown !== "insights" && (
+							{shown !== "insights" && !roles && (
 								<Button
 									variant="secondary"
 									aria-pressed={closed}
@@ -280,12 +314,16 @@ function RouteComponent() {
 							<Trans>Drag a card to move an application through the stages.</Trans>
 						) : shown === "insights" ? (
 							<Trans>Where applications stall, and how quickly companies reply.</Trans>
+						) : roles ? (
+							<Trans>Openings your automatic searches found. Track one to start an application.</Trans>
 						) : (
 							<Trans>Interviews and follow-ups by date.</Trans>
 						)}
 					</p>
 
-					{isPending ? (
+					{roles ? (
+						<RolesView schedule={schedule} onScheduleChange={onScheduleChange} />
+					) : isPending ? (
 						<ViewSkeleton view={shown} />
 					) : allHidden ? (
 						<div className="grid justify-items-center gap-2 py-16 text-center">
@@ -440,7 +478,13 @@ function FollowUpNudge({ applications }: { applications: Application[] }) {
 	);
 }
 
-function EmptyState({ onAdd, onImport }: { onAdd: (stage: ApplicationStartStage) => void; onImport: () => void }) {
+type EmptyStateProps = {
+	onAdd: (stage: ApplicationStartStage) => void;
+	onImport: () => void;
+	onFindRoles: () => void;
+};
+
+function EmptyState({ onAdd, onImport, onFindRoles }: EmptyStateProps) {
 	return (
 		<div className="grid justify-items-center gap-3 py-20 text-center transition-[opacity,translate] duration-emphasized ease-enter starting:translate-y-2 starting:opacity-0">
 			<span className="grid size-12 place-items-center rounded-xl bg-sunken text-ink-2">
@@ -470,6 +514,10 @@ function EmptyState({ onAdd, onImport }: { onAdd: (stage: ApplicationStartStage)
 				<Button onClick={() => onAdd("applied")}>
 					<Icon name="plus" />
 					<Trans>Record an application</Trans>
+				</Button>
+				<Button variant="secondary" onClick={onFindRoles}>
+					<Icon name="globe-simple" />
+					<Trans>Find openings automatically</Trans>
 				</Button>
 			</div>
 			<Button variant="link" size="sm" onClick={onImport} className="text-xs text-ink-3">
