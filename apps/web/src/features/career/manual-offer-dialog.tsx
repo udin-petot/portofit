@@ -139,11 +139,7 @@ export function ManualOfferDialog({ open, onOpenChange, onSaved }: ManualOfferDi
 					}}
 				>
 					<Field label={t`Application`}>
-						<NativeSelect
-							value={applicationId}
-							onChange={(event) => setApplicationId(event.target.value)}
-							required
-						>
+						<NativeSelect value={applicationId} onChange={(event) => setApplicationId(event.target.value)} required>
 							<option value="">{t`Choose an application`}</option>
 							{(applications ?? []).map((application) => (
 								<option key={application.id} value={application.id}>
@@ -233,7 +229,7 @@ export function ManualOfferDialog({ open, onOpenChange, onSaved }: ManualOfferDi
 								onChange={(event) => setOfficeDays(event.target.value)}
 							/>
 						</Field>
-						<Field label={t`Leave`} hint={t`Optional`}>
+						<Field label={t({ message: "Leave", context: "Offer term: paid days off a year" })} hint={t`Optional`}>
 							<Input value={leave} onChange={(event) => setLeave(event.target.value)} />
 						</Field>
 					</div>

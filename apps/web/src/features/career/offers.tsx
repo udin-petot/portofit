@@ -210,7 +210,7 @@ function ComparisonTable({ offers, left, right, onChoose }: ComparisonTableProps
 		{ key: "variable", label: t`Bonus` },
 		{ key: "equity", label: t`Equity` },
 		{ key: "location", label: t`Where you work` },
-		{ key: "leave", label: t`Leave` },
+		{ key: "leave", label: t({ message: "Leave", context: "Offer term: paid days off a year" }) },
 		{ key: "learning", label: t`Learning budget` },
 		{ key: "other", label: t`Other benefits` },
 		{ key: "respondBy", label: t`Respond by` },
