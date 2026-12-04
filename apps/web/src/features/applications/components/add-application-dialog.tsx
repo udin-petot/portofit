@@ -408,11 +408,18 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 						</Trans>
 					</p>
 				)}
-				{parsed?.enrichmentWarning && (
+				{parsed?.enrichmentWarning === "quota-exhausted" ? (
+					<p className="text-xs text-warn-text" role="status">
+						<Trans>
+							This week's free posting reads are used up. The posting is retained; complete the fields manually. They
+							come back on Monday.
+						</Trans>
+					</p>
+				) : parsed?.enrichmentWarning ? (
 					<p className="text-xs text-warn-text" role="status">
 						<Trans>AI couldn't fill the details. The posting is retained; complete the fields manually.</Trans>
 					</p>
-				)}
+				) : null}
 				{parsed?.postingSource.fallbackReason && (
 					<p className="text-xs text-warn-text" role="status">
 						<Trans>Enhanced reading was unavailable. The built-in reader retrieved this posting.</Trans>

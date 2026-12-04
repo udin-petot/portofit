@@ -15,6 +15,7 @@ const USAGE_FEATURE: Record<AiFeature, UsageFeature> = {
 	improve: "ai_improve",
 	coach: "coach_message",
 	job_match: "job_match",
+	posting_read: "posting_read",
 };
 
 function line(feature: AiFeature, used: number) {
@@ -216,12 +217,7 @@ export const quotaService = {
 	async releaseInterviewSession(input: { userId: string; interviewId: string }) {
 		await db
 			.delete(interviewSession)
-			.where(
-				and(
-					eq(interviewSession.userId, input.userId),
-					eq(interviewSession.interviewId, input.interviewId),
-				),
-			);
+			.where(and(eq(interviewSession.userId, input.userId), eq(interviewSession.interviewId, input.interviewId)));
 	},
 
 	/**

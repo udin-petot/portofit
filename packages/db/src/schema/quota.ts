@@ -1,5 +1,5 @@
-import { generateId } from "@reactive-resume/utils/string";
 import * as pg from "drizzle-orm/pg-core";
+import { generateId } from "@reactive-resume/utils/string";
 import { user } from "./auth";
 
 /**
@@ -18,7 +18,7 @@ export const aiQuotaUsage = pg.pgTable(
 			.text("user_id")
 			.notNull()
 			.references(() => user.id, { onDelete: "cascade" }),
-		// review, improve, coach, job_match
+		// review, improve, coach, job_match, posting_read
 		feature: pg.text("feature").notNull(),
 		periodStart: pg.timestamp("period_start", { withTimezone: true }).notNull(),
 		used: pg.integer("used").notNull().default(0),

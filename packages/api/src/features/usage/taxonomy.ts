@@ -21,6 +21,7 @@ export const USAGE_FEATURES = {
 	ai_improve: { label: "Perbaiki baris AI", group: "AI" },
 	coach_message: { label: "Tanya coach", group: "AI" },
 	job_match: { label: "Skor kecocokan", group: "AI" },
+	posting_read: { label: "Baca lowongan AI", group: "AI" },
 } as const;
 
 export type UsageFeature = keyof typeof USAGE_FEATURES;

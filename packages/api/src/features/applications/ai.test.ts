@@ -103,6 +103,8 @@ describe("posting import", () => {
 	beforeEach(() => {
 		vi.mocked(generateText).mockReset();
 		vi.mocked(aiProvidersService.getDefaultRunnable).mockReset();
+		vi.mocked(quotaService.consume).mockReset();
+		vi.mocked(quotaService.release).mockReset().mockResolvedValue(undefined);
 	});
 	it("retains fetched evidence and page fields when optional AI enrichment fails", async () => {
 		const source = {
@@ -134,6 +136,7 @@ describe("posting import", () => {
 			filledBy: "page",
 			enrichmentWarning: "ai-unavailable",
 		});
+		expect(quotaService.release).toHaveBeenCalledWith({ userId: "u1", feature: "posting_read" });
 	});
 	it("bounds pasted text and declares truncation without needing any provider", async () => {
 		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue(null);
@@ -142,6 +145,117 @@ describe("posting import", () => {
 		expect(result.jobDescription).toBe(text.trim().slice(0, 20_000));
 		expect(result.postingSource).toMatchObject({ method: "paste", truncated: true, completeness: "incomplete" });
 		expect(generateText).not.toHaveBeenCalled();
+		expect(quotaService.consume).not.toHaveBeenCalled();
+	});
+	it("spends one weekly posting read before asking the model", async () => {
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue({
+			provider: "openai",
+			model: "gpt-5",
+			apiKey: "test",
+		} as never);
+		vi.mocked(generateText).mockResolvedValue({
+			text: '{"company":"Lumen","role":"Engineer","location":"","salary":"","requirements":["React"]}',
+		} as never);
+
+		await expect(call(aiRouter.parsePosting, { input: "Engineer at Lumen" }, { context })).resolves.toMatchObject({
+			filledBy: "ai",
+			enrichmentWarning: null,
+		});
+
+		expect(quotaService.consume).toHaveBeenCalledWith({ userId: "u1", feature: "posting_read" });
+		expect(vi.mocked(quotaService.consume).mock.invocationCallOrder[0]).toBeLessThan(
+			vi.mocked(generateText).mock.invocationCallOrder[0] ?? 0,
+		);
+		expect(quotaService.release).not.toHaveBeenCalled();
+	});
+	it("keeps the posting without AI once the weekly posting reads are used up", async () => {
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue({
+			provider: "openai",
+			model: "gpt-5",
+			apiKey: "test",
+		} as never);
+		vi.mocked(quotaService.consume).mockRejectedValue(
+			Object.assign(new Error("Jatah AI pekan ini habis."), { data: { code: "QUOTA_EXHAUSTED" } }),
+		);
+
+		await expect(call(aiRouter.parsePosting, { input: "Engineer at Lumen" }, { context })).resolves.toMatchObject({
+			jobDescription: "Engineer at Lumen",
+			filledBy: "none",
+			enrichmentWarning: "quota-exhausted",
+		});
+
+		expect(generateText).not.toHaveBeenCalled();
+		expect(quotaService.release).not.toHaveBeenCalled();
+	});
+});
+
+describe("autofill", () => {
+	const context = {
+		user: {
+			id: "u1",
+			name: "Test",
+			email: "test@example.com",
+			emailVerified: true,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+		},
+		locale: "en-US" as const,
+		reqHeaders: new Headers(),
+	};
+
+	beforeEach(() => {
+		vi.mocked(generateText).mockReset();
+		vi.mocked(quotaService.consume).mockReset();
+		vi.mocked(quotaService.release).mockReset().mockResolvedValue(undefined);
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue({
+			provider: "openai",
+			model: "gpt-5",
+			apiKey: "test",
+		} as never);
+	});
+
+	it("spends one weekly posting read before asking the model", async () => {
+		vi.mocked(generateText).mockResolvedValue({
+			text: '{"company":"Lumen","role":"Engineer","location":"","salary":""}',
+		} as never);
+
+		await expect(call(aiRouter.autofill, { jobDescription: "Engineer at Lumen" }, { context })).resolves.toMatchObject({
+			company: "Lumen",
+			role: "Engineer",
+		});
+
+		expect(quotaService.consume).toHaveBeenCalledWith({ userId: "u1", feature: "posting_read" });
+		expect(vi.mocked(quotaService.consume).mock.invocationCallOrder[0]).toBeLessThan(
+			vi.mocked(generateText).mock.invocationCallOrder[0] ?? 0,
+		);
+		expect(quotaService.release).not.toHaveBeenCalled();
+	});
+
+	it("gives the posting read back when the model fails", async () => {
+		vi.mocked(generateText).mockRejectedValue(new Error("provider down"));
+
+		await expect(call(aiRouter.autofill, { jobDescription: "Engineer at Lumen" }, { context })).rejects.toBeDefined();
+
+		expect(quotaService.release).toHaveBeenCalledWith({ userId: "u1", feature: "posting_read" });
+	});
+
+	it("does not ask the model once the weekly posting reads are used up", async () => {
+		vi.mocked(quotaService.consume).mockRejectedValue(new Error("QUOTA_EXHAUSTED"));
+
+		await expect(call(aiRouter.autofill, { jobDescription: "Engineer at Lumen" }, { context })).rejects.toBeDefined();
+
+		expect(generateText).not.toHaveBeenCalled();
+		expect(quotaService.release).not.toHaveBeenCalled();
+	});
+
+	it("spends nothing without an AI provider", async () => {
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue(null);
+
+		await expect(call(aiRouter.autofill, { jobDescription: "Engineer at Lumen" }, { context })).rejects.toMatchObject({
+			code: "BAD_REQUEST",
+		});
+
+		expect(quotaService.consume).not.toHaveBeenCalled();
 	});
 });
 

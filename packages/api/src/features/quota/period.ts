@@ -1,5 +1,5 @@
 /** Jenis aksi AI yang punya jatah sendiri. Aksi deterministik tidak pernah masuk hitungan ini. */
-export const AI_FEATURES = ["review", "improve", "coach", "job_match"] as const;
+export const AI_FEATURES = ["review", "improve", "coach", "job_match", "posting_read"] as const;
 export type AiFeature = (typeof AI_FEATURES)[number];
 
 /**
@@ -11,6 +11,8 @@ export const WEEKLY_AI_LIMITS: Record<AiFeature, number> = {
 	improve: 20,
 	coach: 5,
 	job_match: 3,
+	// Membaca lowongan murah tapi dibayar platform: cukup untuk melamar tiap hari, tanpa panggilan tak terbatas.
+	posting_read: 20,
 };
 
 const WIB_OFFSET_MS = 7 * 60 * 60 * 1000;

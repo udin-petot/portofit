@@ -148,7 +148,10 @@ const parsePostingOutput = z.object({
 	jobDescription: z.string().describe("The posting's text, to save with the application."),
 	sourceUrl: z.string().nullable().describe("The link, when a link was given."),
 	postingSource: postingSourceSchema,
-	enrichmentWarning: z.enum(["ai-unavailable"]).nullable(),
+	enrichmentWarning: z
+		.enum(["ai-unavailable", "quota-exhausted"])
+		.nullable()
+		.describe("Why the AI did not fill the fields: it failed, or this week's free posting reads are used up."),
 	filledBy: z
 		.enum(["ai", "page", "none"])
 		.describe("What filled the fields: the AI provider, the page's own job data, or nothing (fill them in)."),
@@ -161,6 +164,10 @@ const aiErrors = {
 };
 
 type LoadedApplication = Awaited<ReturnType<typeof applicationService.getById>>;
+
+function isQuotaExhausted(error: unknown) {
+	return (error as { data?: { code?: string } } | undefined)?.data?.code === "QUOTA_EXHAUSTED";
+}
 
 /**
  * Lamaran yang sudah ditandai terkirim menyimpan versi dokumen yang dikirim.
@@ -360,9 +367,20 @@ export const aiRouter = {
 			};
 
 			const fallback = { ...fromPage, filledBy: page ? ("page" as const) : ("none" as const) };
+			let charged = false;
 			try {
 				const provider = await aiProvidersService.getDefaultRunnable({ userId: context.user.id });
 				if (!provider) return fallback;
+
+				// Uses one of this week's posting reads. Once they are used up the posting is still saved, and the
+				// page's own job data still fills what it can; only the AI reading is skipped.
+				try {
+					await quotaService.consume({ userId: context.user.id, feature: "posting_read" });
+				} catch (error) {
+					if (isQuotaExhausted(error)) return { ...fallback, enrichmentWarning: "quota-exhausted" as const };
+					throw error;
+				}
+				charged = true;
 
 				const model = getModelWithFallback({
 					provider: provider.provider,
@@ -394,6 +412,8 @@ export const aiRouter = {
 					filledBy: "ai" as const,
 				};
 			} catch {
+				if (charged)
+					await quotaService.release({ userId: context.user.id, feature: "posting_read" }).catch(() => undefined);
 				signal?.throwIfAborted();
 				return { ...fallback, enrichmentWarning: "ai-unavailable" as const };
 			}
@@ -410,13 +430,20 @@ export const aiRouter = {
 		.handler(async ({ context, input }) => {
 			const model = await resolveModel(context.user.id);
 
-			return generateJson(
-				model,
-				{
-					prompt: `Extract the following fields from this job posting. Return ONLY JSON with keys company, role, location, salary. Use an empty string for anything not stated.\n\nJOB POSTING:\n${input.jobDescription}`,
-				},
-				autofillOutput,
-			);
+			// Shares this week's posting reads with parsePosting; a failed read gives it back.
+			await quotaService.consume({ userId: context.user.id, feature: "posting_read" });
+			try {
+				return await generateJson(
+					model,
+					{
+						prompt: `Extract the following fields from this job posting. Return ONLY JSON with keys company, role, location, salary. Use an empty string for anything not stated.\n\nJOB POSTING:\n${input.jobDescription}`,
+					},
+					autofillOutput,
+				);
+			} catch (error) {
+				await quotaService.release({ userId: context.user.id, feature: "posting_read" }).catch(() => undefined);
+				throw error;
+			}
 		}),
 
 	// Score the linked resume against the application's job description: the free preview before a paid prepare.

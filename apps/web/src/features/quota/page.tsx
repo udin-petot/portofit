@@ -13,6 +13,7 @@ export const QUOTA_LABEL = {
 	improve: t`Line rewrites`,
 	coach: t`Coach messages`,
 	job_match: t`Deep job match`,
+	posting_read: t`Job posting reads`,
 } as const;
 
 function Meter({ label, used, limit }: { label: string; used: number; limit: number }) {

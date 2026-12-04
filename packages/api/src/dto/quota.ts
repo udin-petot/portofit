@@ -1,8 +1,8 @@
 import z from "zod";
 
 export const aiFeatureSchema = z
-	.enum(["review", "improve", "coach", "job_match"])
-	.describe("Jenis aksi AI: review tulis, perbaikan baris, pendamping, atau job match mendalam.");
+	.enum(["review", "improve", "coach", "job_match", "posting_read"])
+	.describe("Jenis aksi AI: review tulis, perbaikan baris, pendamping, job match mendalam, atau baca lowongan.");
 
 export const quotaLineSchema = z.object({
 	feature: aiFeatureSchema,

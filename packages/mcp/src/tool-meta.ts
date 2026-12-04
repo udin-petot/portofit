@@ -865,7 +865,7 @@ const BASE_TOOL_META = {
 	[T.autofillApplicationFromJob]: {
 		title: "Autofill Application From Job",
 		description:
-			"Send a pasted job posting to your configured AI provider to extract company, role, location, and salary. Requires an enabled, tested default AI provider. Returns suggestions without saving an application or fetching a job URL.",
+			"Send a pasted job posting to your configured AI provider to extract company, role, location, and salary. Requires an enabled, tested default AI provider. Returns suggestions without saving an application or fetching a job URL. Uses one of this week's free posting reads; fails with QUOTA_EXHAUSTED once they are used up.",
 		outputSchema: z.object({ company: z.string(), role: z.string(), location: z.string(), salary: z.string() }),
 		inputSchema: wireInput(z.strictObject({ jobDescription: z.string().trim().min(1).max(20_000) })),
 		annotations: { ...READ_NON_IDEMPOTENT, openWorldHint: true },
