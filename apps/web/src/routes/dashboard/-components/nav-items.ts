@@ -62,6 +62,15 @@ export function isCoachPath(pathname: string) {
 	return /^\/dashboard\/career\/coach(\/|$)/.test(pathname);
 }
 
+/**
+ * Help floats in the bottom-right corner. Coach is a chat whose composer and privacy line sit there at every width,
+ * and on phones settings and account forms end there too; those pages leave Help out.
+ */
+export function hidesSupport(pathname: string, { mobile }: { mobile: boolean }) {
+	if (isCoachPath(pathname)) return true;
+	return mobile && /^\/dashboard\/(settings|akun)(\/|$)/.test(pathname);
+}
+
 // Pages under /dashboard/applications that are not one application's workspace.
 const APPLICATIONS_PAGES = new Set(["trash", "offers"]);
 

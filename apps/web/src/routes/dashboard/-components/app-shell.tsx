@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/com
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
-import { buildNavItems, isApplicationWorkspacePath, isCoachPath, type NavItem } from "./nav-items";
+import { buildNavItems, hidesSupport, isApplicationWorkspacePath, isCoachPath, type NavItem } from "./nav-items";
 import { MobileTabIndicator } from "@/components/layout/mobile-tab-indicator";
 import { useDialogStore } from "@/dialogs/store";
 import { GuestBanner } from "@/features/auth/components/guest-banner";
@@ -59,17 +59,10 @@ type AppShellProps = { children: ReactNode };
 export function AppShell({ children }: AppShellProps) {
 	const breakpoint = useBreakpoint();
 	const openDialog = useDialogStore((state) => state.openDialog);
-	const matchRoute = useMatchRoute();
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	// The workspace route pattern also matches /applications/offers and /trash, so the path decides.
 	const tabs = breakpoint === "mobile" && !isApplicationWorkspacePath(pathname);
-	const hideSupport =
-		breakpoint === "mobile" &&
-		Boolean(
-			matchRoute({ to: "/dashboard/settings", fuzzy: true }) ||
-			matchRoute({ to: "/dashboard/akun", fuzzy: true }) ||
-			matchRoute({ to: "/dashboard/career/coach", fuzzy: true }),
-		);
+	const hideSupport = hidesSupport(pathname, { mobile: breakpoint === "mobile" });
 
 	useHotkey("N", () => {
 		if (isEditableElementFocused() || useDialogStore.getState().open) return;

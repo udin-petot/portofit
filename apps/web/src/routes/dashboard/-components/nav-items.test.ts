@@ -1,6 +1,6 @@
 import { beforeEach, expect, it } from "vitest";
 import { i18n } from "@lingui/core";
-import { buildNavItems, isApplicationWorkspacePath, isCoachPath } from "./nav-items";
+import { buildNavItems, hidesSupport, isApplicationWorkspacePath, isCoachPath } from "./nav-items";
 
 const counts = { resume: 2, letter: 1, trash: 0 };
 const unread = { readAt: null };
@@ -32,6 +32,21 @@ it("tells Coach's pages apart from the rest of Prepare", () => {
 	expect(isCoachPath("/dashboard/career")).toBe(false);
 	expect(isCoachPath("/dashboard/career/bank")).toBe(false);
 	expect(isCoachPath("/dashboard/career/coaching")).toBe(false);
+});
+
+it("keeps Help off Coach at every width, where it would sit on the composer's privacy line", () => {
+	expect(hidesSupport("/dashboard/career/coach", { mobile: false })).toBe(true);
+	expect(hidesSupport("/dashboard/career/coach/conversation-1", { mobile: false })).toBe(true);
+	expect(hidesSupport("/dashboard/career/coach", { mobile: true })).toBe(true);
+	expect(hidesSupport("/dashboard/career", { mobile: false })).toBe(false);
+	expect(hidesSupport("/dashboard/applications", { mobile: false })).toBe(false);
+});
+
+it("keeps Help off settings and account pages on phones only", () => {
+	expect(hidesSupport("/dashboard/settings/preferences", { mobile: true })).toBe(true);
+	expect(hidesSupport("/dashboard/akun", { mobile: true })).toBe(true);
+	expect(hidesSupport("/dashboard/settings/preferences", { mobile: false })).toBe(false);
+	expect(hidesSupport("/dashboard/applications", { mobile: true })).toBe(false);
 });
 
 it("counts unread notices on Applications, where Needs action lives, and nothing at zero", () => {
