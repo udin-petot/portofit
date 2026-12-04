@@ -6,6 +6,7 @@ export type NavItem = {
 		| "/dashboard"
 		| "/dashboard/applications"
 		| "/dashboard/career"
+		| "/dashboard/career/coach/{-$conversationId}"
 		| "/dashboard/jatah"
 		| "/dashboard/transaksi"
 		| "/dashboard/trash"
@@ -26,7 +27,8 @@ type NavItemsInput = {
 
 /**
  * Applications counts what waits for the user there (unread notices in Needs action), so nothing shows at zero.
- * Prepare (the career routes) has no count: nothing in it asks for action.
+ * Prepare (the career routes) has no count: nothing in it asks for action. Coach is one of Prepare's places, but it
+ * is a product people pay for, so it also gets its own item, one click from anywhere.
  */
 export function buildNavItems({ counts, notifications, isAdmin }: NavItemsInput) {
 	const unread = notifications?.filter((notification) => !notification.readAt).length ?? 0;
@@ -44,6 +46,7 @@ export function buildNavItems({ counts, notifications, isAdmin }: NavItemsInput)
 			...(unread ? { count: unread } : {}),
 		},
 		{ to: "/dashboard/career", icon: "compass", label: t`Prepare` },
+		{ to: "/dashboard/career/coach/{-$conversationId}", icon: "sparkle", label: t`Coach` },
 		{ to: "/dashboard/beli-kredit", icon: "tag", label: t`Buy credits` },
 	];
 	if (isAdmin) items.push({ to: "/admin", icon: "key", label: t`Admin` });
@@ -52,6 +55,11 @@ export function buildNavItems({ counts, notifications, isAdmin }: NavItemsInput)
 		: null;
 
 	return { items, trash };
+}
+
+/** Coach's chats live under Prepare's routes; with Coach in the nav, Prepare is not the current item there. */
+export function isCoachPath(pathname: string) {
+	return /^\/dashboard\/career\/coach(\/|$)/.test(pathname);
 }
 
 // Pages under /dashboard/applications that are not one application's workspace.

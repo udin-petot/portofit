@@ -14,7 +14,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/com
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
-import { buildNavItems, isApplicationWorkspacePath, type NavItem } from "./nav-items";
+import { buildNavItems, isApplicationWorkspacePath, isCoachPath, type NavItem } from "./nav-items";
 import { MobileTabIndicator } from "@/components/layout/mobile-tab-indicator";
 import { useDialogStore } from "@/dialogs/store";
 import { GuestBanner } from "@/features/auth/components/guest-banner";
@@ -35,10 +35,18 @@ function useNavItems() {
 	return buildNavItems({ counts, notifications, isAdmin });
 }
 
-/** Whether the item is the current page: Documents is exact, the others match their section. */
-function useIsCurrent() {
+/**
+ * Whether the item is the current page: Documents is exact, the others match their section. In the sidebar and rail
+ * Coach has its own item, so Prepare steps aside on Coach's pages; the phone tab bar has no Coach tab and keeps it.
+ */
+function useIsCurrent({ coachApart = false }: { coachApart?: boolean } = {}) {
 	const matchRoute = useMatchRoute();
-	return (to: NavItem["to"]) => Boolean(matchRoute({ to, fuzzy: to !== "/dashboard" }));
+	const pathname = useRouterState({ select: (state) => state.location.pathname });
+	return (to: NavItem["to"]) => {
+		if (to === "/dashboard/career/coach/{-$conversationId}") return isCoachPath(pathname);
+		if (coachApart && to === "/dashboard/career" && isCoachPath(pathname)) return false;
+		return Boolean(matchRoute({ to, fuzzy: to !== "/dashboard" }));
+	};
 }
 
 /**
@@ -101,7 +109,7 @@ export function AppShell({ children }: AppShellProps) {
 
 function Sidebar() {
 	const { items, trash } = useNavItems();
-	const isCurrent = useIsCurrent();
+	const isCurrent = useIsCurrent({ coachApart: true });
 	const openPalette = useCommandPaletteStore((state) => state.setOpen);
 	const openDialog = useDialogStore((state) => state.openDialog);
 
@@ -177,6 +185,8 @@ function NavLink({ item, current }: { item: NavItem; current: boolean }) {
 	return (
 		<Link
 			to={item.to}
+			// Exact, so the router's own active state (which also sets aria-current) never disagrees with `current`.
+			activeOptions={{ exact: true }}
 			aria-current={current ? "page" : undefined}
 			className={cn(
 				"flex h-[34px] items-center gap-2.5 rounded-lg px-2.5 text-sm transition-[background-color,color,scale] duration-quick ease-enter active:scale-[0.97]",
@@ -193,7 +203,7 @@ function NavLink({ item, current }: { item: NavItem; current: boolean }) {
 /** Tablets: the same destinations as icons, with their names in tooltips. */
 function Rail() {
 	const { items, trash } = useNavItems();
-	const isCurrent = useIsCurrent();
+	const isCurrent = useIsCurrent({ coachApart: true });
 	const openPalette = useCommandPaletteStore((state) => state.setOpen);
 	const openDialog = useDialogStore((state) => state.openDialog);
 
@@ -218,6 +228,7 @@ function Rail() {
 					<RailTip key={item.to} label={item.label} icon={item.icon} filled={isCurrent(item.to)}>
 						<Link
 							to={item.to}
+							activeOptions={{ exact: true }}
 							aria-label={item.label}
 							aria-current={isCurrent(item.to) ? "page" : undefined}
 							className={cn(

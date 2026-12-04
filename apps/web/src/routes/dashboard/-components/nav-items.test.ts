@@ -1,6 +1,6 @@
 import { beforeEach, expect, it } from "vitest";
 import { i18n } from "@lingui/core";
-import { buildNavItems, isApplicationWorkspacePath } from "./nav-items";
+import { buildNavItems, isApplicationWorkspacePath, isCoachPath } from "./nav-items";
 
 const counts = { resume: 2, letter: 1, trash: 0 };
 const unread = { readAt: null };
@@ -13,7 +13,25 @@ it("names the career routes Prepare and keeps them without a count", () => {
 	const prepare = items.find((item) => item.to === "/dashboard/career");
 
 	expect(prepare).toEqual({ to: "/dashboard/career", icon: "compass", label: "Prepare" });
-	expect(items.map((item) => item.label)).toEqual(["Documents", "Applications", "Prepare", "Buy credits"]);
+	expect(items.map((item) => item.label)).toEqual(["Documents", "Applications", "Prepare", "Coach", "Buy credits"]);
+});
+
+it("gives Coach its own item, one click from anywhere, without a count", () => {
+	const { items } = buildNavItems({ counts, notifications: [unread], isAdmin: false });
+
+	expect(items.find((item) => item.label === "Coach")).toEqual({
+		to: "/dashboard/career/coach/{-$conversationId}",
+		icon: "sparkle",
+		label: "Coach",
+	});
+});
+
+it("tells Coach's pages apart from the rest of Prepare", () => {
+	expect(isCoachPath("/dashboard/career/coach")).toBe(true);
+	expect(isCoachPath("/dashboard/career/coach/conversation-1")).toBe(true);
+	expect(isCoachPath("/dashboard/career")).toBe(false);
+	expect(isCoachPath("/dashboard/career/bank")).toBe(false);
+	expect(isCoachPath("/dashboard/career/coaching")).toBe(false);
 });
 
 it("counts unread notices on Applications, where Needs action lives, and nothing at zero", () => {
