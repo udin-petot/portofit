@@ -26,15 +26,6 @@ const createFormSchema = () =>
 			.trim()
 			.min(1, { message: t`Enter your name.` })
 			.max(64, { message: t`Name is too long.` }),
-		username: z
-			.string()
-			.min(3, { message: t`Username must be at least 3 characters.` })
-			.max(64, { message: t`Username is too long.` })
-			.trim()
-			.toLowerCase()
-			.regex(/^[a-z0-9._-]+$/, {
-				message: t`Username can only contain lowercase letters, numbers, dots, hyphens and underscores.`,
-			}),
 		email: z.email({ message: t`Enter a valid email address.` }).toLowerCase(),
 		password: z
 			.string()
@@ -54,7 +45,7 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 	const [sentTo, setSentTo] = useState<string | null>(null);
 
 	const form = useAppForm({
-		defaultValues: { name: "", username: "", email: "", password: "", accepted: false },
+		defaultValues: { name: "", email: "", password: "", accepted: false },
 		validators: { onSubmit: createFormSchema() },
 		onSubmit: async ({ value }) => {
 			const toastId = toast.add({ type: "loading", description: t`Signing up...` });
@@ -65,8 +56,8 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 				name: value.name.trim(),
 				email: value.email,
 				password: value.password,
-				username: value.username,
-				displayUsername: value.username,
+				// Left empty on purpose: the server derives the username from the email (it can be changed in settings).
+				username: "",
 				callbackURL: "/auth/login",
 				...(!createPrompt ? oauthOptions : {}),
 			});
@@ -135,6 +126,25 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 				</>
 			}
 		>
+			<SocialAuth
+				divider={!disableEmailAuth}
+				note={
+					<p className="text-[12.5px] leading-5 text-ink-3">
+						<Trans>
+							By continuing with Google, you agree to the{" "}
+							<a href="/syarat" className="underline underline-offset-4 hover:text-ink">
+								Terms of Service
+							</a>{" "}
+							and{" "}
+							<a href="/privasi" className="underline underline-offset-4 hover:text-ink">
+								Privacy Policy
+							</a>
+							.
+						</Trans>
+					</p>
+				}
+			/>
+
 			{!disableEmailAuth && (
 				<form
 					className="space-y-4"
@@ -160,35 +170,6 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 												comment: "Example full name placeholder on registration form",
 												message: "Nama lengkap",
 											})}
-											name={field.name}
-											value={field.state.value}
-											onBlur={field.handleBlur}
-											onChange={(event) => field.handleChange(event.target.value)}
-										/>
-									}
-								/>
-								<FormMessage errors={field.state.meta.errors} />
-							</FormItem>
-						)}
-					</form.Field>
-
-					<form.Field name="username">
-						{(field) => (
-							<FormItem hasError={field.state.meta.isTouched && field.state.meta.errors.length > 0}>
-								<FormLabel>
-									<Trans comment="Label for username input on registration form">Username</Trans>
-								</FormLabel>
-								<FormControl
-									render={
-										<Input
-											minLength={3}
-											maxLength={64}
-											autoComplete="section-register username"
-											placeholder={t({
-												comment: "Example username placeholder on registration form",
-												message: "nama.pengguna",
-											})}
-											className="lowercase"
 											name={field.name}
 											value={field.state.value}
 											onBlur={field.handleBlur}
@@ -286,23 +267,6 @@ export function RegisterPage({ disableEmailAuth }: Props) {
 					</Button>
 				</form>
 			)}
-
-			<div className="mt-5">
-				<SocialAuth />
-			</div>
-			<p className="mt-3 text-center text-[12.5px] leading-5 text-ink-3">
-				<Trans>
-					By signing up with Google or GitHub, you agree to the{" "}
-					<a href="/syarat" className="underline underline-offset-4 hover:text-accent-text">
-						Terms of Service
-					</a>{" "}
-					and{" "}
-					<a href="/privasi" className="underline underline-offset-4 hover:text-accent-text">
-						Privacy Policy
-					</a>
-					.
-				</Trans>
-			</p>
 		</AuthPanel>
 	);
 }

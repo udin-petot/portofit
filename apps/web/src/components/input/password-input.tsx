@@ -3,20 +3,23 @@ import { useToggle } from "usehooks-ts";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
+import { cn } from "@reactive-resume/utils/style";
 
 type PasswordInputProps = Omit<React.ComponentProps<"input">, "type">;
 
-export function PasswordInput(props: PasswordInputProps) {
+/** A password field with its show/hide toggle inside it, so it is as wide as the fields around it. */
+export function PasswordInput({ className, ...props }: PasswordInputProps) {
 	const [visible, toggleVisible] = useToggle(false);
 
 	return (
-		<div className="flex items-center gap-x-1.5">
-			<Input {...props} type={visible ? "text" : "password"} />
+		<div className="relative">
+			<Input {...props} type={visible ? "text" : "password"} className={cn("pe-10", className)} />
 
 			<Button
 				size="icon"
 				variant="ghost"
 				type="button"
+				className="absolute inset-e-0 top-1/2 -translate-y-1/2 text-ink-2"
 				onClick={toggleVisible}
 				aria-pressed={visible}
 				aria-label={

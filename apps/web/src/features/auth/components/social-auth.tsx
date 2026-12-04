@@ -1,7 +1,8 @@
 import type { RouterOutput } from "@/libs/orpc/client";
+import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { GithubLogoIcon, GoogleLogoIcon } from "@phosphor-icons/react";
+import { GoogleLogoIcon } from "@phosphor-icons/react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter, useSearch } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -15,33 +16,33 @@ import { ENTER_CLASS } from "@/libs/motion";
 import { orpc } from "@/libs/orpc/client";
 import { sessionQueryKey } from "@/libs/root-context";
 
-export function SocialAuth() {
+type SocialAuthProps = {
+	/** Shown under the buttons, e.g. what signing up with Google agrees to. */
+	note?: ReactNode;
+	/** Separates the buttons from the email form below them; off when email sign-in is disabled. */
+	divider: boolean;
+};
+
+/** Google (and a configured custom provider) above the email form. Renders nothing when no provider is set up. */
+export function SocialAuth({ note, divider }: SocialAuthProps) {
 	const { data: providers = {}, isLoading } = useQuery(orpc.auth.providers.list.queryOptions());
 
-	return (
-		<>
-			<div className="flex items-center gap-x-2">
-				<hr className="flex-1" />
-				<span className="text-xs font-medium tracking-wide">
-					<Trans context="Choose to authenticate with a social provider (Google, GitHub, etc.) instead of email and password">
-						or continue with
-					</Trans>
-				</span>
-				<hr className="flex-1" />
-			</div>
+	if (isLoading) return <Skeleton className="mb-6 h-11 w-full" />;
+	if (!("google" in providers) && !("custom" in providers)) return null;
 
-			{isLoading ? <SocialAuthSkeleton /> : <SocialAuthButtons providers={providers} />}
-		</>
-	);
-}
-
-function SocialAuthSkeleton() {
 	return (
-		<div className="grid grid-cols-2 gap-3">
-			<Skeleton className="h-9 w-full" />
-			<Skeleton className="h-9 w-full" />
-			<Skeleton className="h-9 w-full" />
-			<Skeleton className="h-9 w-full" />
+		<div className="mb-6 grid gap-3">
+			<SocialAuthButtons providers={providers} />
+
+			{note}
+
+			{divider && (
+				<div className="mt-3 flex items-center gap-3 text-xs text-ink-3">
+					<hr className="flex-1 border-line" />
+					<Trans comment="Divider between the Google button and the email sign-in or sign-up form">or with email</Trans>
+					<hr className="flex-1 border-line" />
+				</div>
+			)}
 		</div>
 	);
 }
@@ -78,57 +79,44 @@ function SocialAuthButtons({ providers }: SocialAuthButtonsProps) {
 	};
 
 	return (
-		<div className={cn(ENTER_CLASS, "grid grid-cols-1 gap-3 sm:grid-cols-2")}>
-			<Button
-				variant="secondary"
-				onClick={() =>
-					runSignIn(() =>
-						authClient.signIn.social({
-							provider: "custom",
-							callbackURL: callbackURL ?? "/dashboard",
-							...getOAuthSignInOptions(callbackURL),
-						}),
-					)
-				}
-				className={cn("hidden", "custom" in providers && "inline-flex")}
-			>
-				<Icon name="key" size={16} />
-				{providers.custom}
-			</Button>
+		<div className={cn(ENTER_CLASS, "grid gap-3")}>
+			{"google" in providers && (
+				<Button
+					variant="secondary"
+					className="h-11 w-full"
+					onClick={() =>
+						runSignIn(() =>
+							authClient.signIn.social({
+								provider: "google",
+								callbackURL: callbackURL ?? "/dashboard",
+								...getOAuthSignInOptions(callbackURL),
+							}),
+						)
+					}
+				>
+					<GoogleLogoIcon className="text-[#4285F4]" />
+					<Trans comment="Button that signs in or signs up with a Google account">Continue with Google</Trans>
+				</Button>
+			)}
 
-			<Button
-				variant="secondary"
-				onClick={() =>
-					runSignIn(() =>
-						authClient.signIn.social({
-							provider: "google",
-							callbackURL: callbackURL ?? "/dashboard",
-							...getOAuthSignInOptions(callbackURL),
-						}),
-					)
-				}
-				className={cn("hidden flex-1", "google" in providers && "inline-flex")}
-			>
-				<GoogleLogoIcon className="text-[#4285F4]" />
-				<Trans comment="Brand name label for Google social sign-in button">Google</Trans>
-			</Button>
-
-			<Button
-				variant="secondary"
-				onClick={() =>
-					runSignIn(() =>
-						authClient.signIn.social({
-							provider: "github",
-							callbackURL: callbackURL ?? "/dashboard",
-							...getOAuthSignInOptions(callbackURL),
-						}),
-					)
-				}
-				className={cn("hidden flex-1", "github" in providers && "inline-flex")}
-			>
-				<GithubLogoIcon />
-				<Trans comment="Brand name label for GitHub social sign-in button">GitHub</Trans>
-			</Button>
+			{"custom" in providers && (
+				<Button
+					variant="secondary"
+					className="h-11 w-full"
+					onClick={() =>
+						runSignIn(() =>
+							authClient.signIn.social({
+								provider: "custom",
+								callbackURL: callbackURL ?? "/dashboard",
+								...getOAuthSignInOptions(callbackURL),
+							}),
+						)
+					}
+				>
+					<Icon name="key" size={16} />
+					{providers.custom}
+				</Button>
+			)}
 		</div>
 	);
 }

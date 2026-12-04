@@ -157,7 +157,6 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 	return (
 		<AuthPanel
 			title={<Trans comment="Title on the login page">Sign in</Trans>}
-			description={<Trans>Use your email, or a social account.</Trans>}
 			footer={
 				!disableSignups ? (
 					<>
@@ -192,6 +191,8 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 					</AlertDescription>
 				</Alert>
 			) : null}
+
+			<SocialAuth divider={!disableEmailAuth} />
 
 			{!disableEmailAuth && (
 				<form
@@ -271,10 +272,6 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 					</Button>
 				</form>
 			)}
-
-			<div className={disableEmailAuth ? undefined : "mt-5"}>
-				<SocialAuth />
-			</div>
 
 			{allowGuestLogin && (
 				<div className="mt-4 flex items-center justify-center gap-1.5 text-[12.5px] text-ink-3">

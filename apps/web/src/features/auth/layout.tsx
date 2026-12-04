@@ -6,7 +6,8 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 /** Auth pages other than sign-in need an obvious way back; the logo alone is not enough. */
 function AuthBackLink() {
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
-	if (pathname === "/auth" || pathname === "/auth/login") return null;
+	// Sign-up already links back to sign-in under its form.
+	if (pathname === "/auth" || pathname === "/auth/login" || pathname === "/auth/register") return null;
 
 	return (
 		<Link
@@ -22,12 +23,12 @@ function AuthBackLink() {
 export function AuthLayout() {
 	return (
 		<div className="flex min-h-svh w-full flex-col px-4 py-5 md:px-10 md:py-7">
-			<Link to="/" className="flex items-center gap-2 self-start" aria-label="PortoFit">
-				<BrandIcon className="size-6" />
-				<span className="text-[15px] font-semibold tracking-tight text-ink">PortoFit</span>
+			<Link to="/" className="flex h-9 items-center gap-2.5 self-start">
+				<BrandIcon variant="icon" alt="" className="size-6 shrink-0" />
+				<span className="text-sm font-semibold text-ink">PortoFit</span>
 			</Link>
 
-			<div className="mx-auto flex w-full max-w-[400px] flex-1 flex-col justify-center pt-10 pb-16">
+			<div className="mx-auto flex w-full max-w-[360px] flex-1 flex-col justify-center py-8">
 				<AuthBackLink />
 				<Outlet />
 			</div>

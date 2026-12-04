@@ -122,10 +122,9 @@ describe("OAuth callback after sign-in", () => {
 	);
 
 	it.each([
-		["Google", "google"],
-		["GitHub", "github"],
+		["Continue with Google", "google"],
 		["SSO", "custom"],
-	])("passes the callback to %s sign-in", async (label, provider) => {
+	])("passes the callback to the %s sign-in", async (label, provider) => {
 		renderLogin();
 		fireEvent.click(screen.getByRole("button", { name: label }));
 		await waitFor(() =>
@@ -135,6 +134,12 @@ describe("OAuth callback after sign-in", () => {
 				oauth_query: mocks.callbackURL.split("?")[1],
 			}),
 		);
+	});
+
+	it("offers no GitHub sign-in, even when the server lists it", async () => {
+		renderLogin();
+		await screen.findByRole("button", { name: "Continue with Google" });
+		expect(screen.queryByRole("button", { name: /github/i })).toBeNull();
 	});
 
 	it("carries the callback into two-factor verification", async () => {
@@ -229,7 +234,6 @@ describe("OAuth account creation", () => {
 		);
 		for (const [name, value] of Object.entries({
 			name: "New User",
-			username: "newuser",
 			email: "new@example.com",
 			password: "1234567",
 		})) {
@@ -253,7 +257,6 @@ describe("OAuth account creation", () => {
 		);
 		for (const [name, value] of Object.entries({
 			name: " A ",
-			username: "newuser",
 			email: "new@example.com",
 			password: "password123",
 		})) {
@@ -271,6 +274,9 @@ describe("OAuth account creation", () => {
 		await waitFor(() => expect(screen.getByText(/Check your email/i)).toBeDefined());
 		expect(mocks.signup.mock.calls[0]?.[0]).not.toHaveProperty("oauth_query");
 		expect(mocks.signup).toHaveBeenCalledWith(expect.objectContaining({ name: "A" }));
+		// No username field: the server derives one from the email.
+		expect(container.querySelector('input[name="username"]')).toBeNull();
+		expect(mocks.signup).toHaveBeenCalledWith(expect.objectContaining({ username: "" }));
 		expect(mocks.continueOAuth).not.toHaveBeenCalled();
 	});
 });

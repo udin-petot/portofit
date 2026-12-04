@@ -2542,8 +2542,8 @@ msgid "Buy only what you need right now."
 msgstr "Buy only what you need right now."
 
 #: src/features/auth/pages/register.tsx
-msgid "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-msgstr "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgid "By continuing with Google, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr "By continuing with Google, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
 
 #: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
@@ -3269,6 +3269,11 @@ msgstr "Continue as a guest"
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Continue payment"
 msgstr "Continue payment"
+
+#. Button that signs in or signs up with a Google account
+#: src/features/auth/components/social-auth.tsx
+msgid "Continue with Google"
+msgstr "Continue with Google"
 
 #: src/features/homepage/prepare.tsx
 msgid "Contribution clear"
@@ -5681,8 +5686,6 @@ msgid "Getting started"
 msgstr "Getting started"
 
 #. Authentication provider display name in account settings
-#. Brand name label for GitHub social sign-in button
-#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "GitHub"
 msgstr "GitHub"
@@ -5727,8 +5730,6 @@ msgid "Good luck out there. PortoFit stays free because people chip in."
 msgstr "Good luck out there. PortoFit stays free because people chip in."
 
 #. Authentication provider display name in account settings
-#. Brand name label for Google social sign-in button
-#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "Google"
 msgstr "Google"
@@ -7671,11 +7672,6 @@ msgstr "My orders"
 msgid "Nama lengkap"
 msgstr "Nama lengkap"
 
-#. Example username placeholder on registration form
-#: src/features/auth/pages/register.tsx
-msgid "nama.pengguna"
-msgstr "nama.pengguna"
-
 #. Label for full name input on registration form
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/detail/contacts.tsx
@@ -8685,11 +8681,6 @@ msgstr "Options for this entry"
 msgid "or"
 msgstr "or"
 
-#: src/features/auth/components/social-auth.tsx
-msgctxt "Choose to authenticate with a social provider (Google, GitHub, etc.) instead of email and password"
-msgid "or continue with"
-msgstr "or continue with"
-
 #: src/features/assistant/conversation.tsx
 msgid "Or in your own words…"
 msgstr "Or in your own words…"
@@ -8697,6 +8688,11 @@ msgstr "Or in your own words…"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Or upload a resume PDF"
 msgstr "Or upload a resume PDF"
+
+#. Divider between the Google button and the email sign-in or sign-up form
+#: src/features/auth/components/social-auth.tsx
+msgid "or with email"
+msgstr "or with email"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Orange"
@@ -13660,10 +13656,6 @@ msgstr "Use this template"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 
-#: src/features/auth/pages/login.tsx
-msgid "Use your email, or a social account."
-msgstr "Use your email, or a social account."
-
 #: src/features/career/coach-thread.tsx
 msgid "Used"
 msgstr "Used"
@@ -13694,24 +13686,10 @@ msgstr "Used when {connectedProvider} can't read a page. No account needed."
 msgid "User research"
 msgstr "User research"
 
-#. Label for username input on registration form
-#: src/features/auth/pages/register.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Username"
 msgstr "Username"
-
-#: src/features/auth/pages/register.tsx
-msgid "Username can only contain lowercase letters, numbers, dots, hyphens and underscores."
-msgstr "Username can only contain lowercase letters, numbers, dots, hyphens and underscores."
-
-#: src/features/auth/pages/register.tsx
-msgid "Username is too long."
-msgstr "Username is too long."
-
-#: src/features/auth/pages/register.tsx
-msgid "Username must be at least 3 characters."
-msgstr "Username must be at least 3 characters."
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Uses facts from your resume"

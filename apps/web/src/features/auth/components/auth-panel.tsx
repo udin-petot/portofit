@@ -8,22 +8,20 @@ type Props = {
 };
 
 /**
- * The one frame every auth page sits in: heading, optional description, the page's body,
- * and an optional footer bar that holds the link to the sibling page.
+ * What every auth page is made of: a heading, an optional description, the page's body, and an optional line under it
+ * that holds the link to the sibling page. No card around it; the page itself is the frame.
  */
 export function AuthPanel({ title, description, footer, children }: Props) {
 	return (
-		<section data-auth-panel className="overflow-hidden rounded-xl border border-line bg-surface">
-			<div className="p-6">
-				<h1 className="font-display text-[26px] leading-8 font-medium text-ink md:text-[30px] md:leading-9">{title}</h1>
+		<section data-auth-panel>
+			<h1 className="font-display text-[28px] leading-9 font-medium text-ink">{title}</h1>
 
-				{description ? <p className="mt-1.5 text-sm text-ink-2">{description}</p> : null}
+			{description ? <p className="mt-2 text-sm leading-6 text-ink-2">{description}</p> : null}
 
-				<div className="mt-5">{children}</div>
-			</div>
+			<div className="mt-6">{children}</div>
 
 			{footer ? (
-				<div data-auth-panel-footer className="border-t border-line px-6 py-3.5 text-center text-[13px] text-ink-3">
+				<div data-auth-panel-footer className="mt-6 text-sm text-ink-2">
 					{footer}
 				</div>
 			) : null}

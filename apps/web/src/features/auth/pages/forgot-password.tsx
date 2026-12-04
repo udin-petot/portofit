@@ -87,7 +87,7 @@ export function ForgotPasswordPage() {
 									<Input
 										type="email"
 										autoComplete="email"
-										placeholder="john.doe@example.com"
+										placeholder="nama@email.com"
 										name={field.name}
 										value={field.state.value}
 										onBlur={field.handleBlur}

@@ -2547,8 +2547,8 @@ msgid "Buy only what you need right now."
 msgstr "Beli yang Anda butuhkan sekarang."
 
 #: src/features/auth/pages/register.tsx
-msgid "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
-msgstr "Dengan mendaftar lewat Google atau GitHub, kamu menyetujui <0>Syarat Layanan</0> dan <1>Kebijakan Privasi</1>."
+msgid "By continuing with Google, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
+msgstr "Dengan lanjut lewat Google, kamu menyetujui <0>Syarat Layanan</0> dan <1>Kebijakan Privasi</1>."
 
 #: src/features/homepage/footer.tsx
 msgid "By the community, for the community."
@@ -2782,7 +2782,7 @@ msgstr "Cek email kamu"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Check your email for a link to reset your password."
-msgstr "Periksa email Anda untuk tautan mengatur ulang kata sandi."
+msgstr "Cek email kamu untuk link atur ulang kata sandi."
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "Checked by hand"
@@ -3274,6 +3274,11 @@ msgstr "Lanjut sebagai tamu"
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Continue payment"
 msgstr "Lanjutkan pembayaran"
+
+#. Button that signs in or signs up with a Google account
+#: src/features/auth/components/social-auth.tsx
+msgid "Continue with Google"
+msgstr "Lanjut dengan Google"
 
 #: src/features/homepage/prepare.tsx
 msgid "Contribution clear"
@@ -4950,7 +4955,7 @@ msgstr "Masukkan kata sandi saat ini dan kata sandi baru untuk memperbarui akun 
 
 #: src/features/auth/pages/register.tsx
 msgid "Enter your name."
-msgstr "Isi nama Anda."
+msgstr "Isi nama kamu."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Enter your password to confirm setting up two-factor authentication. Once it is on, you need a code from your authenticator app every time you sign in."
@@ -5133,7 +5138,7 @@ msgstr "Gagal"
 #. Fallback toast when account registration fails without a server error message
 #: src/features/auth/pages/register.tsx
 msgid "Failed to create your account. Please try again."
-msgstr "Gagal membuat akun Anda. Silakan coba lagi."
+msgstr "Gagal membuat akun kamu. Silakan coba lagi."
 
 #. Fallback toast when disabling two-factor authentication fails
 #: src/dialogs/auth/disable-two-factor.tsx
@@ -5509,7 +5514,7 @@ msgstr "Lupakan"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Forgot your password?"
-msgstr "Lupa kata sandi Anda?"
+msgstr "Lupa kata sandi?"
 
 #. Link label to password reset page from login form
 #: src/features/auth/pages/login.tsx
@@ -5686,8 +5691,6 @@ msgid "Getting started"
 msgstr "Panduan"
 
 #. Authentication provider display name in account settings
-#. Brand name label for GitHub social sign-in button
-#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "GitHub"
 msgstr "GitHub"
@@ -5732,8 +5735,6 @@ msgid "Good luck out there. PortoFit stays free because people chip in."
 msgstr "Semoga lancar di luar sana. PortoFit tetap gratis karena ada yang ikut mendukung."
 
 #. Authentication provider display name in account settings
-#. Brand name label for Google social sign-in button
-#: src/features/auth/components/social-auth.tsx
 #: src/features/settings/account/auth-hooks.ts
 msgid "Google"
 msgstr "Google"
@@ -7676,11 +7677,6 @@ msgstr "Pesanan saya"
 msgid "Nama lengkap"
 msgstr "Nama lengkap"
 
-#. Example username placeholder on registration form
-#: src/features/auth/pages/register.tsx
-msgid "nama.pengguna"
-msgstr "nama.pengguna"
-
 #. Label for full name input on registration form
 #: src/dialogs/resume/index.tsx
 #: src/features/applications/components/detail/contacts.tsx
@@ -8562,7 +8558,7 @@ msgstr "Buka dasbor"
 #. Button label to open the user's default email app
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Open Email Client"
-msgstr "Buka Klien Email"
+msgstr "Buka aplikasi email"
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Open focus mode"
@@ -8690,11 +8686,6 @@ msgstr "Opsi untuk entri ini"
 msgid "or"
 msgstr "atau"
 
-#: src/features/auth/components/social-auth.tsx
-msgctxt "Choose to authenticate with a social provider (Google, GitHub, etc.) instead of email and password"
-msgid "or continue with"
-msgstr "atau lanjutkan dengan"
-
 #: src/features/assistant/conversation.tsx
 msgid "Or in your own words…"
 msgstr "Atau dengan kata-kata Anda sendiri…"
@@ -8702,6 +8693,11 @@ msgstr "Atau dengan kata-kata Anda sendiri…"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Or upload a resume PDF"
 msgstr "Atau unggah PDF resume"
+
+#. Divider between the Google button and the email sign-in or sign-up form
+#: src/features/auth/components/social-auth.tsx
+msgid "or with email"
+msgstr "atau pakai email"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Orange"
@@ -8892,7 +8888,7 @@ msgstr "Kunci sandi"
 #: src/features/settings/account/auth-hooks.ts
 #: src/features/settings/account/security.tsx
 msgid "Password"
-msgstr "Kata Sandi"
+msgstr "Kata sandi"
 
 #: src/features/auth/pages/register.tsx
 msgid "Password is too long."
@@ -10081,7 +10077,7 @@ msgstr "Ingat ini untuk coaching berikutnya?"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Remember your password?"
-msgstr "Ingat kata sandi Anda?"
+msgstr "Ingat kata sandi?"
 
 #: src/features/career/coach-thread.tsx
 msgid "Remembered: “{text}”"
@@ -11095,7 +11091,7 @@ msgstr "Kirim ulang"
 #. Primary action button label on forgot-password form
 #: src/features/auth/pages/forgot-password.tsx
 msgid "Send Password Reset Email"
-msgstr "Kirim Email Atur Ulang Kata Sandi"
+msgstr "Kirim link atur ulang"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Send the proof on WhatsApp"
@@ -13665,10 +13661,6 @@ msgstr "Pakai templat ini"
 msgid "Use your editor's normal bullet list, so stray glyphs do not land mid-sentence."
 msgstr "Gunakan daftar berpoin biasa dari editor Anda, agar glif liar tidak muncul di tengah kalimat."
 
-#: src/features/auth/pages/login.tsx
-msgid "Use your email, or a social account."
-msgstr "Pakai email kamu, atau akun sosial."
-
 #: src/features/career/coach-thread.tsx
 msgid "Used"
 msgstr "Dipakai"
@@ -13699,24 +13691,10 @@ msgstr "Digunakan ketika {connectedProvider} tidak dapat membaca halaman. Tidak 
 msgid "User research"
 msgstr "Riset pengguna"
 
-#. Label for username input on registration form
-#: src/features/auth/pages/register.tsx
 #: src/features/resume/editor/write/entries.tsx
 #: src/features/settings/account/profile.tsx
 msgid "Username"
 msgstr "Nama Pengguna"
-
-#: src/features/auth/pages/register.tsx
-msgid "Username can only contain lowercase letters, numbers, dots, hyphens and underscores."
-msgstr "Nama pengguna hanya boleh berisi huruf kecil, angka, titik, tanda hubung, dan garis bawah."
-
-#: src/features/auth/pages/register.tsx
-msgid "Username is too long."
-msgstr "Nama pengguna terlalu panjang."
-
-#: src/features/auth/pages/register.tsx
-msgid "Username must be at least 3 characters."
-msgstr "Nama pengguna minimal 3 karakter."
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Uses facts from your resume"
@@ -14530,7 +14508,7 @@ msgstr "Anda menggunakan akun tamu"
 
 #: src/features/auth/pages/forgot-password.tsx
 msgid "You've got mail!"
-msgstr "Anda mendapat email!"
+msgstr "Cek email kamu"
 
 #: src/features/settings/account/data.tsx
 msgid "Your account was deleted."
