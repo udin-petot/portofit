@@ -1500,8 +1500,8 @@ msgid "Added to Prepare"
 msgstr "Ditambahkan ke Persiapan"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Added: {contents}."
-msgstr "Ditambahkan: {contents}."
+msgid "Added to your account: {added}."
+msgstr "Masuk ke akun kamu: {added}."
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Address"
@@ -2328,10 +2328,9 @@ msgstr "Kode cadangan"
 msgid "Backup codes copied to clipboard."
 msgstr "Kode cadangan disalin ke papan klip."
 
-#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now: {0}."
-msgstr "Saldo sekarang: {0}."
+msgid "Balance now: {balanceText}."
+msgstr "Saldo sekarang: {balanceText}."
 
 #: src/features/homepage/sheet.tsx
 msgid "Banner"
@@ -2769,6 +2768,10 @@ msgstr "Fitur Pemeriksaan membaca resume Anda seperti yang dilakukan perangkat l
 msgid "Check the details"
 msgstr "Periksa detailnya"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Check the payment status"
+msgstr "Cek status pembayaran"
+
 #: src/features/career/workspace/fit.tsx
 msgid "Check this role against your evidence"
 msgstr "Periksa posisi ini terhadap bukti Anda"
@@ -2825,6 +2828,10 @@ msgstr "Memeriksa preferensi Anda"
 #: src/features/billing/payment-dialog.tsx
 msgid "Checking your proof"
 msgstr "Memeriksa bukti kamu"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Checking…"
+msgstr "Mengecek…"
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Checking… Copy is available after saving."
@@ -3052,10 +3059,6 @@ msgstr "Kolom"
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolom dapat mengacak urutan teks dibaca."
 
-#: src/features/billing/payment-steps.tsx
-msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
-msgstr "Kembali ke halaman ini dan unggah buktinya. Admin memeriksa 06.00–22.00 WIB."
-
 #: src/features/career/today.tsx
 msgid "Coming up"
 msgstr "Akan datang"
@@ -3273,6 +3276,10 @@ msgstr "Konten"
 msgid "Content is laid out in a grid."
 msgstr "Konten ditata dalam bentuk kisi."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Contents"
+msgstr "Isi"
+
 #. Final action button after saving backup codes
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -3327,7 +3334,6 @@ msgstr "Percakapan tentang satu pekerjaan ada di ruang kerjanya."
 msgid "Cooking"
 msgstr "Memasak"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/copy-link-button.tsx
 msgid "Copied"
@@ -3405,6 +3411,10 @@ msgstr "Salin jumlah"
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Copy the entire job description from the posting and paste it below. We'll fill in the fields for you and keep the text with this application for match scoring and tailoring."
 msgstr "Salin seluruh deskripsi pekerjaan dari lowongan tersebut dan tempel di bawah ini. Kami akan mengisi kolomnya untuk Anda dan menyimpan teksnya bersama lamaran ini untuk penilaian kecocokan dan penyesuaian."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Copy the order number"
+msgstr "Salin nomor pesanan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
@@ -4510,10 +4520,6 @@ msgstr "Unduh PDF"
 msgid "Download PDF instead"
 msgstr "Unduh PDF sebagai gantinya"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download the QR"
-msgstr "Unduh QR"
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
 msgstr "Unduh itu"
@@ -5324,6 +5330,10 @@ msgstr "Mencari yang berhasil"
 #: src/features/billing/payment-dialog.tsx
 msgid "Finish the payment"
 msgstr "Selesaikan pembayaran"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Finish the payment within"
+msgstr "Selesaikan pembayaran dalam"
 
 #: src/libs/locale.ts
 msgid "Finnish"
@@ -6176,7 +6186,6 @@ msgstr "Meningkatkan…"
 msgid "In good company"
 msgstr "Di perusahaan yang baik"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 msgid "In review"
 msgstr "Diproses"
@@ -7435,6 +7444,10 @@ msgstr "Pesan · Ditempel dari email Anda"
 msgid "Messages · Reply to Sari at Fieldnote"
 msgstr "Pesan · Balasan untuk Sari di Fieldnote"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Method"
+msgstr "Metode"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Mikrofon diblokir. Izinkan di pengaturan browser Anda, atau ketik jawaban Anda."
@@ -8042,6 +8055,10 @@ msgstr "Belum ada pesanan di tab ini."
 msgid "No orders yet."
 msgstr "Belum ada pesanan."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "No payment yet. This page keeps checking by itself."
+msgstr "Pembayaran belum masuk. Halaman ini terus mengecek sendiri."
+
 #: src/features/resume/editor/check/issues.ts
 msgid "No phone number"
 msgstr "Tidak ada nomor telepon"
@@ -8546,6 +8563,10 @@ msgstr "Buka"
 msgid "Open {title}"
 msgstr "Buka {title}"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Open a bank or e-wallet app that supports QRIS."
+msgstr "Buka aplikasi bank atau e-wallet yang mendukung QRIS."
+
 #: src/features/resume/editor/check/writing-tab.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Open AI settings"
@@ -8720,8 +8741,12 @@ msgid "Order closed"
 msgstr "Pesanan ditutup"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order no."
-msgstr "No. pesanan"
+msgid "Order details"
+msgstr "Rincian pesanan"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order number"
+msgstr "Nomor pesanan"
 
 #: src/routes/dashboard/beli-kredit.tsx
 msgid "Order waiting for payment"
@@ -9031,6 +9056,15 @@ msgstr "Dijeda · {line}"
 msgid "Paused schedules keep their settings."
 msgstr "Jadwal yang dijeda tetap menyimpan pengaturannya."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay {total} exactly, down to the last three digits, and keep the receipt."
+msgstr "Bayar tepat {total} sampai tiga digit terakhir, lalu simpan buktinya."
+
+#. placeholder {0}: formatDeadline(expiresAt, i18n.locale)
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay by {0}"
+msgstr "Batas bayar {0}"
+
 #: src/features/billing/pricing.tsx
 msgid "Pay for each job you apply to"
 msgstr "Bayar per lowongan yang kamu lamar"
@@ -9040,9 +9074,9 @@ msgstr "Bayar per lowongan yang kamu lamar"
 msgid "Pay period"
 msgstr "Periode pembayaran"
 
-#: src/features/billing/payment-steps.tsx
-msgid "Pay the exact amount down to the last three digits, then save the receipt."
-msgstr "Bayar pas sampai tiga digit terakhir, lalu simpan bukti bayar."
+#: src/features/billing/payment-dialog.tsx
+msgid "Paying from this phone? Save the image, then in your e-wallet or mobile banking choose scan from gallery."
+msgstr "Bayar dari HP ini? Simpan gambarnya, lalu di e-wallet atau m-banking pilih scan dari galeri."
 
 #: src/features/billing/invoice-sheet.tsx
 #: src/routes/dashboard/akun.tsx
@@ -9667,6 +9701,10 @@ msgstr "kode QR"
 msgid "QR code for {url}"
 msgstr "Kode QR untuk {url}"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "QRIS PortoFit"
+msgstr "QRIS PortoFit"
+
 #: src/features/career/workspace/practise.tsx
 msgid "Question {position} of {total}"
 msgstr "Pertanyaan {position} dari {total}"
@@ -10062,7 +10100,6 @@ msgstr "Latih pertanyaan yang paling mungkin keluar."
 msgid "Reject"
 msgstr "Tolak"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "Ditolak"
@@ -10717,8 +10754,8 @@ msgid "Save the job you want with its posting. PortoFit makes your resume fit th
 msgstr "Simpan lowongan incaranmu beserta iklannya. PortoFit menyesuaikan resume-mu ke lowongan itu, lengkap dengan surat lamaran dan skor kecocokan."
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
-msgstr "Simpan QR-nya, lalu buka aplikasi bank atau e-wallet, pilih Scan, dan ambil dari galeri."
+msgid "Save the QR image"
+msgstr "Simpan gambar QR"
 
 #: src/features/career/workspace/messages.tsx
 msgid "Save these offer terms to compare"
@@ -10847,16 +10884,20 @@ msgid "Say it aloud"
 msgstr "Ucapkan dengan bersuara"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Scan it with any bank or e-wallet app that supports QRIS."
-msgstr "Pindai dengan aplikasi bank atau e-wallet yang mendukung QRIS."
+msgid "Scan it with a bank or e-wallet app. The status changes by itself once you pay."
+msgstr "Pindai dengan aplikasi bank atau e-wallet. Status berubah otomatis setelah bayar."
 
-#: src/features/billing/payment-steps.tsx
-msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
-msgstr "Scan QR di bawah dengan aplikasi bank atau e-wallet yang mendukung QRIS."
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR and check that the amount is {total}."
+msgstr "Pindai QR dan pastikan nominalnya {total}."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
 msgstr "Pindai kode QR di bawah ini dengan aplikasi autentikator pilihan Anda. Anda juga dapat menyalin rahasia di bawah dan menempelkannya ke aplikasi Anda."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR with a bank or e-wallet app that supports QRIS."
+msgstr "Pindai QR dengan aplikasi bank atau e-wallet yang mendukung QRIS."
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
@@ -11870,7 +11911,6 @@ msgstr "Dimulai sekarang"
 msgid "Statistics"
 msgstr "Statistik"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Status"
 msgstr "Status"
@@ -12893,6 +12933,10 @@ msgstr "Bulan ini"
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr "Pesanan ini sudah tidak bisa dibayar. Tidak ada dana yang terpotong."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This page changes by itself once the payment arrives."
+msgstr "Halaman ini berubah sendiri setelah pembayaran masuk."
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "Halaman ini terpotong atau tidak lengkap. Periksa yang asli sebelum menggunakannya."
@@ -13101,10 +13145,6 @@ msgstr "Total"
 #: src/features/billing/invoice-sheet.tsx
 msgid "TOTAL PAID"
 msgstr "TOTAL DIBAYAR"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Total to pay"
-msgstr "Total bayar"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Track a job you're applying to and link the resume you sent."
@@ -13531,6 +13571,10 @@ msgstr "Unggah bukti bayar"
 msgid "Upload picture"
 msgstr "Unggah gambar"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Upload the receipt here. An admin checks it 06.00–22.00 WIB."
+msgstr "Unggah buktinya di sini. Admin mengecek 06.00–22.00 WIB."
+
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Uploading picture…"
 msgstr "Mengunggah gambar…"
@@ -13724,10 +13768,6 @@ msgstr "Memakai suara browser Anda"
 msgid "Uzbek"
 msgstr "Uzbek"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Valid for <0/>"
-msgstr "Berlaku <0/> lagi"
-
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
 msgstr "Valuasi dan dilusi tidak pasti"
@@ -13871,10 +13911,6 @@ msgstr "Pengaturan suara"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Relawan"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
-msgstr "Menunggu pembayaran. Kredit masuk sendiri begitu pembayaran berhasil."
 
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"

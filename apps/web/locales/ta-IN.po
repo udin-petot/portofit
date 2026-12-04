@@ -1499,7 +1499,7 @@ msgid "Added to Prepare"
 msgstr "தயாரிப்பில் சேர்க்கப்பட்டது"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Added: {contents}."
+msgid "Added to your account: {added}."
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -2327,9 +2327,8 @@ msgstr "காப்பு குறியீடு"
 msgid "Backup codes copied to clipboard."
 msgstr "காப்பு குறியீடுகள் கிளிப்போர்டுக்கு நகலெடுக்கப்பட்டுள்ளன."
 
-#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now: {0}."
+msgid "Balance now: {balanceText}."
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2768,6 +2767,10 @@ msgstr "சரிபார்ப்பு அம்சமானது உங்�
 msgid "Check the details"
 msgstr "விவரங்களைச் சரிபார்"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Check the payment status"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Check this role against your evidence"
 msgstr "இந்தப் பதவியை உங்கள் சான்றுகளுடன் சரிபார்க்கவும்"
@@ -2823,6 +2826,10 @@ msgstr "உங்கள் விருப்பங்களைச் சரி�
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Checking your proof"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Checking…"
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -3051,10 +3058,6 @@ msgstr "நெடுவரிசைகள்"
 msgid "Columns can scramble the order text is read in."
 msgstr "படிக்கப்பட்ட வரிசை உரையை நெடுவரிசைகள் துருவலாம்."
 
-#: src/features/billing/payment-steps.tsx
-msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Coming up"
 msgstr "வரவிருப்பவை"
@@ -3272,6 +3275,10 @@ msgstr "உள்ளடக்கம்"
 msgid "Content is laid out in a grid."
 msgstr "உள்ளடக்கம் ஒரு கட்டமைப்பில் (கிரிட்) அமைக்கப்பட்டுள்ளது."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Contents"
+msgstr ""
+
 #. Final action button after saving backup codes
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -3326,7 +3333,6 @@ msgstr "ஒரு வேலை பற்றிய உரையாடல்கள
 msgid "Cooking"
 msgstr "தயாராகிறது"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/copy-link-button.tsx
 msgid "Copied"
@@ -3404,6 +3410,10 @@ msgstr ""
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Copy the entire job description from the posting and paste it below. We'll fill in the fields for you and keep the text with this application for match scoring and tailoring."
 msgstr "அறிவிப்பிலிருந்து முழு வேலை விளக்கத்தையும் நகலெடுத்து கீழே ஒட்டவும். உங்களுக்காக நாங்கள் புலங்களை நிரப்புவோம், மேலும் பொருத்த மதிப்பெண் மற்றும் தனிப்பயனாக்கத்திற்காக அந்த உரையை இந்த விண்ணப்பத்துடன் சேமித்து வைப்போம்."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Copy the order number"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
@@ -4509,10 +4519,6 @@ msgstr "PDF-ஐ பதிவிறக்கவும்"
 msgid "Download PDF instead"
 msgstr "பதிலாக PDF ஐப் பதிவிறக்கவும்"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download the QR"
-msgstr ""
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
 msgstr "அவற்றைப் பதிவிறக்கவும்"
@@ -5322,6 +5328,10 @@ msgstr "எது பயனளிக்கிறது எனக் கண்ட
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Finish the payment"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Finish the payment within"
 msgstr ""
 
 #: src/libs/locale.ts
@@ -6175,7 +6185,6 @@ msgstr "மேம்படுத்துகிறது…"
 msgid "In good company"
 msgstr "நல்ல நிறுவனத்தில்"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 msgid "In review"
 msgstr ""
@@ -7434,6 +7443,10 @@ msgstr "செய்திகள் · உங்கள் மின்னஞ்�
 msgid "Messages · Reply to Sari at Fieldnote"
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Method"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "மைக்ரோஃபோன் தடுக்கப்பட்டுள்ளது. உங்கள் உலாவி அமைப்புகளில் அனுமதிக்கவும், அல்லது உங்கள் பதிலைத் தட்டச்சு செய்யவும்."
@@ -8041,6 +8054,10 @@ msgstr ""
 msgid "No orders yet."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "No payment yet. This page keeps checking by itself."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "No phone number"
 msgstr "தொலைபேசி எண் இல்லை"
@@ -8545,6 +8562,10 @@ msgstr "திற"
 msgid "Open {title}"
 msgstr "{title}ஐத் திறக்கவும்"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Open a bank or e-wallet app that supports QRIS."
+msgstr ""
+
 #: src/features/resume/editor/check/writing-tab.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Open AI settings"
@@ -8719,7 +8740,11 @@ msgid "Order closed"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order no."
+msgid "Order details"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order number"
 msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
@@ -9030,6 +9055,15 @@ msgstr "இடைநிறுத்தப்பட்டது · {line}"
 msgid "Paused schedules keep their settings."
 msgstr "இடைநிறுத்தப்பட்ட அட்டவணைகள் அவற்றின் அமைப்புகளைத் தக்கவைக்கும்."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay {total} exactly, down to the last three digits, and keep the receipt."
+msgstr ""
+
+#. placeholder {0}: formatDeadline(expiresAt, i18n.locale)
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay by {0}"
+msgstr ""
+
 #: src/features/billing/pricing.tsx
 msgid "Pay for each job you apply to"
 msgstr ""
@@ -9039,8 +9073,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "ஊதியக் காலம்"
 
-#: src/features/billing/payment-steps.tsx
-msgid "Pay the exact amount down to the last three digits, then save the receipt."
+#: src/features/billing/payment-dialog.tsx
+msgid "Paying from this phone? Save the image, then in your e-wallet or mobile banking choose scan from gallery."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9666,6 +9700,10 @@ msgstr "QR குறியீடு"
 msgid "QR code for {url}"
 msgstr "{url} க்கான QR குறியீடு"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "QRIS PortoFit"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Question {position} of {total}"
 msgstr "கேள்வி {position} / {total}"
@@ -10061,7 +10099,6 @@ msgstr ""
 msgid "Reject"
 msgstr "நிராகரிக்கவும்"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "நிராகரிக்கப்பட்டது"
@@ -10716,7 +10753,7 @@ msgid "Save the job you want with its posting. PortoFit makes your resume fit th
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgid "Save the QR image"
 msgstr ""
 
 #: src/features/career/workspace/messages.tsx
@@ -10846,16 +10883,20 @@ msgid "Say it aloud"
 msgstr "சத்தமாகச் சொல்லுங்கள்"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgid "Scan it with a bank or e-wallet app. The status changes by itself once you pay."
 msgstr ""
 
-#: src/features/billing/payment-steps.tsx
-msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR and check that the amount is {total}."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
 msgstr "கீழே உள்ள QR குறியீட்டை நீங்கள் விரும்பும் அங்கீகார செயலியைப் பயன்படுத்தி ஸ்கேன் செய்யவும். இல்லையெனில் கீழே உள்ள ரகசியத்தை நகலெடுத்து, உங்கள் செயலியில் ஒட்டவும்."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR with a bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
@@ -11869,7 +11910,6 @@ msgstr "இப்போது தொடங்குகிறது"
 msgid "Statistics"
 msgstr "புள்ளிவிபரங்கள்"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Status"
 msgstr "நிலை"
@@ -12892,6 +12932,10 @@ msgstr "இந்த மாதம்"
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This page changes by itself once the payment arrives."
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "இந்தப் பக்கம் வெட்டப்பட்டது அல்லது முழுமையடையவில்லை. அதைப் பயன்படுத்துவதற்கு முன் அசல் சரிபார்க்கவும்."
@@ -13099,10 +13143,6 @@ msgstr "மொத்தம்"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "TOTAL PAID"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Total to pay"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -13530,6 +13570,10 @@ msgstr ""
 msgid "Upload picture"
 msgstr "படத்தைப் பதிவேற்றவும்"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Upload the receipt here. An admin checks it 06.00–22.00 WIB."
+msgstr ""
+
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Uploading picture…"
 msgstr "படம் பதிவேற்றப்படுகிறது…"
@@ -13723,10 +13767,6 @@ msgstr "உங்கள் உலாவியின் குரலைப் ப
 msgid "Uzbek"
 msgstr "உஸ்பெக்"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Valid for <0/>"
-msgstr ""
-
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
 msgstr "மதிப்பீடும் நீர்த்தலும் உறுதியற்றவை"
@@ -13870,10 +13910,6 @@ msgstr "குரல் அமைப்புகள்"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "தன்னார்வம்"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
-msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"

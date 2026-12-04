@@ -1499,7 +1499,7 @@ msgid "Added to Prepare"
 msgstr "已添加到“准备”"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Added: {contents}."
+msgid "Added to your account: {added}."
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -2327,9 +2327,8 @@ msgstr "备份代码"
 msgid "Backup codes copied to clipboard."
 msgstr "备份码已复制到剪贴板。"
 
-#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now: {0}."
+msgid "Balance now: {balanceText}."
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2768,6 +2767,10 @@ msgstr "检查功能会像招聘软件一样读取您的简历，并用简单明
 msgid "Check the details"
 msgstr "核对详情"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Check the payment status"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Check this role against your evidence"
 msgstr "用您的证据检查这个职位"
@@ -2823,6 +2826,10 @@ msgstr "正在检查您的偏好"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Checking your proof"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Checking…"
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -3051,10 +3058,6 @@ msgstr "栏"
 msgid "Columns can scramble the order text is read in."
 msgstr "列可以打乱文本的读入顺序。"
 
-#: src/features/billing/payment-steps.tsx
-msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Coming up"
 msgstr "即将到来"
@@ -3272,6 +3275,10 @@ msgstr "内容"
 msgid "Content is laid out in a grid."
 msgstr "内容以网格形式排列。"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Contents"
+msgstr ""
+
 #. Final action button after saving backup codes
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -3326,7 +3333,6 @@ msgstr "关于某个职位的对话保存在其工作区中。"
 msgid "Cooking"
 msgstr "正在酝酿"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/copy-link-button.tsx
 msgid "Copied"
@@ -3404,6 +3410,10 @@ msgstr ""
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Copy the entire job description from the posting and paste it below. We'll fill in the fields for you and keep the text with this application for match scoring and tailoring."
 msgstr "从招聘信息中复制完整的职位描述并粘贴到下方。我们会为你填写各个字段，并将该文本随此申请一并保存，用于匹配度评分和简历定制。"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Copy the order number"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
@@ -4509,10 +4519,6 @@ msgstr "下载为 PDF 文档"
 msgid "Download PDF instead"
 msgstr "下载 PDF 代替"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download the QR"
-msgstr ""
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
 msgstr "下载它们"
@@ -5322,6 +5328,10 @@ msgstr "正在寻找亮点"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Finish the payment"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Finish the payment within"
 msgstr ""
 
 #: src/libs/locale.ts
@@ -6175,7 +6185,6 @@ msgstr "改善…"
 msgid "In good company"
 msgstr "在好的公司里"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 msgid "In review"
 msgstr ""
@@ -7434,6 +7443,10 @@ msgstr "消息 · 从您的邮件粘贴"
 msgid "Messages · Reply to Sari at Fieldnote"
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Method"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "麦克风已被阻止。请在浏览器设置中允许，或输入您的回答。"
@@ -8041,6 +8054,10 @@ msgstr ""
 msgid "No orders yet."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "No payment yet. This page keeps checking by itself."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "No phone number"
 msgstr "没有电话号码"
@@ -8545,6 +8562,10 @@ msgstr "打开"
 msgid "Open {title}"
 msgstr "打开{title}"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Open a bank or e-wallet app that supports QRIS."
+msgstr ""
+
 #: src/features/resume/editor/check/writing-tab.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Open AI settings"
@@ -8719,7 +8740,11 @@ msgid "Order closed"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order no."
+msgid "Order details"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order number"
 msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
@@ -9030,6 +9055,15 @@ msgstr "已暂停 · {line}"
 msgid "Paused schedules keep their settings."
 msgstr "暂停的定时任务会保留其设置。"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay {total} exactly, down to the last three digits, and keep the receipt."
+msgstr ""
+
+#. placeholder {0}: formatDeadline(expiresAt, i18n.locale)
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay by {0}"
+msgstr ""
+
 #: src/features/billing/pricing.tsx
 msgid "Pay for each job you apply to"
 msgstr ""
@@ -9039,8 +9073,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "发薪周期"
 
-#: src/features/billing/payment-steps.tsx
-msgid "Pay the exact amount down to the last three digits, then save the receipt."
+#: src/features/billing/payment-dialog.tsx
+msgid "Paying from this phone? Save the image, then in your e-wallet or mobile banking choose scan from gallery."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9666,6 +9700,10 @@ msgstr "二维码"
 msgid "QR code for {url}"
 msgstr "{url} 的二维码"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "QRIS PortoFit"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Question {position} of {total}"
 msgstr "第 {position} 题，共 {total} 题"
@@ -10061,7 +10099,6 @@ msgstr ""
 msgid "Reject"
 msgstr "拒绝"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "被拒绝"
@@ -10716,7 +10753,7 @@ msgid "Save the job you want with its posting. PortoFit makes your resume fit th
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgid "Save the QR image"
 msgstr ""
 
 #: src/features/career/workspace/messages.tsx
@@ -10846,16 +10883,20 @@ msgid "Say it aloud"
 msgstr "大声说出来"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgid "Scan it with a bank or e-wallet app. The status changes by itself once you pay."
 msgstr ""
 
-#: src/features/billing/payment-steps.tsx
-msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR and check that the amount is {total}."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
 msgstr "使用你偏好的验证器应用扫描下方二维码。你也可以复制下面的密钥并粘贴到应用中。"
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR with a bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
@@ -11869,7 +11910,6 @@ msgstr "现在开始"
 msgid "Statistics"
 msgstr "统计数据"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Status"
 msgstr "状态"
@@ -12892,6 +12932,10 @@ msgstr "本月"
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This page changes by itself once the payment arrives."
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "此页已被剪裁或不完整。使用前请检查原件。"
@@ -13099,10 +13143,6 @@ msgstr "全部的"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "TOTAL PAID"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Total to pay"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -13530,6 +13570,10 @@ msgstr ""
 msgid "Upload picture"
 msgstr "上传图片"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Upload the receipt here. An admin checks it 06.00–22.00 WIB."
+msgstr ""
+
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Uploading picture…"
 msgstr "正在上传图片…"
@@ -13723,10 +13767,6 @@ msgstr "使用浏览器语音"
 msgid "Uzbek"
 msgstr "乌兹别克语"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Valid for <0/>"
-msgstr ""
-
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
 msgstr "估值和稀释情况不确定"
@@ -13870,10 +13910,6 @@ msgstr "语音设置"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "志愿者经历"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
-msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"

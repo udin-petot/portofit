@@ -1499,7 +1499,7 @@ msgid "Added to Prepare"
 msgstr "Toegevoegd aan Voorbereiden"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Added: {contents}."
+msgid "Added to your account: {added}."
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -2327,9 +2327,8 @@ msgstr "Back-upcode"
 msgid "Backup codes copied to clipboard."
 msgstr "Back-upcodes gekopieerd naar klembord."
 
-#. placeholder {0}: creditList(creditItems, (item) => balances?.[item.kind] ?? 0)
 #: src/features/billing/payment-dialog.tsx
-msgid "Balance now: {0}."
+msgid "Balance now: {balanceText}."
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2768,6 +2767,10 @@ msgstr "De Controle-functie leest uw cv zoals recruitmentsoftware dat doet en le
 msgid "Check the details"
 msgstr "Controleer de gegevens"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Check the payment status"
+msgstr ""
+
 #: src/features/career/workspace/fit.tsx
 msgid "Check this role against your evidence"
 msgstr "Toets deze functie aan uw bewijs"
@@ -2823,6 +2826,10 @@ msgstr "Uw voorkeuren controleren"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Checking your proof"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Checking…"
 msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
@@ -3051,10 +3058,6 @@ msgstr "Kolommen"
 msgid "Columns can scramble the order text is read in."
 msgstr "Kolommen kunnen de volgorde waarin de tekst wordt gelezen, vervormen."
 
-#: src/features/billing/payment-steps.tsx
-msgid "Come back to this page and upload the proof. An admin checks it 06.00–22.00 WIB."
-msgstr ""
-
 #: src/features/career/today.tsx
 msgid "Coming up"
 msgstr "Binnenkort"
@@ -3272,6 +3275,10 @@ msgstr "Inhoud"
 msgid "Content is laid out in a grid."
 msgstr "Inhoud is opgemaakt in een raster."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Contents"
+msgstr ""
+
 #. Final action button after saving backup codes
 #. Primary action button to proceed to next step in two-factor setup
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -3326,7 +3333,6 @@ msgstr "Chats over één baan staan in de werkruimte van die baan."
 msgid "Cooking"
 msgstr "Aan het koken"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/homepage/share.tsx
 #: src/features/resume/share/copy-link-button.tsx
 msgid "Copied"
@@ -3404,6 +3410,10 @@ msgstr ""
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Copy the entire job description from the posting and paste it below. We'll fill in the fields for you and keep the text with this application for match scoring and tailoring."
 msgstr "Kopieer de volledige functieomschrijving uit de vacature en plak die hieronder. Wij vullen de velden voor je in en bewaren de tekst bij deze sollicitatie voor matchscores en het op maat maken."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Copy the order number"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Copy the text out of the exported file and read it through; fix anything that arrives in the wrong place."
@@ -4509,10 +4519,6 @@ msgstr "PDF downloaden"
 msgid "Download PDF instead"
 msgstr "Download in plaats daarvan PDF"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Download the QR"
-msgstr ""
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Download them"
 msgstr "Download ze"
@@ -5322,6 +5328,10 @@ msgstr "Uitzoeken wat werkt"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Finish the payment"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Finish the payment within"
 msgstr ""
 
 #: src/libs/locale.ts
@@ -6175,7 +6185,6 @@ msgstr "Verbeteren…"
 msgid "In good company"
 msgstr "In goed gezelschap"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/billing/transactions.tsx
 msgid "In review"
 msgstr ""
@@ -7434,6 +7443,10 @@ msgstr "Berichten · Geplakt uit uw e-mail"
 msgid "Messages · Reply to Sari at Fieldnote"
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Method"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Microphone blocked. Allow it in your browser settings, or type your answer."
 msgstr "Microfoon geblokkeerd. Sta hem toe in uw browserinstellingen, of typ uw antwoord."
@@ -8041,6 +8054,10 @@ msgstr ""
 msgid "No orders yet."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "No payment yet. This page keeps checking by itself."
+msgstr ""
+
 #: src/features/resume/editor/check/issues.ts
 msgid "No phone number"
 msgstr "Geen telefoonnummer"
@@ -8545,6 +8562,10 @@ msgstr "Openen"
 msgid "Open {title}"
 msgstr "Open de {title}"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Open a bank or e-wallet app that supports QRIS."
+msgstr ""
+
 #: src/features/resume/editor/check/writing-tab.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "Open AI settings"
@@ -8719,7 +8740,11 @@ msgid "Order closed"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Order no."
+msgid "Order details"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Order number"
 msgstr ""
 
 #: src/routes/dashboard/beli-kredit.tsx
@@ -9030,6 +9055,15 @@ msgstr "Gepauzeerd · {line}"
 msgid "Paused schedules keep their settings."
 msgstr "Gepauzeerde planningen behouden hun instellingen."
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay {total} exactly, down to the last three digits, and keep the receipt."
+msgstr ""
+
+#. placeholder {0}: formatDeadline(expiresAt, i18n.locale)
+#: src/features/billing/payment-dialog.tsx
+msgid "Pay by {0}"
+msgstr ""
+
 #: src/features/billing/pricing.tsx
 msgid "Pay for each job you apply to"
 msgstr ""
@@ -9039,8 +9073,8 @@ msgstr ""
 msgid "Pay period"
 msgstr "Betalingsperiode"
 
-#: src/features/billing/payment-steps.tsx
-msgid "Pay the exact amount down to the last three digits, then save the receipt."
+#: src/features/billing/payment-dialog.tsx
+msgid "Paying from this phone? Save the image, then in your e-wallet or mobile banking choose scan from gallery."
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx
@@ -9666,6 +9700,10 @@ msgstr "QR-code"
 msgid "QR code for {url}"
 msgstr "QR-code voor {url}"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "QRIS PortoFit"
+msgstr ""
+
 #: src/features/career/workspace/practise.tsx
 msgid "Question {position} of {total}"
 msgstr "Vraag {position} van {total}"
@@ -10061,7 +10099,6 @@ msgstr ""
 msgid "Reject"
 msgstr "Afwijzen"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Rejected"
 msgstr "Afgewezen"
@@ -10716,7 +10753,7 @@ msgid "Save the job you want with its posting. PortoFit makes your resume fit th
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Save the QR, then open your bank or e-wallet app, choose Scan and pick it from the gallery."
+msgid "Save the QR image"
 msgstr ""
 
 #: src/features/career/workspace/messages.tsx
@@ -10846,16 +10883,20 @@ msgid "Say it aloud"
 msgstr "Zeg het hardop"
 
 #: src/features/billing/payment-dialog.tsx
-msgid "Scan it with any bank or e-wallet app that supports QRIS."
+msgid "Scan it with a bank or e-wallet app. The status changes by itself once you pay."
 msgstr ""
 
-#: src/features/billing/payment-steps.tsx
-msgid "Scan the QR below with any bank or e-wallet app that supports QRIS."
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR and check that the amount is {total}."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Scan the QR code below with your preferred authenticator app. You can also copy the secret below and paste it into your app."
 msgstr "Scan de QR-code hieronder met uw voorkeursauthenticator-app. U kunt het onderstaande geheim ook kopiëren en in uw app plakken."
+
+#: src/features/billing/payment-dialog.tsx
+msgid "Scan the QR with a bank or e-wallet app that supports QRIS."
+msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
 msgid "Schedule an interview"
@@ -11869,7 +11910,6 @@ msgstr "Begint nu"
 msgid "Statistics"
 msgstr "Statistieken"
 
-#: src/features/billing/payment-dialog.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Status"
 msgstr "Status"
@@ -12892,6 +12932,10 @@ msgstr "Deze maand"
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr ""
 
+#: src/features/billing/payment-dialog.tsx
+msgid "This page changes by itself once the payment arrives."
+msgstr ""
+
 #: src/features/assistant/conversation.tsx
 msgid "This page is clipped or incomplete. Check the original before using it."
 msgstr "Deze pagina is geknipt of onvolledig. Controleer het origineel voordat u het gebruikt."
@@ -13099,10 +13143,6 @@ msgstr "Totaal"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "TOTAL PAID"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Total to pay"
 msgstr ""
 
 #: src/features/applications/components/application-form-sheet.tsx
@@ -13530,6 +13570,10 @@ msgstr ""
 msgid "Upload picture"
 msgstr "Afbeelding uploaden"
 
+#: src/features/billing/payment-dialog.tsx
+msgid "Upload the receipt here. An admin checks it 06.00–22.00 WIB."
+msgstr ""
+
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Uploading picture…"
 msgstr "Afbeelding uploaden…"
@@ -13723,10 +13767,6 @@ msgstr "Gebruikt de stem van uw browser"
 msgid "Uzbek"
 msgstr "Oezbeeks"
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Valid for <0/>"
-msgstr ""
-
 #: src/features/career/offers.tsx
 msgid "Valuation and dilution uncertain"
 msgstr "Waardering en verwatering onzeker"
@@ -13870,10 +13910,6 @@ msgstr "Steminstellingen"
 #: src/libs/resume/section.tsx
 msgid "Volunteer"
 msgstr "Vrijwilliger"
-
-#: src/features/billing/payment-dialog.tsx
-msgid "Waiting for the payment. Credits arrive by themselves once it goes through."
-msgstr ""
 
 #: src/features/career/workspace/messages.tsx
 msgid "Waiting for you"
