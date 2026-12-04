@@ -5,7 +5,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { SwitchRow } from "@reactive-resume/ui/components/switch";
 import { cn } from "@reactive-resume/utils/style";
-import { SCENE } from "./scroll";
+import { SCENE, sceneNumber } from "./scroll";
 import { Doodle, labelClass } from "./ui";
 
 /** The story's five parts: Situation, Task, Action, Result and Reflection. */
@@ -118,7 +118,9 @@ export function Remember() {
 		>
 			<div className="flex flex-wrap items-end justify-between gap-x-16 gap-y-6">
 				<div className="flex flex-col gap-3">
-					<span className={cn(labelClass, "text-accent-text")}>07 / {remember}</span>
+					<span className={cn(labelClass, "text-accent-text")}>
+						{sceneNumber(SCENE.remember)} / {remember}
+					</span>
 					<h2
 						id="remember-title"
 						className="font-anybody text-[15vw] leading-[.9] font-light tracking-[-.03em] text-ink [font-stretch:calc(86%+var(--rin)*14%)] [transition:font-stretch_.3s] min-[900px]:text-[clamp(72px,9vw,160px)]"

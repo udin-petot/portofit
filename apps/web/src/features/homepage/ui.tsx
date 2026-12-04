@@ -39,7 +39,7 @@ type SceneCaptionProps = {
 	className?: string;
 };
 
-/** A pinned scene's caption: "01 / Write" over a sentence or two in the display family. */
+/** A pinned scene's caption: "01 / Tailor" over a sentence or two in the display family. */
 export function SceneCaption({ number, title, children, action, className }: SceneCaptionProps) {
 	return (
 		<div className={cn("flex flex-col gap-3", className)}>

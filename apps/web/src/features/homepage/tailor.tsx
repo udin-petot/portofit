@@ -4,7 +4,7 @@ import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { cn } from "@reactive-resume/utils/style";
 import { NearGate } from "./near-gate";
-import { SCENE, useLanding } from "./scroll";
+import { SCENE, sceneNumber, useLanding } from "./scroll";
 import { Sheet } from "./sheet";
 import { Doodle, labelClass, SceneCaption, Stamp } from "./ui";
 /** Job match as each of the posting's four keywords is matched. */
@@ -74,7 +74,7 @@ export function Tailor() {
 					</h2>
 
 					<SceneCaption
-						number="04"
+						number={sceneNumber(SCENE.tailor)}
 						title={tailor}
 						className="min-[900px]:short:hidden absolute end-(--gutter) top-[13vh] hidden w-[min(24em,30vw)] min-[900px]:flex"
 					>

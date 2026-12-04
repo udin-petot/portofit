@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { NearGate } from "./near-gate";
-import { goToScene, SCENE, useLanding } from "./scroll";
+import { goToScene, SCENE, sceneNumber, useLanding } from "./scroll";
 import { AccessibilityBullet, designSystemBullet, ResearchBullet } from "./sheet";
 import { Doodle, SceneCaption, TypedText } from "./ui";
 /** Scene progress for the accepted suggestion (Accept) and for the open comment (Keep mine, Undo). */
@@ -75,7 +75,7 @@ export function Write() {
 					</h2>
 
 					<SceneCaption
-						number="01"
+						number={sceneNumber(SCENE.write)}
 						title={t`Write`}
 						className="absolute inset-x-(--gutter) top-[calc(10vh+17vw)] min-[900px]:end-auto min-[900px]:top-auto min-[900px]:bottom-[clamp(20px,5vh,44px)] min-[900px]:max-w-[min(30em,34vw)] min-[900px]:opacity-(--in)"
 					>

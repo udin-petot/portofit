@@ -1,24 +1,19 @@
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
-import {
-	Dialog,
-	DialogContent,
-	DialogHeader,
-	DialogTitle,
-} from "@reactive-resume/ui/components/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@reactive-resume/ui/components/dialog";
 import { cn } from "@reactive-resume/utils/style";
 import { goToScene, SCENE, useLanding } from "./scroll";
 import { CtaLink } from "./ui";
-import { useTheme } from "@/features/theme/provider";
 import { LocaleToggle } from "@/features/locale/toggle";
+import { useTheme } from "@/features/theme/provider";
 
 const getStoryScenes = () => [
+	{ scene: SCENE.tailor, label: t`Tailor` },
+	{ scene: SCENE.prepare, label: t`Prepare` },
+	{ scene: SCENE.check, label: t`Check` },
 	{ scene: SCENE.write, label: t`Write` },
 	{ scene: SCENE.design, label: t`Design` },
-	{ scene: SCENE.check, label: t`Check` },
-	{ scene: SCENE.tailor, label: t`Tailor` },
 	{ scene: SCENE.share, label: t`Share` },
-	{ scene: SCENE.prepare, label: t`Prepare` },
 	{ scene: SCENE.remember, label: t`Remember` },
 ];
 
@@ -132,13 +127,22 @@ export function LandingHeader() {
 						))}
 					</nav>
 					<div className="grid gap-0.5 border-t border-line pt-3">
-						<a href="/templates" className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover">
+						<a
+							href="/templates"
+							className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
+						>
 							{t`Templates`}
 						</a>
-						<a href="/harga" className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover">
+						<a
+							href="/harga"
+							className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
+						>
 							{t`Pricing`}
 						</a>
-						<a href="/ats-checker" className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover">
+						<a
+							href="/ats-checker"
+							className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
+						>
 							{t`ATS checker`}
 						</a>
 					</div>

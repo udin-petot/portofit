@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { NearGate } from "./near-gate";
-import { goToScene, INTERVIEW_AT, SCENE, useLanding } from "./scroll";
+import { goToScene, INTERVIEW_AT, SCENE, sceneNumber, useLanding } from "./scroll";
 import { Doodle, labelClass, SceneCaption, Stamp, TypedText } from "./ui";
 /** Prepare's steps, as `prepareStep` counts them. */
 const STEP = { messages: 0, fit: 1, plan: 2, practise: 3, interview: 4, debrief: 5 } as const;
@@ -612,7 +612,7 @@ export function Prepare() {
 					</div>
 
 					<SceneCaption
-						number="06"
+						number={sceneNumber(SCENE.prepare)}
 						title={prepare}
 						className="min-[900px]:short:hidden absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] hidden max-w-[min(25em,30vw)] opacity-(--in) min-[900px]:flex"
 					>

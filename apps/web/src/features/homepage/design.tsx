@@ -6,7 +6,7 @@ import { templateSchema } from "@reactive-resume/schema/templates";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { cn } from "@reactive-resume/utils/style";
 import { NearGate } from "./near-gate";
-import { goToScene, SCENE, useLanding } from "./scroll";
+import { goToScene, SCENE, sceneNumber, useLanding } from "./scroll";
 import { Sheet, sheetTemplates } from "./sheet";
 import { Doodle, SceneCaption } from "./ui";
 import { templates } from "@/dialogs/resume/template/data";
@@ -204,7 +204,7 @@ export function Design() {
 					</SegmentedControl>
 
 					<SceneCaption
-						number="02"
+						number={sceneNumber(SCENE.design)}
 						title={design}
 						className="absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] hidden max-w-[22em] opacity-[calc(1-var(--z)*2)] min-[1100px]:flex"
 					>

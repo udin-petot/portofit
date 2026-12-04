@@ -16,10 +16,11 @@ import { Tailor } from "./tailor";
 import { Write } from "./write";
 
 /**
- * The public landing page: one scroll-driven story, "Your resume, fitted to the job you want." A single resume page is
- * assembled, written, restyled, checked, tailored and sent as the visitor scrolls. The reply that comes back turns
- * into interview day in the application's folder, and the story behind it is told once and reused. Then community
- * proof, languages, support, common questions, a closing call to action and the footer. The server prerenders it
+ * The public landing page: one scroll-driven story, "Your resume, fitted to the job you want." The paid work leads: a
+ * resume is tailored to a posting, and the reply that comes back turns into interview day in the application's
+ * folder. Then the free tools: the page is checked, written, restyled and shared, and the story behind the interview
+ * is told once and reused. Then community proof, languages, support, common questions, a closing call to action and
+ * the footer. The server prerenders it
  * (prerender.tsx), so every word is in the first response.
  */
 export function Homepage() {
@@ -39,12 +40,12 @@ export function Homepage() {
 			<ThemeCord />
 			<main id="main">
 				<Hero />
+				<Tailor />
+				<Prepare />
+				<Check />
 				<Write />
 				<Design />
-				<Check />
-				<Tailor />
 				<Share />
-				<Prepare />
 				<Remember />
 				<Numbers />
 				<Languages />

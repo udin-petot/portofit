@@ -5,12 +5,12 @@ import { create } from "zustand";
 /** Each section's `data-scene` index, in page order. Scenes 0–6 are pinned; the rest scroll normally. */
 export const SCENE = {
 	hero: 0,
-	write: 1,
-	design: 2,
+	tailor: 1,
+	prepare: 2,
 	check: 3,
-	tailor: 4,
-	share: 5,
-	prepare: 6,
+	write: 4,
+	design: 5,
+	share: 6,
 	remember: 7,
 	numbers: 8,
 	languages: 9,
@@ -18,6 +18,9 @@ export const SCENE = {
 	faq: 11,
 	footer: 12,
 } as const;
+
+/** A story scene's caption number, "01" for the first scene after the hero, so the captions follow the page order. */
+export const sceneNumber = (scene: number) => String(scene).padStart(2, "0");
 
 /**
  * The coarse state of the story. Continuous motion never goes through React: the engine below writes each section's
@@ -266,7 +269,7 @@ export function useScrollScenes(root: RefObject<HTMLElement | null>) {
 			const checkSection = sectionAt(SCENE.check);
 			const tailorSection = sectionAt(SCENE.tailor);
 			const tailorProgress = at(SCENE.tailor);
-			const nearTailor = activeScene >= SCENE.check && activeScene <= SCENE.share;
+			const nearTailor = Math.abs(activeScene - SCENE.tailor) <= 1;
 
 			// Thread paths are writes, so draw them before the style writes below, while layout is still clean.
 			if (tailorSection && (nearTailor || !threadsDrawn) && Math.abs(tailorProgress - lastTailorProgress) > 0.005) {

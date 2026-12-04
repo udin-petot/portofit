@@ -6,7 +6,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { cn } from "@reactive-resume/utils/style";
 import { NearGate } from "./near-gate";
-import { SCENE, useLanding } from "./scroll";
+import { SCENE, sceneNumber, useLanding } from "./scroll";
 import { Sheet } from "./sheet";
 import { Doodle, labelClass, TypedText } from "./ui";
 const ADDRESS = "portofit.tech/alex-morgan/cv";
@@ -209,7 +209,9 @@ export function Share() {
 					</div>
 
 					<div className="absolute start-(--gutter) bottom-[clamp(20px,5vh,44px)] flex max-w-[90vw] flex-col gap-2.5 min-[900px]:max-w-[min(28em,34vw)]">
-						<span className={cn(labelClass, "text-(--night-label)")}>05 / {share}</span>
+						<span className={cn(labelClass, "text-(--night-label)")}>
+							{sceneNumber(SCENE.share)} / {share}
+						</span>
 						<p className="min-[900px]:short:hidden font-display text-base leading-[1.45] text-pretty text-(--night-ink) min-[900px]:text-[clamp(17px,1.35vw,20px)]">
 							{t`Share a public link, add a password or keep it private. Choose from 3 visibility options. Export to PDF or Word, or take all your data with you as JSON.`}
 						</p>

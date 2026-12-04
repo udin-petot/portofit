@@ -6,7 +6,7 @@ import { useRef } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { NearGate } from "./near-gate";
-import { prefersReducedMotion, SCENE, useLanding } from "./scroll";
+import { prefersReducedMotion, SCENE, sceneNumber, useLanding } from "./scroll";
 import { designSystemBullet, ProfileSummary, Sheet } from "./sheet";
 import { Doodle, labelClass, SceneCaption } from "./ui";
 const field = "text-[oklch(0.62_0.08_150)]";
@@ -175,7 +175,7 @@ export function Check() {
 						</div>
 
 						<SceneCaption
-							number="03"
+							number={sceneNumber(SCENE.check)}
 							title={check}
 							className="min-[900px]:short:hidden hidden min-[900px]:flex"
 							action={
