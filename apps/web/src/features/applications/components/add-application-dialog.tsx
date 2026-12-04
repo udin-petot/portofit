@@ -58,6 +58,8 @@ type AddApplicationDialogProps = {
 	onOpenChange: (open: boolean) => void;
 	onAdded: (id: string) => void;
 	initialStage?: ApplicationStartStage;
+	/** Off where the page itself prepares the resume next, so the dialog offers one way forward. */
+	offerPrepare?: boolean;
 };
 
 /**
@@ -70,6 +72,7 @@ export function AddApplicationDialog({
 	onOpenChange,
 	onAdded,
 	initialStage = "saved",
+	offerPrepare = true,
 }: AddApplicationDialogProps) {
 	// A fresh form for every open, kept in place while the dialog animates closed.
 	const [instance, setInstance] = useState(0);
@@ -85,6 +88,7 @@ export function AddApplicationDialog({
 				<AddApplicationForm
 					key={instance}
 					initialStage={initialStage}
+					offerPrepare={offerPrepare}
 					onClose={() => onOpenChange(false)}
 					onAdded={onAdded}
 				/>
@@ -95,11 +99,12 @@ export function AddApplicationDialog({
 
 type AddApplicationFormProps = {
 	initialStage: ApplicationStartStage;
+	offerPrepare: boolean;
 	onClose: () => void;
 	onAdded: (id: string) => void;
 };
 
-function AddApplicationForm({ initialStage, onClose, onAdded }: AddApplicationFormProps) {
+function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: AddApplicationFormProps) {
 	const id = useId();
 	const { data: webAccess } = useQuery(orpc.webAccess.status.queryOptions());
 	const { data: documents } = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
@@ -563,12 +568,19 @@ function AddApplicationForm({ initialStage, onClose, onAdded }: AddApplicationFo
 				</div>
 			)}
 			<DialogFooter className="sticky bottom-0 z-10 -mx-6 mt-2 -mb-6 border-t border-line bg-raised px-6 py-3">
-				<Button type="button" variant="secondary" disabled={!ready} onClick={() => void add(false)}>
+				<Button
+					type="button"
+					variant={offerPrepare ? "secondary" : "primary"}
+					disabled={!ready}
+					onClick={() => void add(false)}
+				>
 					{stage === "saved" ? <Trans>Save job</Trans> : <Trans>Add application</Trans>}
 				</Button>
-				<Button type="button" disabled={!ready} onClick={() => void add(true)}>
-					{stage === "saved" ? <Trans>Save and prepare resume</Trans> : <Trans>Add and prepare resume</Trans>}
-				</Button>
+				{offerPrepare ? (
+					<Button type="button" disabled={!ready} onClick={() => void add(true)}>
+						{stage === "saved" ? <Trans>Save and prepare resume</Trans> : <Trans>Add and prepare resume</Trans>}
+					</Button>
+				) : null}
 			</DialogFooter>
 		</form>
 	);

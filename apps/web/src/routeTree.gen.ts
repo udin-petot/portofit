@@ -53,6 +53,7 @@ import { Route as BuilderResumeIdIndexRouteImport } from "./routes/builder/$resu
 import { Route as BuilderLetterCoverLetterIdRouteImport } from "./routes/builder/letter/$coverLetterId";
 import { Route as DashboardApplicationsIndexRouteImport } from "./routes/dashboard/applications/index";
 import { Route as DashboardApplicationsOffersRouteImport } from "./routes/dashboard/applications/offers";
+import { Route as DashboardApplicationsStartRouteImport } from "./routes/dashboard/applications/start";
 import { Route as DashboardApplicationsTrashRouteImport } from "./routes/dashboard/applications/trash";
 import { Route as DashboardCareerIndexRouteImport } from "./routes/dashboard/career/index";
 import { Route as DashboardCareerBankRouteImport } from "./routes/dashboard/career/bank";
@@ -297,6 +298,12 @@ const DashboardApplicationsOffersRoute =
     path: "/applications/offers",
     getParentRoute: () => DashboardRouteRoute,
   } as any);
+const DashboardApplicationsStartRoute =
+  DashboardApplicationsStartRouteImport.update({
+    id: "/applications/start",
+    path: "/applications/start",
+    getParentRoute: () => DashboardRouteRoute,
+  } as any);
 const DashboardApplicationsTrashRoute =
   DashboardApplicationsTrashRouteImport.update({
     id: "/applications/trash",
@@ -462,6 +469,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/applications/offers": typeof DashboardApplicationsOffersRoute;
+  "/dashboard/applications/start": typeof DashboardApplicationsStartRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
   "/dashboard/career/bank": typeof DashboardCareerBankRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
@@ -521,6 +529,7 @@ export interface FileRoutesByTo {
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/applications/offers": typeof DashboardApplicationsOffersRoute;
+  "/dashboard/applications/start": typeof DashboardApplicationsStartRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
   "/dashboard/career/bank": typeof DashboardCareerBankRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
@@ -589,6 +598,7 @@ export interface FileRoutesById {
   "/dashboard/settings/integrations": typeof DashboardSettingsIntegrationsRouteRoute;
   "/builder/letter/$coverLetterId": typeof BuilderLetterCoverLetterIdRoute;
   "/dashboard/applications/offers": typeof DashboardApplicationsOffersRoute;
+  "/dashboard/applications/start": typeof DashboardApplicationsStartRoute;
   "/dashboard/applications/trash": typeof DashboardApplicationsTrashRoute;
   "/dashboard/career/bank": typeof DashboardCareerBankRoute;
   "/dashboard/career/offers": typeof DashboardCareerOffersRoute;
@@ -657,6 +667,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/integrations"
     | "/builder/letter/$coverLetterId"
     | "/dashboard/applications/offers"
+    | "/dashboard/applications/start"
     | "/dashboard/applications/trash"
     | "/dashboard/career/bank"
     | "/dashboard/career/offers"
@@ -716,6 +727,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/integrations"
     | "/builder/letter/$coverLetterId"
     | "/dashboard/applications/offers"
+    | "/dashboard/applications/start"
     | "/dashboard/applications/trash"
     | "/dashboard/career/bank"
     | "/dashboard/career/offers"
@@ -783,6 +795,7 @@ export interface FileRouteTypes {
     | "/dashboard/settings/integrations"
     | "/builder/letter/$coverLetterId"
     | "/dashboard/applications/offers"
+    | "/dashboard/applications/start"
     | "/dashboard/applications/trash"
     | "/dashboard/career/bank"
     | "/dashboard/career/offers"
@@ -1128,6 +1141,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardApplicationsOffersRouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
+    "/dashboard/applications/start": {
+      id: "/dashboard/applications/start";
+      path: "/applications/start";
+      fullPath: "/dashboard/applications/start";
+      preLoaderRoute: typeof DashboardApplicationsStartRouteImport;
+      parentRoute: typeof DashboardRouteRoute;
+    };
     "/dashboard/applications/trash": {
       id: "/dashboard/applications/trash";
       path: "/applications/trash";
@@ -1438,6 +1458,7 @@ interface DashboardRouteRouteChildren {
   DashboardTrashRoute: typeof DashboardTrashRoute;
   DashboardIndexRoute: typeof DashboardIndexRoute;
   DashboardApplicationsOffersRoute: typeof DashboardApplicationsOffersRoute;
+  DashboardApplicationsStartRoute: typeof DashboardApplicationsStartRoute;
   DashboardApplicationsTrashRoute: typeof DashboardApplicationsTrashRoute;
   DashboardApplicationsIndexRoute: typeof DashboardApplicationsIndexRoute;
   DashboardResumesIndexRoute: typeof DashboardResumesIndexRoute;
@@ -1457,6 +1478,7 @@ const DashboardRouteRouteChildren: DashboardRouteRouteChildren = {
   DashboardTrashRoute: DashboardTrashRoute,
   DashboardIndexRoute: DashboardIndexRoute,
   DashboardApplicationsOffersRoute: DashboardApplicationsOffersRoute,
+  DashboardApplicationsStartRoute: DashboardApplicationsStartRoute,
   DashboardApplicationsTrashRoute: DashboardApplicationsTrashRoute,
   DashboardApplicationsIndexRoute: DashboardApplicationsIndexRoute,
   DashboardResumesIndexRoute: DashboardResumesIndexRoute,

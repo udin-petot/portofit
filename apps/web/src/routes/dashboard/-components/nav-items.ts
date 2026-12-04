@@ -72,7 +72,7 @@ export function hidesSupport(pathname: string, { mobile }: { mobile: boolean }) 
 }
 
 // Pages under /dashboard/applications that are not one application's workspace.
-const APPLICATIONS_PAGES = new Set(["trash", "offers"]);
+const APPLICATIONS_PAGES = new Set(["trash", "offers", "start"]);
 
 /** An application's workspace is full screen on phones, with no tab bar; Trash and Offers keep it. */
 export function isApplicationWorkspacePath(pathname: string) {

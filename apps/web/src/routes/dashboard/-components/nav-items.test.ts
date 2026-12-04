@@ -74,5 +74,6 @@ it("hides the phone tab bar only inside one application's workspace", () => {
 	expect(isApplicationWorkspacePath("/dashboard/applications")).toBe(false);
 	expect(isApplicationWorkspacePath("/dashboard/applications/offers")).toBe(false);
 	expect(isApplicationWorkspacePath("/dashboard/applications/trash")).toBe(false);
+	expect(isApplicationWorkspacePath("/dashboard/applications/start")).toBe(false);
 	expect(isApplicationWorkspacePath("/dashboard/career")).toBe(false);
 });

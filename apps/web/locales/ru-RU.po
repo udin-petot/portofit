@@ -1416,6 +1416,7 @@ msgstr "Добавьте домен после @, например {name}@exampl
 msgid "Add the domain ending, like {domain}.com"
 msgstr "Добавьте окончание домена, например {domain}.com."
 
+#: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Add the job posting"
 msgstr ""
@@ -1690,6 +1691,10 @@ msgstr "Уже учтено"
 msgid "Already covered · pick one to find it on the page"
 msgstr "Уже рассмотрено · выберите один, чтобы найти его на странице"
 
+#: src/features/applications/start/start-page.tsx
+msgid "Already fits"
+msgstr ""
+
 #: src/features/auth/pages/register.tsx
 msgid "Already have an account?"
 msgstr ""
@@ -1764,6 +1769,10 @@ msgstr "и считать"
 #: src/features/settings/account/data.tsx
 msgid "and every public link are removed permanently. This can't be undone."
 msgstr "и все общедоступные ссылки удаляются навсегда. Это невозможно отменить."
+
+#: src/features/applications/start/start-page.tsx
+msgid "Another job"
+msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Another of your resumes uses this address."
@@ -2253,6 +2262,7 @@ msgstr "Азербайджанский"
 
 #: src/features/documents/new-document-dialog.tsx
 #: src/routes/dashboard/applications/offers.tsx
+#: src/routes/dashboard/applications/start.tsx
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Back"
 msgstr "Назад"
@@ -2704,6 +2714,7 @@ msgstr "Проверьте PDF"
 msgid "Check a sample file"
 msgstr "Проверьте образец файла"
 
+#: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "Проверить снова"
@@ -2727,6 +2738,10 @@ msgstr "Проверить соответствие"
 #: src/features/resume/editor/write/improve.tsx
 msgid "Check it's accurate."
 msgstr "Проверьте его точность."
+
+#: src/features/applications/start/start-page.tsx
+msgid "Check my match"
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "check numbers and names before using it"
@@ -2828,6 +2843,10 @@ msgstr "Выберите файл"
 #: src/features/documents/new-document-dialog.tsx
 msgid "Choose a file to import"
 msgstr "Выберите файл для импорта"
+
+#: src/features/applications/start/start-page.tsx
+msgid "Choose a resume"
+msgstr ""
 
 #: src/routes/builder/letter/-components/design-panel.tsx
 msgid "Choose a resume in Write to match its design. Until then, the letter has its own."
@@ -3473,6 +3492,10 @@ msgstr "Не удалось изменить расписание."
 msgid "Couldn't change this schedule."
 msgstr "Не удалось изменить это расписание."
 
+#: src/features/applications/start/start-page.tsx
+msgid "Couldn't check the match."
+msgstr ""
+
 #: src/features/assistant/provider-setup.tsx
 msgid "Couldn't connect. Check the key and try again."
 msgstr "Не удалось подключиться. Проверьте ключ и повторите попытку."
@@ -3568,6 +3591,10 @@ msgstr "Не удалось импортировать файл. Попробу�
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "Не удалось связать заявку на работу."
+
+#: src/features/applications/start/start-page.tsx
+msgid "Couldn't link the resume."
+msgstr ""
 
 #: src/features/documents/new-document-dialog.tsx
 msgid "Couldn't load AI connections. Try again before importing this file."
@@ -5517,6 +5544,10 @@ msgstr "Найдено сегодня"
 msgid "Found yesterday"
 msgstr "Найдено вчера"
 
+#: src/features/applications/start/start-page.tsx
+msgid "Free · {left} left this week"
+msgstr ""
+
 #: src/features/quota/page.tsx
 msgid "Free AI actions reset every Monday at 00:00 WIB. Nothing carries over."
 msgstr ""
@@ -5528,6 +5559,10 @@ msgstr "Бесплатная программа проверки резюме AT
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 msgid "Free Coach messages are used up."
+msgstr ""
+
+#: src/features/applications/start/start-page.tsx
+msgid "Free match score"
 msgstr ""
 
 #: src/features/homepage/sections.tsx
@@ -6033,6 +6068,7 @@ msgstr "Изображения занимают большую часть стр
 msgid "Import"
 msgstr "Импорт"
 
+#: src/features/applications/start/start-page.tsx
 #: src/features/documents/new-document-dialog.tsx
 msgid "Import a resume"
 msgstr "Импортировать резюме"
@@ -7396,6 +7432,10 @@ msgstr "Минимальный базовый оклад"
 #: src/features/homepage/prepare.tsx
 msgid "Missing evidence means your notes don’t show it yet, not that you lack it."
 msgstr "Отсутствие подтверждений означает, что ваши заметки пока этого не показывают, а не что у вас этого нет."
+
+#: src/features/applications/start/start-page.tsx
+msgid "Missing from your resume"
+msgstr ""
 
 #: src/features/homepage/footer.tsx
 msgid "MIT License"
@@ -8877,6 +8917,10 @@ msgstr "Пароли не совпадают."
 msgid "Past conversations"
 msgstr "Прошлые разговоры"
 
+#: src/features/applications/start/start-page.tsx
+msgid "Paste a job posting"
+msgstr ""
+
 #: src/features/homepage/faq.tsx
 msgid "Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. Coach helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
 msgstr ""
@@ -8920,6 +8964,10 @@ msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Paste the posting"
+msgstr ""
+
+#: src/features/applications/start/start-page.tsx
+msgid "Paste the posting link or its text. The posting stays with the job."
 msgstr ""
 
 #: src/features/career/workspace/apply.tsx
@@ -10318,6 +10366,10 @@ msgstr "страница резюме"
 msgid "Resume submitted (optional)"
 msgstr "отправлено резюме (по желанию)"
 
+#: src/features/applications/start/start-page.tsx
+msgid "Resume to start from"
+msgstr ""
+
 #: src/features/command-palette/pages/navigation.tsx
 #: src/features/command-palette/pages/resumes.tsx
 #: src/features/documents/documents-page.tsx
@@ -10979,6 +11031,10 @@ msgstr ""
 
 #: src/features/billing/pricing.tsx
 msgid "See what is left of this week's AI allowance"
+msgstr ""
+
+#: src/routes/dashboard/applications/start.tsx
+msgid "See your match for free, then tailor your resume for one credit."
 msgstr ""
 
 #: src/features/applications/components/list-view.tsx
@@ -11694,6 +11750,10 @@ msgstr "Начинать"
 msgid "Start a debrief"
 msgstr "Начать разбор"
 
+#: src/routes/dashboard/applications/start.tsx
+msgid "Start an application"
+msgstr ""
+
 #: src/features/documents/documents-page.tsx
 #: src/features/documents/new-document-dialog.tsx
 msgid "Start blank"
@@ -12077,6 +12137,10 @@ msgstr "Адаптировать под вакансию {0}"
 msgid "Tailor your resume"
 msgstr ""
 
+#: src/features/applications/start/start-page.tsx
+msgid "Tailored resume and cover letter"
+msgstr ""
+
 #: src/features/applications/components/insights-view.tsx
 msgid "Tailored vs. base resume"
 msgstr "адаптированное и базовое резюме"
@@ -12406,6 +12470,10 @@ msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
 msgid "The invoice is attached to the email we just sent."
+msgstr ""
+
+#: src/features/applications/start/start-page.tsx
+msgid "The job"
 msgstr ""
 
 #: src/features/career/workspace/apply.tsx
@@ -12788,6 +12856,10 @@ msgstr "Это нестандартный размер страницы для �
 msgid "This is what the coach uses to ground its answers."
 msgstr ""
 
+#: src/features/applications/start/start-page.tsx
+msgid "This job has no posting saved yet."
+msgstr ""
+
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "This letter and “{resumeName}” as two PDFs, named to match."
 msgstr "Эта буква и «{resumeName}» как два PDFs, названные так."
@@ -12906,6 +12978,10 @@ msgstr "На этой неделе: сделайте подтверждения 
 
 #: src/libs/orpc/client.ts
 msgid "This week's free AI allowance is used up. It comes back every Monday."
+msgstr ""
+
+#: src/features/applications/start/start-page.tsx
+msgid "This week's free match checks are used up. They come back on {resetDay}."
 msgstr ""
 
 #: src/features/career/workspace/shell.tsx
@@ -14703,6 +14779,10 @@ msgstr "Ваши требования"
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "your resume"
 msgstr "ваше резюме"
+
+#: src/features/applications/start/start-page.tsx
+msgid "Your resume"
+msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Your resume has a photo"

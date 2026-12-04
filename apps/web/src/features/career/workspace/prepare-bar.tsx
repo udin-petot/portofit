@@ -6,12 +6,14 @@ import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
+import { cn } from "@reactive-resume/utils/style";
 import { useDialogStore } from "@/dialogs/store";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
 type PrepareBarProps = {
 	application: { id: string; resumeId: string | null; jobDescription: string | null };
+	className?: string;
 };
 
 /**
@@ -19,7 +21,7 @@ type PrepareBarProps = {
  * Selalu tampil sampai lamaran dikirim, supaya pengguna tahu apa yang bisa dibeli di sini. Kalau CV atau lowongan
  * belum ada, bar menyebut yang kurang dengan tombol untuk melengkapinya, bukan tombol Siapkan yang tidak mungkin jalan.
  */
-export function PrepareBar({ application }: PrepareBarProps) {
+export function PrepareBar({ application, className }: PrepareBarProps) {
 	const navigate = useNavigate();
 	const openDialog = useDialogStore((state) => state.openDialog);
 	const balances = useQuery(orpc.billing.balances.queryOptions());
@@ -66,7 +68,12 @@ export function PrepareBar({ application }: PrepareBarProps) {
 	};
 
 	return (
-		<div className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-sunken px-4 py-2.5 md:px-6">
+		<div
+			className={cn(
+				"flex flex-wrap items-center justify-between gap-3 border-b border-line bg-sunken px-4 py-2.5 md:px-6",
+				className,
+			)}
+		>
 			<p className="text-xs leading-5 text-ink-2">
 				<Trans>One credit: a tailored resume, a cover letter, and a match score for this job.</Trans>
 				{typeof credits === "number" ? (
