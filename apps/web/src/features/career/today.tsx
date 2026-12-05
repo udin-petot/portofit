@@ -237,7 +237,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 							<span
 								className={cn(
 									"mt-px grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
-									step.done ? "text-accent-ink bg-accent" : "bg-sunken text-ink-3",
+									step.done ? "bg-accent text-on-accent" : "bg-sunken text-ink-3",
 								)}
 							>
 								{step.done ? <Icon name="check" size={12} /> : index + 1}

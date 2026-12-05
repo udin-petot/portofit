@@ -112,7 +112,7 @@ function Step({ number, title, done, locked = false, children }: StepProps) {
 				<span
 					className={cn(
 						"grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
-						done ? "text-accent-ink bg-accent" : "bg-sunken text-ink-3",
+						done ? "bg-accent text-on-accent" : "bg-sunken text-ink-3",
 					)}
 				>
 					{done ? <Icon name="check" size={12} /> : number}
