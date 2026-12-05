@@ -29,12 +29,24 @@ async function requestConsent(accept: boolean, oauthQuery: string) {
 	}
 }
 
+/** The host the client returns to, or null when the signed request has no usable redirect URI. */
+export function redirectHost(oauthQuery: string) {
+	const value = new URLSearchParams(oauthQuery).get("redirect_uri");
+	if (!value) return null;
+	try {
+		return new URL(value).host || null;
+	} catch {
+		return null;
+	}
+}
+
 export function OAuthConsentPage({ oauthQuery, email }: OAuthConsentPageProps) {
 	const [pending, setPending] = useState(false);
 	const [error, setError] = useState<string>();
 	const query = new URLSearchParams(oauthQuery);
 	const clientId = query.get("client_id") ?? "";
 	const scopes = new Set(query.get("scope")?.split(" ") ?? []);
+	const returnHost = redirectHost(oauthQuery);
 	const validRequest = !!clientId && query.has("sig");
 	const {
 		data: client,
@@ -76,6 +88,11 @@ export function OAuthConsentPage({ oauthQuery, email }: OAuthConsentPageProps) {
 				<div className={cn(ENTER_CLASS, "space-y-4")}>
 					<div className="space-y-1 wrap-anywhere">
 						<p className="font-medium">{client.client_name || clientId}</p>
+						{returnHost ? (
+							<p className="text-xs text-ink-2">
+								<Trans>Returns to</Trans>: <span className="font-medium text-ink">{returnHost}</span>
+							</p>
+						) : null}
 						<p className="text-xs text-ink-3">
 							<Trans>Client ID</Trans>: {clientId}
 						</p>
