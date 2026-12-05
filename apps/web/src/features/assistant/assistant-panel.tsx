@@ -27,6 +27,7 @@ import { Composer, Conversation } from "./conversation";
 import { ProviderSetup } from "./provider-setup";
 import { useEditorStore } from "@/features/resume/editor/store";
 import { formatVersionTime } from "@/features/resume/share/format";
+import { isAiManaged } from "@/features/settings/ai/visibility";
 import { displayProviderName, displayStoredProviderName } from "@/features/settings/integrations/ai-provider-display";
 import { AiProviderLoadState } from "@/features/settings/integrations/ai-provider-load-state";
 import { useHasUsableAiProvider } from "@/features/settings/integrations/hooks/use-has-usable-ai-provider";
@@ -381,10 +382,15 @@ function ModelMenu({ open, onOpenChange, providers, current, label, onChoose }: 
 						{item.id === current?.id && <Icon name="check" size={16} />}
 					</DropdownMenuItem>
 				))}
-				<DropdownMenuSeparator />
-				<DropdownMenuItem onClick={() => void navigate({ to: "/dashboard/settings/ai" })}>
-					<Trans>Connect another…</Trans>
-				</DropdownMenuItem>
+				{/* With PortoFit's own AI the server refuses personal providers, so there is nothing else to connect. */}
+				{!isAiManaged(providers) && (
+					<>
+						<DropdownMenuSeparator />
+						<DropdownMenuItem onClick={() => void navigate({ to: "/dashboard/settings/ai" })}>
+							<Trans>Connect another…</Trans>
+						</DropdownMenuItem>
+					</>
+				)}
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);

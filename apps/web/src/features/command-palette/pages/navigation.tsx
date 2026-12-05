@@ -6,10 +6,12 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { useCommandPaletteStore } from "../store";
 import { BaseCommandGroup } from "./base";
 import { useDialogStore } from "@/dialogs/store";
+import { useAiSettingsVisible } from "@/features/settings/ai/visibility";
 
 export function NavigationCommandGroup() {
 	const navigate = useNavigate();
 	const { session } = useRouteContext({ strict: false });
+	const showAi = useAiSettingsVisible();
 	const reset = useCommandPaletteStore((state) => state.reset);
 	const pushPage = useCommandPaletteStore((state) => state.pushPage);
 
@@ -121,14 +123,16 @@ export function NavigationCommandGroup() {
 					<Trans>Preferences</Trans>
 				</CommandItem>
 
-				<CommandItem
-					keywords={[t`AI`, t`AI providers`]}
-					value="navigation.settings.ai"
-					onSelect={() => onNavigate("/dashboard/settings/ai")}
-				>
-					<Icon name="sparkle" size={16} />
-					<Trans>AI</Trans>
-				</CommandItem>
+				{showAi && (
+					<CommandItem
+						keywords={[t`AI`, t`AI providers`]}
+						value="navigation.settings.ai"
+						onSelect={() => onNavigate("/dashboard/settings/ai")}
+					>
+						<Icon name="sparkle" size={16} />
+						<Trans>AI</Trans>
+					</CommandItem>
+				)}
 			</BaseCommandGroup>
 		</>
 	);

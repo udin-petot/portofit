@@ -13,6 +13,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { formatRupiah } from "@/features/billing/config";
 import { displayStatus } from "@/features/billing/order-display";
 import { getPlanCopy } from "@/features/billing/plan-copy";
+import { useAiSettingsVisible } from "@/features/settings/ai/visibility";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { orpc } from "@/libs/orpc/client";
 
@@ -70,6 +71,7 @@ function AccountPage() {
 	const navigate = useNavigate();
 	// The dashboard route already refreshes this after a profile edit, so the account card follows Settings.
 	const { session } = useRouteContext({ from: "/dashboard" });
+	const showAi = useAiSettingsVisible();
 	const balances = useQuery(orpc.billing.balances.queryOptions());
 	const plans = useQuery(orpc.billing.plans.queryOptions());
 	const orders = useQuery(orpc.billing.myOrders.queryOptions({ input: { limit: 50 } }));
@@ -267,7 +269,7 @@ function AccountPage() {
 				<aside className="flex min-w-0 flex-col gap-7">
 					<Section title={<Trans>Settings</Trans>}>
 						<div className={PANEL}>
-							{SETTINGS_LINKS.map((item) => (
+							{SETTINGS_LINKS.filter((item) => showAi || item.to !== "/dashboard/settings/ai").map((item) => (
 								<Link
 									key={item.to}
 									to={item.to}

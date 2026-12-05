@@ -3,6 +3,7 @@ import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-router";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { useAiSettingsVisible } from "@/features/settings/ai/visibility";
 import { popTransition } from "@/features/settings/root";
 
 type Page = {
@@ -25,6 +26,8 @@ export const Route = createFileRoute("/dashboard/settings")({ component: RouteCo
 function RouteComponent() {
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	const isRoot = pathname.replace(/\/$/, "") === "/dashboard/settings";
+	const showAi = useAiSettingsVisible();
+	const pages = SETTINGS_PAGES.filter((page) => showAi || page.to !== "/dashboard/settings/ai");
 
 	return (
 		<div className="grid min-h-full content-start sm:h-svh sm:min-h-0 sm:grid-rows-[auto_minmax(0,1fr)] sm:overflow-hidden lg:grid-cols-[220px_minmax(0,1fr)] lg:grid-rows-1 lg:content-stretch">
@@ -36,7 +39,7 @@ function RouteComponent() {
 					<Trans>Settings</Trans>
 				</p>
 				<div className="flex gap-1 max-lg:overflow-x-auto max-lg:px-6 max-lg:py-2 lg:flex-col">
-					{SETTINGS_PAGES.map((page) => (
+					{pages.map((page) => (
 						<Link
 							key={page.to}
 							to={page.to}

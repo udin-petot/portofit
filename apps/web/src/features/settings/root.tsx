@@ -9,6 +9,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@reactive-resume/ui/compone
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { getInitials } from "@reactive-resume/utils/string";
 import { SignOutButton } from "./account/page";
+import { useAiSettingsVisible } from "./ai/visibility";
 import { useTheme } from "@/features/theme/provider";
 import { orpc } from "@/libs/orpc/client";
 import { themeMap } from "@/libs/theme";
@@ -42,6 +43,7 @@ export function SettingsRoot() {
 	const { theme } = useTheme();
 	const { data: providers } = useQuery(orpc.aiProviders.list.queryOptions());
 	const provider = providers?.find((entry) => entry.enabled && entry.testStatus === "success");
+	const showAi = useAiSettingsVisible();
 
 	return (
 		<div className="grid gap-4">
@@ -71,13 +73,11 @@ export function SettingsRoot() {
 				<Link to="/dashboard/settings/preferences" viewTransition={pushTransition} className={rowClass}>
 					<Row icon="sliders-horizontal" label={<Trans>Preferences</Trans>} value={i18n.t(themeMap[theme])} />
 				</Link>
-				<Link to="/dashboard/settings/ai" viewTransition={pushTransition} className={rowClass}>
-					<Row
-						icon="sparkle"
-						label={<Trans>AI</Trans>}
-						value={provider?.label ?? <Trans>Not set up</Trans>}
-					/>
-				</Link>
+				{showAi && (
+					<Link to="/dashboard/settings/ai" viewTransition={pushTransition} className={rowClass}>
+						<Row icon="sparkle" label={<Trans>AI</Trans>} value={provider?.label ?? <Trans>Not set up</Trans>} />
+					</Link>
+				)}
 			</nav>
 
 			<SignOutButton />

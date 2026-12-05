@@ -43,6 +43,7 @@ import { CareerLoadError } from "./load-state";
 import { ContextChip, Eyebrow, PrivacyLine } from "./shared";
 import { transcriptOf, useConversationConnection } from "@/features/assistant/chat";
 import { ProviderSetup } from "@/features/assistant/provider-setup";
+import { isAiManaged } from "@/features/settings/ai/visibility";
 import {
 	AI_PORTOFIT,
 	displayProviderName,
@@ -535,10 +536,15 @@ function ModelChip({ open, onOpenChange, providers, current, label, onChoose }: 
 						{item.id === current?.id && <Icon name="check" size={16} />}
 					</DropdownMenuItem>
 				))}
-				{providers.length > 0 && <DropdownMenuSeparator />}
-				<DropdownMenuItem onClick={() => void navigate({ to: "/dashboard/settings/ai" })}>
-					<Trans>Connect another…</Trans>
-				</DropdownMenuItem>
+				{/* With PortoFit's own AI the server refuses personal providers, so there is nothing else to connect. */}
+				{!isAiManaged(providers) && (
+					<>
+						{providers.length > 0 && <DropdownMenuSeparator />}
+						<DropdownMenuItem onClick={() => void navigate({ to: "/dashboard/settings/ai" })}>
+							<Trans>Connect another…</Trans>
+						</DropdownMenuItem>
+					</>
+				)}
 			</DropdownMenuContent>
 		</DropdownMenu>
 	);
