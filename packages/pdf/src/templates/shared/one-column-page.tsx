@@ -32,7 +32,10 @@ type OneColumnPageProps = TemplatePageProps & {
 	styles: Omit<TemplateStyleSlots, "page"> & { page: Style; sections: Style };
 	colors: TemplateColorRoles;
 	features?: TemplateFeatures;
-	header: ReactNode;
+	/** The page header; as a function it receives the `headerSections` rendered, to place them inside the header. */
+	header: ReactNode | ((headerSections: ReactNode) => ReactNode);
+	/** Sections the header shows beside the contacts (such as the summary) instead of in the body, on pages with a header. */
+	headerSections?: readonly string[];
 };
 
 /**
@@ -49,6 +52,7 @@ export const OneColumnPage = ({
 	colors,
 	features,
 	header,
+	headerSections = [],
 }: OneColumnPageProps) => {
 	const data = useRender();
 	const pageNodeKey = semanticNodeKeys.page(pageNumber);
@@ -57,6 +61,10 @@ export const OneColumnPage = ({
 	const mainSections = useRenderedSectionIds(pageNodeKey, filterSections(page.main, data));
 	const sidebarSections = useRenderedSectionIds(pageNodeKey, page.fullWidth ? [] : filterSections(page.sidebar, data));
 	const sections = [...mainSections, ...sidebarSections];
+	const asideSections =
+		showHeader && typeof header === "function" ? sections.filter((id) => headerSections.includes(id)) : [];
+	const bodySections = sections.filter((id) => !asideSections.includes(id));
+	const aside = asideSections.map((section) => <Section key={section} section={section} placement="sidebar" />);
 
 	return (
 		<Page
@@ -65,10 +73,10 @@ export const OneColumnPage = ({
 			style={composeStyles(styles.page, pageMinHeightStyle, semanticPageStyle)}
 		>
 			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} colors={colors} {...(features ? { features } : {})}>
-				{showHeader && header}
+				{showHeader && (typeof header === "function" ? header(aside) : header)}
 
 				<SemanticRegionView region="main" style={composeStyles(styles.sections, { rowGap: metrics.sectionGap })}>
-					{sections.map((section) => (
+					{bodySections.map((section) => (
 						<Section key={section} section={section} placement="main" />
 					))}
 				</SemanticRegionView>
@@ -84,7 +92,7 @@ export const pipeSeparator = (style: Style) => (key: string) => (
 	</Text>
 );
 
-export type CenteredHeaderStyles = {
+export type BarContactHeaderStyles = {
 	header: Style;
 	headerName: Style;
 	headerHeadline: Style;
@@ -95,8 +103,8 @@ export type CenteredHeaderStyles = {
 	picture: Style;
 };
 
-/** The centred header of the plain Indonesian ATS resume: photo if any, name, headline, contacts split by bars. */
-export const CenteredHeader = ({ styles }: { styles: CenteredHeaderStyles }) => {
+/** The header of the plain Indonesian ATS resume: photo if any, name, headline, contacts split by bars; styles set the alignment. */
+export const BarContactHeader = ({ styles }: { styles: BarContactHeaderStyles }) => {
 	const { basics, picture } = useRender();
 
 	return (

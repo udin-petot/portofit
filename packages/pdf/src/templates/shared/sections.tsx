@@ -767,6 +767,66 @@ const ItemTitle = ({ children, website, field, bold = true }: ItemTitleProps) =>
 	);
 };
 
+type SubtitlePart = { field: string; value: string; website?: ItemTitleProps["website"] };
+
+type PositionFirstHeaderProps = {
+	title: ReactNode;
+	period: { field: string; value: string };
+	subtitle: readonly SubtitlePart[];
+};
+
+/**
+ * The split header of templates with `splitItemHeaderPositionFirst`: the bold title and the dates on one line, then the
+ * organisation and its location on a quieter line.
+ */
+const PositionFirstHeader = ({ title, period, subtitle }: PositionFirstHeaderProps) => {
+	const splitRowStyle = useSectionSplitRowStyle();
+	const alignEndStyle = useTemplateStyle("alignEnd");
+	const alignEndTextStyle = useTemplateStyle("alignEndText");
+	const subtitleStyle = useTemplateStyle("itemSubtitle");
+	const parts = subtitle.filter((part) => hasSplitRowText(part.value));
+
+	return (
+		<>
+			<View style={hasSplitRowText(period.value) ? splitRowStyle : getTrailingOnlySplitRowStyle(splitRowStyle)}>
+				{title}
+				{hasSplitRowText(period.value) && (
+					<Text semanticField={period.field} style={composeStyles(alignEndStyle, alignEndTextStyle)}>
+						{period.value}
+					</Text>
+				)}
+			</View>
+
+			{parts.length > 0 && (
+				// One text with the parts as runs, so the line wraps like prose and the commas sit tight.
+				<Text bindSemanticNode={false} style={composeStyles(subtitleStyle)}>
+					{parts.map((part, index) => {
+						const text = (
+							<Text semanticField={part.field} style={composeStyles(subtitleStyle)}>
+								{part.value}
+							</Text>
+						);
+						const url = part.website ? getInlineItemWebsiteUrl(part.website) : undefined;
+
+						return (
+							<Fragment key={part.field}>
+								{index > 0 ? ", " : ""}
+								{url ? (
+									<Link semanticRole="inline-website" src={url}>
+										{text}
+									</Link>
+								) : (
+									text
+								)}
+							</Fragment>
+						);
+					})}
+				</Text>
+			)}
+		</>
+	);
+};
+
 /** ", Location" after the company, bold like it, on inline headers whose template moves the location there. */
 const LocationAfterTitle = ({ location }: { location: string }) => (
 	<>
@@ -928,6 +988,7 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 	const leadingTextStyle = useTemplateStyle("inlineItemHeaderLeadingText");
 	const titleFirst = useTemplateFeature("inlineItemHeaderTitleFirst");
 	const locationAfterTitle = useTemplateFeature("inlineItemHeaderLocationAfterTitle");
+	const positionFirst = useTemplateFeature("splitItemHeaderPositionFirst");
 
 	if (items.length === 0) return null;
 
@@ -978,6 +1039,17 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 						/>
 					);
 
+					const renderPositionFirstHeader = () => (
+						<PositionFirstHeader
+							title={<Bold semanticField="position">{item.position}</Bold>}
+							period={{ field: "period", value: item.period }}
+							subtitle={[
+								{ field: "company", value: item.company, website: item.website },
+								{ field: "location", value: item.location },
+							]}
+						/>
+					);
+
 					const renderSplitHeader = () => (
 						<>
 							<View style={composeStyles(splitRowStyle)}>
@@ -1017,7 +1089,13 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 							<ExperienceItemContent
 								item={item}
 								header={
-									<SectionItemHeader>{inlineItemHeader ? renderInlineHeader() : renderSplitHeader()}</SectionItemHeader>
+									<SectionItemHeader>
+										{inlineItemHeader
+											? renderInlineHeader()
+											: positionFirst && hasPosition
+												? renderPositionFirstHeader()
+												: renderSplitHeader()}
+									</SectionItemHeader>
 								}
 								splitRowStyle={splitRowStyle}
 								alignEndStyle={alignEndStyle}
@@ -1110,6 +1188,7 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 	const inlineItemHeader = useTemplateFeature("inlineItemHeader");
 	const leadingTextStyle = useTemplateStyle("inlineItemHeaderLeadingText");
 	const titleFirst = useTemplateFeature("inlineItemHeaderTitleFirst");
+	const positionFirst = useTemplateFeature("splitItemHeaderPositionFirst");
 
 	if (items.length === 0) return null;
 
@@ -1149,6 +1228,19 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 									{item.period}
 								</Text>
 							}
+						/>
+					);
+
+					const renderPositionFirstHeader = () => (
+						<PositionFirstHeader
+							title={<Bold semanticField="area">{item.area}</Bold>}
+							period={{ field: "period", value: item.period }}
+							subtitle={[
+								{ field: "school", value: item.school, website: item.website },
+								{ field: "degree", value: item.degree },
+								{ field: "grade", value: item.grade },
+								{ field: "location", value: item.location },
+							]}
 						/>
 					);
 
@@ -1204,7 +1296,13 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 							<EducationItemContent
 								item={item}
 								header={
-									<SectionItemHeader>{inlineItemHeader ? renderInlineHeader() : renderSplitHeader()}</SectionItemHeader>
+									<SectionItemHeader>
+										{inlineItemHeader
+											? renderInlineHeader()
+											: positionFirst && hasArea
+												? renderPositionFirstHeader()
+												: renderSplitHeader()}
+									</SectionItemHeader>
 								}
 							/>
 						</SectionItem>
@@ -1271,7 +1369,8 @@ const getSkillsItemStyle = (isInline: boolean, item: SkillItem, metrics: ReturnT
 // Skill rows: the label and its keywords share a line; long keyword lists wrap under themselves.
 const skillRowItemStyle = { flexDirection: "row", alignItems: "flex-start", columnGap: 4 } satisfies Style;
 const skillRowColonLabelStyle = { flexDirection: "row", flexShrink: 0 } satisfies Style;
-const skillRowTableLabelStyle = { width: "30%", flexShrink: 0 } satisfies Style;
+// A fixed width: percentage widths collapse inside the item row and wrap the label one letter per line.
+const skillRowTableLabelStyle = { width: 120, flexShrink: 0 } satisfies Style;
 const skillRowKeywordsStyle = { flex: 1 } satisfies Style;
 
 const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<SkillItem> = {}) => {

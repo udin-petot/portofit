@@ -31,6 +31,11 @@ export type TemplateFeatures = {
 	inlineItemHeaderLocationAfterTitle?: boolean;
 	/** On inline item headers, print the title first and the position after a dash ("Company – Position"). Pair with a manifest that routes the middle part first. */
 	inlineItemHeaderTitleFirst?: boolean;
+	/**
+	 * On split item headers, put the position (or study area) in bold on the first line with the dates, and the company
+	 * (or school) with its location on a second, quieter line styled by `itemSubtitle`.
+	 */
+	splitItemHeaderPositionFirst?: boolean;
 	stackSidebarItemHeader?: boolean;
 	skillLevelAfterName?: boolean;
 	/**
@@ -70,6 +75,8 @@ export type TemplateStyleSlots = {
 	alignEnd?: TemplateStyleSlot;
 	/** Text style of the date and location runs set on the right of split rows, e.g. bold dates. */
 	alignEndText?: TemplateStyleSlot;
+	/** The company or school line under the position on templates with `splitItemHeaderPositionFirst`. */
+	itemSubtitle?: TemplateStyleSlot;
 	inlineItemHeader?: TemplateStyleSlot;
 	inlineItemHeaderLeading?: TemplateStyleSlot;
 	/** Text style of the leading run (position or area), e.g. bold on templates that set the whole line bold. */

@@ -33,6 +33,9 @@ export const templateSchema = z.enum([
 	"formal",
 	"klasik",
 	"tegas",
+	"lugas",
+	"garis",
+	"potret",
 ]);
 
 export type Template = z.infer<typeof templateSchema>;
@@ -94,6 +97,12 @@ export const templateLayouts = {
 	klasik: oneColumn,
 	// Tegas prints "Institusi – peran" on one line in a heavy round sans, with the bold year on the right.
 	tegas: oneColumn,
+	// Lugas sets the headline and contacts beside the summary and lists skills as a label and value table.
+	lugas: oneColumn,
+	// Garis puts the position in bold over the organisation in grey, under small capital titles and thin lines.
+	garis: oneColumn,
+	// Potret adds a square photo beside the name, contacts with icons and widely spaced section titles.
+	potret: oneColumn,
 } as const satisfies Record<Template, TemplateLayout>;
 
 type FontWeight = Typography["heading"]["fontWeights"][number];
@@ -146,6 +155,9 @@ export const templateDesigns = {
 	formal: design("Arimo", "700", "Arimo", INK),
 	klasik: design("Arimo", "700", "Arimo", INK),
 	tegas: design("Poppins", "700", "Poppins", INK),
+	lugas: design("Arimo", "700", "Arimo", "rgba(37, 56, 120, 1)"),
+	garis: design("Carlito", "700", "Carlito", INK),
+	potret: design("Montserrat", "700", "Montserrat", INK),
 } as const satisfies Record<Template, TemplateDesign>;
 
 type TemplateDesignTarget = {

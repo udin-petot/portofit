@@ -1,13 +1,13 @@
 import type { TemplatePageProps } from "../../document";
 import type { Style } from "../../forme/style-types";
-import type { CenteredHeaderStyles } from "../shared/one-column-page";
+import type { BarContactHeaderStyles } from "../shared/one-column-page";
 import type { TemplateColorRoles, TemplateFeatures, TemplateStyleSlots } from "../shared/types";
 import { useMemo } from "react";
 import { StyleSheet } from "#react-pdf-renderer";
-import { CenteredHeader, OneColumnPage } from "../shared/one-column-page";
+import { BarContactHeader, OneColumnPage } from "../shared/one-column-page";
 import { useTemplateBase } from "../shared/template-base";
 
-type KlasikStyles = Omit<TemplateStyleSlots, "page"> & CenteredHeaderStyles & { page: Style; sections: Style };
+type KlasikStyles = Omit<TemplateStyleSlots, "page"> & BarContactHeaderStyles & { page: Style; sections: Style };
 
 const klasikFeatures = { skillRow: "colon" } satisfies TemplateFeatures;
 
@@ -25,7 +25,7 @@ export const KlasikPage = (props: TemplatePageProps) => {
 			styles={styles}
 			colors={colors}
 			features={klasikFeatures}
-			header={<CenteredHeader styles={styles} />}
+			header={<BarContactHeader styles={styles} />}
 		/>
 	);
 };

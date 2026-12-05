@@ -12,6 +12,7 @@ import { compactSemanticManifest } from "../templates/compact/semantic";
 import { ditgarSemanticManifest } from "../templates/ditgar/semantic";
 import { dittoSemanticManifest } from "../templates/ditto/semantic";
 import { formalSemanticManifest } from "../templates/formal/semantic";
+import { garisSemanticManifest } from "../templates/garis/semantic";
 import { gengarSemanticManifest } from "../templates/gengar/semantic";
 import { glalieSemanticManifest } from "../templates/glalie/semantic";
 import { humanistSemanticManifest } from "../templates/humanist/semantic";
@@ -19,11 +20,13 @@ import { kakunaSemanticManifest } from "../templates/kakuna/semantic";
 import { klasikSemanticManifest } from "../templates/klasik/semantic";
 import { laprasSemanticManifest } from "../templates/lapras/semantic";
 import { leafishSemanticManifest } from "../templates/leafish/semantic";
+import { lugasSemanticManifest } from "../templates/lugas/semantic";
 import { meowthSemanticManifest } from "../templates/meowth/semantic";
 import { onyxSemanticManifest } from "../templates/onyx/semantic";
 import { persianSemanticManifest } from "../templates/persian/semantic";
 import { pikachuSemanticManifest } from "../templates/pikachu/semantic";
 import { porygonSemanticManifest } from "../templates/porygon/semantic";
+import { potretSemanticManifest } from "../templates/potret/semantic";
 import { rapiSemanticManifest } from "../templates/rapi/semantic";
 import { rhyhornSemanticManifest } from "../templates/rhyhorn/semantic";
 import { scizorSemanticManifest } from "../templates/scizor/semantic";
@@ -179,6 +182,9 @@ const TEMPLATE_SEMANTIC_MANIFESTS = {
 	formal: formalSemanticManifest,
 	klasik: klasikSemanticManifest,
 	tegas: tegasSemanticManifest,
+	lugas: lugasSemanticManifest,
+	garis: garisSemanticManifest,
+	potret: potretSemanticManifest,
 } as const satisfies Readonly<Record<Template, TemplateSemanticManifest>>;
 
 export function getTemplateSemanticManifest(template: Template): TemplateSemanticManifest {

@@ -43,6 +43,27 @@ export const templates = {
 		tags: ["One column", "ATS friendly", "Indonesian format", "Bold", "Fresh graduate", "IT"],
 		style: "compact",
 	},
+	lugas: {
+		name: "Lugas",
+		description: msg`A large name on the left with the headline and contacts beside the summary, accent section titles over an accent rule, the position over the company in grey and skills as a label and value table.`,
+		imageUrl: "/templates/webp/lugas.webp",
+		tags: ["One column", "ATS friendly", "Indonesian format", "Accent color", "Developer", "IT"],
+		style: "technical",
+	},
+	garis: {
+		name: "Garis",
+		description: msg`The name in bold over one line of contacts split by bars, small capital section titles over a thin grey line, and the position in bold over the organisation in grey. Suits teachers and graduates.`,
+		imageUrl: "/templates/webp/garis.webp",
+		tags: ["One column", "ATS friendly", "Indonesian format", "Minimal", "Teacher", "Fresh graduate"],
+		style: "editorial",
+	},
+	potret: {
+		name: "Potret",
+		description: msg`A square photo beside the name, contacts with icons, widely spaced section titles over a rule and justified paragraphs. For marketing, sales and service roles where a photo is expected.`,
+		imageUrl: "/templates/webp/potret.webp",
+		tags: ["One column", "ATS friendly", "Photo", "Indonesian format", "Marketing", "Sales"],
+		style: "editorial",
+	},
 	swiss: {
 		name: "Swiss",
 		description: msg`One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for most industries, from operations to consulting.`,

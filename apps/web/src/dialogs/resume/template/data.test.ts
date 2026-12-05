@@ -8,10 +8,13 @@ describe("template metadata", () => {
 	});
 
 	it("puts the Indonesian ATS templates first, then the newer ones", () => {
-		expect(Object.keys(templates).slice(0, 10)).toEqual([
+		expect(Object.keys(templates).slice(0, 13)).toEqual([
 			"formal",
 			"klasik",
 			"tegas",
+			"lugas",
+			"garis",
+			"potret",
 			"swiss",
 			"compact",
 			"timeline",
@@ -24,6 +27,9 @@ describe("template metadata", () => {
 			"formal",
 			"klasik",
 			"tegas",
+			"lugas",
+			"garis",
+			"potret",
 			"swiss",
 			"compact",
 			"timeline",
