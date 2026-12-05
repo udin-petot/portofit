@@ -17,10 +17,10 @@ import { PdfPasswordRequiredError, PdfTooLargeError, PdfUnreadableError } from "
 import { getPdfCategoryDescription, getPdfCategoryLabel, getPdfFindingMessage } from "./messages";
 import { savePendingImport, takePendingImport } from "./pending-import";
 import { runAtsCheck } from "./run-ats-check";
-import { trackUsage } from "@/libs/usage";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { ENTER_CLASS, POP_CLASS, stagger } from "@/libs/motion";
 import { client } from "@/libs/orpc/client";
+import { trackUsage } from "@/libs/usage";
 
 // PDF.js and the importers load only once there is a file, so the page's first screen stays light and prerenderable.
 const PdfViewer = lazy(() =>
@@ -29,7 +29,7 @@ const PdfViewer = lazy(() =>
 const loadReadFile = () => import("@/features/resume/import/read-file");
 
 const MAX_POSTING = 20_000;
-const SAMPLE = { url: "/templates/pdf/onyx.pdf", name: "Sample resume.pdf" };
+const SAMPLE_URL = "/templates/pdf/onyx.pdf";
 
 type State =
 	| { name: "idle"; error?: string }
@@ -150,7 +150,7 @@ export function AtsChecker({ signedIn, importPending }: AtsCheckerProps) {
 
 async function fetchSample() {
 	try {
-		const res = await fetch(SAMPLE.url);
+		const res = await fetch(SAMPLE_URL);
 		return res.ok ? await res.blob() : null;
 	} catch {
 		return null;
@@ -174,7 +174,7 @@ function Idle({ error, posting, onPosting, onFile }: IdleProps) {
 	const sample = async () => {
 		setSampleError(undefined);
 		const blob = await fetchSample();
-		if (blob) onFile(new File([blob], SAMPLE.name, { type: "application/pdf" }));
+		if (blob) onFile(new File([blob], t`Sample resume.pdf`, { type: "application/pdf" }));
 		else setSampleError(t`Couldn't load the sample file. Try again.`);
 	};
 

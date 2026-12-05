@@ -51,4 +51,18 @@ describe("id-ID catalog", () => {
 			.map((entry) => entry.id);
 		expect(untranslated).toEqual([]);
 	});
+
+	it("speaks to the visitor as kamu on the ATS checker, without machine-translated slips", () => {
+		const atsMeta = "Check whether software can read your resume PDF.";
+		const slips = [/\bAnda\b/, /perpustakaan/, /kehilangan uang/, /mengeluarkan biaya/, /\bPDFs\b/, /resume kamu PDF/];
+		const offending = catalog
+			.filter(
+				(entry) =>
+					entry.references.some((reference) => reference.startsWith("src/features/ats-checker/")) ||
+					entry.id.startsWith(atsMeta),
+			)
+			.filter((entry) => entry.translation.trim() === "" || slips.some((slip) => slip.test(entry.translation)))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(offending).toEqual([]);
+	});
 });
