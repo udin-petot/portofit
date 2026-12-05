@@ -1,6 +1,6 @@
 import type { Template } from "../templates";
 import type { ResumeData } from "./data";
-import { templateLayouts, withTemplate } from "../templates";
+import { withTemplate } from "../templates";
 import { indonesianSampleResumeData } from "./sample-id";
 
 const noWebsite = { url: "", label: "", inlineLink: false };
@@ -156,24 +156,18 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 	return data;
 })();
 
-/** One-column templates drawn around a photo; every two-column template shows it too. */
-const photoTemplates: ReadonlySet<Template> = new Set(["onyx", "persian", "humanist", "potret"]);
 /** Templates whose reference layout lists skills as bullets in two columns. */
 const twoColumnSkillTemplates: ReadonlySet<Template> = new Set(["tegas", "potret"]);
 
 /**
- * The preview CV as one template shows it: the template's own fonts and accent, a photo where the layout is built
- * around one, and skills in two columns where its reference lists them that way. The gallery thumbnails and the
- * public preview page both use it, so they show the same CV. `pictureUrl` replaces the site path for renderers that
- * cannot fetch one (the thumbnail script passes a data URL).
+ * The preview CV as one template shows it: the template's own fonts and accent, and skills in two columns where its
+ * reference lists them that way. The photo stays hidden on every template, because PortoFit users rarely put one on
+ * their CV; a template still draws one when the user adds it. The gallery thumbnails and the public preview page both
+ * use this, so they show the same CV.
  */
-export function templatePreviewResumeData(
-	template: Template,
-	pictureUrl: string = indonesianPreviewResumeData.picture.url,
-): ResumeData {
+export function templatePreviewResumeData(template: Template): ResumeData {
 	const data = withTemplate(structuredClone(indonesianPreviewResumeData), template);
-	const showPhoto = templateLayouts[template].columns === 2 || photoTemplates.has(template);
-	data.picture = { ...data.picture, hidden: !showPhoto, url: pictureUrl };
+	data.picture = { ...data.picture, hidden: true };
 
 	if (twoColumnSkillTemplates.has(template)) {
 		data.sections.skills.columns = 2;

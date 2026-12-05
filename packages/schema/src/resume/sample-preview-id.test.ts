@@ -1,23 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { templateDesigns } from "../templates";
+import { templateDesigns, templateSchema } from "../templates";
 import { parseResumeData } from "./data";
 import { indonesianPreviewResumeData, templatePreviewResumeData } from "./sample-preview-id";
 
 describe("templatePreviewResumeData", () => {
-	it("shows the photo on templates drawn around one, so the preview page matches the gallery thumbnail", () => {
-		const potret = templatePreviewResumeData("potret");
-		const azurill = templatePreviewResumeData("azurill");
-
-		expect(potret.picture.hidden).toBe(false);
-		expect(potret.picture.url).toBe("/photos/sample-picture.jpg");
-		expect(azurill.picture.hidden).toBe(false);
-		expect(templatePreviewResumeData("bersih").picture.hidden).toBe(true);
-	});
-
-	it("takes another photo address, for renderers that cannot fetch a site path", () => {
-		expect(templatePreviewResumeData("potret", "data:image/jpeg;base64,AA").picture.url).toBe(
-			"data:image/jpeg;base64,AA",
-		);
+	it("hides the photo on every template, since PortoFit users rarely put one on their CV", () => {
+		for (const template of templateSchema.options) {
+			expect(templatePreviewResumeData(template).picture.hidden, template).toBe(true);
+		}
 	});
 
 	it("lists skills in two columns where the template's reference does", () => {

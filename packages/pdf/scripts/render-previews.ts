@@ -14,13 +14,9 @@ const outDir = resolve(process.argv[2] ?? process.env.TMPDIR ?? ".", "portofit-p
 
 await mkdir(outDir, { recursive: true });
 
-const photo = `data:image/jpeg;base64,${(
-	await readFile(new URL("../../../apps/web/public/photos/sample-picture.jpg", import.meta.url))
-).toString("base64")}`;
-
 for (const template of templateSchema.options) {
-	// The same CV the public preview page renders, with the photo inlined because Node cannot fetch a site path.
-	const data = templatePreviewResumeData(template, photo);
+	// The same CV the public preview page renders.
+	const data = templatePreviewResumeData(template);
 
 	const { pdf } = await renderResume(forme, {
 		data,
