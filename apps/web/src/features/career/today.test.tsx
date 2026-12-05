@@ -1,0 +1,68 @@
+// @vitest-environment happy-dom
+import type { ReactNode } from "react";
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { i18n } from "@lingui/core";
+import { I18nProvider } from "@lingui/react";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+
+const state: { applications: unknown[]; facts: unknown[] } = { applications: [], facts: [] };
+
+vi.mock("@tanstack/react-router", () => ({
+	Link: ({ to, children, className }: { to: string; children: ReactNode; className?: string }) => (
+		<a href={to} className={className}>
+			{children}
+		</a>
+	),
+	useRouteContext: () => ({ session: { user: { timezone: "UTC" } } }),
+}));
+vi.mock("@/libs/orpc/client", () => {
+	const query = (key: string, read: () => unknown) => () => ({ queryKey: [key], queryFn: async () => read() });
+	return {
+		orpc: {
+			applications: { list: { queryOptions: query("applications", () => state.applications) } },
+			career: {
+				facts: { queryOptions: query("facts", () => state.facts) },
+				savedItems: { queryOptions: query("saved", () => []) },
+			},
+		},
+	};
+});
+
+const { TodayPage } = await import("./today");
+
+const mount = () =>
+	render(
+		<I18nProvider i18n={i18n}>
+			<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+				<TodayPage />
+			</QueryClientProvider>
+		</I18nProvider>,
+	);
+
+beforeEach(() => {
+	i18n.loadAndActivate({ locale: "en-US", messages: {} });
+	state.applications = [];
+	state.facts = [];
+});
+afterEach(cleanup);
+
+describe("Prepare overview", () => {
+	it("gives a new account one invitation and no shortcut cards", async () => {
+		mount();
+
+		expect(await screen.findByText("Start with the job you're chasing")).toBeTruthy();
+		expect(screen.getByRole("link", { name: /Add my first job/ })).toBeTruthy();
+		expect(screen.queryByText("Start here")).toBeNull();
+		expect(screen.queryByRole("list", { name: "Prepare" })).toBeNull();
+	});
+
+	it("brings the shortcuts back once the account has an application", async () => {
+		state.applications = [{ id: "app-1", status: "applied", activity: [], appliedAt: new Date().toISOString() }];
+		mount();
+
+		expect(await screen.findByRole("list", { name: "Prepare" })).toBeTruthy();
+		expect(await screen.findByText("Start here")).toBeTruthy();
+		expect(screen.queryByText("Start with the job you're chasing")).toBeNull();
+	});
+});

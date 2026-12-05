@@ -39,13 +39,26 @@ type ScheduleProps = { schedule: string | undefined; onScheduleChange: (schedule
 /** Career → Overview: where to start, the three places to prepare in, and the next interview. */
 export function TodayPage() {
 	const now = useNow();
+	const applications = useQuery(applicationsListQueryOptions());
+	const facts = useQuery(orpc.career.facts.queryOptions({ input: { applicationId: null, all: true } }));
+	const ready = !applications.isPending && !facts.isPending && !applications.isError && !facts.isError;
+	const hasApplication = (applications.data?.length ?? 0) > 0;
+	const hasProfile = (facts.data?.length ?? 0) > 0;
+	// A new account gets one invitation, not three empty blocks and three shortcut cards under the page's own tabs.
+	const fresh = ready && !hasApplication && !hasProfile;
 
 	return (
 		// A row, not a grid: with no interview coming up, the cards take the full width instead of leaving a gap.
 		<div className="flex flex-col gap-6 lg:flex-row lg:items-start">
 			<div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-7">
-				<StartHere className="order-2 lg:order-none" />
-				<PrepareCards className="order-3 lg:order-none" />
+				<StartHere
+					className="order-2 lg:order-none"
+					hasApplication={hasApplication}
+					hasProfile={hasProfile}
+					ready={ready}
+					fresh={fresh}
+				/>
+				{!fresh && <PrepareCards className="order-3 lg:order-none" />}
 			</div>
 			<ComingUp now={now} className="order-1 lg:order-none lg:w-80 lg:shrink-0 xl:w-[380px]" />
 		</div>
@@ -136,15 +149,43 @@ export function RolesView({ schedule, onScheduleChange, className }: RolesViewPr
 	);
 }
 
-/** A short, state-aware guide for a new account. It disappears once the profile and first application exist. */
-function StartHere({ className }: { className?: string }) {
-	const applications = useQuery(applicationsListQueryOptions());
-	const facts = useQuery(orpc.career.facts.queryOptions({ input: { applicationId: null, all: true } }));
+type StartHereProps = {
+	className?: string;
+	ready: boolean;
+	hasApplication: boolean;
+	hasProfile: boolean;
+	/** A brand-new account: one invitation instead of a three-step list above three unused shortcuts. */
+	fresh: boolean;
+};
 
-	if (applications.isPending || facts.isPending || applications.isError || facts.isError) return null;
-	const hasApplication = (applications.data?.length ?? 0) > 0;
-	const hasProfile = (facts.data?.length ?? 0) > 0;
+/** The one invitation a new account sees; it disappears once the profile and first application exist. */
+function StartHere({ className, ready, hasApplication, hasProfile, fresh }: StartHereProps) {
+	if (!ready) return null;
 	if (hasApplication && hasProfile) return null;
+
+	if (fresh) {
+		return (
+			<section aria-labelledby="start-here" className={cn("rounded-xl border border-line bg-surface p-5", className)}>
+				<p id="start-here" className="text-base font-semibold">
+					<Trans>Start with the job you're chasing</Trans>
+				</p>
+				<p className="mt-1.5 max-w-[52ch] text-[13px] leading-5 text-ink-2">
+					<Trans>
+						Save the posting once. PortoFit then tailors your resume and cover letter to it, shows your match score, and
+						keeps everything for that job in one place.
+					</Trans>
+				</p>
+				<Link
+					to="/dashboard/applications"
+					search={{ create: true }}
+					className={cn(buttonVariants({ size: "sm" }), "mt-4")}
+				>
+					<Icon name="plus" size={16} />
+					<Trans>Add my first job</Trans>
+				</Link>
+			</section>
+		);
+	}
 
 	const steps = [
 		{
