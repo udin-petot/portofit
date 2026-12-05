@@ -212,10 +212,23 @@
 	}
 }
 
-/* Reduced motion renders every scene at its end state; the pinned scenes also collapse to one screen. */
+/* Reduced motion renders every scene at its end state, one screen per pinned scene. */
 @media (prefers-reduced-motion: reduce) {
 	.landing [data-scene] {
 		--p: 1;
+	}
+
+	/* The scroll-timeline animation would keep driving --p from the scroll position, overriding the value above. */
+	.landing:not(.js-live) [data-scene] {
+		animation: none;
+	}
+
+	/*
+	 * Scene heights are utilities, and `min-[900px]:h-[…vh]` comes after `motion-reduce:h-svh` in the stylesheet, so it
+	 * wins. This rule is unlayered, which beats every utility, so a pinned scene is one screen tall at any width.
+	 */
+	.landing [data-scene][data-pin] {
+		height: 100svh;
 	}
 }
 
