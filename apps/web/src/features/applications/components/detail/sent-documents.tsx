@@ -49,7 +49,8 @@ type SentDocumentsProps = { application: Application; disabled: boolean };
 
 /**
  * WHAT YOU SENT: the linked resume (opening the version that was sent, read-only, with a way back to the latest) and
- * the linked letter. Without them: Tailor a resume and Write a letter. Uploaded PDFs stay under "Attach a file".
+ * the linked letter. Before applying, without them: Prepare a resume and Write a letter. After, only the PDFs that went out
+ * can be attached.
  */
 export function SentDocuments({ application, disabled }: SentDocumentsProps) {
 	const { i18n } = useLingui();
@@ -57,7 +58,13 @@ export function SentDocuments({ application, disabled }: SentDocumentsProps) {
 	const invalidate = useInvalidateApplications();
 	const openDialog = useDialogStore((state) => state.openDialog);
 	const { data: documents } = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
-	const [attaching, setAttaching] = useState(Boolean(application.resumeFileUrl || application.coverLetterUrl));
+	// Preparing a resume or a letter is for a job not yet applied to. Once it is sent, only attaching what went out is left.
+	const preparing = application.status === "saved";
+	const [attaching, setAttaching] = useState(
+		!preparing || Boolean(application.resumeFileUrl || application.coverLetterUrl),
+	);
+	const attachResume = preparing || !application.resumeId || Boolean(application.resumeFileUrl);
+	const attachLetter = preparing || !application.coverLetterId || Boolean(application.coverLetterUrl);
 
 	const update = useMutation({
 		...orpc.applications.update.mutationOptions(),
@@ -148,7 +155,7 @@ export function SentDocuments({ application, disabled }: SentDocumentsProps) {
 				</SentDocumentRow>
 			)}
 
-			{(!application.resumeId || !application.coverLetterId) && (
+			{preparing && (!application.resumeId || !application.coverLetterId) && (
 				<div className="flex flex-wrap gap-1.5">
 					{!application.resumeId && (
 						<Button
@@ -176,38 +183,44 @@ export function SentDocuments({ application, disabled }: SentDocumentsProps) {
 			)}
 
 			{attaching ? (
-				<div className="grid gap-1.5">
-					<FileAttachmentField
-						value={
-							application.resumeFileUrl
-								? { url: application.resumeFileUrl, name: application.resumeFileName || t`Resume file` }
-								: null
-						}
-						attachLabel={t`Attach a resume file (PDF)`}
-						disabled={disabled || update.isPending}
-						onChange={(value) =>
-							update.mutate({
-								id: application.id,
-								...(value ? { resumeFile: value } : { resumeFileUrl: null, resumeFileName: null }),
-							})
-						}
-					/>
-					<FileAttachmentField
-						value={
-							application.coverLetterUrl
-								? { url: application.coverLetterUrl, name: application.coverLetterName || t`Cover letter file` }
-								: null
-						}
-						attachLabel={t`Attach a cover letter file (PDF)`}
-						disabled={disabled || update.isPending}
-						onChange={(value) =>
-							update.mutate({
-								id: application.id,
-								...(value ? { coverLetterFile: value } : { coverLetterUrl: null, coverLetterName: null }),
-							})
-						}
-					/>
-				</div>
+				(attachResume || attachLetter) && (
+					<div className="grid gap-1.5">
+						{attachResume && (
+							<FileAttachmentField
+								value={
+									application.resumeFileUrl
+										? { url: application.resumeFileUrl, name: application.resumeFileName || t`Resume file` }
+										: null
+								}
+								attachLabel={t`Attach a resume file (PDF)`}
+								disabled={disabled || update.isPending}
+								onChange={(value) =>
+									update.mutate({
+										id: application.id,
+										...(value ? { resumeFile: value } : { resumeFileUrl: null, resumeFileName: null }),
+									})
+								}
+							/>
+						)}
+						{attachLetter && (
+							<FileAttachmentField
+								value={
+									application.coverLetterUrl
+										? { url: application.coverLetterUrl, name: application.coverLetterName || t`Cover letter file` }
+										: null
+								}
+								attachLabel={t`Attach a cover letter file (PDF)`}
+								disabled={disabled || update.isPending}
+								onChange={(value) =>
+									update.mutate({
+										id: application.id,
+										...(value ? { coverLetterFile: value } : { coverLetterUrl: null, coverLetterName: null }),
+									})
+								}
+							/>
+						)}
+					</div>
+				)
 			) : (
 				<button
 					type="button"

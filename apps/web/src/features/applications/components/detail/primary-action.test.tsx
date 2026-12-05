@@ -65,6 +65,16 @@ describe("application panel", () => {
 		expect(isPrimary(screen.getByRole("button", { name: "Write a letter" }))).toBe(false);
 	});
 
+	it("offers only attachments once the application has been sent", () => {
+		mount(<SentDocuments application={{ ...application, status: "applied" } as Application} disabled={false} />);
+
+		expect(screen.queryByRole("button", { name: "Prepare a resume" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Write a letter" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Attach a file instead" })).toBeNull();
+		expect(screen.getByText("Attach a resume file (PDF)")).toBeTruthy();
+		expect(screen.getByText("Attach a cover letter file (PDF)")).toBeTruthy();
+	});
+
 	it("makes the workspace the panel's one primary action", () => {
 		mount(<OpenWorkspaceButton application={application} />);
 
