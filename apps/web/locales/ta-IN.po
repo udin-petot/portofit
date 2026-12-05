@@ -319,6 +319,11 @@ msgstr "{1}-இல் {0} என்பது உங்கள் நேர மண
 msgid "{0} interview"
 msgstr "{0} நேர்காணல்"
 
+#. placeholder {0}: pendingPlan?.name
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "{0} is waiting for payment."
+msgstr ""
+
 #. placeholder {0}: entries.length
 #: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
@@ -1040,6 +1045,10 @@ msgstr "வலுவான பொருத்தம், தீர்க்க �
 
 #: src/features/career/workspace/shell.tsx
 msgid "A tailored resume and a cover letter are one click on the Prepare tab."
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "a tailored resume, a cover letter and a match score for one job."
 msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
@@ -1890,6 +1899,7 @@ msgid "application"
 msgstr ""
 
 #: src/features/applications/components/interview-dialog.tsx
+#: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/documents/documents-page.tsx
@@ -1919,10 +1929,6 @@ msgstr ""
 #: src/features/billing/payment-dialog.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "application credits"
-msgstr ""
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Application credits"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -1982,6 +1988,7 @@ msgstr "விண்ணப்பம் புதுப்பிக்கப்�
 msgid "Application updated."
 msgstr "விண்ணப்பம் புதுப்பிக்கப்பட்டது."
 
+#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2331,6 +2338,13 @@ msgstr "காப்பு குறியீடுகள் கிளிப்�
 msgid "Balance now: {balanceText}."
 msgstr ""
 
+#. placeholder {0}: value(data?.application)
+#. placeholder {1}: value(data?.interview)
+#. placeholder {2}: value(data?.coach)
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "Balance: {0} application, {1} interview, {2} Coach"
+msgstr ""
+
 #: src/features/homepage/sheet.tsx
 msgid "Banner"
 msgstr "பேனர்"
@@ -2520,6 +2534,11 @@ msgstr "பொட்டுக்குறியிடப்பட்ட பட�
 msgid "Buy"
 msgstr ""
 
+#. placeholder {0}: copy.name
+#: src/features/billing/pricing.tsx
+msgid "Buy {0}"
+msgstr ""
+
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Buy a credit"
 msgstr ""
@@ -2543,10 +2562,6 @@ msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
 msgid "Buy credits to continue."
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Buy only what you need right now."
 msgstr ""
 
 #: src/features/auth/pages/register.tsx
@@ -2602,10 +2617,6 @@ msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Cancelling…"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -2705,6 +2716,10 @@ msgstr "பிரிவு தலைப்புகள் மற்றும் 
 #: src/features/settings/account/profile.tsx
 msgid "Changing it sends a confirmation to the new address. Your username is part of every public link."
 msgstr "அதை மாற்றினால், புதிய முகவரிக்கு உறுதிப்படுத்தல் அனுப்பப்படும். உங்கள் பயனர்பெயர் ஒவ்வொரு பொது இணைப்பிலும் ஒரு பகுதியாகும்."
+
+#: src/features/billing/pricing.tsx
+msgid "Chat with the admin on WhatsApp"
+msgstr ""
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/header.tsx
@@ -3024,7 +3039,6 @@ msgstr ""
 #: src/features/billing/plan-copy.ts
 #: src/features/quota/page.tsx
 #: src/routes/dashboard/akun.tsx
-#: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
 msgstr ""
 
@@ -3999,6 +4013,10 @@ msgstr ""
 msgid "Credits"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "Credits do not expire."
+msgstr ""
+
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop and Upload"
 msgstr "படத்தை செதுக்கி பதிவேற்றவும்"
@@ -4688,10 +4706,6 @@ msgstr "டச்சு"
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "நீங்கள் கருத்து பெறும் ஒவ்வொரு பதிலும் இங்கே வைக்கப்படும், புதியவை முதலில்."
 
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
-msgstr ""
-
 #: src/features/career/workspace/fit.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
 msgstr "வேலை அறிவிப்பில் உள்ள ஒவ்வொரு தேவையும் உங்கள் அறிவுத் தளத்தில் உள்ள உண்மைகள் மற்றும் கதைகளுடன் சரிபார்க்கப்படும். இடைவெளிகள் சான்று இல்லாததாகவே காட்டப்படும், திறன் இல்லாததாக ஒருபோதும் அல்ல."
@@ -5035,10 +5049,6 @@ msgstr "வேலை இடுகை வலியுறுத்தும் ஒ
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "ஒவ்வொரு வாரமும்"
-
-#: src/features/billing/pricing.tsx
-msgid "Everything for one job hunt, at a lower price."
-msgstr ""
 
 #. placeholder {0}: application.company
 #: src/features/career/workspace/saved.tsx
@@ -5999,10 +6009,6 @@ msgstr "எத்தனை முறை"
 msgid "How to pay"
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "How to pay: scan, upload the proof, then an admin checks it"
-msgstr ""
-
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "கோப்பை எவ்வாறு காண்பிப்பது"
@@ -6233,6 +6239,7 @@ msgid "Interface only. Each resume sets its own language in Design."
 msgstr "இடைமுகம் மட்டுமே. ஒவ்வொரு ரெஸ்யூமே வடிவமைப்பில் அதன் சொந்த மொழியை அமைக்கிறது."
 
 #: src/features/applications/stages.ts
+#: src/features/billing/pricing.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/homepage/prepare.tsx
 #: src/features/homepage/sections.tsx
@@ -6253,10 +6260,6 @@ msgstr ""
 #: src/features/billing/payment-dialog.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "interview credits"
-msgstr ""
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Interview credits"
 msgstr ""
 
 #: src/features/career/workspace/debrief.tsx
@@ -6333,6 +6336,10 @@ msgstr "14 வாடிக்கையாளர்களை நேர்கா�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "நேர்காணல் செய்பவர்"
+
+#: src/features/billing/pricing.tsx
+msgid "Interviews"
+msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7415,10 +7422,6 @@ msgstr "நடுத்தர"
 msgid "Mentor other designers"
 msgstr "மற்ற வடிவமைப்பாளர்களுக்கு வழிகாட்டுதல்"
 
-#: src/features/billing/pricing.tsx
-msgid "Menyiapkan…"
-msgstr ""
-
 #: src/features/assistant/conversation.tsx
 msgid "Message copied"
 msgstr ""
@@ -8451,10 +8454,6 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "நீங்கள் ஒரு சில வேலை விண்ணப்பங்களை அனுப்பியதும், அவர்கள் எவ்வளவு தூரம் வருகிறார்கள் மற்றும் மக்கள் எவ்வளவு விரைவாக பதிலளிக்கிறார்கள் என்பதை இது காட்டுகிறது."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
-msgstr ""
-
-#: src/features/billing/pricing.tsx
 msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 msgstr ""
 
@@ -8482,12 +8481,12 @@ msgstr ""
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
 msgstr ""
 
-#: src/features/career/workspace/prepare-bar.tsx
-msgid "One credit: a tailored resume, a cover letter, and a match score for this job."
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "One credit pays for one result. No subscription, and credits do not expire."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "One feature, enough for a few tries."
+#: src/features/career/workspace/prepare-bar.tsx
+msgid "One credit: a tailored resume, a cover letter, and a match score for this job."
 msgstr ""
 
 #: src/features/homepage/check.tsx
@@ -8500,6 +8499,14 @@ msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "One job, <0>one resume.</0>"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "one message once this week's free messages are used."
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "one practice session for one interview."
 msgstr ""
 
 #: src/features/auth/pages/consent.tsx
@@ -8811,9 +8818,17 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr "வடிவமைப்பு அமைப்பைப் பொறுப்பேற்று மேம்படுத்துதல்"
 
+#: src/features/billing/pricing.tsx
+msgid "Package"
+msgstr ""
+
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9508,6 +9523,9 @@ msgid "Previous month"
 msgstr "முந்தைய மாதம்"
 
 #: src/features/billing/pricing.tsx
+msgid "Price"
+msgstr ""
+
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
 msgid "Pricing"
@@ -10648,10 +10666,6 @@ msgstr ""
 #: src/features/resume/share/history-tab.tsx
 msgid "Save"
 msgstr "சேமி"
-
-#: src/features/billing/pricing.tsx
-msgid "Save {savings}%"
-msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -14103,6 +14117,10 @@ msgstr "முக்கியமானவை"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What matters to you"
 msgstr "உங்களுக்கு முக்கியமானவை"
+
+#: src/features/billing/pricing.tsx
+msgid "What one credit covers"
+msgstr ""
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What should change?"

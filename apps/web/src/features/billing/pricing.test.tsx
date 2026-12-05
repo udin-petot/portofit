@@ -8,9 +8,11 @@ import { I18nProvider } from "@lingui/react";
 i18n.loadAndActivate({ locale: "en", messages: {} });
 
 const refetch = vi.fn();
+const failed = { data: undefined, isLoading: false, isError: true, refetch };
+let queryResult: Record<string, unknown> = failed;
 
 vi.mock("@tanstack/react-query", () => ({
-	useQuery: () => ({ data: undefined, isLoading: false, isError: true, refetch }),
+	useQuery: () => queryResult,
 	useMutation: () => ({ mutateAsync: vi.fn() }),
 	useQueryClient: () => ({ invalidateQueries: vi.fn() }),
 }));
@@ -79,5 +81,53 @@ describe("PlanList", () => {
 		expect(screen.getByText("Packages couldn't be loaded.")).toBeTruthy();
 		fireEvent.click(screen.getByText("Try again"));
 		expect(refetch).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe("PlanList table", () => {
+	it("lists every plan as a row whose buy button names the plan, without made-up savings", () => {
+		queryResult = {
+			data: {
+				gateway: "paywuz",
+				plans: [
+					{
+						code: "karier-lengkap",
+						name: "Karier Lengkap",
+						kind: "bundle",
+						priceIdr: 35_000,
+						compareAtIdr: 68_000,
+						description: null,
+						items: [
+							{ kind: "application", credits: 3 },
+							{ kind: "interview", credits: 2 },
+							{ kind: "coach", credits: 30 },
+						],
+					},
+					{
+						code: "lamaran",
+						name: "Lamaran",
+						kind: "application",
+						priceIdr: 10_000,
+						compareAtIdr: null,
+						description: null,
+						items: [{ kind: "application", credits: 1 }],
+					},
+				],
+			},
+			isLoading: false,
+			isError: false,
+			refetch,
+		};
+		try {
+			renderInI18n(<PlanList signedIn />);
+
+			expect(screen.getByRole("button", { name: "Buy Complete Career Bundle" })).toBeTruthy();
+			expect(screen.getByRole("button", { name: "Buy Resume + Cover Letter per Application" })).toBeTruthy();
+			expect(screen.getByText("Most popular")).toBeTruthy();
+			expect(screen.queryByText(/Save \d+%/)).toBeNull();
+			expect(screen.queryByText(/68\.000/)).toBeNull();
+		} finally {
+			queryResult = failed;
+		}
 	});
 });

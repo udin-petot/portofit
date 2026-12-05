@@ -315,6 +315,11 @@ msgstr "{0} in {1} is {2} in your timezone ({preferredZone})."
 msgid "{0} interview"
 msgstr "{0} interview"
 
+#. placeholder {0}: pendingPlan?.name
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "{0} is waiting for payment."
+msgstr "{0} is waiting for payment."
+
 #. placeholder {0}: entries.length
 #: src/features/templates/gallery.tsx
 msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
@@ -1037,6 +1042,10 @@ msgstr "A strong match, with one question to resolve"
 #: src/features/career/workspace/shell.tsx
 msgid "A tailored resume and a cover letter are one click on the Prepare tab."
 msgstr "A tailored resume and a cover letter are one click on the Prepare tab."
+
+#: src/features/billing/pricing.tsx
+msgid "a tailored resume, a cover letter and a match score for one job."
+msgstr "a tailored resume, a cover letter and a match score for one job."
 
 #: src/features/career/workspace/prepare.tsx
 msgid "A timed plan, your opening, the stories to bring and questions to ask. It becomes your checklist 10 minutes before the call."
@@ -1886,6 +1895,7 @@ msgid "application"
 msgstr "application"
 
 #: src/features/applications/components/interview-dialog.tsx
+#: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/documents/documents-page.tsx
@@ -1916,10 +1926,6 @@ msgstr "application credit"
 #: src/routes/dashboard/akun.tsx
 msgid "application credits"
 msgstr "application credits"
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Application credits"
-msgstr "Application credits"
 
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Application credits left: {credits}."
@@ -1978,6 +1984,7 @@ msgstr "Application updated"
 msgid "Application updated."
 msgstr "Application updated."
 
+#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2327,6 +2334,13 @@ msgstr "Backup codes copied to clipboard."
 msgid "Balance now: {balanceText}."
 msgstr "Balance now: {balanceText}."
 
+#. placeholder {0}: value(data?.application)
+#. placeholder {1}: value(data?.interview)
+#. placeholder {2}: value(data?.coach)
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "Balance: {0} application, {1} interview, {2} Coach"
+msgstr "Balance: {0} application, {1} interview, {2} Coach"
+
 #: src/features/homepage/sheet.tsx
 msgid "Banner"
 msgstr "Banner"
@@ -2516,6 +2530,11 @@ msgstr "Bulleted list"
 msgid "Buy"
 msgstr "Buy"
 
+#. placeholder {0}: copy.name
+#: src/features/billing/pricing.tsx
+msgid "Buy {0}"
+msgstr "Buy {0}"
+
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Buy a credit"
 msgstr "Buy a credit"
@@ -2540,10 +2559,6 @@ msgstr "Buy credits"
 #: src/features/billing/credit-dialog.tsx
 msgid "Buy credits to continue."
 msgstr "Buy credits to continue."
-
-#: src/features/billing/pricing.tsx
-msgid "Buy only what you need right now."
-msgstr "Buy only what you need right now."
 
 #: src/features/auth/pages/register.tsx
 msgid "By signing up with Google or GitHub, you agree to the <0>Terms of Service</0> and <1>Privacy Policy</1>."
@@ -2599,10 +2614,6 @@ msgstr "Cancel order"
 #: src/features/billing/payment-dialog.tsx
 msgid "Cancelling…"
 msgstr "Cancelling…"
-
-#: src/features/billing/pricing.tsx
-msgid "Cara bayar: pindai QRIS, kredit masuk otomatis"
-msgstr "Cara bayar: pindai QRIS, kredit masuk otomatis"
 
 #: src/features/billing/pricing.tsx
 msgid "Career bundles"
@@ -2701,6 +2712,10 @@ msgstr "Changes section titles and date words only, not your content."
 #: src/features/settings/account/profile.tsx
 msgid "Changing it sends a confirmation to the new address. Your username is part of every public link."
 msgstr "Changing it sends a confirmation to the new address. Your username is part of every public link."
+
+#: src/features/billing/pricing.tsx
+msgid "Chat with the admin on WhatsApp"
+msgstr "Chat with the admin on WhatsApp"
 
 #: src/features/homepage/check.tsx
 #: src/features/homepage/header.tsx
@@ -3020,7 +3035,6 @@ msgstr "Coach message"
 #: src/features/billing/plan-copy.ts
 #: src/features/quota/page.tsx
 #: src/routes/dashboard/akun.tsx
-#: src/routes/dashboard/beli-kredit.tsx
 msgid "Coach messages"
 msgstr "Coach messages"
 
@@ -3995,6 +4009,10 @@ msgstr "Credit history"
 msgid "Credits"
 msgstr "Credits"
 
+#: src/features/billing/pricing.tsx
+msgid "Credits do not expire."
+msgstr "Credits do not expire."
+
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Crop and Upload"
 msgstr "Crop and Upload"
@@ -4684,10 +4702,6 @@ msgstr "Dutch"
 msgid "Each answer you get feedback on is kept here, newest first."
 msgstr "Each answer you get feedback on is kept here, newest first."
 
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
-msgstr "Each credit pays for one result: a tailored application, an interview practice session or a Coach message. No subscription, and credits do not expire."
-
 #: src/features/career/workspace/fit.tsx
 msgid "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
 msgstr "Each requirement in the posting is checked against the facts and stories in your Knowledge. Gaps show as missing evidence, never missing ability."
@@ -5031,10 +5045,6 @@ msgstr "Every term the posting stresses is already there."
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "Every week"
-
-#: src/features/billing/pricing.tsx
-msgid "Everything for one job hunt, at a lower price."
-msgstr "Everything for one job hunt, at a lower price."
 
 #. placeholder {0}: application.company
 #: src/features/career/workspace/saved.tsx
@@ -5995,10 +6005,6 @@ msgstr "How often"
 msgid "How to pay"
 msgstr "How to pay"
 
-#: src/features/billing/pricing.tsx
-msgid "How to pay: scan, upload the proof, then an admin checks it"
-msgstr "How to pay: scan, upload the proof, then an admin checks it"
-
 #: src/features/ats-checker/checker.tsx
 msgid "How to show the file"
 msgstr "How to show the file"
@@ -6229,6 +6235,7 @@ msgid "Interface only. Each resume sets its own language in Design."
 msgstr "Interface only. Each resume sets its own language in Design."
 
 #: src/features/applications/stages.ts
+#: src/features/billing/pricing.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/homepage/prepare.tsx
 #: src/features/homepage/sections.tsx
@@ -6250,10 +6257,6 @@ msgstr "interview credit"
 #: src/routes/dashboard/akun.tsx
 msgid "interview credits"
 msgstr "interview credits"
-
-#: src/routes/dashboard/beli-kredit.tsx
-msgid "Interview credits"
-msgstr "Interview credits"
 
 #: src/features/career/workspace/debrief.tsx
 msgid "Interview debrief"
@@ -6329,6 +6332,10 @@ msgstr "Interviewed 14 customers, mapped three drop-off points and prototyped a 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "Interviewer"
+
+#: src/features/billing/pricing.tsx
+msgid "Interviews"
+msgstr "Interviews"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7411,10 +7418,6 @@ msgstr "Medium"
 msgid "Mentor other designers"
 msgstr "Mentor other designers"
 
-#: src/features/billing/pricing.tsx
-msgid "Menyiapkan…"
-msgstr "Menyiapkan…"
-
 #: src/features/assistant/conversation.tsx
 msgid "Message copied"
 msgstr "Message copied"
@@ -8447,10 +8450,6 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "Once you've sent a few applications, this shows how far they get and how quickly people reply."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
-msgstr "One application credit covers one Prepare this application: a tailored resume, a cover letter and a match score for one job. One interview credit covers one practice session for one interview. One Coach credit covers one message once this week's free messages are used. Credits do not expire."
-
-#: src/features/billing/pricing.tsx
 msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 msgstr "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 
@@ -8478,13 +8477,13 @@ msgstr "One column with compact spacing and standard headings. Built for early-c
 msgid "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
 msgstr "One column with every section on an accent rail: a thin line and a dot per entry. Dates stay right-aligned and the text order stays ATS-safe."
 
+#: src/routes/dashboard/beli-kredit.tsx
+msgid "One credit pays for one result. No subscription, and credits do not expire."
+msgstr "One credit pays for one result. No subscription, and credits do not expire."
+
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "One credit: a tailored resume, a cover letter, and a match score for this job."
 msgstr "One credit: a tailored resume, a cover letter, and a match score for this job."
-
-#: src/features/billing/pricing.tsx
-msgid "One feature, enough for a few tries."
-msgstr "One feature, enough for a few tries."
 
 #: src/features/homepage/check.tsx
 msgid "one format"
@@ -8497,6 +8496,14 @@ msgstr "One interview package covers one practice session with AI feedback. Prac
 #: src/features/homepage/sections.tsx
 msgid "One job, <0>one resume.</0>"
 msgstr "One job, <0>one resume.</0>"
+
+#: src/features/billing/pricing.tsx
+msgid "one message once this week's free messages are used."
+msgstr "one message once this week's free messages are used."
+
+#: src/features/billing/pricing.tsx
+msgid "one practice session for one interview."
+msgstr "one practice session for one interview."
 
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
@@ -8807,10 +8814,18 @@ msgstr "Overview"
 msgid "Own and evolve a design system"
 msgstr "Own and evolve a design system"
 
+#: src/features/billing/pricing.tsx
+msgid "Package"
+msgstr "Package"
+
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
 msgstr "Package {0}"
+
+#: src/features/billing/pricing.tsx
+msgid "Packages"
+msgstr "Packages"
 
 #: src/features/billing/pricing.tsx
 msgid "Packages couldn't be loaded."
@@ -9504,6 +9519,9 @@ msgid "Previous month"
 msgstr "Previous month"
 
 #: src/features/billing/pricing.tsx
+msgid "Price"
+msgstr "Price"
+
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
 msgid "Pricing"
@@ -10644,10 +10662,6 @@ msgstr "Sari, Fieldnote"
 #: src/features/resume/share/history-tab.tsx
 msgid "Save"
 msgstr "Save"
-
-#: src/features/billing/pricing.tsx
-msgid "Save {savings}%"
-msgstr "Save {savings}%"
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/routes/dashboard/applications/index.tsx
@@ -14099,6 +14113,10 @@ msgstr "What matters"
 #: src/features/career/knowledge/preferences.tsx
 msgid "What matters to you"
 msgstr "What matters to you"
+
+#: src/features/billing/pricing.tsx
+msgid "What one credit covers"
+msgstr "What one credit covers"
 
 #: src/features/resume/editor/write/improve.tsx
 msgid "What should change?"
