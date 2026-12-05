@@ -19,4 +19,12 @@ describe("FaqList", () => {
 		render(<FaqList priceLine="Paket saat ini Rp5.000 dan Rp10.000." />);
 		expect(screen.getByText("Paket saat ini Rp5.000 dan Rp10.000.")).toBeTruthy();
 	});
+
+	it("memberi setiap pertanyaan target sentuh 44 px di layar sentuh", () => {
+		const { container } = render(<FaqList />);
+		for (const summary of container.querySelectorAll("summary")) {
+			expect(summary.classList.contains("touch-target")).toBe(true);
+			expect(summary.classList.contains("relative")).toBe(true);
+		}
+	});
 });

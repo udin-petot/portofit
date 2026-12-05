@@ -34,7 +34,7 @@ export function FaqList({ items = SUPPORT_FAQ, priceLine }: Props) {
 						<div className="grid gap-2">
 							{entries.map((item) => (
 								<details key={item.id} className="group rounded-lg border border-line px-4 py-3">
-									<summary className="cursor-pointer list-none font-medium text-ink marker:hidden">
+									<summary className="touch-target relative cursor-pointer list-none font-medium text-ink marker:hidden">
 										{item.question}
 									</summary>
 									<p className="mt-2 text-[15px] leading-7 text-ink-2">{item.answer}</p>

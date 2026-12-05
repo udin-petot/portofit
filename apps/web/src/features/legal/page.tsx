@@ -49,13 +49,17 @@ export function LegalPage({ title, summary, updated = "29 Oktober 2026", childre
 				<footer className="mt-14 border-t border-line pt-6">
 					<nav aria-label="Halaman hukum" className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
 						{legalLinks.map((link) => (
-							<a key={link.href} href={link.href} className="text-ink-2 underline-offset-4 hover:text-accent-text hover:underline">
+							<a
+								key={link.href}
+								href={link.href}
+								className="touch-target relative text-ink-2 underline-offset-4 hover:text-accent-text hover:underline"
+							>
 								{link.label}
 							</a>
 						))}
 						<a
 							href={`https://wa.me/${WHATSAPP_NUMBER}`}
-							className="text-ink-2 underline-offset-4 hover:text-accent-text hover:underline"
+							className="touch-target relative text-ink-2 underline-offset-4 hover:text-accent-text hover:underline"
 							rel="noreferrer"
 							target="_blank"
 						>
