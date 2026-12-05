@@ -166,8 +166,8 @@ const SUPPORT_DESCRIPTION =
 const LICENSE_TITLE = "Lisensi MIT PortoFit";
 const LICENSE_DESCRIPTION =
 	"Lisensi MIT yang berlaku untuk PortoFit, proyek Reactive Resume yang menjadi fondasinya, dan atribusi yang diwajibkan keduanya.";
-const TEMPLATES_TITLE = "Resume templates — PortoFit";
-const TEMPLATES_DESCRIPTION = `All ${listedTemplates.length} PortoFit resume templates in one place. Every one exports a text-based PDF that applicant tracking systems can read.`;
+const TEMPLATES_TITLE = "Template resume — PortoFit";
+const TEMPLATES_DESCRIPTION = `Semua ${listedTemplates.length} template resume PortoFit dalam satu halaman. Semua mengekspor PDF berbasis teks yang bisa dibaca sistem pelacakan lamaran.`;
 
 type StructuredData = Record<string, unknown>;
 

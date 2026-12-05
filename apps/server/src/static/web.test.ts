@@ -227,6 +227,16 @@ describe("web app fallback classification", () => {
 		expect(response.headers.get("X-Robots-Tag")).toBeNull();
 	});
 
+	it("describes the template gallery in Indonesian", async () => {
+		vi.mocked(fs.readFile).mockResolvedValue("<html><head></head><body></body></html>");
+		const response = await handleWebApp(new Request("https://example.com/templates"));
+		const html = await response.text();
+
+		expect(html).toContain('content="Template resume — PortoFit"');
+		expect(html).toContain("Semua");
+		expect(html).not.toContain("Resume templates — PortoFit");
+	});
+
 	it("paints the dashboard title before the client renders", async () => {
 		vi.mocked(fs.readFile).mockResolvedValue('<html><body><div id="app"></div></body></html>');
 		const response = await handleWebApp(new Request("https://example.com/dashboard"));

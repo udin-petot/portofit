@@ -51,8 +51,8 @@ export const getPricingMeta = () => ({
 
 /** The public template gallery's title and description. */
 export const getTemplatesMeta = () => ({
-	title: `Resume templates — ${appName}`,
-	description: `All ${listedTemplates.length} PortoFit resume templates in one place. Every one exports a text-based PDF that applicant tracking systems can read.`,
+	title: `Template resume — ${appName}`,
+	description: `Semua ${listedTemplates.length} template resume PortoFit dalam satu halaman. Semua mengekspor PDF berbasis teks yang bisa dibaca sistem pelacakan lamaran.`,
 });
 
 /** The help page's title and description. The page's content is Indonesian, so the copy does not follow the locale. */
