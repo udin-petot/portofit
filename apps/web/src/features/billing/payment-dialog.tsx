@@ -16,6 +16,7 @@ import { formatRupiah, PROOF_ACCEPT, whatsappLink } from "./config";
 import { Countdown } from "./countdown";
 import { orderCreditItems, type CreditItem } from "./credit-summary";
 import { savePdf } from "./invoice-sheet";
+import { notifyOrderFailed } from "./order-error";
 import { PaidMark, RejectedMark } from "./payment-marks";
 import { paymentPhase } from "./payment-phase";
 import { PaymentQr } from "./payment-qr";
@@ -191,12 +192,16 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 
 	const restart = async () => {
 		if (!order) return;
-		const next = await createOrder.mutateAsync({
-			planCode: order.planCode,
-			// Paywuz menolak QRIS tanpa data pembeli; pesanan sebelumnya sudah menyimpannya.
-			...(order.buyerName && order.buyerPhone ? { buyerName: order.buyerName, buyerPhone: order.buyerPhone } : {}),
-		});
-		onRestart?.(next.id);
+		try {
+			const next = await createOrder.mutateAsync({
+				planCode: order.planCode,
+				// Paywuz menolak QRIS tanpa data pembeli; pesanan sebelumnya sudah menyimpannya.
+				...(order.buyerName && order.buyerPhone ? { buyerName: order.buyerName, buyerPhone: order.buyerPhone } : {}),
+			});
+			onRestart?.(next.id);
+		} catch (error) {
+			notifyOrderFailed(error);
+		}
 	};
 
 	const cancel = async () => {

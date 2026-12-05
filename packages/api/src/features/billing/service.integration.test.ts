@@ -148,19 +148,37 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		expect(row?.qrPath).toBe(`uploads/buyer-1/billing/qr-${order.id}.png`);
 	});
 
-	it("jatuh ke jalur manual saat charge gagal, dan menutup transaksi yang telanjur dibuat", async () => {
+	it("menolak pesanan saat charge gagal, bukan turun ke jalur manual, dan menutup transaksi yang telanjur dibuat", async () => {
 		fixture.fetchQrImage.mockResolvedValue(null);
 
-		const order = await service.createOrder("buyer-1", { planCode: "starter" });
-
-		expect(order.provider).toBe("manual");
+		await expect(service.createOrder("buyer-1", { planCode: "starter" })).rejects.toMatchObject({
+			code: "SERVICE_UNAVAILABLE",
+			data: { code: "GATEWAY_UNAVAILABLE" },
+		});
 		expect(fixture.expireTransaction).toHaveBeenCalledExactlyOnceWith(expect.stringMatching(/^PF-/));
 
-		const [row] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
-		expect(row?.status).toBe("menunggu_bayar");
+		const rows = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.userId, "buyer-1"));
+		expect(rows).toHaveLength(1);
+		const [row] = rows;
+		expect(row?.provider).toBe("midtrans");
+		expect(row?.uniqueCode).toBe(0);
+		expect(row?.status).toBe("hangus");
+		expect(row?.rejectionReason).toBe("gateway_gagal");
 		expect(row?.qrPath).toBeNull();
 		// Tetap disimpan supaya pembayaran yang telanjur masuk masih bisa ditemukan webhook.
 		expect(row?.providerOrderId).toMatch(/^PF-/);
+		// Pembeli tidak pernah melihat QR-nya, jadi tidak ada email "pesanan dibuat".
+		const emails = await getDb()
+			.select()
+			.from(tables.billingOrderEmail)
+			.where(eq(tables.billingOrderEmail.orderId, row?.id ?? ""));
+		expect(emails).toHaveLength(0);
+
+		// Mencoba lagi membuat pesanan baru, bukan memakai ulang pesanan yang gagal.
+		fixture.fetchQrImage.mockResolvedValue(PNG);
+		const retry = await service.createOrder("buyer-1", { planCode: "starter" });
+		expect(retry.id).not.toBe(row?.id);
+		expect(retry.provider).toBe("midtrans");
 	});
 
 	it("memberi kredit sekali saja walau notifikasi settlement datang dua kali", async () => {

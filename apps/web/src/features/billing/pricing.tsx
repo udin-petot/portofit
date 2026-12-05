@@ -5,10 +5,10 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { SUPPORT_WHATSAPP_URL } from "@reactive-resume/utils/support-faq";
 import { formatRupiah } from "./config";
+import { notifyOrderFailed } from "./order-error";
 import { getPlanCopy, type PlanLike } from "./plan-copy";
 import { referencePriceIdr } from "./unit-price";
 import { orpc } from "@/libs/orpc/client";
@@ -52,8 +52,8 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 				return;
 			}
 			await navigate({ to: "/dashboard/transaksi", search: { order: order.id } });
-		} catch {
-			toast.add({ type: "error", description: t`Could not start the order. Try again.` });
+		} catch (error) {
+			notifyOrderFailed(error);
 		}
 	};
 

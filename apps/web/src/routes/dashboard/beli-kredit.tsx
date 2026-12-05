@@ -8,9 +8,9 @@ import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import "@/libs/zod-config";
-import { toast } from "@reactive-resume/ui/components/toast";
 import { formatRupiah } from "@/features/billing/config";
 import { Countdown } from "@/features/billing/countdown";
+import { notifyOrderFailed } from "@/features/billing/order-error";
 import { PaymentDialog } from "@/features/billing/payment-dialog";
 import { getPlanCopy } from "@/features/billing/plan-copy";
 import { FreeNote, HowToPay, PlanList } from "@/features/billing/pricing";
@@ -59,8 +59,8 @@ function BuyCreditsPage() {
 			.then((order) => {
 				setOrderId(order.id);
 			})
-			.catch(() => {
-				toast.add({ type: "error", description: t`Could not start the order. Try again.` });
+			.catch((error: unknown) => {
+				notifyOrderFailed(error);
 			})
 			.finally(() => {
 				void navigate({ to: "/dashboard/beli-kredit", search: {}, replace: true });

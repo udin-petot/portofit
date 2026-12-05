@@ -19,8 +19,8 @@ import { issueInvoice } from "../invoice/service";
 import { getStorageService, inferContentType } from "../storage/service";
 import { canAcceptProof, computeExpiry } from "./expiry";
 import { closeGatewayTransaction } from "./gateway-close";
-import { chargeQris, expireTransaction, fetchQrImage, MidtransError } from "./midtrans";
-import { cancelTransaction, createQrisTransaction, paywuzFeeIdr, PaywuzError } from "./paywuz";
+import { chargeQris, fetchQrImage, MidtransError } from "./midtrans";
+import { createQrisTransaction, paywuzFeeIdr, PaywuzError } from "./paywuz";
 import { proofRejection } from "./proof";
 import { gatewaySettleAction } from "./settle-policy";
 
@@ -349,11 +349,44 @@ function paywuzReady(): boolean {
 	return Boolean(env.PAYWUZ_ENABLED && env.PAYWUZ_API_KEY);
 }
 
+/** Kode galat untuk pembeli saat gateway tidak bisa menerbitkan QR. Web memakainya untuk ajakan coba lagi + WhatsApp. */
+export const GATEWAY_UNAVAILABLE = "GATEWAY_UNAVAILABLE";
+
+/**
+ * Gateway gagal menerbitkan QR. Pesanan tidak turun ke jalur manual: QR statis dan unggah bukti
+ * hanya cadangan admin. QR yang telanjur dibuat ditutup di gateway, pesanan ditutup dengan alasan
+ * tercatat (tetap disimpan supaya webhook atau rekonsiliasi masih menemukannya), email "pesanan
+ * dibuat" yang belum terkirim dibatalkan, lalu pembeli diminta mencoba lagi.
+ */
+async function abandonFailedCharge(order: OrderRow, error: unknown): Promise<never> {
+	console.error(`[${order.provider}] charge gagal, pesanan ditutup`, {
+		orderId: order.id,
+		message: error instanceof Error ? error.message : String(error),
+	});
+	await closeGatewayTransaction(order, "charge gagal");
+	const now = new Date();
+	await db
+		.update(billingOrder)
+		.set({ status: "hangus", rejectionReason: "gateway_gagal", expiresAt: now, updatedAt: now })
+		.where(and(eq(billingOrder.id, order.id), eq(billingOrder.status, "menunggu_bayar")));
+	await db
+		.delete(billingOrderEmail)
+		.where(
+			and(
+				eq(billingOrderEmail.orderId, order.id),
+				eq(billingOrderEmail.kind, "dibuat"),
+				eq(billingOrderEmail.status, "pending"),
+			),
+		);
+	throw new ORPCError("SERVICE_UNAVAILABLE", {
+		message: "Pembayaran QRIS sedang gangguan. Kamu tidak ditagih. Coba lagi beberapa menit lagi.",
+		data: { code: GATEWAY_UNAVAILABLE },
+	});
+}
+
 /**
  * Membuat QRIS di Midtrans untuk pesanan yang baru dibuat, lalu menyimpan gambarnya sendiri.
- * Gagal di langkah mana pun tidak boleh menggagalkan pesanan: pembeli tetap bisa memakai jalur
- * manual, dan transaksi yang telanjur dibuat ditutup supaya QR yang tidak pernah tampil tidak
- * bisa dibayar.
+ * Gagal di langkah mana pun menutup pesanan lewat `abandonFailedCharge`.
  */
 async function chargeGatewayOrder(order: OrderRow, items: PlanItem[], providerOrderId: string): Promise<OrderDto> {
 	const expiresAt = order.expiresAt ?? computeExpiry(order.createdAt);
@@ -379,25 +412,13 @@ async function chargeGatewayOrder(order: OrderRow, items: PlanItem[], providerOr
 			.returning();
 		return toOrderDto(ready ?? order, items);
 	} catch (error) {
-		console.error("[midtrans] charge gagal, pesanan jatuh ke jalur manual", {
-			orderId: order.id,
-			message: error instanceof Error ? error.message : String(error),
-		});
-		// providerOrderId sudah tersimpan sejak baris pesanan dibuat, jadi webhook tetap bisa
-		// menemukan pesanan ini kalau pembeli telanjur membayar sebelum transaksi ditutup.
-		await expireTransaction(providerOrderId).catch(() => {});
-		const [fallback] = await db
-			.update(billingOrder)
-			.set({ provider: "manual" })
-			.where(eq(billingOrder.id, order.id))
-			.returning();
-		return toOrderDto(fallback ?? order, items);
+		return abandonFailedCharge(order, error);
 	}
 }
 
 /**
  * Paywuz mengirim QR dalam bentuk string, jadi tidak ada gambar yang perlu diunduh. Gagal di sini
- * juga tidak boleh menggagalkan pesanan: transaksi ditutup dan pesanan turun ke jalur manual.
+ * juga menutup pesanan lewat `abandonFailedCharge`.
  */
 async function chargePaywuzOrder(
 	order: OrderRow,
@@ -423,17 +444,7 @@ async function chargePaywuzOrder(
 			.returning();
 		return toOrderDto(ready ?? order, items);
 	} catch (error) {
-		console.error("[paywuz] charge gagal, pesanan jatuh ke jalur manual", {
-			orderId: order.id,
-			message: error instanceof Error ? error.message : String(error),
-		});
-		await cancelTransaction(providerOrderId).catch(() => {});
-		const [fallback] = await db
-			.update(billingOrder)
-			.set({ provider: "manual" })
-			.where(eq(billingOrder.id, order.id))
-			.returning();
-		return toOrderDto(fallback ?? order, items);
+		return abandonFailedCharge(order, error);
 	}
 }
 
