@@ -7,7 +7,7 @@ import { cn } from "@reactive-resume/utils/style";
 
 /** A UI label: section kickers, scene numbers, small caps metadata. */
 export const labelClass =
-	"font-martian font-medium text-[11px] uppercase leading-[1.4] tracking-[.08em] font-stretch-[87.5%]";
+	"font-martian font-medium text-xs uppercase leading-[1.4] tracking-[.08em] font-stretch-[87.5%]";
 
 type CtaLinkProps = { size: "header" | "hero" | "closing"; className?: string };
 

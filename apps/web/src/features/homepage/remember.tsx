@@ -144,7 +144,7 @@ export function Remember() {
 				<div className="relative flex [transform:translateY(calc((1-var(--rin))*8vh))_rotate(calc(-1.2deg-(1-var(--rin))*3deg))] flex-col opacity-[clamp(0,var(--rin)*3,1)] [transition:transform_.5s_var(--ease)]">
 					<span className={cn(labelClass, "mb-3 text-ink-3")}>{t`Your Knowledge`}</span>
 					<div className="on-paper rounded-[3px] bg-paper px-[clamp(18px,2vw,30px)] py-[clamp(18px,2vw,26px)] shadow-paper">
-						<span className="font-martian flex items-center gap-2 text-[11px] font-medium tracking-[.08em] text-accent-text uppercase">
+						<span className="font-martian flex items-center gap-2 text-xs font-medium tracking-[.08em] text-accent-text uppercase">
 							<Icon name="book-open" size={15} />
 							{t`Story · 5 of 5 parts`}
 						</span>
@@ -181,7 +181,7 @@ export function Remember() {
 											<span className="flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-ink-2">
 												{part.label}
 												{missing && (
-													<span className="inline-flex items-center gap-1 rounded-[4px] bg-warn-soft px-1.5 text-[11px] font-medium text-warn-text">
+													<span className="inline-flex items-center gap-1 rounded-[4px] bg-warn-soft px-1.5 text-xs font-medium text-warn-text">
 														<Icon name="question" size={12} />
 														{t`No evidence yet`}
 													</span>
@@ -279,7 +279,7 @@ export function Remember() {
 					</SegmentedControl>
 
 					<div className="on-paper relative rotate-[.5deg] rounded-[3px] bg-paper px-[clamp(20px,3.4vw,52px)] py-[clamp(22px,3vw,44px)] shadow-paper">
-						<span className="font-martian text-[11px] font-medium tracking-[.08em] text-accent-text uppercase">
+						<span className="font-martian text-xs font-medium tracking-[.08em] text-accent-text uppercase">
 							{draft.context}
 						</span>
 						<p

@@ -40,6 +40,13 @@ describe("LandingHeader menu", () => {
 		expect(screen.queryByRole("group", { name: "Bahasa / Language" })).toBeNull();
 	});
 
+	it("keeps the smallest navigation labels readable at 12 px", () => {
+		renderHeader();
+
+		expect(screen.getByRole("button", { name: "Menu" }).className).toContain("text-xs");
+		expect(screen.getByRole("button", { name: "Tailor" }).className).toContain("text-xs");
+	});
+
 	it("reports whether the menu is open and which panel it controls", async () => {
 		renderHeader();
 		const trigger = screen.getByRole("button", { name: "Menu" });

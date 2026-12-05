@@ -78,7 +78,7 @@ export function LandingHeader() {
 							aria-current={active ? "step" : undefined}
 							onClick={() => goToScene(scene, 0.04)}
 							className={cn(
-								"font-martian flex h-[34px] items-center gap-[7px] rounded-full px-[11px] text-[11px] leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] transition-opacity duration-300",
+								"font-martian flex h-[34px] items-center gap-[7px] rounded-full px-[11px] text-xs leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] transition-opacity duration-300",
 								!active && "opacity-65 hover:opacity-100",
 							)}
 						>
@@ -92,13 +92,13 @@ export function LandingHeader() {
 				})}
 				<a
 					href="/templates"
-					className="font-martian flex h-[34px] items-center rounded-full px-[11px] text-[11px] leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] opacity-65 transition-opacity duration-300 hover:opacity-100"
+					className="font-martian flex h-[34px] items-center rounded-full px-[11px] text-xs leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] opacity-65 transition-opacity duration-300 hover:opacity-100"
 				>
 					{t`Templates`}
 				</a>
 				<a
 					href="/harga"
-					className="font-martian flex h-[34px] items-center rounded-full px-[11px] text-[11px] leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] opacity-65 transition-opacity duration-300 hover:opacity-100"
+					className="font-martian flex h-[34px] items-center rounded-full px-[11px] text-xs leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] opacity-65 transition-opacity duration-300 hover:opacity-100"
 				>
 					{t`Pricing`}
 				</a>
@@ -118,7 +118,7 @@ export function LandingHeader() {
 				>
 					<SheetTrigger
 						aria-label="Menu"
-						className="font-martian flex h-10 items-center rounded-full border border-line px-3 text-[11px] leading-none font-medium tracking-[.08em] uppercase min-[1240px]:hidden"
+						className="font-martian flex h-10 items-center rounded-full border border-line px-3 text-xs leading-none font-medium tracking-[.08em] uppercase min-[1240px]:hidden"
 					>
 						Menu
 					</SheetTrigger>
