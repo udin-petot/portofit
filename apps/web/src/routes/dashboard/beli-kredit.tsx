@@ -82,7 +82,7 @@ function BuyCreditsPage() {
 	};
 
 	return (
-		<div className="mx-auto w-full max-w-[920px] px-6 pt-8 pb-28 md:pb-12">
+		<div className="mx-auto w-full max-w-[1040px] px-6 pt-8 pb-28 md:pb-12">
 			<div className="flex flex-wrap items-start justify-between gap-3">
 				<div>
 					<h1 className="font-sans text-2xl font-semibold text-ink">

@@ -510,6 +510,18 @@ msgstr "{count, plural, other {Terapkan # perubahan}}"
 msgid "{count} selected"
 msgstr "{count} dipilih"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr "{credits, plural, one {# lamaran} other {# lamaran}}"
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr "{credits, plural, one {# pesan Coach} other {# pesan Coach}}"
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr "{credits, plural, one {# sesi latihan wawancara} other {# sesi latihan wawancara}}"
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, other {# hari di kantor per minggu}}"
@@ -1895,10 +1907,6 @@ msgstr "Muncul di halaman setelah memiliki organisasi."
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "Sistem pelacakan pelamar mengubah PDF Anda menjadi teks biasa sebelum ada yang membacanya. Pemeriksa melakukan hal yang sama, dengan perpustakaan PDF.js di browser Anda, lalu menilai seberapa banyak resume Anda bertahan: 0 hingga 100, berdasarkan seberapa andal teks yang dihasilkan, bukan dari peluang Anda mendapatkan pekerjaan."
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr "lamaran"
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1989,7 +1997,6 @@ msgstr "Lamaran diperbarui"
 msgid "Application updated."
 msgstr "Lamaran diperbarui."
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2535,10 +2542,9 @@ msgstr "Daftar berpoin"
 msgid "Buy"
 msgstr "Beli"
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
-msgstr "Beli {0}"
+msgid "Buy {name}"
+msgstr "Beli {name}"
 
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Buy a credit"
@@ -3032,7 +3038,6 @@ msgid "Coach"
 msgstr "Coach"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr "pesan Coach"
@@ -6314,10 +6319,6 @@ msgstr "Wawancara disimpan"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "Wawancara disimpan · briefing dipindah ke {0}"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr "sesi wawancara"
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr "kredit sesi wawancara"
@@ -6337,10 +6338,6 @@ msgstr "Mewawancarai 14 pelanggan, memetakan tiga titik drop-off, dan membuat pr
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "Pewawancara"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr "Wawancara"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7775,6 +7772,10 @@ msgstr "Sempit"
 msgid "narrow margins"
 msgstr "margin sempit"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr "Butuh satu fitur saja?"
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr "Perlu tindakan"
@@ -8510,6 +8511,10 @@ msgstr "satu pesan setelah jatah pesan gratis pekan ini habis."
 msgid "one practice session for one interview."
 msgstr "satu sesi latihan untuk satu wawancara."
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr "sekali bayar"
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "Hanya izinkan aplikasi yang Anda percayai. Aplikasi ini akan dapat:"
@@ -8819,18 +8824,10 @@ msgstr "Ringkasan"
 msgid "Own and evolve a design system"
 msgstr "Memiliki dan mengembangkan design system"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr "Paket"
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
 msgstr "Paket {0}"
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
-msgstr "Paket"
 
 #: src/features/billing/pricing.tsx
 msgid "Packages couldn't be loaded."
@@ -9522,10 +9519,6 @@ msgstr "Pesan sebelumnya, termasuk rincian dokumen, juga dikirim."
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "Bulan sebelumnya"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr "Harga"
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11542,10 +11535,6 @@ msgstr "Sinarpagi Labs · Jakarta"
 msgid "since last view"
 msgstr "sejak tampilan terakhir"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr "Kredit satuan"
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr "Formulir bergaris satu kolom yang terinspirasi rirekisho Jepang, header berisi sel bidang dan setiap bagian berupa tabel dengan judul tebal, padat dan cepat dipindai untuk peran teknik, operasional, atau administrasi."
@@ -11901,10 +11890,6 @@ msgstr "Mulailah dengan bagian yang dimiliki sebagian besar resume."
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "Sudah dimulai"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr "Paket fitur"
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

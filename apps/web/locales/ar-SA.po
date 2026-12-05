@@ -509,6 +509,18 @@ msgstr "{count, plural, zero {لا تغييرات لتطبيقها} one {طبّ�
 msgid "{count} selected"
 msgstr "تم تحديد {count}"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, zero {لا أيام في المكتب أسبوعيًا} one {يوم واحد في المكتب أسبوعيًا} two {يومان في المكتب أسبوعيًا} few {# أيام في المكتب أسبوعيًا} many {# يومًا في المكتب أسبوعيًا} other {# يوم في المكتب أسبوعيًا}}"
@@ -1894,10 +1906,6 @@ msgstr "يظهر على الصفحة بمجرد أن يكون لها مؤسسة.
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "تقوم أنظمة تتبع مقدم الطلب بتحويل PDF الخاص بك إلى نص عادي قبل أن يقرأه أي شخص. يفعل المدقق نفس الشيء، مع مكتبة PDF.js في متصفحك، ثم يسجل مقدار بقاء سيرتك الذاتية: من 0 إلى 100، من مدى موثوقية النص، وليس من فرصك في الحصول على الوظيفة."
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1988,7 +1996,6 @@ msgstr "تم تحديث الطلب"
 msgid "Application updated."
 msgstr "تم تحديث الطلب."
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2534,9 +2541,8 @@ msgstr "قائمة نقطية"
 msgid "Buy"
 msgstr ""
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
+msgid "Buy {name}"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -3031,7 +3037,6 @@ msgid "Coach"
 msgstr "المدرّب"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr ""
@@ -6313,10 +6318,6 @@ msgstr "تم حفظ المقابلة"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "تم حفظ المقابلة · تنتقل الإحاطة إلى {0}"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr ""
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr ""
@@ -6336,10 +6337,6 @@ msgstr "أجرى مقابلات مع 14 عميلًا، وحدّد ثلاث نق�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "المحاور"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7774,6 +7771,10 @@ msgstr "ضيق"
 msgid "narrow margins"
 msgstr "هوامش ضيقة"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr ""
@@ -8509,6 +8510,10 @@ msgstr ""
 msgid "one practice session for one interview."
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "السماح فقط بالتطبيقات التي تثق بها. سيكون هذا التطبيق قادرًا على:"
@@ -8818,17 +8823,9 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr "امتلاك نظام تصميم وتطويره"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr ""
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9521,10 +9518,6 @@ msgstr "يتم أيضًا إرسال الرسائل السابقة، بما في
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "الشهر السابق"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr ""
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11541,10 +11534,6 @@ msgstr ""
 msgid "since last view"
 msgstr "منذ آخر مشاهدة"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr ""
@@ -11900,10 +11889,6 @@ msgstr "ابدأ بالأقسام التي تحتويها معظم السيرة 
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "بدأت"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

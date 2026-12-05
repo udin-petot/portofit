@@ -505,6 +505,18 @@ msgstr "{count, plural, one {Apply # change} other {Apply # changes}}"
 msgid "{count} selected"
 msgstr "{count} selected"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr "{credits, plural, one {# application} other {# applications}}"
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr "{credits, plural, one {# Coach message} other {# Coach messages}}"
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, one {# office day a week} other {# office days a week}}"
@@ -1890,10 +1902,6 @@ msgstr "Appears on the page once it has an organization."
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr "application"
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1984,7 +1992,6 @@ msgstr "Application updated"
 msgid "Application updated."
 msgstr "Application updated."
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2530,10 +2537,9 @@ msgstr "Bulleted list"
 msgid "Buy"
 msgstr "Buy"
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
-msgstr "Buy {0}"
+msgid "Buy {name}"
+msgstr "Buy {name}"
 
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Buy a credit"
@@ -3027,7 +3033,6 @@ msgid "Coach"
 msgstr "Coach"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr "Coach message"
@@ -6309,10 +6314,6 @@ msgstr "Interview saved"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "Interview saved · briefing moves to {0}"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr "interview session"
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr "interview session credit"
@@ -6332,10 +6333,6 @@ msgstr "Interviewed 14 customers, mapped three drop-off points and prototyped a 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "Interviewer"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr "Interviews"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7770,6 +7767,10 @@ msgstr "Narrow"
 msgid "narrow margins"
 msgstr "narrow margins"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr "Need just one thing?"
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr "Needs action"
@@ -8505,6 +8506,10 @@ msgstr "one message once this week's free messages are used."
 msgid "one practice session for one interview."
 msgstr "one practice session for one interview."
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr "one-time"
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "Only allow applications you trust. This application will be able to:"
@@ -8814,18 +8819,10 @@ msgstr "Overview"
 msgid "Own and evolve a design system"
 msgstr "Own and evolve a design system"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr "Package"
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
 msgstr "Package {0}"
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
-msgstr "Packages"
 
 #: src/features/billing/pricing.tsx
 msgid "Packages couldn't be loaded."
@@ -9517,10 +9514,6 @@ msgstr "Previous messages, including document details, are also sent."
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "Previous month"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr "Price"
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11537,10 +11530,6 @@ msgstr "Sinarpagi Labs · Jakarta"
 msgid "since last view"
 msgstr "since last view"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr "Single credits"
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
@@ -11896,10 +11885,6 @@ msgstr "Start with the sections most resumes have."
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "Started"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr "Starter packages"
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

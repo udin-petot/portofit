@@ -509,6 +509,18 @@ msgstr "{count, plural, zero {Piemērot # izmaiņas} one {Piemērot # izmaiņu} 
 msgid "{count} selected"
 msgstr "Atlasīti: {count}"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, zero {# dienas birojā nedēļā} one {# diena birojā nedēļā} other {# dienas birojā nedēļā}}"
@@ -1894,10 +1906,6 @@ msgstr "Parādās lapā, tiklīdz tai ir izveidota organizācija."
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "Pretendentu izsekošanas sistēmas pārvērš jūsu PDF vienkāršā tekstā, pirms kāds to izlasa. Pārbaudītājs dara to pašu, izmantojot PDF.js bibliotēku jūsu pārlūkprogrammā, un pēc tam novērtē, cik daudz no jūsu CV saglabājas: no 0 līdz 100, pamatojoties uz to, cik uzticams teksts iznāk, nevis no jūsu iespējām iegūt darbu."
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1988,7 +1996,6 @@ msgstr "Pieteikums atjaunināts"
 msgid "Application updated."
 msgstr "Pieteikums atjaunināts."
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2534,9 +2541,8 @@ msgstr "Saraksts ar aizzīmēm"
 msgid "Buy"
 msgstr ""
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
+msgid "Buy {name}"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -3031,7 +3037,6 @@ msgid "Coach"
 msgstr "Konsultants"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr ""
@@ -6313,10 +6318,6 @@ msgstr "Intervija saglabāta"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "Intervija saglabāta · atgādne pārcelta uz {0}"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr ""
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr ""
@@ -6336,10 +6337,6 @@ msgstr "Intervēju 14 klientus, identificēju trīs atbiruma punktus un ar inže
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "Intervētājs"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7774,6 +7771,10 @@ msgstr "Šaurs"
 msgid "narrow margins"
 msgstr "šauras piemales"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr ""
@@ -8509,6 +8510,10 @@ msgstr ""
 msgid "one practice session for one interview."
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "Atļaujiet tikai uzticamas programmas. Šī lietojumprogramma varēs:"
@@ -8818,17 +8823,9 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr "Veidot un attīstīt dizaina sistēmu"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr ""
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9521,10 +9518,6 @@ msgstr "Tiek nosūtīti arī iepriekšējie ziņojumi, tostarp informācija par 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "Iepriekšējais mēnesis"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr ""
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11541,10 +11534,6 @@ msgstr ""
 msgid "since last view"
 msgstr "kopš pēdējā skatījuma"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr ""
@@ -11900,10 +11889,6 @@ msgstr "Sāciet ar sadaļām, kas ir lielākajā daļā CV."
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "Sākās"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

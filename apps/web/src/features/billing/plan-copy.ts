@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 
-type PlanCopy = { name: string; description: string; unit: string };
+type PlanCopy = { name: string; description: string; unit: string; tagline?: string };
 
 /** The two plans seeded in the database. Keeping the copy here means the English default never shows Indonesian plan text. */
 const PLAN_COPY: Record<"en" | "id", Record<string, PlanCopy>> = {
@@ -36,16 +36,19 @@ const PLAN_COPY: Record<"en" | "id", Record<string, PlanCopy>> = {
 			name: "Quick Start",
 			description: "One application, one interview session, and ten Coach messages to try the whole flow.",
 			unit: "mixed credits",
+			tagline: "Try the whole flow once.",
 		},
 		"karier-lengkap": {
 			name: "Complete Career Bundle",
 			description: "Three applications, two interview sessions, and thirty Coach messages for one full job hunt.",
 			unit: "mixed credits",
+			tagline: "For one full job hunt.",
 		},
 		"karier-pro": {
 			name: "Career Pro Bundle",
 			description: "Five applications, three interview sessions, and fifty Coach messages for a serious search.",
 			unit: "mixed credits",
+			tagline: "For a longer, serious search.",
 		},
 	},
 	id: {
@@ -80,16 +83,19 @@ const PLAN_COPY: Record<"en" | "id", Record<string, PlanCopy>> = {
 			name: "Mulai Cepat",
 			description: "Satu lamaran, satu sesi wawancara, dan sepuluh pesan Coach untuk mencoba seluruh alur.",
 			unit: "kredit campuran",
+			tagline: "Coba seluruh alur sekali.",
 		},
 		"karier-lengkap": {
 			name: "Karier Lengkap",
 			description: "Tiga lamaran, dua sesi wawancara, dan tiga puluh pesan Coach untuk satu siklus pencarian kerja.",
 			unit: "kredit campuran",
+			tagline: "Untuk satu siklus pencarian kerja.",
 		},
 		"karier-pro": {
 			name: "Karier Pro",
 			description: "Lima lamaran, tiga sesi wawancara, dan lima puluh pesan Coach untuk pencarian yang serius.",
 			unit: "kredit campuran",
+			tagline: "Untuk pencarian kerja yang lebih panjang.",
 		},
 	},
 };

@@ -84,8 +84,8 @@ describe("PlanList", () => {
 	});
 });
 
-describe("PlanList table", () => {
-	it("lists every plan as a row whose buy button names the plan, without made-up savings", () => {
+describe("PlanList tier cards", () => {
+	it("names the plan on every buy button and strikes no price it cannot compute from unit prices", () => {
 		queryResult = {
 			data: {
 				gateway: "paywuz",

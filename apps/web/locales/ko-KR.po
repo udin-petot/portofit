@@ -509,6 +509,18 @@ msgstr "{count, plural, other {변경 사항 #개 적용}}"
 msgid "{count} selected"
 msgstr "{count}개 선택됨"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, other {주 #일 출근}}"
@@ -1894,10 +1906,6 @@ msgstr "조직이 있으면 페이지에 표시됩니다."
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "지원자 추적 시스템은 누군가가 읽기 전에 PDF를 일반 텍스트로 변환합니다. 검사기는 브라우저에 있는 PDF.js 라이브러리를 사용하여 동일한 작업을 수행한 다음 이력서가 얼마나 남아 있는지 점수를 매깁니다. 즉, 취업 가능성이 아니라 텍스트가 얼마나 안정적으로 나오는지에 따라 0에서 100까지 점수를 매깁니다."
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1988,7 +1996,6 @@ msgstr "지원 내역이 업데이트되었습니다"
 msgid "Application updated."
 msgstr "지원이 업데이트되었습니다."
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2534,9 +2541,8 @@ msgstr "글머리 기호 목록"
 msgid "Buy"
 msgstr ""
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
+msgid "Buy {name}"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -3031,7 +3037,6 @@ msgid "Coach"
 msgstr "코치"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr ""
@@ -6313,10 +6318,6 @@ msgstr "면접이 저장되었습니다"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "면접이 저장되었습니다 · 브리핑 시간: {0}"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr ""
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr ""
@@ -6336,10 +6337,6 @@ msgstr "고객 14명 인터뷰, 이탈 지점 세 곳 파악, 엔지니어링 �
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "면접관"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7774,6 +7771,10 @@ msgstr "좁은"
 msgid "narrow margins"
 msgstr "좁은 여백"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr ""
@@ -8509,6 +8510,10 @@ msgstr ""
 msgid "one practice session for one interview."
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "신뢰할 수 있는 애플리케이션에만 허용하세요. 이 애플리케이션은 다음을 할 수 있습니다:"
@@ -8818,17 +8823,9 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr "디자인 시스템 운영 및 발전"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr ""
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9521,10 +9518,6 @@ msgstr "문서 세부정보를 포함한 이전 메시지도 전송됩니다."
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "지난달"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr ""
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11541,10 +11534,6 @@ msgstr ""
 msgid "since last view"
 msgstr "마지막으로 본 이후"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr ""
@@ -11900,10 +11889,6 @@ msgstr "대부분의 이력서에 있는 섹션부터 시작하세요."
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "시작됨"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

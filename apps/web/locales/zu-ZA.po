@@ -504,6 +504,18 @@ msgstr ""
 msgid "{count} selected"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr ""
@@ -1889,10 +1901,6 @@ msgstr ""
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1983,7 +1991,6 @@ msgstr ""
 msgid "Application updated."
 msgstr ""
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2529,9 +2536,8 @@ msgstr ""
 msgid "Buy"
 msgstr ""
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
+msgid "Buy {name}"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -3026,7 +3032,6 @@ msgid "Coach"
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr ""
@@ -6308,10 +6313,6 @@ msgstr ""
 msgid "Interview saved · briefing moves to {0}"
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr ""
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr ""
@@ -6330,10 +6331,6 @@ msgstr ""
 
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
 msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
@@ -7769,6 +7766,10 @@ msgstr ""
 msgid "narrow margins"
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr ""
@@ -8504,6 +8505,10 @@ msgstr ""
 msgid "one practice session for one interview."
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr ""
@@ -8813,17 +8818,9 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr ""
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9515,10 +9512,6 @@ msgstr ""
 
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
 msgstr ""
 
 #: src/features/homepage/footer.tsx
@@ -11536,10 +11529,6 @@ msgstr ""
 msgid "since last view"
 msgstr ""
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr ""
@@ -11894,10 +11883,6 @@ msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Started"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
 msgstr ""
 
 #: src/features/career/shared.tsx

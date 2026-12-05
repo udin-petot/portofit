@@ -509,6 +509,18 @@ msgstr "{count, plural, one {# മാറ്റം പ്രയോഗിക്ക
 msgid "{count} selected"
 msgstr "{count} എണ്ണം തിരഞ്ഞെടുത്തു"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, one {ആഴ്ചയിൽ # ഓഫീസ് ദിവസം} other {ആഴ്ചയിൽ # ഓഫീസ് ദിവസങ്ങൾ}}"
@@ -1894,10 +1906,6 @@ msgstr "ഒരു സ്ഥാപനം ഉണ്ടായാൽ പേജിൽ
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "അപേക്ഷക ട്രാക്കിംഗ് സിസ്റ്റങ്ങൾ നിങ്ങളുടെ PDF ആരെങ്കിലും വായിക്കുന്നതിന് മുമ്പ് അത് പ്ലെയിൻ ടെക്‌സ്‌റ്റാക്കി മാറ്റുന്നു. ചെക്കറും ഇതുതന്നെ ചെയ്യുന്നു, നിങ്ങളുടെ ബ്രൗസറിലെ PDF.js ലൈബ്രറി ഉപയോഗിച്ച്, നിങ്ങളുടെ റെസ്യൂമെ എത്രത്തോളം നിലനിൽക്കുന്നുവെന്ന് സ്‌കോർ ചെയ്യുന്നു: 0 മുതൽ 100 ​​വരെ, ടെക്‌സ്‌റ്റ് എത്രത്തോളം വിശ്വസനീയമായി പുറത്തുവരുന്നു എന്നതിൽ നിന്നാണ്, ജോലി ലഭിക്കാനുള്ള സാധ്യതയിൽ നിന്നല്ല."
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1988,7 +1996,6 @@ msgstr "അപേക്ഷ അപ്ഡേറ്റ് ചെയ്തു"
 msgid "Application updated."
 msgstr "അപേക്ഷ അപ്ഡേറ്റ് ചെയ്തു."
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2534,9 +2541,8 @@ msgstr "ബുള്ളറ്റ് ലിസ്റ്റ്"
 msgid "Buy"
 msgstr ""
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
+msgid "Buy {name}"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -3031,7 +3037,6 @@ msgid "Coach"
 msgstr "കോച്ച്"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr ""
@@ -6313,10 +6318,6 @@ msgstr "അഭിമുഖം സേവ് ചെയ്തു"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "അഭിമുഖം സേവ് ചെയ്തു · ബ്രീഫിംഗ് {0}-ലേക്ക് മാറ്റി"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr ""
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr ""
@@ -6336,10 +6337,6 @@ msgstr "14 ഉപഭോക്താക്കളെ അഭിമുഖം ചെ�
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "അഭിമുഖം നടത്തുന്നയാൾ"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7774,6 +7771,10 @@ msgstr "ഇടുങ്ങിയത്"
 msgid "narrow margins"
 msgstr "ഇടുങ്ങിയ അരികുകൾ"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr ""
@@ -8509,6 +8510,10 @@ msgstr ""
 msgid "one practice session for one interview."
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "നിങ്ങൾ വിശ്വസിക്കുന്ന ആപ്ലിക്കേഷനുകൾ മാത്രം അനുവദിക്കുക. ഈ അപ്ലിക്കേഷന് ഇനിപ്പറയുന്നവ ചെയ്യാൻ കഴിയും:"
@@ -8818,17 +8823,9 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr "ഒരു ഡിസൈൻ സിസ്റ്റം സ്വന്തമാക്കി വികസിപ്പിക്കുക"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr ""
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9521,10 +9518,6 @@ msgstr "ഡോക്യുമെൻ്റ് വിശദാംശങ്ങൾ �
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "മുൻ മാസം"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr ""
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11541,10 +11534,6 @@ msgstr ""
 msgid "since last view"
 msgstr "അവസാന കാഴ്ച മുതൽ"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr ""
@@ -11900,10 +11889,6 @@ msgstr "മിക്ക റെസ്യൂമെകളിലും ഉള്ള 
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "തുടങ്ങി"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

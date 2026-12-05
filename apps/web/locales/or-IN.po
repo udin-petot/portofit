@@ -509,6 +509,18 @@ msgstr "{count, plural, one {#ଟି ପରିବର୍ତ୍ତନ ପ୍ରୟ
 msgid "{count} selected"
 msgstr "{count}ଟି ଚୟନ କରାଯାଇଛି"
 
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgstr ""
+
+#: src/features/billing/pricing.tsx
+msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day a week} other {# office days a week}}"
 msgstr "{days, plural, one {ସପ୍ତାହରେ # ଦିନ ଅଫିସ୍} other {ସପ୍ତାହରେ # ଦିନ ଅଫିସ୍}}"
@@ -1894,10 +1906,6 @@ msgstr "ଥରେ ଏହାର ଏକ ସଂଗଠନ ଥଲେ ପୃଷ୍ଠ�
 msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
 msgstr "ଆବେଦନକାରୀ ଟ୍ରାକିଂ ସିଷ୍ଟମଗୁଡ଼ିକ ଆପଣଙ୍କର PDF କୁ ସାଧା ପାଠ୍ୟରେ ପରିଣତ କରେ, ଏହାକୁ କେହି ପ read ିବା ପୂର୍ବରୁ | ଆପଣଙ୍କ ବ୍ରାଉଜରରେ PDF.js ଲାଇବ୍ରେରୀ ସହିତ ଚେକର୍ ମଧ୍ୟ ସମାନ କାର୍ଯ୍ୟ କରେ, ତାପରେ ଆପଣଙ୍କ ରେଜୁମ୍ କେତେ ବଞ୍ଚିଥାଏ ତାହା ସ୍କୋର କରେ: 0 ରୁ 100, ପାଠ୍ୟ କେତେ ନିର୍ଭରଯୋଗ୍ୟ ଭାବରେ ବାହାରକୁ ଆସେ, ଚାକିରି ପାଇବା ସମ୍ଭାବନାରୁ ନୁହେଁ |"
 
-#: src/features/billing/pricing.tsx
-msgid "application"
-msgstr ""
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -1988,7 +1996,6 @@ msgstr "ଆବେଦନ ଅପଡେଟ୍ ହେଲା"
 msgid "Application updated."
 msgstr "ଆବେଦନ ଅଦ୍ୟତନ ହୋଇଛି |"
 
-#: src/features/billing/pricing.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/workspace/shell.tsx
@@ -2534,9 +2541,8 @@ msgstr "ବୁଲେଟେଡ୍ ତାଲିକା |"
 msgid "Buy"
 msgstr ""
 
-#. placeholder {0}: copy.name
 #: src/features/billing/pricing.tsx
-msgid "Buy {0}"
+msgid "Buy {name}"
 msgstr ""
 
 #: src/features/career/workspace/prepare-bar.tsx
@@ -3031,7 +3037,6 @@ msgid "Coach"
 msgstr "କୋଚ୍"
 
 #: src/features/billing/payment-dialog.tsx
-#: src/features/billing/pricing.tsx
 #: src/routes/dashboard/akun.tsx
 msgid "Coach message"
 msgstr ""
@@ -6313,10 +6318,6 @@ msgstr "ସାକ୍ଷାତକାର ସେଭ୍ ହେଲା"
 msgid "Interview saved · briefing moves to {0}"
 msgstr "ସାକ୍ଷାତକାର ସେଭ୍ ହେଲା · ବ୍ରିଫିଂ {0}କୁ ଘୁଞ୍ଚିଲା"
 
-#: src/features/billing/pricing.tsx
-msgid "interview session"
-msgstr ""
-
 #: src/features/billing/plan-copy.ts
 msgid "interview session credit"
 msgstr ""
@@ -6336,10 +6337,6 @@ msgstr "14 ଜଣ ଗ୍ରାହକଙ୍କ ସାକ୍ଷାତକାର ନ
 #: src/features/applications/components/detail/contacts.tsx
 msgid "Interviewer"
 msgstr "ସାକ୍ଷାତକାର"
-
-#: src/features/billing/pricing.tsx
-msgid "Interviews"
-msgstr ""
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Interviews and follow-ups by date."
@@ -7774,6 +7771,10 @@ msgstr "ସଂକୀର୍ଣ୍ଣ |"
 msgid "narrow margins"
 msgstr "ସଂକୀର୍ଣ୍ଣ ମାର୍ଜିନ"
 
+#: src/features/billing/pricing.tsx
+msgid "Need just one thing?"
+msgstr ""
+
 #: src/features/career/today.tsx
 msgid "Needs action"
 msgstr ""
@@ -8509,6 +8510,10 @@ msgstr ""
 msgid "one practice session for one interview."
 msgstr ""
 
+#: src/features/billing/pricing.tsx
+msgid "one-time"
+msgstr ""
+
 #: src/features/auth/pages/consent.tsx
 msgid "Only allow applications you trust. This application will be able to:"
 msgstr "ଆପଣ ବିଶ୍ୱାସ କରୁଥିବା ଆପ୍ଲିକେସନ୍‌କୁ ହିଁ ଅନୁମତି ଦିଅନ୍ତୁ। ଏହି ଆପ୍ଲିକେସନ୍ କରିପାରିବ:"
@@ -8818,17 +8823,9 @@ msgstr ""
 msgid "Own and evolve a design system"
 msgstr "ଏକ ଡିଜାଇନ୍ ସିଷ୍ଟମ୍‌ର ଦାୟିତ୍ୱ ନେଇ ଏହାକୁ ବିକଶିତ କରିବା"
 
-#: src/features/billing/pricing.tsx
-msgid "Package"
-msgstr ""
-
 #. placeholder {0}: data.snapshot.planName
 #: src/features/billing/invoice-sheet.tsx
 msgid "Package {0}"
-msgstr ""
-
-#: src/features/billing/pricing.tsx
-msgid "Packages"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9521,10 +9518,6 @@ msgstr "ଡକ୍ୟୁମେଣ୍ଟ୍ ବିବରଣୀ ସହିତ ପୂ
 #: src/features/applications/components/calendar-view.tsx
 msgid "Previous month"
 msgstr "ପୂର୍ବ ମାସ"
-
-#: src/features/billing/pricing.tsx
-msgid "Price"
-msgstr ""
 
 #: src/features/homepage/footer.tsx
 #: src/features/homepage/header.tsx
@@ -11541,10 +11534,6 @@ msgstr ""
 msgid "since last view"
 msgstr "ଶେଷ ଦର୍ଶନ ଠାରୁ"
 
-#: src/features/billing/pricing.tsx
-msgid "Single credits"
-msgstr ""
-
 #: src/dialogs/resume/template/data.ts
 msgid "Single-column ruled form inspired by the Japanese rirekisho: a bordered header of field cells and every section as a table with a solid title bar; dense and fast to scan for engineering, operations, or administrative roles."
 msgstr ""
@@ -11900,10 +11889,6 @@ msgstr "ଅଧିକାଂଶ ରେଜୁମସ୍ ଥିବା ବିଭାଗ
 #: src/features/career/shared.tsx
 msgid "Started"
 msgstr "ଆରମ୍ଭ ହେଲା"
-
-#: src/features/billing/pricing.tsx
-msgid "Starter packages"
-msgstr ""
 
 #: src/features/career/shared.tsx
 msgid "Starts in {minutes} minutes"

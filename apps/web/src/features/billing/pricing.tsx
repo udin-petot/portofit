@@ -1,15 +1,16 @@
-import type { ReactNode } from "react";
-import { t } from "@lingui/core/macro";
+import { plural, t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { SUPPORT_WHATSAPP_URL } from "@reactive-resume/utils/support-faq";
 import { formatRupiah } from "./config";
 import { getPlanCopy, type PlanLike } from "./plan-copy";
+import { referencePriceIdr } from "./unit-price";
 import { orpc } from "@/libs/orpc/client";
 
 type PricingPageProps = { signedIn: boolean; onOrder?: ((orderId: string) => void) | undefined };
@@ -19,14 +20,12 @@ type PricingPageProps = { signedIn: boolean; onOrder?: ((orderId: string) => voi
  * dan baris mengikuti irama blok lain di halaman ini.
  */
 // Resolved while rendering, not at module load: the prerender bundle imports this file before any locale is active.
-const itemNoun = (kind: string) => {
-	const nouns: Record<string, string> = {
-		application: t`application`,
-		interview: t`interview session`,
-		coach: t`Coach message`,
-	};
-
-	return nouns[kind] ?? kind;
+const creditLine = (kind: string, credits: number) => {
+	if (kind === "application") return plural(credits, { one: "# application", other: "# applications" });
+	if (kind === "interview")
+		return plural(credits, { one: "# interview practice session", other: "# interview practice sessions" });
+	if (kind === "coach") return plural(credits, { one: "# Coach message", other: "# Coach messages" });
+	return `${credits} ${kind}`;
 };
 
 export function PlanList({ signedIn, onOrder }: PricingPageProps) {
@@ -61,9 +60,9 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 	if (isLoading) {
 		// The grid below replaces this line in place, so its height is reserved here: without it the payment
 		// instructions and the FAQ jump ~1,400px down on a phone and Lighthouse counts that shift (0.35 CLS).
-		// The numbers are the loaded table's measured height (with the help line) on a phone and from sm up, 8 plans.
+		// The numbers are the loaded plan list's measured height at 390, 800 and 1280 px wide, with 8 plans.
 		return (
-			<div className="min-h-[939px] sm:min-h-[661px]">
+			<div className="min-h-[1971px] sm:min-h-[961px] lg:min-h-[779px]">
 				<div className="rounded-xl border border-line bg-surface p-6 text-sm text-ink-3">{t`Loading packages…`}</div>
 			</div>
 		);
@@ -91,116 +90,136 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 
 	const plans = data?.plans ?? [];
 	const singles = plans.filter((plan) => plan.code === "lamaran" || plan.code === "wawancara");
-	const bundles = plans.filter((plan) => plan.kind === "bundle");
+	const bundles = plans.filter((plan) => plan.kind === "bundle").toSorted((a, b) => a.priceIdr - b.priceIdr);
 	const packs = plans.filter((plan) => !singles.includes(plan) && plan.kind !== "bundle");
 
-	const KINDS = ["application", "interview", "coach"] as const;
-	const creditsOf = (plan: (typeof plans)[number], kind: string) =>
-		plan.items.find((item) => item.kind === kind)?.credits ?? 0;
+	const contentsOf = (plan: (typeof plans)[number]) =>
+		plan.items.map((item) => ({ kind: item.kind, label: creditLine(item.kind, item.credits) }));
 
-	const row = (plan: (typeof plans)[number]) => {
-		const copy = getPlanCopy(plan as PlanLike, english);
-		const featured = plan.code === "karier-lengkap";
-		const contents = plan.items.map((item) => `${item.credits}× ${itemNoun(item.kind)}`).join(", ");
-
+	const priceBlock = (plan: (typeof plans)[number], size: "lg" | "sm") => {
+		const reference = referencePriceIdr(plan, plans);
 		return (
-			<li
-				key={plan.code}
-				className={cn(
-					"grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 border-t border-line px-4 py-3.5",
-					"sm:grid-cols-[minmax(0,1fr)_76px_88px_64px_104px_88px] sm:gap-y-0 sm:py-3",
-					featured && "bg-accent-soft/50",
-				)}
-			>
-				<div className="min-w-0 self-start max-sm:row-span-2 sm:self-auto">
-					<p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-medium text-ink">
-						{copy.name}
-						{featured ? (
-							<span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">
-								<Trans>Most popular</Trans>
-							</span>
-						) : null}
-					</p>
-					<p className="mt-0.5 text-[13px] leading-5 text-ink-2 sm:hidden">{contents}</p>
-				</div>
-				{KINDS.map((kind) => {
-					const credits = creditsOf(plan, kind);
-					return (
-						<span
-							key={kind}
-							className={cn(
-								"hidden text-center text-sm tabular-nums sm:block",
-								credits ? "font-medium text-ink" : "text-ink-3",
-							)}
-						>
-							{credits || "–"}
-						</span>
-					);
-				})}
-				<span className="row-start-1 text-right text-[15px] font-semibold text-ink tabular-nums max-sm:col-start-2 sm:row-auto">
+			<p className="flex flex-wrap items-baseline gap-x-2">
+				{reference !== null ? (
+					<span className="text-sm text-ink-3 tabular-nums line-through">{formatRupiah(reference)}</span>
+				) : null}
+				<span
+					className={cn(
+						"font-semibold tracking-tight text-ink tabular-nums",
+						size === "lg" ? "text-[28px] leading-9" : "text-lg",
+					)}
+				>
 					{formatRupiah(plan.priceIdr)}
 				</span>
-				<Button
-					className="h-11 max-sm:col-start-2 max-sm:row-start-2 sm:h-9"
-					variant={featured ? "primary" : "secondary"}
-					aria-label={t`Buy ${copy.name}`}
-					onClick={() => void buy(plan.code)}
-					disabled={createOrder.isPending}
-				>
-					{t`Buy`}
-				</Button>
-			</li>
+				{size === "lg" ? <span className="text-sm text-ink-3">{t`one-time`}</span> : null}
+			</p>
 		);
 	};
 
-	const group = (title: ReactNode, list: typeof plans) =>
-		list.length === 0 ? null : (
-			<li>
-				<p className="border-t border-line bg-sunken/60 px-4 py-2 text-xs font-medium text-ink-2">{title}</p>
-				<ul>{list.map(row)}</ul>
-			</li>
+	const buyButton = (plan: (typeof plans)[number], name: string, primary: boolean, className?: string) => (
+		<Button
+			className={cn("h-11", className)}
+			variant={primary ? "primary" : "secondary"}
+			aria-label={t`Buy ${name}`}
+			onClick={() => void buy(plan.code)}
+			disabled={createOrder.isPending}
+		>
+			{t`Buy`}
+		</Button>
+	);
+
+	/** A bundle as a tier card: name, one line on who it is for, price, the button, then what is inside. */
+	const tier = (plan: (typeof plans)[number]) => {
+		const copy = getPlanCopy(plan as PlanLike, english);
+		const featured = plan.code === "karier-lengkap";
+
+		return (
+			<article
+				key={plan.code}
+				className={cn(
+					"flex flex-col overflow-hidden rounded-2xl border bg-surface",
+					featured
+						? "border-accent shadow-[0_12px_32px_-16px_rgb(0_0_0/0.25)] max-sm:order-first"
+						: "border-line sm:mt-7",
+				)}
+			>
+				{featured ? (
+					<p className="bg-accent py-1.5 text-center text-xs font-semibold text-on-accent">
+						<Trans>Most popular</Trans>
+					</p>
+				) : null}
+				<div className="flex flex-1 flex-col p-6">
+					<h3 className="text-xl font-semibold text-ink">{copy.name}</h3>
+					{copy.tagline ? <p className="mt-1 text-sm text-ink-2">{copy.tagline}</p> : null}
+					<div className="mt-5">{priceBlock(plan, "lg")}</div>
+					{buyButton(plan, copy.name, featured, "mt-5 w-full")}
+					<ul className="mt-6 grid gap-2.5 border-t border-line pt-5 text-sm text-ink-2">
+						{contentsOf(plan).map((item) => (
+							<li key={item.kind} className="flex items-center gap-2.5">
+								<Icon name="check" size={16} className="shrink-0 text-accent-text" />
+								{item.label}
+							</li>
+						))}
+					</ul>
+				</div>
+			</article>
 		);
+	};
+
+	/** A single-feature pack or single credit: same parts as a tier, smaller, for someone who needs one thing. */
+	const small = (plan: (typeof plans)[number]) => {
+		const copy = getPlanCopy(plan as PlanLike, english);
+
+		return (
+			<article key={plan.code} className="flex flex-col rounded-xl border border-line bg-surface p-4">
+				<h3 className="text-[15px] font-semibold text-ink">{copy.name}</h3>
+				<p className="mt-1 text-[13px] text-ink-2">
+					{contentsOf(plan)
+						.map((item) => item.label)
+						.join(", ")}
+				</p>
+				<div className="mt-auto flex items-end justify-between gap-3 pt-4">
+					{priceBlock(plan, "sm")}
+					{buyButton(plan, copy.name, false, "sm:h-9")}
+				</div>
+			</article>
+		);
+	};
 
 	return (
-		<section aria-label={t`Packages`}>
-			<div className="overflow-hidden rounded-xl border border-line bg-surface">
-				<div
-					aria-hidden="true"
-					className="hidden grid-cols-[minmax(0,1fr)_76px_88px_64px_104px_88px] gap-x-4 px-4 py-2.5 text-xs text-ink-3 sm:grid"
-				>
-					<span>
-						<Trans>Package</Trans>
-					</span>
-					<span className="text-center">
-						<Trans>Applications</Trans>
-					</span>
-					<span className="text-center">
-						<Trans>Interviews</Trans>
-					</span>
-					<span className="text-center">Coach</span>
-					<span className="text-right">
-						<Trans>Price</Trans>
-					</span>
-					<span />
-				</div>
-				<ul className="-mt-px sm:mt-0">
-					{group(<Trans>Career bundles</Trans>, bundles)}
-					{group(<Trans>Starter packages</Trans>, packs)}
-					{group(<Trans>Single credits</Trans>, singles)}
-				</ul>
-			</div>
-			<p className="mt-3 text-[13px] leading-5 text-ink-3">
-				<Trans>Pembayaran bermasalah atau kredit belum masuk?</Trans>{" "}
-				<a
-					href={SUPPORT_WHATSAPP_URL}
-					target="_blank"
-					rel="noreferrer"
-					className="font-medium text-accent-text underline-offset-4 hover:underline"
-				>
-					{t`Chat with the admin on WhatsApp`}
-				</a>
-			</p>
-		</section>
+		<div className="grid gap-10">
+			{bundles.length > 0 ? (
+				<section aria-labelledby="bundles-title">
+					<h2 id="bundles-title" className="sr-only">
+						<Trans>Career bundles</Trans>
+					</h2>
+					<div className="grid gap-4 sm:grid-cols-3 sm:items-stretch">{bundles.map(tier)}</div>
+				</section>
+			) : null}
+
+			{packs.length + singles.length > 0 ? (
+				<section aria-labelledby="singles-title">
+					<h2 id="singles-title" className="text-base font-semibold text-ink">
+						<Trans>Need just one thing?</Trans>
+					</h2>
+					<div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+						{packs.map(small)}
+						{singles.map(small)}
+					</div>
+					<p className="mt-4 text-[13px] leading-5 text-ink-3">
+						<Trans>Pembayaran bermasalah atau kredit belum masuk?</Trans>{" "}
+						<a
+							href={SUPPORT_WHATSAPP_URL}
+							target="_blank"
+							rel="noreferrer"
+							className="font-medium text-accent-text underline-offset-4 hover:underline"
+						>
+							{t`Chat with the admin on WhatsApp`}
+						</a>
+					</p>
+				</section>
+			) : null}
+		</div>
 	);
 }
 
