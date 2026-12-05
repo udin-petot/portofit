@@ -20,8 +20,8 @@ type Place = {
 	match: string;
 	icon: IconName;
 	label: string;
-	/** One line under the tabs: what this place is for, so a new user does not have to guess. */
-	hint: string;
+	/** One line under the tabs: what this place is for. Overview has none: its subtitle and cards already say it. */
+	hint?: string;
 };
 
 /** Prepare (the career routes): Overview, Coach, Career Profile and Question bank under one header. The selected place's pill slides between them. */
@@ -33,7 +33,6 @@ function CareerLayout() {
 			match: "/dashboard/career/",
 			icon: "squares-four",
 			label: t`Overview`,
-			hint: t`Where to start, your next interview, and the interview question bank.`,
 		},
 		{
 			to: "/dashboard/career/coach/{-$conversationId}",
@@ -105,7 +104,7 @@ function CareerLayout() {
 						})}
 					</div>
 				</nav>
-				{current && !coach ? (
+				{current?.hint && !coach ? (
 					<p className="max-w-[46ch] text-xs leading-[18px] text-ink-2 md:ml-auto md:text-end">{current.hint}</p>
 				) : null}
 			</header>

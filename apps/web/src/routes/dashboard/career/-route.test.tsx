@@ -51,6 +51,21 @@ it("names Coach in the header on Coach's pages, the item the sidebar marks there
 	expect(screen.getAllByText("Ask about your search, a document, or an interview you have coming up.")).toHaveLength(1);
 });
 
+// The page's subtitle, its start card or its shortcut cards already say what Overview holds; a third line repeated them.
+it("adds no hint under the tabs on Overview", () => {
+	renderAt("/dashboard/career/");
+
+	expect(screen.getByRole("banner").querySelectorAll("p")).toHaveLength(1);
+});
+
+it("keeps the hint under the tabs on the other places", () => {
+	renderAt("/dashboard/career/knowledge/facts");
+
+	expect(
+		screen.getByText("Your experience, stories and work preferences. The coach and interview practice use them."),
+	).toBeTruthy();
+});
+
 it("keeps Prepare as the header everywhere else under it", () => {
 	renderAt("/dashboard/career/bank");
 
