@@ -276,6 +276,16 @@ describe("OAuth account creation", () => {
 	});
 });
 
+describe("password recovery link", () => {
+	it("stays in the keyboard order", () => {
+		renderLogin();
+
+		const forgot = screen.getByText("Forgot?").closest("a");
+		expect(forgot).not.toBeNull();
+		expect(forgot?.tabIndex).toBe(0);
+	});
+});
+
 describe("auth panel", () => {
 	it("keeps the login heading inside the shared panel", () => {
 		const { container } = renderLogin();

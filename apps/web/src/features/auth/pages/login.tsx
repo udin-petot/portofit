@@ -238,7 +238,6 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 									</FormLabel>
 
 									<Button
-										tabIndex={-1}
 										variant="link"
 										nativeButton={false}
 										className="h-auto p-0 text-xs leading-none"
