@@ -1,15 +1,28 @@
 // @vitest-environment happy-dom
-import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { LandingHeader } from "./header";
+import { goToScene, SCENE, useLanding } from "./scroll";
+
+vi.mock("./scroll", async (importOriginal) => ({
+	...(await importOriginal<typeof import("./scroll")>()),
+	goToScene: vi.fn(),
+}));
 
 vi.mock("./ui", () => ({ CtaLink: () => null }));
 vi.mock("@/features/locale/toggle", () => ({ LocaleToggle: () => null }));
 vi.mock("@/features/theme/provider", () => ({
 	useTheme: () => ({ theme: "light", resolvedTheme: "light", setTheme: vi.fn(), toggleTheme: vi.fn() }),
 }));
+
+const openMenu = async () => {
+	await act(async () => {
+		fireEvent.click(screen.getByRole("button", { name: "Menu" }));
+	});
+	return screen.findByRole("dialog");
+};
 
 const renderHeader = () =>
 	render(
@@ -47,12 +60,53 @@ describe("LandingHeader menu", () => {
 		}) as typeof i18n._);
 
 		renderHeader();
-		await act(async () => {
-			fireEvent.click(screen.getByRole("button", { name: "Menu" }));
-		});
-		const dialog = await screen.findByRole("dialog");
+		const dialog = await openMenu();
 
 		expect(within(dialog).getByRole("button", { name: "Tutup" })).toBeTruthy();
 		spy.mockRestore();
+	});
+
+	it("opens as a drawer from the start edge with the scenes, the public pages and sign-in", async () => {
+		act(() => useLanding.setState({ activeScene: SCENE.check }));
+		renderHeader();
+		const dialog = await openMenu();
+
+		expect(dialog.getAttribute("data-side")).toBe("left");
+		const story = within(dialog).getByRole("navigation", { name: "Story" });
+		const scenes = within(story).getAllByRole("button");
+		expect(scenes.map((button) => button.textContent)).toEqual([
+			"Tailor",
+			"Prepare",
+			"Check",
+			"Write",
+			"Design",
+			"Share",
+			"Remember",
+		]);
+		expect(within(story).getByRole("button", { name: "Check" }).getAttribute("aria-current")).toBe("step");
+		expect(within(story).getByRole("button", { name: "Tailor" }).hasAttribute("aria-current")).toBe(false);
+
+		const links = within(dialog)
+			.getAllByRole("link")
+			.map((link) => [link.textContent, link.getAttribute("href")]);
+		expect(links).toEqual([
+			["Templates", "/templates"],
+			["Pricing", "/harga"],
+			["ATS checker", "/ats-checker"],
+			["Sign in", "/auth/login"],
+		]);
+	});
+
+	it("closes the drawer before scrolling to the picked scene", async () => {
+		vi.mocked(goToScene).mockClear();
+		renderHeader();
+		const dialog = await openMenu();
+
+		await act(async () => {
+			fireEvent.click(within(dialog).getByRole("button", { name: "Design" }));
+		});
+
+		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+		await waitFor(() => expect(goToScene).toHaveBeenCalledExactlyOnceWith(SCENE.design, 0.04));
 	});
 });
