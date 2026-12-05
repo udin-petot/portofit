@@ -1,6 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { useEffect, useRef, useState } from "react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@reactive-resume/ui/components/dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@reactive-resume/ui/components/dialog";
 import { cn } from "@reactive-resume/utils/style";
 import { goToScene, SCENE, useLanding } from "./scroll";
 import { CtaLink } from "./ui";
@@ -95,60 +95,67 @@ export function LandingHeader() {
 
 			<div className="ms-auto flex items-center gap-2">
 				<LocaleToggle className="hidden sm:flex" />
-				<button
-					type="button"
-					onClick={() => setMenuOpen(true)}
-					aria-label="Menu"
-					className="font-martian flex h-10 items-center rounded-full border border-line px-3 text-[11px] leading-none font-medium tracking-[.08em] uppercase min-[1240px]:hidden"
-				>
-					Menu
-				</button>
+				{/* A real dialog trigger, so the button reports aria-expanded and aria-controls while the menu is open. */}
+				<Dialog open={menuOpen} onOpenChange={setMenuOpen}>
+					<DialogTrigger
+						aria-label="Menu"
+						className="font-martian flex h-10 items-center rounded-full border border-line px-3 text-[11px] leading-none font-medium tracking-[.08em] uppercase min-[1240px]:hidden"
+					>
+						Menu
+					</DialogTrigger>
+					<MenuContent onClose={() => setMenuOpen(false)} />
+				</Dialog>
 				<CtaLink size="header" />
 			</div>
-
-			<Dialog open={menuOpen} onOpenChange={setMenuOpen}>
-				<DialogContent className="max-w-[340px] gap-4 p-5">
-					<DialogHeader>
-						<DialogTitle className="font-display text-xl">Menu</DialogTitle>
-					</DialogHeader>
-					<nav aria-label={t`Story`} className="grid gap-0.5">
-						{getStoryScenes().map(({ scene, label }) => (
-							<button
-								key={scene}
-								type="button"
-								onClick={() => {
-									setMenuOpen(false);
-									window.setTimeout(() => goToScene(scene, 0.04), 180);
-								}}
-								className="flex h-11 items-center rounded-lg px-3 text-start text-sm text-ink transition-colors hover:bg-hover"
-							>
-								{label}
-							</button>
-						))}
-					</nav>
-					<div className="grid gap-0.5 border-t border-line pt-3">
-						<a
-							href="/templates"
-							className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
-						>
-							{t`Templates`}
-						</a>
-						<a
-							href="/harga"
-							className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
-						>
-							{t`Pricing`}
-						</a>
-						<a
-							href="/ats-checker"
-							className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
-						>
-							{t`ATS checker`}
-						</a>
-					</div>
-				</DialogContent>
-			</Dialog>
 		</header>
+	);
+}
+
+type MenuContentProps = { onClose: () => void };
+
+/** The phone and tablet menu: the story scenes, then the other public pages. */
+function MenuContent({ onClose }: MenuContentProps) {
+	return (
+		<DialogContent className="max-w-[340px] gap-4 p-5" closeLabel={t`Close`}>
+			<DialogHeader>
+				<DialogTitle className="font-display text-xl">Menu</DialogTitle>
+			</DialogHeader>
+			<nav aria-label={t`Story`} className="grid gap-0.5">
+				{getStoryScenes().map(({ scene, label }) => (
+					<button
+						key={scene}
+						type="button"
+						onClick={() => {
+							onClose();
+							window.setTimeout(() => goToScene(scene, 0.04), 180);
+						}}
+						className="flex h-11 items-center rounded-lg px-3 text-start text-sm text-ink transition-colors hover:bg-hover"
+					>
+						{label}
+					</button>
+				))}
+			</nav>
+			<div className="grid gap-0.5 border-t border-line pt-3">
+				<a
+					href="/templates"
+					className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
+				>
+					{t`Templates`}
+				</a>
+				<a
+					href="/harga"
+					className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
+				>
+					{t`Pricing`}
+				</a>
+				<a
+					href="/ats-checker"
+					className="flex h-11 items-center rounded-lg px-3 text-sm text-ink transition-colors hover:bg-hover"
+				>
+					{t`ATS checker`}
+				</a>
+			</div>
+		</DialogContent>
 	);
 }
 
