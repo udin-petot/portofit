@@ -129,9 +129,10 @@ export function Write() {
 									aria-hidden="true"
 									className="absolute -start-[3vw] top-[22px] hidden w-[3vw] border-t-[1.5px] border-dashed border-[oklch(0.5_0.1_150/.6)] min-[900px]:block"
 								/>
+								{/* The card shrinks as it fades, so the accepted line isn't followed by an empty card-sized block. */}
 								<div
 									inert={kept || step !== 1}
-									className="col-start-1 row-start-1 flex flex-col gap-[9px] rounded-xl border border-[oklch(0.9_0.006_95)] bg-white px-[13px] py-3 opacity-(--card) shadow-[0_12px_30px_-12px_oklch(0.2_0.01_95/.3)]"
+									className="col-start-1 row-start-1 flex max-h-[calc(var(--card)*16em)] flex-col gap-[9px] overflow-hidden rounded-xl border border-[oklch(0.9_0.006_95)] bg-white px-[13px] py-[calc(var(--card)*12px)] opacity-(--card) shadow-[0_12px_30px_-12px_oklch(0.2_0.01_95/.3)]"
 								>
 									<div className="flex items-center gap-2">
 										<span className="flex size-[22px] items-center justify-center rounded-full bg-[oklch(0.94_0.035_150)] text-[oklch(0.42_0.1_150)]">

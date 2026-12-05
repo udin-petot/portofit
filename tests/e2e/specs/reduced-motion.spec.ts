@@ -24,3 +24,32 @@ test.describe("reduced motion", () => {
 		await expect.poll(pinnedHeights, { timeout: 10_000 }).toEqual([800, 800, 800, 800, 800, 800, 800]);
 	});
 });
+
+// The assistant's card fades out when its suggestion is taken, but it used to keep its height, so the accepted line
+// was followed by an empty block the size of the card (about 90 px on desktop, 150 px on a phone).
+for (const viewport of [
+	{ width: 1280, height: 800 },
+	{ width: 390, height: 844 },
+]) {
+	test.describe(`Write scene at ${viewport.width} px`, () => {
+		test.use({ reducedMotion: "reduce", viewport });
+
+		test("leaves no empty block after the accepted line", async ({ page }) => {
+			await page.goto("/");
+			const scene = page.locator("#write");
+			await scene.scrollIntoViewIfNeeded();
+
+			const gap = async () =>
+				scene.evaluate((section) => {
+					const [lines, research] = [section.querySelector("ul"), section.querySelector("ul.list-disc")];
+					const comment = lines?.nextElementSibling;
+					const chip = comment?.lastElementChild;
+					if (!lines || !research || !chip) return Number.NaN;
+					const above = Math.max(lines.getBoundingClientRect().bottom, chip.getBoundingClientRect().bottom);
+					return Math.round(research.getBoundingClientRect().top - above);
+				});
+
+			await expect.poll(gap, { timeout: 10_000 }).toBeLessThan(30);
+		});
+	});
+}
