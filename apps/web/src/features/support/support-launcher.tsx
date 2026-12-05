@@ -60,11 +60,15 @@ export function SupportLauncher() {
 				className={
 					open
 						? "fixed end-4 bottom-5 z-50 hidden h-11 items-center gap-2 rounded-full border border-line-2 bg-raised px-4 text-sm font-medium text-ink shadow-e2 transition-[background-color,scale] duration-quick ease-enter hover:bg-hover active:scale-[0.97] sm:flex"
-						: "fixed end-4 bottom-5 z-50 flex h-11 items-center gap-2 rounded-full border border-line-2 bg-raised px-4 text-sm font-medium text-ink shadow-e2 transition-[background-color,scale] duration-quick ease-enter hover:bg-hover active:scale-[0.97] max-sm:bottom-[76px]"
+						: "fixed end-4 bottom-5 z-50 flex h-11 items-center gap-2 rounded-full border border-line-2 bg-raised px-4 text-sm font-medium text-ink shadow-e2 transition-[background-color,scale] duration-quick ease-enter hover:bg-hover active:scale-[0.97] max-sm:bottom-[76px] max-sm:w-11 max-sm:justify-center max-sm:px-0"
 				}
 			>
 				<Icon name="chat-text" size={18} />
-				<Trans>Help</Trans>
+				{/* On a phone the button is a 44 px circle, so it covers as little of the page as it floats over; the
+				    label stays for screen readers. */}
+				<span data-slot="support-label" className="max-sm:sr-only">
+					<Trans>Help</Trans>
+				</span>
 			</button>
 		</>
 	);
