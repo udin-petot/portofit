@@ -211,8 +211,17 @@ export function Design() {
 						{t`Pick from ${templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like.`}
 					</SceneCaption>
 
-					<p className="pointer-events-none absolute inset-x-(--gutter) bottom-[8vh] [transform:translateY(calc((1-var(--z))*30px))] text-center text-[8vw] leading-none text-balance opacity-(--z) will-change-[transform,opacity] min-[900px]:bottom-[5vh] min-[900px]:text-[clamp(36px,4vw,72px)]">
-						<a href="/templates" className="pointer-events-auto inline-block transition-opacity hover:opacity-80">
+					{/* The link sits over the tab rail and fades in as the rail fades out. It only takes taps and focus once the
+					    scene has zoomed out (the moment the rail goes inert), so a tap on an invisible link never leaves the page. */}
+					<p
+						inert={!zoomed}
+						data-slot="design-templates-link"
+						className="pointer-events-none absolute inset-x-(--gutter) bottom-[8vh] [transform:translateY(calc((1-var(--z))*30px))] text-center text-[8vw] leading-none text-balance opacity-(--z) will-change-[transform,opacity] min-[900px]:bottom-[5vh] min-[900px]:text-[clamp(36px,4vw,72px)]"
+					>
+						<a
+							href="/templates"
+							className={cn("inline-block transition-opacity hover:opacity-80", zoomed && "pointer-events-auto")}
+						>
 							<span className="font-anybody font-light tracking-[-.02em] text-ink">{t`${templateCount} templates.`}</span>{" "}
 							<span className="font-display tracking-[-.02em] text-accent-text italic">{t`Make any of them yours.`}</span>
 						</a>
