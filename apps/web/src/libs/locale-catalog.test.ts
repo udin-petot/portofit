@@ -1,0 +1,54 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { describe, expect, it } from "vitest";
+
+type CatalogEntry = { context: string; id: string; translation: string; references: string[] };
+
+const unquote = (lines: string[]) => lines.map((line) => JSON.parse(line.slice(line.indexOf('"')))).join("");
+
+/** Reads the entries of a PO catalog: enough of the format for the checks below, not a full parser. */
+function parseCatalog(text: string): CatalogEntry[] {
+	const entries: CatalogEntry[] = [];
+	for (const block of text.replaceAll("\r\n", "\n").split(/\n\n+/)) {
+		const fields: Record<string, string[]> = {};
+		const references: string[] = [];
+		let current = "";
+		for (const line of block.split("\n")) {
+			if (line.startsWith("#:")) references.push(...line.slice(2).trim().split(/\s+/));
+			else if (line.startsWith("#")) continue;
+			else if (/^msg\w+ /.test(line)) {
+				current = line.slice(0, line.indexOf(" "));
+				fields[current] = [line];
+			} else if (line.startsWith('"') && current) fields[current]?.push(line);
+		}
+		if (!fields.msgid) continue;
+		entries.push({
+			context: fields.msgctxt ? unquote(fields.msgctxt) : "",
+			id: unquote(fields.msgid),
+			translation: fields.msgstr ? unquote(fields.msgstr) : "",
+			references,
+		});
+	}
+	return entries.filter((entry) => entry.id !== "");
+}
+
+const catalog = parseCatalog(readFileSync(fileURLToPath(new URL("../../locales/id-ID.po", import.meta.url)), "utf8"));
+
+describe("id-ID catalog", () => {
+	it("lists every message once", () => {
+		const seen = new Map<string, number>();
+		for (const entry of catalog) {
+			const key = `${entry.context}\u0004${entry.id}`;
+			seen.set(key, (seen.get(key) ?? 0) + 1);
+		}
+		expect([...seen].filter(([, count]) => count > 1).map(([key]) => key)).toEqual([]);
+	});
+
+	it("translates every message on the public homepage", () => {
+		const untranslated = catalog
+			.filter((entry) => entry.references.some((reference) => reference.startsWith("src/features/homepage/")))
+			.filter((entry) => entry.translation.trim() === "")
+			.map((entry) => entry.id);
+		expect(untranslated).toEqual([]);
+	});
+});
