@@ -148,11 +148,13 @@ function RouteComponent() {
 
 	return (
 		<div className="mx-auto grid w-full max-w-[1180px] content-start gap-5 px-8 py-8 max-sm:px-4 max-sm:py-5 max-sm:pb-28">
-			<header className="flex min-w-0 items-center justify-between gap-3">
+			{/* When the title and the icon buttons don't fit on one line (phones under ~390 px), the buttons drop to a second
+			    line instead of cutting the title short. */}
+			<header className="flex min-w-0 flex-wrap items-center justify-between gap-3">
 				<h1 className="min-w-0 truncate font-display text-[26px] leading-8 font-medium sm:text-[30px] sm:leading-9">
 					<Trans>Applications</Trans>
 				</h1>
-				<div className="flex shrink-0 items-center gap-2">
+				<div className="ms-auto flex shrink-0 items-center gap-2">
 					{hasOffer && (
 						<Button
 							variant="secondary"
