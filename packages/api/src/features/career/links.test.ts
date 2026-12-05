@@ -34,4 +34,16 @@ describe("coach product guide", () => {
 		expect(prepare).toMatch(/Bank soal \(\/dashboard\/career\/bank\)/);
 		expect(CAREER_PRODUCT_GUIDE).not.toMatch(/^- Karier/m);
 	});
+
+	it("names the workspace tabs the way the interface labels them", () => {
+		const detail = CAREER_PRODUCT_GUIDE.split("\n").find((line) => line.startsWith("- Detail lamaran"));
+		expect(detail).toMatch(/Cek cocok/);
+		expect(detail).toMatch(/Lamar untuk/);
+		expect(detail).toMatch(/Persiapan untuk/);
+		expect(detail).toMatch(/Latihan untuk/);
+		expect(detail).toMatch(/Evaluasi untuk/);
+		expect(detail).toMatch(/Pesan untuk/);
+		expect(detail).toMatch(/Tersimpan untuk/);
+		expect(detail).not.toMatch(/tab Fit\b/);
+	});
 });
