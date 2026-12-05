@@ -194,11 +194,6 @@ msgstr "{0, plural, other {Dilamar # hari yang lalu}}"
 msgid "{0, plural, one {Backs # story} other {Backs # stories}}"
 msgstr "{0, plural, other {Mendukung # cerita}}"
 
-#. placeholder {0}: step.days
-#: src/features/applications/next-step.ts
-msgid "{0, plural, one {For # day} other {For # days}}"
-msgstr "{0, plural, one {Untuk hari #} other {Selama # hari}}"
-
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "{0, plural, one {Found role, company and # requirement. Review the details before saving.} other {Found role, company and # requirements. Review the details before saving.}}"
@@ -217,7 +212,7 @@ msgstr "{0, plural, other {Profil Karier · # fakta}}"
 #. placeholder {0}: step.days
 #: src/features/applications/next-step.ts
 msgid "{0, plural, one {No reply in # day} other {No reply in # days}}"
-msgstr "{0, plural, one {Tidak ada balasan di hari #} other {Tidak ada balasan dalam # hari}}"
+msgstr "{0, plural, other {Belum ada balasan dalam # hari}}"
 
 #. placeholder {0}: passages.length
 #: src/features/resume/editor/check/writing-tab.tsx
@@ -537,6 +532,10 @@ msgstr "{days, plural, other {# hari di kantor, di bawah batas Anda}}"
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day, your limit} other {# office days, your limit}}"
 msgstr "{days, plural, other {# hari di kantor, sesuai batas Anda}}"
+
+#: src/features/applications/next-step.ts
+msgid "{days, plural, one {Waiting to hear back for # day} other {Waiting to hear back for # days}}"
+msgstr "{days, plural, other {Menunggu balasan selama # hari}}"
 
 #: src/features/settings/account/data.tsx
 msgid "{documents, plural, one {# document} other {# documents}}"
@@ -1055,10 +1054,6 @@ msgstr "Penawaran tersimpan"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
 msgstr "Pendapat kedua tentang kata-kata Anda"
-
-#: src/features/applications/next-step.ts
-msgid "A short follow-up is usually fine now"
-msgstr "Tindak lanjut singkat biasanya baik-baik saja sekarang"
 
 #: src/dialogs/resume/template/data.ts
 msgid "A square photo beside the name, contacts with icons, widely spaced section titles over a rule and justified paragraphs. For marketing, sales and service roles where a photo is expected."
@@ -5487,6 +5482,10 @@ msgstr "Tindak lanjuti"
 msgid "Follow up on {0}"
 msgstr "Tindak lanjuti pada {0}"
 
+#: src/features/applications/next-step.ts
+msgid "Follow up on {on}"
+msgstr "Tindak lanjuti pada {on}"
+
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Follow-up"
 msgstr "Tindak lanjut"
@@ -9402,6 +9401,14 @@ msgstr "Latih pertanyaan lain"
 msgid "Practise for interviews and keep your experience in one place."
 msgstr "Latihan wawancara dan simpan pengalamanmu di satu tempat."
 
+#: src/features/applications/next-step.ts
+msgid "Practise for the interview"
+msgstr "Latihan wawancara"
+
+#: src/features/applications/next-step.ts
+msgid "Practise for the next round"
+msgstr "Latihan tahap berikutnya"
+
 #: src/features/billing/credit-dialog.tsx
 msgid "Practise this interview with AI feedback"
 msgstr "Latih wawancara ini dengan masukan AI"
@@ -9453,6 +9460,10 @@ msgstr "Siapkan briefing"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "Siapkan resume"
+
+#: src/features/applications/next-step.ts
+msgid "Prepare and send your application"
+msgstr "Siapkan lalu kirim lamaranmu"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Prepare files"
@@ -10316,6 +10327,10 @@ msgstr "Balasan"
 #: src/features/career/workspace/messages.tsx
 msgid "Reply copied"
 msgstr "Balasan disalin"
+
+#: src/features/applications/next-step.ts
+msgid "Reply to the offer"
+msgstr "Balas tawarannya"
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
@@ -11193,6 +11208,10 @@ msgstr "Kirim"
 #: src/features/assistant/conversation.tsx
 msgid "Send {0} again"
 msgstr "Kirim {0} lagi"
+
+#: src/features/applications/next-step.ts
+msgid "Send a short follow-up"
+msgstr "Kirim tindak lanjut singkat"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "Send again"

@@ -193,11 +193,6 @@ msgstr "{0, plural, other {បានដាក់ពាក្យ # ថ្ងៃ�
 msgid "{0, plural, one {Backs # story} other {Backs # stories}}"
 msgstr "{0, plural, other {គាំទ្ររឿង #}}"
 
-#. placeholder {0}: step.days
-#: src/features/applications/next-step.ts
-msgid "{0, plural, one {For # day} other {For # days}}"
-msgstr "{0, plural, one {សម្រាប់ថ្ងៃ #} other {សម្រាប់ # ថ្ងៃ។}}"
-
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "{0, plural, one {Found role, company and # requirement. Review the details before saving.} other {Found role, company and # requirements. Review the details before saving.}}"
@@ -536,6 +531,10 @@ msgstr "{days, plural, other {# ថ្ងៃនៅការិយាល័យ �
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day, your limit} other {# office days, your limit}}"
 msgstr "{days, plural, other {# ថ្ងៃនៅការិយាល័យ ស្មើដែនកំណត់របស់អ្នក}}"
+
+#: src/features/applications/next-step.ts
+msgid "{days, plural, one {Waiting to hear back for # day} other {Waiting to hear back for # days}}"
+msgstr ""
 
 #: src/features/settings/account/data.tsx
 msgid "{documents, plural, one {# document} other {# documents}}"
@@ -1054,10 +1053,6 @@ msgstr "ការផ្តល់ការងារដែលបានរក្ស
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
 msgstr "មតិទីពីរលើពាក្យរបស់អ្នក។"
-
-#: src/features/applications/next-step.ts
-msgid "A short follow-up is usually fine now"
-msgstr "ការតាមដានរយៈពេលខ្លីជាធម្មតាល្អឥឡូវនេះ"
 
 #: src/dialogs/resume/template/data.ts
 msgid "A square photo beside the name, contacts with icons, widely spaced section titles over a rule and justified paragraphs. For marketing, sales and service roles where a photo is expected."
@@ -5486,6 +5481,10 @@ msgstr "ទាក់ទងម្ដងទៀត"
 msgid "Follow up on {0}"
 msgstr "តាមដាននៅ {0}"
 
+#: src/features/applications/next-step.ts
+msgid "Follow up on {on}"
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Follow-up"
 msgstr "តាមដាន"
@@ -9401,6 +9400,14 @@ msgstr "ហាត់សមសំណួរផ្សេងទៀត"
 msgid "Practise for interviews and keep your experience in one place."
 msgstr ""
 
+#: src/features/applications/next-step.ts
+msgid "Practise for the interview"
+msgstr ""
+
+#: src/features/applications/next-step.ts
+msgid "Practise for the next round"
+msgstr ""
+
 #: src/features/billing/credit-dialog.tsx
 msgid "Practise this interview with AI feedback"
 msgstr ""
@@ -9452,6 +9459,10 @@ msgstr "រៀបចំឯកសារសង្ខេប"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "រៀបចំប្រវត្តិរូបសង្ខេប"
+
+#: src/features/applications/next-step.ts
+msgid "Prepare and send your application"
+msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Prepare files"
@@ -10315,6 +10326,10 @@ msgstr "ការឆ្លើយតប"
 #: src/features/career/workspace/messages.tsx
 msgid "Reply copied"
 msgstr "បានចម្លងការឆ្លើយតប"
+
+#: src/features/applications/next-step.ts
+msgid "Reply to the offer"
+msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
@@ -11191,6 +11206,10 @@ msgstr "ផ្ញើ"
 #. placeholder {0}: chip.label
 #: src/features/assistant/conversation.tsx
 msgid "Send {0} again"
+msgstr ""
+
+#: src/features/applications/next-step.ts
+msgid "Send a short follow-up"
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx

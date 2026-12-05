@@ -193,11 +193,6 @@ msgstr "{0, plural, one {# gün önce başvuruldu} other {# gün önce başvurul
 msgid "{0, plural, one {Backs # story} other {Backs # stories}}"
 msgstr "{0, plural, one {# hikayeyi destekliyor} other {# hikayeyi destekliyor}}"
 
-#. placeholder {0}: step.days
-#: src/features/applications/next-step.ts
-msgid "{0, plural, one {For # day} other {For # days}}"
-msgstr "{0, plural, one {# günü için} other {# günleri için}}"
-
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "{0, plural, one {Found role, company and # requirement. Review the details before saving.} other {Found role, company and # requirements. Review the details before saving.}}"
@@ -536,6 +531,10 @@ msgstr "{days, plural, one {# ofis günü, sınırınızın altında} other {# o
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day, your limit} other {# office days, your limit}}"
 msgstr "{days, plural, one {# ofis günü, tam sınırınız} other {# ofis günü, tam sınırınız}}"
+
+#: src/features/applications/next-step.ts
+msgid "{days, plural, one {Waiting to hear back for # day} other {Waiting to hear back for # days}}"
+msgstr ""
 
 #: src/features/settings/account/data.tsx
 msgid "{documents, plural, one {# document} other {# documents}}"
@@ -1054,10 +1053,6 @@ msgstr "Kaydedilmiş bir teklif"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
 msgstr "İfadeleriniz hakkında ikinci bir görüş"
-
-#: src/features/applications/next-step.ts
-msgid "A short follow-up is usually fine now"
-msgstr "Kısa bir takip artık genellikle iyidir"
 
 #: src/dialogs/resume/template/data.ts
 msgid "A square photo beside the name, contacts with icons, widely spaced section titles over a rule and justified paragraphs. For marketing, sales and service roles where a photo is expected."
@@ -5486,6 +5481,10 @@ msgstr "Tekrar iletişime geç"
 msgid "Follow up on {0}"
 msgstr "{0} tarihinde takip et"
 
+#: src/features/applications/next-step.ts
+msgid "Follow up on {on}"
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Follow-up"
 msgstr "Takip"
@@ -9401,6 +9400,14 @@ msgstr "Başka bir soruyla pratik yap"
 msgid "Practise for interviews and keep your experience in one place."
 msgstr ""
 
+#: src/features/applications/next-step.ts
+msgid "Practise for the interview"
+msgstr ""
+
+#: src/features/applications/next-step.ts
+msgid "Practise for the next round"
+msgstr ""
+
 #: src/features/billing/credit-dialog.tsx
 msgid "Practise this interview with AI feedback"
 msgstr ""
@@ -9452,6 +9459,10 @@ msgstr "Brifing hazırla"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "Özgeçmiş hazırlayın"
+
+#: src/features/applications/next-step.ts
+msgid "Prepare and send your application"
+msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Prepare files"
@@ -10315,6 +10326,10 @@ msgstr "Yanıt"
 #: src/features/career/workspace/messages.tsx
 msgid "Reply copied"
 msgstr "Yanıt kopyalandı"
+
+#: src/features/applications/next-step.ts
+msgid "Reply to the offer"
+msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
@@ -11191,6 +11206,10 @@ msgstr "Göndermek"
 #. placeholder {0}: chip.label
 #: src/features/assistant/conversation.tsx
 msgid "Send {0} again"
+msgstr ""
+
+#: src/features/applications/next-step.ts
+msgid "Send a short follow-up"
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx

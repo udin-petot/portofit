@@ -20,7 +20,8 @@ export type NextStep =
 	| { kind: "interview"; interview: InterviewTimelineEntry; at: Date }
 	| { kind: "follow-up"; at: Date; note: string; overdue: boolean }
 	| { kind: "no-reply"; days: number }
-	| { kind: "waiting"; days: number }
+	/** Still within the wait; an application at Applied gets the day a follow-up becomes reasonable. */
+	| { kind: "waiting"; days: number; followUpOn?: Date }
 	| { kind: "not-applied" }
 	| { kind: "closed" };
 
@@ -56,8 +57,10 @@ export function getNextStep(application: NextStepSource, now = new Date()): Next
 	if (application.status === "saved") return { kind: "not-applied" };
 
 	const days = daysInStage(application, now);
-	if (application.status === "applied" && days >= FOLLOW_UP_AFTER_DAYS) return { kind: "no-reply", days };
-	return { kind: "waiting", days };
+	if (application.status !== "applied") return { kind: "waiting", days };
+	if (days >= FOLLOW_UP_AFTER_DAYS) return { kind: "no-reply", days };
+	const followUpOn = new Date(stageSince(application).getTime() + FOLLOW_UP_AFTER_DAYS * DAY_MS);
+	return { kind: "waiting", days, followUpOn };
 }
 
 export type NextStepText = { icon: IconName; title: string; sub: string; tone: "normal" | "warn" | "muted" };
@@ -70,7 +73,16 @@ const formatWhen = (date: Date, locale: string, withTime: boolean) =>
 		...(withTime ? { hour: "2-digit", minute: "2-digit" } : {}),
 	});
 
-/** How a next step reads in the list, on cards and in the detail sheet. */
+/** How long an application has waited at its stage, as the line under its next step. */
+const waitedFor = (days: number) =>
+	days === 0
+		? t`Waiting to hear back`
+		: plural(days, { one: "Waiting to hear back for # day", other: "Waiting to hear back for # days" });
+
+/**
+ * How a next step reads in the list, on cards and in the detail sheet: the title is what to do, the line under it is
+ * where the application stands.
+ */
 export function describeNextStep(
 	step: NextStep,
 	application: Pick<Application, "status" | "closedReason">,
@@ -97,29 +109,43 @@ export function describeNextStep(
 		case "no-reply":
 			return {
 				icon: "clock",
-				title: plural(step.days, { one: "No reply in # day", other: "No reply in # days" }),
-				sub: t`A short follow-up is usually fine now`,
+				title: t`Send a short follow-up`,
+				sub: plural(step.days, { one: "No reply in # day", other: "No reply in # days" }),
 				tone: "warn",
 			};
-		case "waiting":
-			return application.status === "applied"
-				? {
-						icon: "hourglass",
-						title:
-							step.days === 0
-								? t`Applied today`
-								: plural(step.days, { one: "Applied # day ago", other: "Applied # days ago" }),
-						sub: "",
-						tone: "normal",
-					}
-				: {
-						icon: "hourglass",
-						title: t`Waiting to hear back`,
-						sub: plural(step.days, { one: "For # day", other: "For # days" }),
-						tone: "normal",
-					};
+		case "waiting": {
+			if (step.followUpOn) {
+				const on = formatWhen(step.followUpOn, locale, false);
+				return {
+					icon: "calendar-dot",
+					title: t`Follow up on ${on}`,
+					sub:
+						step.days === 0
+							? t`Applied today`
+							: plural(step.days, { one: "Applied # day ago", other: "Applied # days ago" }),
+					tone: "normal",
+				};
+			}
+			const title =
+				application.status === "offer"
+					? t`Reply to the offer`
+					: application.status === "interview"
+						? t`Practise for the next round`
+						: t`Practise for the interview`;
+			return {
+				icon: application.status === "offer" ? "envelope-simple" : "microphone",
+				title,
+				sub: waitedFor(step.days),
+				tone: "normal",
+			};
+		}
 		case "not-applied":
-			return { icon: "bookmark-simple", title: t`Not applied yet`, sub: "", tone: "muted" };
+			return {
+				icon: "bookmark-simple",
+				title: t`Prepare and send your application`,
+				sub: t`Not applied yet`,
+				tone: "muted",
+			};
 		case "closed":
 			return {
 				icon: "check",

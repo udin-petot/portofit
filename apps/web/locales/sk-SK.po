@@ -193,11 +193,6 @@ msgstr "{0, plural, one {Odoslané pred # dňom} few {Odoslané pred # dňami} m
 msgid "{0, plural, one {Backs # story} other {Backs # stories}}"
 msgstr "{0, plural, one {Podopiera # príbeh} few {Podopiera # príbehy} many {Podopiera # príbehu} other {Podopiera # príbehov}}"
 
-#. placeholder {0}: step.days
-#: src/features/applications/next-step.ts
-msgid "{0, plural, one {For # day} other {For # days}}"
-msgstr "{0, plural, one {Za deň #} other {Na # dní}}"
-
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "{0, plural, one {Found role, company and # requirement. Review the details before saving.} other {Found role, company and # requirements. Review the details before saving.}}"
@@ -536,6 +531,10 @@ msgstr "{days, plural, one {# deň v kancelárii, pod vaším limitom} few {# dn
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day, your limit} other {# office days, your limit}}"
 msgstr "{days, plural, one {# deň v kancelárii, presne váš limit} few {# dni v kancelárii, presne váš limit} many {# dňa v kancelárii, presne váš limit} other {# dní v kancelárii, presne váš limit}}"
+
+#: src/features/applications/next-step.ts
+msgid "{days, plural, one {Waiting to hear back for # day} other {Waiting to hear back for # days}}"
+msgstr ""
 
 #: src/features/settings/account/data.tsx
 msgid "{documents, plural, one {# document} other {# documents}}"
@@ -1054,10 +1053,6 @@ msgstr "Uložená ponuka"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
 msgstr "Druhý názor na vašu formuláciu"
-
-#: src/features/applications/next-step.ts
-msgid "A short follow-up is usually fine now"
-msgstr "Krátke sledovanie je teraz zvyčajne v poriadku"
 
 #: src/dialogs/resume/template/data.ts
 msgid "A square photo beside the name, contacts with icons, widely spaced section titles over a rule and justified paragraphs. For marketing, sales and service roles where a photo is expected."
@@ -5486,6 +5481,10 @@ msgstr "Ozvať sa znova"
 msgid "Follow up on {0}"
 msgstr "Ozvať sa znova: {0}"
 
+#: src/features/applications/next-step.ts
+msgid "Follow up on {on}"
+msgstr ""
+
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Follow-up"
 msgstr "Sledovanie"
@@ -9401,6 +9400,14 @@ msgstr "Nacvičiť ďalšiu otázku"
 msgid "Practise for interviews and keep your experience in one place."
 msgstr ""
 
+#: src/features/applications/next-step.ts
+msgid "Practise for the interview"
+msgstr ""
+
+#: src/features/applications/next-step.ts
+msgid "Practise for the next round"
+msgstr ""
+
 #: src/features/billing/credit-dialog.tsx
 msgid "Practise this interview with AI feedback"
 msgstr ""
@@ -9452,6 +9459,10 @@ msgstr "Pripraviť brífing"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "Pripravte si resumé"
+
+#: src/features/applications/next-step.ts
+msgid "Prepare and send your application"
+msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Prepare files"
@@ -10315,6 +10326,10 @@ msgstr "Odpoveď"
 #: src/features/career/workspace/messages.tsx
 msgid "Reply copied"
 msgstr "Odpoveď skopírovaná"
+
+#: src/features/applications/next-step.ts
+msgid "Reply to the offer"
+msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
@@ -11191,6 +11206,10 @@ msgstr "Odoslať"
 #. placeholder {0}: chip.label
 #: src/features/assistant/conversation.tsx
 msgid "Send {0} again"
+msgstr ""
+
+#: src/features/applications/next-step.ts
+msgid "Send a short follow-up"
 msgstr ""
 
 #: src/features/billing/invoice-sheet.tsx

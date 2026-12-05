@@ -189,11 +189,6 @@ msgstr "{0, plural, one {Applied # day ago} other {Applied # days ago}}"
 msgid "{0, plural, one {Backs # story} other {Backs # stories}}"
 msgstr "{0, plural, one {Backs # story} other {Backs # stories}}"
 
-#. placeholder {0}: step.days
-#: src/features/applications/next-step.ts
-msgid "{0, plural, one {For # day} other {For # days}}"
-msgstr "{0, plural, one {For # day} other {For # days}}"
-
 #. placeholder {0}: parsed.requirements.length
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "{0, plural, one {Found role, company and # requirement. Review the details before saving.} other {Found role, company and # requirements. Review the details before saving.}}"
@@ -532,6 +527,10 @@ msgstr "{days, plural, one {# office day, under your limit} other {# office days
 #: src/features/career/offers.tsx
 msgid "{days, plural, one {# office day, your limit} other {# office days, your limit}}"
 msgstr "{days, plural, one {# office day, your limit} other {# office days, your limit}}"
+
+#: src/features/applications/next-step.ts
+msgid "{days, plural, one {Waiting to hear back for # day} other {Waiting to hear back for # days}}"
+msgstr "{days, plural, one {Waiting to hear back for # day} other {Waiting to hear back for # days}}"
 
 #: src/features/settings/account/data.tsx
 msgid "{documents, plural, one {# document} other {# documents}}"
@@ -1050,10 +1049,6 @@ msgstr "A saved offer"
 #: src/features/resume/editor/check/writing-tab.tsx
 msgid "A second opinion on your wording"
 msgstr "A second opinion on your wording"
-
-#: src/features/applications/next-step.ts
-msgid "A short follow-up is usually fine now"
-msgstr "A short follow-up is usually fine now"
 
 #: src/dialogs/resume/template/data.ts
 msgid "A square photo beside the name, contacts with icons, widely spaced section titles over a rule and justified paragraphs. For marketing, sales and service roles where a photo is expected."
@@ -5482,6 +5477,10 @@ msgstr "Follow up"
 msgid "Follow up on {0}"
 msgstr "Follow up on {0}"
 
+#: src/features/applications/next-step.ts
+msgid "Follow up on {on}"
+msgstr "Follow up on {on}"
+
 #: src/features/applications/components/detail/next-step-card.tsx
 msgid "Follow-up"
 msgstr "Follow-up"
@@ -9397,6 +9396,14 @@ msgstr "Practise another question"
 msgid "Practise for interviews and keep your experience in one place."
 msgstr "Practise for interviews and keep your experience in one place."
 
+#: src/features/applications/next-step.ts
+msgid "Practise for the interview"
+msgstr "Practise for the interview"
+
+#: src/features/applications/next-step.ts
+msgid "Practise for the next round"
+msgstr "Practise for the next round"
+
 #: src/features/billing/credit-dialog.tsx
 msgid "Practise this interview with AI feedback"
 msgstr "Practise this interview with AI feedback"
@@ -9448,6 +9455,10 @@ msgstr "Prepare a briefing"
 #: src/features/applications/components/detail/sent-documents.tsx
 msgid "Prepare a resume"
 msgstr "Prepare a resume"
+
+#: src/features/applications/next-step.ts
+msgid "Prepare and send your application"
+msgstr "Prepare and send your application"
 
 #: src/features/career/workspace/shell.tsx
 msgid "Prepare files"
@@ -10311,6 +10322,10 @@ msgstr "Reply"
 #: src/features/career/workspace/messages.tsx
 msgid "Reply copied"
 msgstr "Reply copied"
+
+#: src/features/applications/next-step.ts
+msgid "Reply to the offer"
+msgstr "Reply to the offer"
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Require a password"
@@ -11188,6 +11203,10 @@ msgstr "Send"
 #: src/features/assistant/conversation.tsx
 msgid "Send {0} again"
 msgstr "Send {0} again"
+
+#: src/features/applications/next-step.ts
+msgid "Send a short follow-up"
+msgstr "Send a short follow-up"
 
 #: src/features/billing/invoice-sheet.tsx
 msgid "Send again"
