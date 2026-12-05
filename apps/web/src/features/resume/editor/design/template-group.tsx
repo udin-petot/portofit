@@ -6,7 +6,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useId, useRef, useState } from "react";
-import { applyTemplateDesign, templateLayouts } from "@reactive-resume/schema/templates";
+import { applyTemplateDesign, hiddenTemplates, templateLayouts } from "@reactive-resume/schema/templates";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { Slider } from "@reactive-resume/ui/components/slider";
@@ -21,6 +21,10 @@ import { useResumeData, useResumeStore, useUpdateResumeData } from "@/features/r
 type Filter = "all" | "one" | "two" | "ats";
 
 const TEMPLATE_IDS = Object.keys(templates) as Template[];
+
+/** The cards Design offers, in gallery order: the listed templates, plus the resume's own if it is a hidden one. */
+export const templateCardIds = (current: Template) =>
+	TEMPLATE_IDS.filter((id) => !hiddenTemplates.has(id) || id === current);
 
 const matchesFilter = (id: Template, filter: Filter) => {
 	const layout = templateLayouts[id];
@@ -80,7 +84,8 @@ export function TemplateGroup({ layout = "grid" }: TemplateGroupProps) {
 	if (!data) return null;
 
 	const current = data.metadata.template;
-	const shown = TEMPLATE_IDS.filter((id) => matchesFilter(id, filter));
+	const offered = templateCardIds(current);
+	const shown = offered.filter((id) => matchesFilter(id, filter));
 	const filters: { id: Filter; label: string }[] = [
 		{ id: "all", label: t`All` },
 		{ id: "one", label: t`One column` },
@@ -116,7 +121,7 @@ export function TemplateGroup({ layout = "grid" }: TemplateGroupProps) {
 				))}
 				<span className="ms-auto text-xs text-ink-3">
 					<Trans>
-						{shown.length} of {TEMPLATE_IDS.length} shown
+						{shown.length} of {offered.length} shown
 					</Trans>
 				</span>
 			</RadioGroup>

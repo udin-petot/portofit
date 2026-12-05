@@ -6,12 +6,13 @@ import { useLingui } from "@lingui/react";
  * page's LCP image.
  */
 import { Trans } from "@lingui/react/macro";
+import { hiddenTemplates } from "@reactive-resume/schema/templates";
 import { templates } from "@/dialogs/resume/template/data";
 import { labelClass } from "@/features/homepage/ui";
 
 export function TemplateGallery() {
 	const { i18n } = useLingui();
-	const entries = Object.entries(templates);
+	const entries = Object.entries(templates).filter(([id]) => !hiddenTemplates.has(id as keyof typeof templates));
 
 	return (
 		<main id="main-content" className="min-h-svh">

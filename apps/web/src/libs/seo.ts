@@ -1,5 +1,5 @@
 import { t } from "@lingui/core/macro";
-import { templateSchema } from "@reactive-resume/schema/templates";
+import { listedTemplates } from "@reactive-resume/schema/templates";
 
 /**
  * The server writes every page's canonical link, hreflang alternates, social cards and site-wide structured data into
@@ -52,7 +52,7 @@ export const getPricingMeta = () => ({
 /** The public template gallery's title and description. */
 export const getTemplatesMeta = () => ({
 	title: `Resume templates — ${appName}`,
-	description: `All ${templateSchema.options.length} PortoFit resume templates in one place. Every one exports a text-based PDF that applicant tracking systems can read.`,
+	description: `All ${listedTemplates.length} PortoFit resume templates in one place. Every one exports a text-based PDF that applicant tracking systems can read.`,
 });
 
 /** The help page's title and description. The page's content is Indonesian, so the copy does not follow the locale. */

@@ -40,6 +40,33 @@ export const templateSchema = z.enum([
 
 export type Template = z.infer<typeof templateSchema>;
 
+/**
+ * Templates left out of the gallery, the pickers and the homepage because another listed template looks almost the
+ * same: plain one-column pages with a left-aligned name, and two-column pages with a grey or black sidebar. They stay
+ * valid, render as before, and stay offered to a resume that already uses one.
+ */
+export const hiddenTemplates: ReadonlySet<Template> = new Set<Template>([
+	"compact",
+	"swiss",
+	"technical",
+	"scizor",
+	"rhyhorn",
+	"meowth",
+	"smeargle",
+	"lapras",
+	"ditto",
+	"glalie",
+	"bronzor",
+	"rapi",
+]);
+
+/** The templates PortoFit offers, in registry order. Counts on the site and in metadata use this. */
+export const listedTemplates: readonly Template[] = templateSchema.options.filter((id) => !hiddenTemplates.has(id));
+
+/** The templates a picker offers: the listed ones, plus `current` when a resume already uses a hidden one. */
+export const templateChoices = (current?: Template): Template[] =>
+	templateSchema.options.filter((id) => !hiddenTemplates.has(id) || id === current);
+
 /** How a template lays out the page. The single source for the gallery filters, the Check layout rule and DOCX. */
 export type TemplateLayout = {
 	/** Two-column templates print the sidebar as a column of its own; one-column templates read top to bottom. */

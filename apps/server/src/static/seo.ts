@@ -1,5 +1,5 @@
 import { env } from "@reactive-resume/env/server";
-import { templateSchema } from "@reactive-resume/schema/templates";
+import { listedTemplates } from "@reactive-resume/schema/templates";
 import { getLocaleAlternates } from "@reactive-resume/utils/locale";
 
 type StaticSeoOptions = {
@@ -79,7 +79,7 @@ export function handleLlms(options?: StaticSeoOptions) {
 	const body = [
 		"# PortoFit",
 		"",
-		`> PortoFit is a free and open-source resume builder. Write a resume in an editor beside a live page, pick one of ${templateSchema.options.length} templates, check that applicant tracking systems can read it, tailor it to a job posting, and share it at a public link or download it. No ads and no tracking. The core is free, with low-cost paid packages for a CV tailored to one job and for interview practice. Released under the MIT License and built on Reactive Resume.`,
+		`> PortoFit is a free and open-source resume builder. Write a resume in an editor beside a live page, pick one of ${listedTemplates.length} templates, check that applicant tracking systems can read it, tailor it to a job posting, and share it at a public link or download it. No ads and no tracking. The core is free, with low-cost paid packages for a CV tailored to one job and for interview practice. Released under the MIT License and built on Reactive Resume.`,
 		"",
 		"## Product",
 		"",

@@ -3,7 +3,7 @@ import type { Resume } from "@/features/resume/builder/draft";
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { i18n } from "@lingui/core";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
-import { applyTemplate } from "./template-group";
+import { applyTemplate, templateCardIds } from "./template-group";
 import { useResumeStore } from "@/features/resume/builder/draft";
 
 vi.mock("@tanstack/react-query", () => ({ useQueryClient: () => ({ setQueryData: vi.fn() }) }));
@@ -55,5 +55,21 @@ describe("applyTemplate", () => {
 		useResumeStore.getState().undo();
 
 		expect(useResumeStore.getState().resume?.data.metadata).toEqual(before);
+	});
+});
+
+describe("templateCardIds", () => {
+	it("leaves the near-duplicate templates out of Design, new Indonesian templates first", () => {
+		const ids = templateCardIds("formal");
+
+		expect(ids).toHaveLength(22);
+		expect(ids.slice(0, 6)).toEqual(["formal", "klasik", "tegas", "lugas", "garis", "potret"]);
+		expect(ids).not.toContain("swiss");
+		expect(ids).not.toContain("rapi");
+	});
+
+	it("keeps a hidden template on offer to the resume that already uses it", () => {
+		expect(templateCardIds("swiss")).toContain("swiss");
+		expect(templateCardIds("swiss")).toHaveLength(23);
 	});
 });

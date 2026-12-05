@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@reactive-resume/env/server";
-import { templateSchema } from "@reactive-resume/schema/templates";
+import { listedTemplates } from "@reactive-resume/schema/templates";
 import {
 	defaultLocale,
 	getLocaleAlternates,
@@ -167,7 +167,7 @@ const LICENSE_TITLE = "Lisensi MIT PortoFit";
 const LICENSE_DESCRIPTION =
 	"Lisensi MIT yang berlaku untuk PortoFit, proyek Reactive Resume yang menjadi fondasinya, dan atribusi yang diwajibkan keduanya.";
 const TEMPLATES_TITLE = "Resume templates — PortoFit";
-const TEMPLATES_DESCRIPTION = `All ${templateSchema.options.length} PortoFit resume templates in one place. Every one exports a text-based PDF that applicant tracking systems can read.`;
+const TEMPLATES_DESCRIPTION = `All ${listedTemplates.length} PortoFit resume templates in one place. Every one exports a text-based PDF that applicant tracking systems can read.`;
 
 type StructuredData = Record<string, unknown>;
 
@@ -208,7 +208,7 @@ function homepageStructuredData(origin: string): StructuredData {
 				publisher: { "@id": `${origin}/#organization` },
 				featureList: [
 					"Resume editor with a live page preview",
-					`${templateSchema.options.length} templates`,
+					`${listedTemplates.length} templates`,
 					"PDF, Word (DOCX), Markdown, and JSON export",
 					"Import from PDF, LinkedIn, JSON Resume, and Word",
 					"ATS readability checker",
