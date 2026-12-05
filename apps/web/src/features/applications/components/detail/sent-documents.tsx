@@ -153,6 +153,7 @@ export function SentDocuments({ application, disabled }: SentDocumentsProps) {
 					{!application.resumeId && (
 						<Button
 							size="sm"
+							variant="secondary"
 							disabled={disabled}
 							onClick={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
 						>
