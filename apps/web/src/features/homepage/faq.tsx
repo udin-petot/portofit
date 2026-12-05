@@ -1,9 +1,7 @@
 import type { CSSProperties } from "react";
 import { t } from "@lingui/core/macro";
-import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { locales } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE } from "./scroll";
 import { Doodle, labelClass } from "./ui";
@@ -18,10 +16,6 @@ type Question = {
 };
 
 function useQuestions(): Question[] {
-	const { i18n } = useLingui();
-	// Every locale but Lingui's pseudo-locale, which only exists to test layouts.
-	const languages = i18n.number(locales.length - 1);
-
 	return [
 		{
 			id: "who",
@@ -74,7 +68,7 @@ function useQuestions(): Question[] {
 		{
 			id: "languages",
 			question: t`Which languages does it speak?`,
-			answer: t`The app is translated into ${languages} languages, and a resume can be written in any language, including right-to-left scripts like Arabic and Hebrew.`,
+			answer: t`The interface is available in Indonesian and English. A resume can be written in any language, including right-to-left scripts like Arabic and Hebrew.`,
 		},
 	];
 }

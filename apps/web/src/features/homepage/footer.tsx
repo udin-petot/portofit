@@ -2,11 +2,11 @@ import type { ReactNode } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
-import { SUPPORT_WHATSAPP_URL } from "@reactive-resume/utils/support-faq";
 import { cn } from "@reactive-resume/utils/style";
-import { LocaleToggle } from "@/features/locale/toggle";
+import { SUPPORT_WHATSAPP_URL } from "@reactive-resume/utils/support-faq";
 import { SCENE } from "./scroll";
 import { labelClass } from "./ui";
+import { LocaleToggle } from "@/features/locale/toggle";
 
 const licenseUrl = "/lisensi";
 const linkClass = "text-ink transition-colors hover:text-accent-text max-sm:flex max-sm:min-h-11 max-sm:items-center";
@@ -87,7 +87,6 @@ export function LandingFooter() {
 						className="-ms-[18px] -mt-[22px] -mb-[18px] hidden size-[140px] dark:block"
 					/>
 					<div className="flex flex-col gap-1 font-ui text-[13px] leading-normal text-ink-3">
-						<p>{t`By the community, for the community.`}</p>
 						<p>
 							<Trans>
 								Licensed under{" "}
@@ -98,7 +97,6 @@ export function LandingFooter() {
 									MIT
 								</a>
 							</Trans>
-							<span>{" · v"}{__APP_VERSION__}</span>
 						</p>
 						<div className="mt-1 flex items-center gap-3">
 							<span className={labelClass}>{t`Language`}</span>

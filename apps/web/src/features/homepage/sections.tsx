@@ -7,7 +7,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 import { listedTemplates } from "@reactive-resume/schema/templates";
 import { Icon } from "@reactive-resume/ui/components/icon";
-import { locales } from "@reactive-resume/utils/locale";
 import { cn } from "@reactive-resume/utils/style";
 import { prefersReducedMotion, SCENE, useLanding } from "./scroll";
 import { CtaLink, Doodle, labelClass } from "./ui";
@@ -132,8 +131,6 @@ const words = [
 
 /** 09 Languages. The word turns over every 1.9s while the section is near; it can be paused. */
 export function Languages() {
-	const { i18n } = useLingui();
-	const languageCount = i18n.number(locales.length - 1);
 	const near = useLanding((state) => state.activeScene >= SCENE.numbers && state.activeScene <= SCENE.support);
 	const reducedMotion = useLanding((state) => state.reducedMotion);
 	const [index, setIndex] = useState(0);
@@ -196,7 +193,7 @@ export function Languages() {
 				</button>
 			</div>
 			<p className="mt-3 max-w-[30em] font-display text-[clamp(17px,1.4vw,21px)] leading-normal text-pretty text-ink-2">
-				{t`Translated into ${languageCount} languages by volunteers.`}
+				{t`The interface is available in Indonesian and English. A resume can be written in any language, including right-to-left scripts.`}
 			</p>
 		</section>
 	);

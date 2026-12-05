@@ -50,3 +50,11 @@ it("names the paid outcomes and Coach in the Indonesian AI answer", async () => 
 	expect(screen.getByText(/menyesuaikan resume dan surat lamaranmu.*skor kecocokan.*Coach/)).toBeInTheDocument();
 	expect(screen.queryByText("Bisakah saya menyimpannya sendiri?")).not.toBeInTheDocument();
 });
+
+it("does not claim a translation headcount", async () => {
+	await questions("en-US");
+
+	expect(screen.getByText(/available in Indonesian and English/)).toBeInTheDocument();
+	expect(screen.queryByText(/translated into/i)).toBeNull();
+	expect(screen.queryByText(/by volunteers/i)).toBeNull();
+});
