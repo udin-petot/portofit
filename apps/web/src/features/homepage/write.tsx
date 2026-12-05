@@ -120,8 +120,9 @@ export function Write() {
 
 							<div
 								className={cn(
-									// Below 900px the comment sits in the page's flow, so it takes no room until it arrives.
-									"relative col-start-1 grid min-w-0 [transform:translateX(calc(var(--dir)*(1-var(--cm))*30px))] font-ui text-[13px] leading-[1.45] text-[oklch(0.25_0.01_95)] opacity-(--cm) [transition:transform_.4s_var(--ease)] max-[900px]:max-h-[calc(var(--cm)*16em)] max-[900px]:overflow-hidden min-[900px]:col-start-2 min-[900px]:row-start-2",
+									// Below 900px the comment sits in the page's flow, so it takes no room until it arrives. Its clip
+									// gets padding for the card's shadow, given back as negative margin so nothing around it moves.
+									"relative col-start-1 grid min-w-0 [transform:translateX(calc(var(--dir)*(1-var(--cm))*30px))] font-ui text-[13px] leading-[1.45] text-[oklch(0.25_0.01_95)] opacity-(--cm) [transition:transform_.4s_var(--ease)] max-[900px]:-mx-5 max-[900px]:-mb-[calc(var(--cm)*var(--card)*30px)] max-[900px]:max-h-[calc(var(--cm)*16em)] max-[900px]:overflow-hidden max-[900px]:px-5 max-[900px]:pb-[calc(var(--cm)*var(--card)*30px)] min-[900px]:col-start-2 min-[900px]:row-start-2",
 									!active && "pointer-events-none",
 								)}
 							>
