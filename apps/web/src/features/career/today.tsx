@@ -167,7 +167,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 		return (
 			<section aria-labelledby="start-here" className={cn("rounded-xl border border-line bg-surface p-5", className)}>
 				<p id="start-here" className="text-base font-semibold">
-					<Trans>Start with the job you're chasing</Trans>
+					<Trans>Start with one job</Trans>
 				</p>
 				<p className="mt-1.5 max-w-[52ch] text-[13px] leading-5 text-ink-2">
 					<Trans>Save the job you're chasing. Everything you prepare for it then lives in one place.</Trans>

@@ -60,6 +60,14 @@ describe("id-ID catalog", () => {
 		expect(formal).toEqual([]);
 	});
 
+	// Decided 2026-12-05: the job a user is after is the one they "incar", as on the homepage; Prepare also said "kejar".
+	it("names the job a user is after with one verb", () => {
+		const kejar = catalog
+			.filter((entry) => /\bkejar\b/.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(kejar).toEqual([]);
+	});
+
 	it("speaks to the visitor as kamu on the ATS checker, without machine-translated slips", () => {
 		const atsMeta = "Check whether software can read your resume PDF.";
 		const slips = [/\bAnda\b/, /perpustakaan/, /kehilangan uang/, /mengeluarkan biaya/, /\bPDFs\b/, /resume kamu PDF/];

@@ -61,7 +61,7 @@ describe("Prepare overview", () => {
 	it("gives a new account one invitation and no shortcut cards", async () => {
 		mount();
 
-		expect(await screen.findByText("Start with the job you're chasing")).toBeTruthy();
+		expect(await screen.findByText("Start with one job")).toBeTruthy();
 		expect(screen.getByRole("link", { name: /Add my first job/ })).toBeTruthy();
 		expect(screen.queryByText("Start here")).toBeNull();
 		expect(screen.queryByRole("list", { name: "Prepare" })).toBeNull();
@@ -71,11 +71,13 @@ describe("Prepare overview", () => {
 	it("invites with one benefit, not a list of features", async () => {
 		mount();
 
-		const card = (await screen.findByText("Start with the job you're chasing")).closest("section");
+		const card = (await screen.findByText("Start with one job")).closest("section");
 		expect(card?.textContent).toContain(
 			"Save the job you're chasing. Everything you prepare for it then lives in one place.",
 		);
 		expect(card?.textContent).not.toMatch(/tailor|match score/i);
+		// The title and the sentence under it must not say "the job you're chasing" twice.
+		expect(card?.textContent?.match(/chasing/g)).toHaveLength(1);
 	});
 
 	// The invitation says to save the job, so the form opens on "not applied yet", not on "applied".
@@ -92,7 +94,7 @@ describe("Prepare overview", () => {
 
 		expect(await screen.findByRole("list", { name: "Prepare" })).toBeTruthy();
 		expect(await screen.findByText("Start here")).toBeTruthy();
-		expect(screen.queryByText("Start with the job you're chasing")).toBeNull();
+		expect(screen.queryByText("Start with one job")).toBeNull();
 	});
 
 	it("points the start button at the next step once the first is done", async () => {
