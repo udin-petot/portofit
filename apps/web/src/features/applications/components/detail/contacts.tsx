@@ -12,16 +12,28 @@ const EMPTY_CONTACT = { name: "", role: "", type: "", email: "", phone: "" };
 
 type ContactsProps = { contacts: Contact[]; disabled: boolean; onChange: (contacts: Contact[]) => void };
 
-/** The Contact cell: the primary contact (the first), and the full list, with add and remove, in a popover. */
+/**
+ * The Contact cell: the primary contact (the first), and the full list, with add and remove, in a popover. With no
+ * contact yet it is a "+ Contact" button that opens straight on the form.
+ */
 export function Contacts({ contacts, disabled, onChange }: ContactsProps) {
 	const [primary, ...others] = contacts;
 
 	return (
 		<Popover>
-			<PopoverTrigger className="grid min-w-0 rounded-md text-start hover:underline">
-				<span className="truncate text-sm font-medium">{primary ? primary.name : "—"}</span>
-				{others.length > 0 && <span className="text-xs text-ink-3">{t`and ${others.length} more`}</span>}
-			</PopoverTrigger>
+			{primary ? (
+				<PopoverTrigger className="grid min-w-0 rounded-md text-start hover:underline">
+					<span className="truncate text-sm font-medium">{primary.name}</span>
+					{others.length > 0 && <span className="text-xs text-ink-3">{t`and ${others.length} more`}</span>}
+				</PopoverTrigger>
+			) : (
+				<PopoverTrigger
+					render={<Button size="sm" variant="ghost" aria-label={t`Add contact`} className="text-ink-2" />}
+				>
+					<Icon name="plus" size={16} />
+					<Trans>Contact</Trans>
+				</PopoverTrigger>
+			)}
 			<PopoverContent align="start" className="grid w-80 gap-3 p-3">
 				<h3 className="text-sm font-semibold">
 					<Trans>Contacts</Trans>
@@ -34,7 +46,7 @@ export function Contacts({ contacts, disabled, onChange }: ContactsProps) {
 
 function ContactList({ contacts, disabled, onChange }: ContactsProps) {
 	const id = useId();
-	const [adding, setAdding] = useState(false);
+	const [adding, setAdding] = useState(contacts.length === 0);
 	const [draft, setDraft] = useState(EMPTY_CONTACT);
 	const [error, setError] = useState("");
 
@@ -109,7 +121,7 @@ function ContactList({ contacts, disabled, onChange }: ContactsProps) {
 					}}
 				>
 					{field("name", t`Name`)}
-					<div className="grid grid-cols-2 gap-2">
+					<div className="grid grid-cols-2 gap-2 pointer-coarse:grid-cols-1">
 						{field("role", t`Role (optional)`)}
 						<Input
 							aria-label={t`Label`}
@@ -119,7 +131,7 @@ function ContactList({ contacts, disabled, onChange }: ContactsProps) {
 							onChange={(event) => setDraft((current) => ({ ...current, type: event.target.value }))}
 						/>
 					</div>
-					<div className="grid grid-cols-2 gap-2">
+					<div className="grid grid-cols-2 gap-2 pointer-coarse:grid-cols-1">
 						{field("email", t`Email (optional)`, "email")}
 						{field("phone", t`Phone (optional)`, "tel")}
 					</div>

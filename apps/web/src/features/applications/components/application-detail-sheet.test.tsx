@@ -82,3 +82,30 @@ describe("application panel footer", () => {
 		expect(await screen.findByRole("menuitem", { name: /Close application/ })).toBeTruthy();
 	});
 });
+
+describe("application panel details", () => {
+	it("shows no empty facts, only a way to add each one", async () => {
+		mount(base);
+
+		await screen.findByRole("button", { name: "Open workspace" });
+		expect(screen.queryByText("—")).toBeNull();
+		for (const name of ["Add salary", "Add source", "Add contact", "Add tag"])
+			expect(screen.getByRole("button", { name })).toBeTruthy();
+		expect(screen.queryByRole("textbox", { name: "Add a tag" })).toBeNull();
+	});
+
+	it("shows a fact once it has a value", async () => {
+		mount({ ...base, salary: "Rp8 jt", tags: ["remote"] } as Application);
+
+		expect(await screen.findByText("Rp8 jt")).toBeTruthy();
+		expect(screen.getByText("remote")).toBeTruthy();
+		expect(screen.queryByRole("button", { name: "Add salary" })).toBeNull();
+	});
+
+	it("opens the salary field straight from its add button", async () => {
+		mount(base);
+
+		fireEvent.click(await screen.findByRole("button", { name: "Add salary" }));
+		expect(document.activeElement).toBe(screen.getByRole("textbox", { name: "Salary" }));
+	});
+});

@@ -259,8 +259,7 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 						onScheduleInterview={(entry) => setInterview({ open: true, entry })}
 					/>
 					<SentDocuments application={application} disabled={trash.isPending} />
-					<Facts application={application} locale={i18n.locale} />
-					<Tags application={application} />
+					<Details application={application} locale={i18n.locale} />
 					<ApplicationNotes application={application} />
 					<Activity application={application} onOpenInterview={(entry) => setInterview({ open: true, entry })} />
 				</div>
@@ -291,8 +290,28 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 }
 
 /** Salary, Source, Applied and Contact. Salary and source edit in place. */
-function Facts({ application, locale }: { application: Application; locale: string }) {
+type FactKey = "salary" | "source";
+
+type AddFactButtonProps = { label: string; addLabel: string; onClick: () => void };
+
+/** A missing fact: one small button that opens its field, instead of a label over an empty dash. */
+function AddFactButton({ label, addLabel, onClick }: AddFactButtonProps) {
+	return (
+		<Button size="sm" variant="ghost" aria-label={addLabel} className="text-ink-2" onClick={onClick}>
+			<Icon name="plus" size={16} />
+			{label}
+		</Button>
+	);
+}
+
+/**
+ * DETAILS: only the facts that have a value (salary, source, date applied, contact, tags), then one row of buttons to
+ * add the missing ones. Each fact edits in place.
+ */
+function Details({ application, locale }: { application: Application; locale: string }) {
 	const invalidate = useInvalidateApplications();
+	const [adding, setAdding] = useState<FactKey | null>(null);
+	const [tagging, setTagging] = useState(false);
 	const update = useMutation({
 		...orpc.applications.update.mutationOptions(),
 		onSuccess: () => invalidate(application.id),
@@ -304,57 +323,119 @@ function Facts({ application, locale }: { application: Application; locale: stri
 		year: "numeric",
 	});
 
+	const facts: { key: FactKey; label: string; addLabel: string; value: string | null }[] = [
+		{ key: "salary", label: t`Salary`, addLabel: t`Add salary`, value: application.salary },
+		{ key: "source", label: t`Source`, addLabel: t`Add source`, value: application.source },
+	];
+	const shownFacts = facts.filter((fact) => fact.value || adding === fact.key);
+	const missingFacts = facts.filter((fact) => !fact.value && adding !== fact.key);
+	const hasApplied = application.status !== "saved";
+	const hasContacts = application.contacts.length > 0;
+	const showTags = application.tags.length > 0 || tagging;
+	const contacts = (
+		<Contacts
+			contacts={application.contacts}
+			disabled={update.isPending}
+			onChange={(next) => update.mutate({ id: application.id, contacts: next })}
+		/>
+	);
+
 	return (
-		<dl className="grid grid-cols-2 gap-x-4 gap-y-3">
-			<InlineFact
-				label={t`Salary`}
-				value={application.salary}
-				onSave={(salary) => update.mutate({ id: application.id, salary })}
-			/>
-			<InlineFact
-				label={t`Source`}
-				value={application.source}
-				onSave={(source) => update.mutate({ id: application.id, source })}
-			/>
-			<div className="grid gap-0.5">
-				<dt className="text-xs font-semibold text-ink-3 uppercase">
-					<Trans>Applied</Trans>
-				</dt>
-				<dd className="text-sm font-medium">{application.status === "saved" ? "—" : applied}</dd>
-			</div>
-			<div className="grid gap-0.5">
-				<dt className="text-xs font-semibold text-ink-3 uppercase">
-					<Trans>Contact</Trans>
-				</dt>
-				<dd className="min-w-0">
-					<Contacts
-						contacts={application.contacts}
-						disabled={update.isPending}
-						onChange={(contacts) => update.mutate({ id: application.id, contacts })}
-					/>
-				</dd>
-			</div>
-		</dl>
+		<section aria-labelledby="application-details" className="grid gap-3">
+			<h3 id="application-details" className="text-xs font-semibold text-ink-3 uppercase">
+				<Trans>Details</Trans>
+			</h3>
+			{(shownFacts.length > 0 || hasApplied || hasContacts || showTags) && (
+				<dl className="grid grid-cols-2 gap-x-4 gap-y-3">
+					{shownFacts.map((fact) => (
+						<InlineFact
+							key={fact.key}
+							label={fact.label}
+							value={fact.value}
+							editing={adding === fact.key}
+							onDone={() => setAdding(null)}
+							onSave={(value) => update.mutate({ id: application.id, [fact.key]: value })}
+						/>
+					))}
+					{hasApplied && (
+						<div className="grid gap-0.5">
+							<dt className="text-xs text-ink-3">
+								<Trans>Applied</Trans>
+							</dt>
+							<dd className="text-sm font-medium">{applied}</dd>
+						</div>
+					)}
+					{hasContacts && (
+						<div className="grid gap-0.5">
+							<dt className="text-xs text-ink-3">
+								<Trans>Contact</Trans>
+							</dt>
+							<dd className="min-w-0">{contacts}</dd>
+						</div>
+					)}
+					{showTags && (
+						<div className="col-span-2 grid gap-1">
+							<dt className="text-xs text-ink-3">
+								<Trans>Tags</Trans>
+							</dt>
+							<dd>
+								<Tags
+									tags={application.tags}
+									adding={tagging}
+									onAdding={setTagging}
+									onSave={(tags) => update.mutate({ id: application.id, tags })}
+								/>
+							</dd>
+						</div>
+					)}
+				</dl>
+			)}
+			{(missingFacts.length > 0 || !hasContacts || !showTags) && (
+				<div className="-ms-2.5 flex flex-wrap gap-1">
+					{missingFacts.map((fact) => (
+						<AddFactButton
+							key={fact.key}
+							label={fact.label}
+							addLabel={fact.addLabel}
+							onClick={() => setAdding(fact.key)}
+						/>
+					))}
+					{!hasContacts && contacts}
+					{!showTags && <AddFactButton label={t`Tag`} addLabel={t`Add tag`} onClick={() => setTagging(true)} />}
+				</div>
+			)}
+		</section>
 	);
 }
 
-type InlineFactProps = { label: string; value: string | null; onSave: (value: string | null) => void };
+type InlineFactProps = {
+	label: string;
+	value: string | null;
+	/** Opened from its add button: start in the field. */
+	editing?: boolean;
+	onDone?: () => void;
+	onSave: (value: string | null) => void;
+};
 
 /** A fact that edits in place: click to type, Enter or leaving saves, Esc cancels. */
-function InlineFact({ label, value, onSave }: InlineFactProps) {
+function InlineFact({ label, value, editing = false, onDone, onSave }: InlineFactProps) {
 	const id = useId();
-	const [draft, setDraft] = useState<string | null>(null);
+	const [draft, setDraft] = useState<string | null>(editing ? (value ?? "") : null);
 
+	const finish = () => {
+		setDraft(null);
+		onDone?.();
+	};
 	const commit = () => {
 		if (draft === null) return;
 		const next = draft.trim() || null;
 		if (next !== (value ?? null)) onSave(next);
-		setDraft(null);
+		finish();
 	};
 
 	return (
 		<div className="grid gap-0.5">
-			<dt className="text-xs font-semibold text-ink-3 uppercase">
+			<dt className="text-xs text-ink-3">
 				<label htmlFor={id}>{label}</label>
 			</dt>
 			<dd>
@@ -365,7 +446,7 @@ function InlineFact({ label, value, onSave }: InlineFactProps) {
 						onClick={() => setDraft(value ?? "")}
 						className="w-full truncate rounded-md text-start text-sm font-medium hover:bg-hover"
 					>
-						{value || "—"}
+						{value}
 					</button>
 				) : (
 					<Input
@@ -380,7 +461,7 @@ function InlineFact({ label, value, onSave }: InlineFactProps) {
 							if (event.key === "Enter") commit();
 							if (event.key === "Escape") {
 								event.stopPropagation();
-								setDraft(null);
+								finish();
 							}
 						}}
 					/>
@@ -390,54 +471,66 @@ function InlineFact({ label, value, onSave }: InlineFactProps) {
 	);
 }
 
-function Tags({ application }: { application: Application }) {
-	const invalidate = useInvalidateApplications();
+type TagsProps = {
+	tags: string[];
+	adding: boolean;
+	onAdding: (adding: boolean) => void;
+	onSave: (tags: string[]) => void;
+};
+
+/** The tag chips, and a field for one more that stays open while tags are being typed. */
+function Tags({ tags, adding, onAdding, onSave }: TagsProps) {
 	const [tag, setTag] = useState("");
-	const update = useMutation({
-		...orpc.applications.update.mutationOptions(),
-		onSuccess: () => invalidate(application.id),
-		onError: () => toast.add({ type: "error", description: t`Couldn't save the tags.` }),
-	});
-	const save = (tags: string[]) => update.mutate({ id: application.id, tags });
 
 	return (
-		<section aria-labelledby="application-tags" className="grid gap-2">
-			<h3 id="application-tags" className="text-xs font-semibold text-ink-3 uppercase">
-				<Trans>Tags</Trans>
-			</h3>
-			<div className="flex flex-wrap items-center gap-1.5">
-				{application.tags.map((value) => (
-					<span key={value} className="flex h-7 items-center gap-1 rounded-md bg-sunken ps-2 text-xs">
-						{value}
-						<button
-							type="button"
-							aria-label={t`Remove ${value}`}
-							onClick={() => save(application.tags.filter((item) => item !== value))}
-							className="grid size-6 place-items-center rounded text-ink-3 hover:text-ink"
-						>
-							<Icon name="x" size={14} />
-						</button>
-					</span>
-				))}
+		<div className="flex flex-wrap items-center gap-1.5">
+			{tags.map((value) => (
+				<span key={value} className="flex h-7 items-center gap-1 rounded-md bg-sunken ps-2 text-xs">
+					{value}
+					<button
+						type="button"
+						aria-label={t`Remove ${value}`}
+						onClick={() => onSave(tags.filter((item) => item !== value))}
+						className="grid size-6 place-items-center rounded text-ink-3 hover:text-ink"
+					>
+						<Icon name="x" size={14} />
+					</button>
+				</span>
+			))}
+			{adding ? (
 				<form
 					onSubmit={(event) => {
 						event.preventDefault();
 						const value = tag.trim();
-						if (!value || application.tags.includes(value)) return setTag("");
-						save([...application.tags, value]);
 						setTag("");
+						if (value && !tags.includes(value)) onSave([...tags, value]);
 					}}
 				>
 					<Input
+						autoFocus
 						aria-label={t`Add a tag`}
 						placeholder={t`Add a tag`}
 						value={tag}
-						className="h-7 w-28 text-xs"
+						className="h-8 w-36"
 						onChange={(event) => setTag(event.target.value)}
+						onBlur={() => {
+							if (!tag.trim()) onAdding(false);
+						}}
+						onKeyDown={(event) => {
+							if (event.key === "Escape") {
+								event.stopPropagation();
+								setTag("");
+								onAdding(false);
+							}
+						}}
 					/>
 				</form>
-			</div>
-		</section>
+			) : (
+				<Button size="icon-xs" variant="ghost" aria-label={t`Add tag`} onClick={() => onAdding(true)}>
+					<Icon name="plus" size={14} />
+				</Button>
+			)}
+		</div>
 	);
 }
 
