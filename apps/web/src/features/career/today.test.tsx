@@ -57,6 +57,17 @@ describe("Prepare overview", () => {
 		expect(screen.queryByRole("list", { name: "Prepare" })).toBeNull();
 	});
 
+	// Saving a job tailors nothing by itself: that needs a linked resume and a credit, so the invitation promises one place.
+	it("invites with one benefit, not a list of features", async () => {
+		mount();
+
+		const card = (await screen.findByText("Start with the job you're chasing")).closest("section");
+		expect(card?.textContent).toContain(
+			"Save the job you're chasing. Everything you prepare for it then lives in one place.",
+		);
+		expect(card?.textContent).not.toMatch(/tailor|match score/i);
+	});
+
 	it("brings the shortcuts back once the account has an application", async () => {
 		state.applications = [{ id: "app-1", status: "applied", activity: [], appliedAt: new Date().toISOString() }];
 		mount();

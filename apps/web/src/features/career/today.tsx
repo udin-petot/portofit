@@ -170,10 +170,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 					<Trans>Start with the job you're chasing</Trans>
 				</p>
 				<p className="mt-1.5 max-w-[52ch] text-[13px] leading-5 text-ink-2">
-					<Trans>
-						Save the posting once. PortoFit then tailors your resume and cover letter to it, shows your match score, and
-						keeps everything for that job in one place.
-					</Trans>
+					<Trans>Save the job you're chasing. Everything you prepare for it then lives in one place.</Trans>
 				</p>
 				<Link
 					to="/dashboard/applications"
