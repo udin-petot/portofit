@@ -51,7 +51,7 @@ type DetailSheetProps = {
 
 /**
  * One application, 480px from the right (full screen on phones): the stage stepper with Move to next, the next
- * step, what was sent, the key facts, notes and activity. Close application… takes a reason; Delete is in ⋯.
+ * step, what was sent, the key facts, notes and activity. Close application… (it takes a reason) and Delete are in ⋯.
  */
 export function ApplicationDetailSheet({ application, onOpenChange, onEditDetails }: DetailSheetProps) {
 	const phone = useBreakpoint() === "mobile";
@@ -170,6 +170,12 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 									<Icon name="pencil-simple" size={18} />
 									<Trans>Edit details…</Trans>
 								</DropdownMenuItem>
+								{!closed && (
+									<DropdownMenuItem onClick={() => setClosing(true)}>
+										<Icon name="check" size={18} />
+										<Trans>Close application…</Trans>
+									</DropdownMenuItem>
+								)}
 								<DropdownMenuSeparator />
 								<DropdownMenuItem variant="destructive" onClick={onDelete}>
 									<Icon name="trash" size={18} />
@@ -260,27 +266,12 @@ function Detail({ application, onEditDetails, onDeleted }: DetailProps) {
 				</div>
 			</div>
 
-			<footer className="flex shrink-0 flex-wrap items-center gap-2 border-t border-line bg-surface px-5 py-3">
+			{/* One action: the workspace, or Reopen once closed. Close sits in ⋯ and the posting link in the header. */}
+			<footer className="flex shrink-0 flex-col gap-2.5 border-t border-line bg-surface px-5 py-3 sm:flex-row sm:items-center sm:gap-4">
 				{!closed ? (
-					<>
-						<Button variant="secondary" onClick={() => setClosing(true)}>
-							<Trans>Close application…</Trans>
-						</Button>
-						{application.sourceUrl && (
-							<Button
-								variant="ghost"
-								nativeButton={false}
-								className="text-ink-2"
-								render={<a href={application.sourceUrl} target="_blank" rel="noreferrer" />}
-							>
-								<Trans>Posting</Trans>
-								<Icon name="arrow-square-out" size={16} />
-							</Button>
-						)}
-						<OpenWorkspaceButton application={application} />
-					</>
+					<OpenWorkspaceButton application={application} />
 				) : (
-					<Button variant="secondary" onClick={() => moveTo(application, "applied")}>
+					<Button variant="secondary" className="sm:ms-auto" onClick={() => moveTo(application, "applied")}>
 						<Trans>Reopen</Trans>
 					</Button>
 				)}
@@ -658,12 +649,11 @@ export function OpenWorkspaceButton({ application }: { application: Application 
 	const hintId = useId();
 	return (
 		<>
-			{/* First line of the footer, so the panel says what the workspace adds over itself. */}
-			<p id={hintId} className="order-first w-full text-xs text-ink-3">
+			<p id={hintId} className="text-xs leading-[17px] text-balance text-ink-3 sm:flex-1">
 				<Trans>Prepare files and practise the interview in the workspace.</Trans>
 			</p>
 			<Button
-				className="ms-auto"
+				className="max-sm:w-full"
 				aria-describedby={hintId}
 				onClick={() =>
 					void navigate({
