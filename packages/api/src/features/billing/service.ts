@@ -18,6 +18,7 @@ import { env } from "@reactive-resume/env/server";
 import { issueInvoice } from "../invoice/service";
 import { getStorageService, inferContentType } from "../storage/service";
 import { canAcceptProof, computeExpiry } from "./expiry";
+import { closeGatewayTransaction } from "./gateway-close";
 import { chargeQris, expireTransaction, fetchQrImage, MidtransError } from "./midtrans";
 import { cancelTransaction, createQrisTransaction, paywuzFeeIdr, PaywuzError } from "./paywuz";
 import { proofRejection } from "./proof";
@@ -617,21 +618,7 @@ export const billingService = {
 		if (!cancelled) throw new ORPCError("CONFLICT", { message: "Status pesanan berubah. Muat ulang halaman." });
 
 		// Close the QR at the gateway too, best effort. If it fails, a payment that still arrives is settled late.
-		if (cancelled.providerOrderId) {
-			const close =
-				cancelled.provider === "paywuz"
-					? cancelTransaction(cancelled.providerOrderId)
-					: cancelled.provider === "midtrans"
-						? expireTransaction(cancelled.providerOrderId)
-						: null;
-			await close?.catch((error: unknown) => {
-				console.error("[billing] QR gateway gagal ditutup saat pembeli membatalkan", {
-					orderId: cancelled.id,
-					provider: cancelled.provider,
-					message: error instanceof Error ? error.message : String(error),
-				});
-			});
-		}
+		await closeGatewayTransaction(cancelled, "dibatalkan pembeli");
 
 		return toOrderDto(cancelled, await orderItemsOf(db, cancelled));
 	},
@@ -1032,6 +1019,8 @@ export const billingService = {
 			targetId: order.id,
 			detail: { reason: input.reason },
 		});
+		// A rejected gateway order must not stay payable: close its QR where it was issued.
+		if (order.status === "menunggu_bayar") await closeGatewayTransaction(updated, "ditolak admin");
 
 		if (!updated) throw new ORPCError("INTERNAL_SERVER_ERROR", { message: "Order gagal diperbarui." });
 		return toOrderDto(updated, await orderItemsOf(db, updated));

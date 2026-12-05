@@ -264,6 +264,9 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		});
 		const order = await service.createOrder("buyer-1", { planCode: "starter" });
 		await service.adminRejectOrder({ role: "admin", actorId: "admin-1", orderId: order.id, reason: "mencurigakan" });
+		// The rejected order's QR is closed at the gateway that issued it.
+		const [rejected] = await getDb().select().from(tables.billingOrder).where(eq(tables.billingOrder.id, order.id));
+		expect(fixture.expireTransaction).toHaveBeenCalledExactlyOnceWith(rejected?.providerOrderId);
 
 		const result = await service.settleOrder({ orderId: order.id, transactionId: "tx-1" });
 

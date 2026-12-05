@@ -2,7 +2,7 @@ import { and, eq, gt, lte } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import { billingOrder, billingOrderEmail } from "@reactive-resume/db/schema";
 import { REMINDER_MS } from "./expiry";
-import { expireTransaction } from "./midtrans";
+import { closeGatewayTransaction } from "./gateway-close";
 
 type OrderEmailKind = "dibuat" | "pengingat" | "hangus";
 
@@ -25,7 +25,11 @@ export async function sweepOrders(now: Date = new Date(), deps?: SweepDeps): Pro
 				.update(billingOrder)
 				.set({ status: "hangus", updatedAt: now })
 				.where(and(eq(billingOrder.status, "menunggu_bayar"), lte(billingOrder.expiresAt, now)))
-				.returning({ id: billingOrder.id, providerOrderId: billingOrder.providerOrderId });
+				.returning({
+					id: billingOrder.id,
+					provider: billingOrder.provider,
+					providerOrderId: billingOrder.providerOrderId,
+				});
 
 			for (const row of expiredRows) {
 				await tx
@@ -58,11 +62,9 @@ export async function sweepOrders(now: Date = new Date(), deps?: SweepDeps): Pro
 			return { expiredRows, reminded: remindedRows.length };
 		});
 
-		// Pesanan gateway harus ditutup juga di sisi Midtrans. Penjadwal mereka bisa telat beberapa
-		// menit, dan tanpa panggilan ini QR milik pesanan yang sudah kita hanguskan masih bisa dibayar.
-		await Promise.allSettled(
-			result.expiredRows.flatMap((row) => (row.providerOrderId ? [expireTransaction(row.providerOrderId)] : [])),
-		);
+		// Pesanan gateway harus ditutup juga di gateway yang menerbitkan QR-nya (Midtrans atau Paywuz).
+		// Penjadwal mereka bisa telat, dan tanpa panggilan ini QR pesanan yang sudah kita tutup masih bisa dibayar.
+		await Promise.all(result.expiredRows.map((row) => closeGatewayTransaction(row, "lewat batas")));
 
 		return { expired: result.expiredRows.length, reminded: result.reminded };
 	}
