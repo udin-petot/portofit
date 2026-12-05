@@ -2,17 +2,21 @@ import type { PrimitiveBinding, SemanticBindingRegistry } from "./binding-invent
 import type { SemanticNodeKind } from "@reactive-resume/resume/stylesheet/types";
 import type { CustomSectionType } from "@reactive-resume/schema/resume/data";
 import type { Template } from "@reactive-resume/schema/templates";
+import { academicSemanticManifest } from "../templates/academic/semantic";
 import { azurillSemanticManifest } from "../templates/azurill/semantic";
+import { bannerSemanticManifest } from "../templates/banner/semantic";
 import { bersihSemanticManifest } from "../templates/bersih/semantic";
-import { rapiSemanticManifest } from "../templates/rapi/semantic";
 import { bronzorSemanticManifest } from "../templates/bronzor/semantic";
 import { chikoritaSemanticManifest } from "../templates/chikorita/semantic";
 import { compactSemanticManifest } from "../templates/compact/semantic";
 import { ditgarSemanticManifest } from "../templates/ditgar/semantic";
 import { dittoSemanticManifest } from "../templates/ditto/semantic";
+import { formalSemanticManifest } from "../templates/formal/semantic";
 import { gengarSemanticManifest } from "../templates/gengar/semantic";
 import { glalieSemanticManifest } from "../templates/glalie/semantic";
+import { humanistSemanticManifest } from "../templates/humanist/semantic";
 import { kakunaSemanticManifest } from "../templates/kakuna/semantic";
+import { klasikSemanticManifest } from "../templates/klasik/semantic";
 import { laprasSemanticManifest } from "../templates/lapras/semantic";
 import { leafishSemanticManifest } from "../templates/leafish/semantic";
 import { meowthSemanticManifest } from "../templates/meowth/semantic";
@@ -20,16 +24,15 @@ import { onyxSemanticManifest } from "../templates/onyx/semantic";
 import { persianSemanticManifest } from "../templates/persian/semantic";
 import { pikachuSemanticManifest } from "../templates/pikachu/semantic";
 import { porygonSemanticManifest } from "../templates/porygon/semantic";
+import { rapiSemanticManifest } from "../templates/rapi/semantic";
 import { rhyhornSemanticManifest } from "../templates/rhyhorn/semantic";
 import { scizorSemanticManifest } from "../templates/scizor/semantic";
 import { smeargleSemanticManifest } from "../templates/smeargle/semantic";
 import { studioSemanticManifest } from "../templates/studio/semantic";
 import { swissSemanticManifest } from "../templates/swiss/semantic";
-import { timelineSemanticManifest } from "../templates/timeline/semantic";
-import { bannerSemanticManifest } from "../templates/banner/semantic";
 import { technicalSemanticManifest } from "../templates/technical/semantic";
-import { academicSemanticManifest } from "../templates/academic/semantic";
-import { humanistSemanticManifest } from "../templates/humanist/semantic";
+import { tegasSemanticManifest } from "../templates/tegas/semantic";
+import { timelineSemanticManifest } from "../templates/timeline/semantic";
 import { SHARED_BINDING_REGISTRY } from "./binding-inventory";
 
 export type TemplateSemanticPlacement = "main" | "sidebar";
@@ -173,6 +176,9 @@ const TEMPLATE_SEMANTIC_MANIFESTS = {
 	technical: technicalSemanticManifest,
 	academic: academicSemanticManifest,
 	humanist: humanistSemanticManifest,
+	formal: formalSemanticManifest,
+	klasik: klasikSemanticManifest,
+	tegas: tegasSemanticManifest,
 } as const satisfies Readonly<Record<Template, TemplateSemanticManifest>>;
 
 export function getTemplateSemanticManifest(template: Template): TemplateSemanticManifest {

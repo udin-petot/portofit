@@ -327,15 +327,25 @@ export const SemanticRegionTemplatePartView = ({
 	);
 };
 
-export const SemanticContactListView = ({ style, ...props }: ComponentProps<typeof View>) => {
+type SemanticContactListViewProps = ComponentProps<typeof View> & {
+	/** Printed between contact items, as in "0812 | nama@mail.com | Jakarta". Only items that are filled in count. */
+	separator?: (key: string) => ReactNode;
+};
+
+export const SemanticContactListView = ({ style, separator, ...props }: SemanticContactListViewProps) => {
 	const headerNodeKey = useSemanticNodeKey();
 	const nodeKey = headerNodeKey ? semanticNodeKeys.contactList(headerNodeKey) : undefined;
 	const resolved = useResolvedNode(nodeKey);
 	const renderedChildKeys = useRenderedChildKeys(nodeKey);
 	const visible = useSemanticNodeVisible(nodeKey);
 	if (!visible) return null;
-	const children =
+	const projected =
 		nodeKey && renderedChildKeys ? projectContactChildren(props.children, nodeKey, renderedChildKeys) : props.children;
+	const children = separator
+		? Children.toArray(projected).flatMap((child, index) =>
+				index === 0 ? [child] : [separator(`contact-separator-${index}`), child],
+			)
+		: projected;
 
 	return (
 		<View {...props} {...resolvedPdfFlowProps(resolved)} style={composeStyles(asStyleInput(style), resolved.style)}>

@@ -22,6 +22,27 @@ export type TemplateMetadata = {
 };
 
 export const templates = {
+	formal: {
+		name: "Formal",
+		description: msg`The plain Indonesian ATS resume: name in capitals at the centre, contacts split by bars, a black rule under each section, "Position | Company" with dates on the right and skills as "Category: items".`,
+		imageUrl: "/templates/webp/formal.webp",
+		tags: ["One column", "ATS friendly", "Indonesian format", "No icons", "Job portal", "Fresh graduate"],
+		style: "editorial",
+	},
+	klasik: {
+		name: "Klasik",
+		description: msg`A large centred name over small bold contacts, underlined section titles and a grey rule closing every section. Company and position sit on two lines with bold dates on the right.`,
+		imageUrl: "/templates/webp/klasik.webp",
+		tags: ["One column", "ATS friendly", "Indonesian format", "Classic", "Experienced", "Large company"],
+		style: "editorial",
+	},
+	tegas: {
+		name: "Tegas",
+		description: msg`A heavy round sans with the name in capitals, capital section titles over a full rule and "Institution – role" on one line with the bold year on the right. Suits fresh graduates and IT roles.`,
+		imageUrl: "/templates/webp/tegas.webp",
+		tags: ["One column", "ATS friendly", "Indonesian format", "Bold", "Fresh graduate", "IT"],
+		style: "compact",
+	},
 	swiss: {
 		name: "Swiss",
 		description: msg`One column with a strict grid, right-aligned dates and no icons. A calm, modern choice for most industries, from operations to consulting.`,

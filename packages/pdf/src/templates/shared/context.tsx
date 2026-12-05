@@ -88,10 +88,21 @@ const useTemplateContext = () => {
 	return context;
 };
 
-export const useTemplateFeature = (feature: keyof TemplateFeatures): boolean => {
+type BooleanTemplateFeature = {
+	[K in keyof TemplateFeatures]-?: NonNullable<TemplateFeatures[K]> extends boolean ? K : never;
+}[keyof TemplateFeatures];
+
+export const useTemplateFeature = (feature: BooleanTemplateFeature): boolean => {
 	const { features } = useTemplateContext();
 
 	return features[feature] ?? false;
+};
+
+/** How the template prints a skill: its own one-line layout, or null for the stacked default. */
+export const useSkillRowFeature = (): TemplateFeatures["skillRow"] | null => {
+	const { features } = useTemplateContext();
+
+	return features.skillRow ?? null;
 };
 
 export const useTemplatePlacement = () => use(TemplatePlacementContext);

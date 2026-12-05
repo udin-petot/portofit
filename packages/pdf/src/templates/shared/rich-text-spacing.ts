@@ -81,6 +81,24 @@ export const createRichTextProseSpacing = (bodyLineHeight: number | undefined): 
 	};
 };
 
+/**
+ * A template that sets vertical margins on its list item row wants tighter or looser bullets than the default prose
+ * spacing; its margins replace the default ones. Templates that set none keep the default.
+ */
+export const withTemplateListItemSpacing = (
+	spacing: RichTextProseSpacing,
+	...rowStyles: StyleInput[]
+): RichTextProseSpacing => {
+	const listItem: Style = { ...spacing.listItem };
+
+	for (const style of composeStyles(...rowStyles)) {
+		if (style.marginTop !== undefined) listItem.marginTop = style.marginTop;
+		if (style.marginBottom !== undefined) listItem.marginBottom = style.marginBottom;
+	}
+
+	return { ...spacing, listItem };
+};
+
 export const resolveRichTextBodyLineHeight = (...styles: StyleInput[]): number | undefined => {
 	let bodyFontSize: number | undefined;
 	let bodyLineHeight: ReturnType<typeof parseLineHeight>;

@@ -27,8 +27,17 @@ export type TemplateIconSlot =
 export type TemplateFeatures = {
 	sectionTimeline?: boolean;
 	inlineItemHeader?: boolean;
+	/** On inline item headers, print the location after the company ("Company, Location") instead of after the position. */
+	inlineItemHeaderLocationAfterTitle?: boolean;
+	/** On inline item headers, print the title first and the position after a dash ("Company – Position"). Pair with a manifest that routes the middle part first. */
+	inlineItemHeaderTitleFirst?: boolean;
 	stackSidebarItemHeader?: boolean;
 	skillLevelAfterName?: boolean;
+	/**
+	 * One line per skill, the way Indonesian ATS resumes list them: "colon" prints "Name: keywords", "table" a fixed
+	 * label column with the keywords beside it. Proficiency and level stay hidden in these rows.
+	 */
+	skillRow?: "colon" | "table";
 };
 
 export type SectionTimelineStyleSlots = {
@@ -59,8 +68,12 @@ export type TemplateStyleSlots = {
 	richListItemContent?: TemplateStyleSlot;
 	splitRow?: TemplateStyleSlot;
 	alignEnd?: TemplateStyleSlot;
+	/** Text style of the date and location runs set on the right of split rows, e.g. bold dates. */
+	alignEndText?: TemplateStyleSlot;
 	inlineItemHeader?: TemplateStyleSlot;
 	inlineItemHeaderLeading?: TemplateStyleSlot;
+	/** Text style of the leading run (position or area), e.g. bold on templates that set the whole line bold. */
+	inlineItemHeaderLeadingText?: TemplateStyleSlot;
 	inlineItemHeaderMiddle?: TemplateStyleSlot;
 	inlineItemHeaderTrailing?: TemplateStyleSlot;
 	sectionItemHeader?: TemplateStyleSlot;

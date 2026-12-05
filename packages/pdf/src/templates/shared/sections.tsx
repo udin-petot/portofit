@@ -47,6 +47,7 @@ import { getSectionItemRows, getSectionItemsLayout, shouldUseSectionTimeline } f
 import { getWebsiteDisplayText } from "./contact";
 import {
 	TemplatePlacementProvider,
+	useSkillRowFeature,
 	useTemplateFeature,
 	useTemplateFeatureStyle,
 	useTemplatePageNodeKey,
@@ -166,6 +167,10 @@ type SemanticTextRunsProps = {
 	separator: string;
 	host: CombinedTextName;
 	style?: StyleInput;
+	/** Style of each run's own text; text styles on the outer run do not reach the runs inside it. */
+	runStyle?: StyleInput;
+	/** Decorative text before the first run, such as the dash of "Company – Position". */
+	lead?: string | undefined;
 	nodeKey?: string | undefined;
 	fieldOwnerNodeKey?: string | undefined;
 };
@@ -251,7 +256,16 @@ const getSectionHeadingTextStyle = (...styles: StyleInput[]): Style[] => {
 
 const useSectionItemsContext = () => use(SectionItemsContext);
 
-const SemanticTextRuns = ({ runs, separator, host, style, nodeKey, fieldOwnerNodeKey }: SemanticTextRunsProps) => {
+const SemanticTextRuns = ({
+	runs,
+	separator,
+	host,
+	style,
+	runStyle,
+	lead,
+	nodeKey,
+	fieldOwnerNodeKey,
+}: SemanticTextRunsProps) => {
 	const contextualNodeKey = useSemanticNodeKey();
 	const fieldParentNodeKey = fieldOwnerNodeKey ?? contextualNodeKey;
 	const combinedTextOwnerNodeKey =
@@ -282,10 +296,11 @@ const SemanticTextRuns = ({ runs, separator, host, style, nodeKey, fieldOwnerNod
 				{...resolvedPdfTextProps(combinedTextResolved)}
 				style={composeStyles(style, ownerResolved.style, combinedTextResolved.style)}
 			>
+				{lead}
 				{visibleRuns.map(({ field, value, prefix = "", suffix = "" }, index) => (
 					<Fragment key={field}>
 						{index === 0 ? "" : separator}
-						<Text semanticField={field}>
+						<Text semanticField={field} style={composeStyles(runStyle)}>
 							{prefix}
 							{value}
 							{suffix}
@@ -581,6 +596,7 @@ const InlineItemHeader = ({ leading, middle, trailing }: InlineItemHeaderProps) 
 	const leadingStyle = useTemplateStyle("inlineItemHeaderLeading");
 	const middleStyle = useTemplateStyle("inlineItemHeaderMiddle");
 	const trailingStyle = useTemplateStyle("inlineItemHeaderTrailing");
+	const titleFirst = useTemplateFeature("inlineItemHeaderTitleFirst");
 
 	const nodeKey = useSemanticNodeKey();
 	const renderedChildKeys = useRenderedChildKeys(nodeKey);
@@ -626,7 +642,12 @@ const InlineItemHeader = ({ leading, middle, trailing }: InlineItemHeaderProps) 
 		},
 	];
 
-	return <View style={composeStyles(inlineItemHeaderStyle)}>{projectRenderedChildren(renderedChildKeys, parts)}</View>;
+	// Title-first templates route the middle part before the leading one; keep the same order without a semantic tree.
+	const orderedParts = titleFirst ? [parts[1], parts[0], parts[2]].filter((part) => part !== undefined) : parts;
+
+	return (
+		<View style={composeStyles(inlineItemHeaderStyle)}>{projectRenderedChildren(renderedChildKeys, orderedParts)}</View>
+	);
 };
 
 const stackedSidebarSplitRowStyle = {
@@ -745,6 +766,14 @@ const ItemTitle = ({ children, website, field, bold = true }: ItemTitleProps) =>
 		</Link>
 	);
 };
+
+/** ", Location" after the company, bold like it, on inline headers whose template moves the location there. */
+const LocationAfterTitle = ({ location }: { location: string }) => (
+	<>
+		<Bold bindSemanticNode={false}>, </Bold>
+		<Bold semanticField="location">{location}</Bold>
+	</>
+);
 
 const ItemWebsiteLink = ({ website }: ItemWebsiteLinkProps) => {
 	if (!shouldRenderSeparateItemWebsite(website)) return null;
@@ -894,7 +923,11 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 	const items = getVisibleItems(experience, "experience");
 	const splitRowStyle = useSectionSplitRowStyle();
 	const alignEndStyle = useTemplateStyle("alignEnd");
+	const alignEndTextStyle = useTemplateStyle("alignEndText");
 	const inlineItemHeader = useTemplateFeature("inlineItemHeader");
+	const leadingTextStyle = useTemplateStyle("inlineItemHeaderLeadingText");
+	const titleFirst = useTemplateFeature("inlineItemHeaderTitleFirst");
+	const locationAfterTitle = useTemplateFeature("inlineItemHeaderLocationAfterTitle");
 
 	if (items.length === 0) return null;
 
@@ -908,24 +941,34 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 					const headerLocationField = hasLocation ? "location" : "period";
 					const headerPeriod = hasLocation ? item.period : "";
 
+					const leadingRuns = locationAfterTitle
+						? [{ field: "position", value: item.position }]
+						: [
+								{ field: "position", value: item.position },
+								{ field: "location", value: item.location, prefix: "(", suffix: ")" },
+							];
+
 					const renderInlineHeader = () => (
 						<InlineItemHeader
 							leading={
-								hasPosition || hasLocation ? (
+								hasPosition || (hasLocation && !locationAfterTitle) ? (
 									<SemanticTextRuns
 										host="experience-position-location"
 										separator=" "
-										runs={[
-											{ field: "position", value: item.position },
-											{ field: "location", value: item.location, prefix: "(", suffix: ")" },
-										]}
+										style={composeStyles(leadingTextStyle)}
+										runStyle={composeStyles(leadingTextStyle)}
+										lead={titleFirst ? "– " : undefined}
+										runs={leadingRuns}
 									/>
 								) : null
 							}
 							middle={
-								<ItemTitle field="company" website={item.website}>
-									{item.company}
-								</ItemTitle>
+								<>
+									<ItemTitle field="company" website={item.website}>
+										{item.company}
+									</ItemTitle>
+									{locationAfterTitle && hasLocation && <LocationAfterTitle location={item.location} />}
+								</>
 							}
 							trailing={
 								<Text semanticField="period" style={composeStyles(alignEndStyle)}>
@@ -947,6 +990,7 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 										separator=""
 										runs={[{ field: headerLocationField, value: headerLocation }]}
 										style={composeStyles(alignEndStyle)}
+										runStyle={composeStyles(alignEndTextStyle)}
 									/>
 								)}
 							</View>
@@ -960,6 +1004,7 @@ const ExperienceSection = ({ sectionId = "experience", sectionData }: ItemSectio
 											separator=""
 											runs={[{ field: "period", value: headerPeriod }]}
 											style={composeStyles(alignEndStyle)}
+											runStyle={composeStyles(alignEndTextStyle)}
 										/>
 									)}
 								</View>
@@ -1061,7 +1106,10 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 	const items = getVisibleItems(education, "education");
 	const splitRowStyle = useSectionSplitRowStyle();
 	const alignEndStyle = useTemplateStyle("alignEnd");
+	const alignEndTextStyle = useTemplateStyle("alignEndText");
 	const inlineItemHeader = useTemplateFeature("inlineItemHeader");
+	const leadingTextStyle = useTemplateStyle("inlineItemHeaderLeadingText");
+	const titleFirst = useTemplateFeature("inlineItemHeaderTitleFirst");
 
 	if (items.length === 0) return null;
 
@@ -1081,6 +1129,9 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 									<SemanticTextRuns
 										host="education-area-degree"
 										separator=" "
+										style={composeStyles(leadingTextStyle)}
+										runStyle={composeStyles(leadingTextStyle)}
+										lead={titleFirst ? "– " : undefined}
 										runs={[
 											{ field: "area", value: item.area },
 											{ field: "degree", value: item.degree, prefix: "(", suffix: ")" },
@@ -1123,6 +1174,7 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 													]
 										}
 										style={composeStyles(alignEndStyle)}
+										runStyle={composeStyles(alignEndTextStyle)}
 									/>
 								)}
 							</View>
@@ -1139,6 +1191,7 @@ const EducationSection = ({ sectionId = "education", sectionData }: ItemSectionP
 												{ field: "period", value: item.period },
 											]}
 											style={composeStyles(alignEndStyle)}
+											runStyle={composeStyles(alignEndTextStyle)}
 										/>
 									)}
 								</View>
@@ -1215,6 +1268,12 @@ const getSkillsItemStyle = (isInline: boolean, item: SkillItem, metrics: ReturnT
 	return { rowGap: metrics.gapY(0.25) };
 };
 
+// Skill rows: the label and its keywords share a line; long keyword lists wrap under themselves.
+const skillRowItemStyle = { flexDirection: "row", alignItems: "flex-start", columnGap: 4 } satisfies Style;
+const skillRowColonLabelStyle = { flexDirection: "row", flexShrink: 0 } satisfies Style;
+const skillRowTableLabelStyle = { width: "30%", flexShrink: 0 } satisfies Style;
+const skillRowKeywordsStyle = { flex: 1 } satisfies Style;
+
 const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<SkillItem> = {}) => {
 	const data = useRender();
 	const skills = sectionData ?? data.sections.skills;
@@ -1222,8 +1281,33 @@ const SkillsSection = ({ sectionId = "skills", sectionData }: ItemSectionProps<S
 	const inlineStyle = useTemplateStyle("inline");
 	const metrics = getTemplateMetrics(data.metadata.page);
 	const skillLevelAfterName = useTemplateFeature("skillLevelAfterName");
+	const skillRow = useSkillRowFeature();
 
 	if (items.length === 0) return null;
+
+	if (skillRow) {
+		return (
+			<SectionShell sectionId={sectionId} title={skills.title}>
+				<SectionItems columns={skills.columns}>
+					{items.map((item) => (
+						<SectionItem key={item.id} itemId={item.id} style={skillRowItemStyle}>
+							<SectionItemHeader>
+								<View style={skillRow === "table" ? skillRowTableLabelStyle : skillRowColonLabelStyle}>
+									<Bold semanticField="name">{item.name}</Bold>
+									{skillRow === "colon" && item.keywords.length > 0 && <Bold bindSemanticNode={false}>:</Bold>}
+								</View>
+							</SectionItemHeader>
+							{item.keywords.length > 0 && (
+								<Text semanticField="keywords" style={skillRowKeywordsStyle}>
+									{item.keywords.join(", ")}
+								</Text>
+							)}
+						</SectionItem>
+					))}
+				</SectionItems>
+			</SectionShell>
+		);
+	}
 
 	const isInlineSkillsItem = "layout" in skills && skills.layout === "inline";
 
@@ -1433,6 +1517,7 @@ const VolunteerSection = ({ sectionId = "volunteer", sectionData }: ItemSectionP
 	const splitRowStyle = useSectionSplitRowStyle();
 	const alignEndStyle = useTemplateStyle("alignEnd");
 	const inlineItemHeader = useTemplateFeature("inlineItemHeader");
+	const locationAfterTitle = useTemplateFeature("inlineItemHeaderLocationAfterTitle");
 
 	if (items.length === 0) return null;
 
@@ -1446,12 +1531,19 @@ const VolunteerSection = ({ sectionId = "volunteer", sectionData }: ItemSectionP
 								{inlineItemHeader ? (
 									<InlineItemHeader
 										leading={
-											hasSplitRowText(item.location) ? <Text semanticField="location">{item.location}</Text> : null
+											hasSplitRowText(item.location) && !locationAfterTitle ? (
+												<Text semanticField="location">{item.location}</Text>
+											) : null
 										}
 										middle={
-											<ItemTitle field="organization" website={item.website}>
-												{item.organization}
-											</ItemTitle>
+											<>
+												<ItemTitle field="organization" website={item.website}>
+													{item.organization}
+												</ItemTitle>
+												{locationAfterTitle && hasSplitRowText(item.location) && (
+													<LocationAfterTitle location={item.location} />
+												)}
+											</>
 										}
 										trailing={
 											<Text semanticField="period" style={composeStyles(alignEndStyle)}>

@@ -28,6 +28,7 @@ import {
 	isRichTextElementInsideOrderedList,
 	resolveRichTextBodyLineHeight,
 	stripRichTextVerticalMargins,
+	withTemplateListItemSpacing,
 } from "./rich-text-spacing";
 import { createRichTextStylesheet } from "./rich-text-stylesheet";
 import { safeTextStyle } from "./safe-text-style";
@@ -94,7 +95,7 @@ export const RichText = ({ children, semanticField }: RichTextProps) => {
 	const richListItemMarkerStyle = useTemplateStyle("richListItemMarker");
 	const richListItemContentStyle = useTemplateStyle("richListItemContent");
 	const bodyLineHeight = resolveRichTextBodyLineHeight(richParagraphStyle, richListItemContentStyle);
-	const proseSpacing = createRichTextProseSpacing(bodyLineHeight);
+	const proseSpacing = withTemplateListItemSpacing(createRichTextProseSpacing(bodyLineHeight), richListItemRowStyle);
 
 	const normalizedHtml = normalizeRichTextHtml(children, {
 		direction: rtl ? "rtl" : "ltr",

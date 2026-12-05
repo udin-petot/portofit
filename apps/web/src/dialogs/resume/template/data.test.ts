@@ -7,8 +7,11 @@ describe("template metadata", () => {
 		expect(Object.keys(templates).sort()).toEqual([...templateSchema.options].sort());
 	});
 
-	it("puts the newer templates first and gives them a style", () => {
-		expect(Object.keys(templates).slice(0, 7)).toEqual([
+	it("puts the Indonesian ATS templates first, then the newer ones", () => {
+		expect(Object.keys(templates).slice(0, 10)).toEqual([
+			"formal",
+			"klasik",
+			"tegas",
 			"swiss",
 			"compact",
 			"timeline",
@@ -17,7 +20,18 @@ describe("template metadata", () => {
 			"academic",
 			"humanist",
 		]);
-		for (const id of ["swiss", "compact", "timeline", "banner", "technical", "academic", "humanist"] as const) {
+		for (const id of [
+			"formal",
+			"klasik",
+			"tegas",
+			"swiss",
+			"compact",
+			"timeline",
+			"banner",
+			"technical",
+			"academic",
+			"humanist",
+		] as const) {
 			expect(templates[id].name).toBeTruthy();
 			expect(templates[id].imageUrl).toBe(`/templates/webp/${id}.webp`);
 		}

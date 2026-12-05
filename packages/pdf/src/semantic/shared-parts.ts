@@ -77,3 +77,90 @@ export const itemHeaderRowPart = {
 		],
 	},
 } as const satisfies TemplateSemanticPrimitivePart;
+
+const INLINE_ITEM_HEADER_SECTION_TYPES = ["experience", "education", "volunteer"] as const;
+
+/**
+ * The three slots of the single-line item header ("Jabatan (Lokasi) | Perusahaan ... Periode") used by templates with
+ * the `inlineItemHeader` feature, so a stylesheet can address each part.
+ */
+export const inlineItemHeaderParts = [
+	{
+		name: "inline-item-header-leading",
+		key: "inline-item-header-leading",
+		owner: { kind: "item-header", key: "item-header", sectionTypes: INLINE_ITEM_HEADER_SECTION_TYPES },
+		binding: { type: "primitive", primitive: "View", source: "existing" },
+		route: {
+			parent: "owner",
+			at: "start",
+			take: [
+				{ kind: "field", name: "position", sectionTypes: ["experience", "volunteer"] },
+				{ kind: "field", name: "location", sectionTypes: ["experience", "volunteer"] },
+				{ kind: "field", name: "area", sectionTypes: ["education"] },
+				{ kind: "field", name: "degree", sectionTypes: ["education"] },
+			],
+		},
+	},
+	{
+		name: "inline-item-header-middle",
+		key: "inline-item-header-middle",
+		owner: { kind: "item-header", key: "item-header", sectionTypes: INLINE_ITEM_HEADER_SECTION_TYPES },
+		binding: { type: "primitive", primitive: "View", source: "existing" },
+		route: {
+			parent: "owner",
+			at: "start",
+			take: [
+				{ kind: "field", name: "company" },
+				{ kind: "field", name: "school" },
+				{ kind: "field", name: "organization" },
+				{ kind: "link" },
+			],
+		},
+	},
+	{
+		name: "inline-item-header-trailing",
+		key: "inline-item-header-trailing",
+		owner: { kind: "item-header", key: "item-header", sectionTypes: INLINE_ITEM_HEADER_SECTION_TYPES },
+		binding: { type: "primitive", primitive: "View", source: "existing" },
+		route: { parent: "owner", at: "start", take: [{ kind: "field", name: "period" }] },
+	},
+] as const satisfies readonly TemplateSemanticPrimitivePart[];
+
+/**
+ * Inline item headers that print "Position | Company, Location": the same three parts with the location moved from
+ * the leading part into the middle one, after the title.
+ */
+export const inlineItemHeaderLocationAfterTitleParts = [
+	{
+		...inlineItemHeaderParts[0],
+		route: {
+			...inlineItemHeaderParts[0].route,
+			take: [
+				{ kind: "field", name: "position", sectionTypes: ["experience", "volunteer"] },
+				{ kind: "field", name: "area", sectionTypes: ["education"] },
+				{ kind: "field", name: "degree", sectionTypes: ["education"] },
+			],
+		},
+	},
+	{
+		...inlineItemHeaderParts[1],
+		route: {
+			...inlineItemHeaderParts[1].route,
+			take: [
+				{ kind: "field", name: "company" },
+				{ kind: "field", name: "school" },
+				{ kind: "field", name: "organization" },
+				{ kind: "link" },
+				{ kind: "field", name: "location", sectionTypes: ["experience", "volunteer"] },
+			],
+		},
+	},
+	inlineItemHeaderParts[2],
+] as const satisfies readonly TemplateSemanticPrimitivePart[];
+
+/** Inline item headers that print "Company – Position": the middle part routed before the leading one. */
+export const inlineItemHeaderTitleFirstParts = [
+	inlineItemHeaderParts[1],
+	inlineItemHeaderParts[0],
+	inlineItemHeaderParts[2],
+] as const satisfies readonly TemplateSemanticPrimitivePart[];
