@@ -647,7 +647,7 @@ export function Prepare() {
 										"font-martian flex h-[2.6em] shrink-0 items-center gap-[.5em] rounded-t-[.55em] px-[1em] text-[.74em] font-medium tracking-[.08em] whitespace-nowrap uppercase transition-[transform,background-color,color] duration-300",
 										front
 											? "bg-[oklch(0.87_0.05_80)] text-[oklch(0.25_0.03_70)] dark:bg-[oklch(0.62_0.045_78)] dark:text-[oklch(0.16_0.02_70)]"
-											: "translate-y-[.4em] bg-[oklch(0.8_0.05_74)] text-[oklch(0.38_0.03_70)] dark:bg-[oklch(0.5_0.04_72)] dark:text-[oklch(0.14_0.02_70)]",
+											: "translate-y-[.4em] bg-[oklch(0.8_0.05_74)] text-[oklch(0.38_0.03_70)] dark:bg-[oklch(0.5_0.04_72)] dark:text-[oklch(0.96_0.01_80)]",
 									);
 									return tab.step === undefined ? (
 										<span key={tab.label} aria-hidden="true" className={tabClass}>

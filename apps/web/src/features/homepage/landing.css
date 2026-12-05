@@ -594,3 +594,8 @@
 		translate: 0 0.25em;
 	}
 }
+
+/* Under a dark room the paper is warm grey, not white, so the meta ink drawn on it darkens to keep 4.5:1. */
+.dark .landing .on-paper {
+	--ink-3: oklch(0.49 0.01 95);
+}

@@ -157,13 +157,7 @@ export function Remember() {
 								const missing = part.part === "r" && !withResult;
 								const used = draft.parts.includes(part.part);
 								return (
-									<li
-										key={part.part}
-										className={cn(
-											"flex gap-3 py-2.5 transition-opacity duration-300 max-[999px]:py-0",
-											!used && !missing && "opacity-55",
-										)}
-									>
+									<li key={part.part} className={cn("flex gap-3 py-2.5 max-[999px]:py-0")}>
 										<span
 											aria-hidden="true"
 											className={cn(
@@ -178,7 +172,12 @@ export function Remember() {
 											{part.letter}
 										</span>
 										<span className="flex min-w-0 flex-col max-[999px]:hidden">
-											<span className="flex flex-wrap items-center gap-x-2 text-[12px] font-semibold text-ink-2">
+											<span
+												className={cn(
+													"flex flex-wrap items-center gap-x-2 text-[12px] font-semibold transition-colors duration-300",
+													used || missing ? "text-ink-2" : "text-ink-3",
+												)}
+											>
 												{part.label}
 												{missing && (
 													<span className="inline-flex items-center gap-1 rounded-[4px] bg-warn-soft px-1.5 text-xs font-medium text-warn-text">
@@ -187,7 +186,9 @@ export function Remember() {
 													</span>
 												)}
 											</span>
-											<span className={cn("text-ink transition-opacity duration-300", missing && "opacity-50")}>
+											<span
+												className={cn("transition-colors duration-300", used && !missing ? "text-ink" : "text-ink-3")}
+											>
 												{part.text}
 											</span>
 										</span>
