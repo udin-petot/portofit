@@ -48,8 +48,11 @@ const searchSchema = z.object({
 	closed: z.boolean().default(false).catch(false),
 	// Lowongan yang disimpan tapi belum dilamar disembunyikan sampai diminta.
 	saved: z.boolean().default(false).catch(false),
-	// Deep links: open Add, or one application.
-	create: z.boolean().default(false).catch(false),
+	// Deep links: open Add (true starts on "applied"; a stage starts there), or one application.
+	create: z
+		.union([z.boolean(), z.enum(["saved", "applied", "interview"])])
+		.default(false)
+		.catch(false),
 	applicationId: z.string().optional().catch(undefined),
 	// A saved search's id or "new" opens its sheet in the Roles view, so links from notifications can open it.
 	schedule: z.string().min(1).optional().catch(undefined),
@@ -117,7 +120,7 @@ function RouteComponent() {
 	useEffect(() => {
 		if (!create) return;
 		// oxlint-disable-next-line react/set-state-in-effect -- takes the one-shot ?create flag from the address, then clears it
-		setAddingStage("applied");
+		setAddingStage(create === true ? "applied" : create);
 		setAdding(true);
 		void navigate({ replace: true, resetScroll: false, search: (prev: Search) => ({ ...prev, create: false }) });
 	}, [create, navigate]);

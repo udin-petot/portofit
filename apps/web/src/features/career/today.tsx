@@ -174,7 +174,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 				</p>
 				<Link
 					to="/dashboard/applications"
-					search={{ create: true }}
+					search={{ create: "saved" }}
 					className={cn(buttonVariants({ size: "sm" }), "mt-4")}
 				>
 					<Icon name="plus" size={16} />
@@ -190,7 +190,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 		hint: t`Start with the job you are chasing now.`,
 		action: t`Add my first job`,
 		to: "/dashboard/applications" as const,
-		search: { create: true },
+		search: { create: "saved" as const },
 	};
 	const addExperience = {
 		done: hasProfile,

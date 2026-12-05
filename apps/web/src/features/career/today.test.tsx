@@ -9,8 +9,18 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 const state: { applications: unknown[]; facts: unknown[] } = { applications: [], facts: [] };
 
 vi.mock("@tanstack/react-router", () => ({
-	Link: ({ to, children, className }: { to: string; children: ReactNode; className?: string }) => (
-		<a href={to} className={className}>
+	Link: ({
+		to,
+		search,
+		children,
+		className,
+	}: {
+		to: string;
+		search?: object;
+		children: ReactNode;
+		className?: string;
+	}) => (
+		<a href={to} data-search={search ? JSON.stringify(search) : undefined} className={className}>
 			{children}
 		</a>
 	),
@@ -68,6 +78,14 @@ describe("Prepare overview", () => {
 		expect(card?.textContent).not.toMatch(/tailor|match score/i);
 	});
 
+	// The invitation says to save the job, so the form opens on "not applied yet", not on "applied".
+	it("opens the add form on a saved job from the invitation", async () => {
+		mount();
+
+		const invite = await screen.findByRole("link", { name: /Add my first job/ });
+		expect(JSON.parse(invite.getAttribute("data-search") ?? "{}")).toEqual({ create: "saved" });
+	});
+
 	it("brings the shortcuts back once the account has an application", async () => {
 		state.applications = [{ id: "app-1", status: "applied", activity: [], appliedAt: new Date().toISOString() }];
 		mount();
@@ -92,5 +110,6 @@ describe("Prepare overview", () => {
 
 		const next = await screen.findByRole("link", { name: "Add my first job" });
 		expect(next.getAttribute("href")).toBe("/dashboard/applications");
+		expect(JSON.parse(next.getAttribute("data-search") ?? "{}")).toEqual({ create: "saved" });
 	});
 });
