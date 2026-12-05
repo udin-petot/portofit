@@ -52,6 +52,14 @@ describe("id-ID catalog", () => {
 		expect(untranslated).toEqual([]);
 	});
 
+	// Decided 2026-12-04: the product says "kamu" everywhere. The legal pages are written in their own files, not here.
+	it("speaks to the user as kamu, never Anda", () => {
+		const formal = catalog
+			.filter((entry) => /\bAnda\b/.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(formal).toEqual([]);
+	});
+
 	it("speaks to the visitor as kamu on the ATS checker, without machine-translated slips", () => {
 		const atsMeta = "Check whether software can read your resume PDF.";
 		const slips = [/\bAnda\b/, /perpustakaan/, /kehilangan uang/, /mengeluarkan biaya/, /\bPDFs\b/, /resume kamu PDF/];
