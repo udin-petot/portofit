@@ -1,4 +1,6 @@
+import type { Template } from "../templates";
 import type { ResumeData } from "./data";
+import { templateLayouts, withTemplate } from "../templates";
 import { indonesianSampleResumeData } from "./sample-id";
 
 const noWebsite = { url: "", label: "", inlineLink: false };
@@ -153,3 +155,30 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 
 	return data;
 })();
+
+/** One-column templates drawn around a photo; every two-column template shows it too. */
+const photoTemplates: ReadonlySet<Template> = new Set(["onyx", "persian", "humanist", "potret"]);
+/** Templates whose reference layout lists skills as bullets in two columns. */
+const twoColumnSkillTemplates: ReadonlySet<Template> = new Set(["tegas", "potret"]);
+
+/**
+ * The preview CV as one template shows it: the template's own fonts and accent, a photo where the layout is built
+ * around one, and skills in two columns where its reference lists them that way. The gallery thumbnails and the
+ * public preview page both use it, so they show the same CV. `pictureUrl` replaces the site path for renderers that
+ * cannot fetch one (the thumbnail script passes a data URL).
+ */
+export function templatePreviewResumeData(
+	template: Template,
+	pictureUrl: string = indonesianPreviewResumeData.picture.url,
+): ResumeData {
+	const data = withTemplate(structuredClone(indonesianPreviewResumeData), template);
+	const showPhoto = templateLayouts[template].columns === 2 || photoTemplates.has(template);
+	data.picture = { ...data.picture, hidden: !showPhoto, url: pictureUrl };
+
+	if (twoColumnSkillTemplates.has(template)) {
+		data.sections.skills.columns = 2;
+		data.sections.skills.keywordLayout = "list";
+	}
+
+	return data;
+}

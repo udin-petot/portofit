@@ -1,8 +1,8 @@
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { indonesianPreviewResumeData } from "@reactive-resume/schema/resume/sample-preview-id";
-import { templateSchema, withTemplate } from "@reactive-resume/schema/templates";
+import { templatePreviewResumeData } from "@reactive-resume/schema/resume/sample-preview-id";
+import { templateSchema } from "@reactive-resume/schema/templates";
 import { templates } from "@/dialogs/resume/template/data";
 import { labelClass } from "@/features/homepage/ui";
 import { createResumePdfBlob } from "@/features/resume/export/pdf-document";
@@ -56,7 +56,7 @@ function TemplatePreview({ slug }: { slug: string }) {
 		if (!template) return;
 		let objectUrl: string | undefined;
 		let cancelled = false;
-		void createResumePdfBlob(withTemplate(indonesianPreviewResumeData, template), template).then((blob) => {
+		void createResumePdfBlob(templatePreviewResumeData(template), template).then((blob) => {
 			if (cancelled) return;
 			objectUrl = URL.createObjectURL(blob);
 			setUrl(objectUrl);
