@@ -281,6 +281,24 @@ it("rejects oversized REST requests before parsing multipart uploads", async () 
 	expect(mocks.handleOpenApi).not.toHaveBeenCalled();
 });
 
+// GHSA-h7mg-cq63-vhpq: Hono's RegExpRouter could skip wildcard middleware for paths with an encoded line terminator,
+// which would let a request around the body caps the RPC and REST routes depend on.
+it.each([
+	["/api/rpc/resume/list%0A", "handleRpc"],
+	["/api/rpc/%0D%0Aresume/list", "handleRpc"],
+	["/api/openapi/files%0A", "handleOpenApi"],
+	["/api/openapi/%E2%80%A8files", "handleOpenApi"],
+] as const)("keeps the body cap on %s", { timeout: 30_000 }, async (path, handler) => {
+	const { createApp } = await import("./app");
+	const response = await createApp().request(`http://localhost:3000${path}`, {
+		method: "POST",
+		headers: { "Content-Length": String(48 * 1024 * 1024 + 1) },
+		body: "x",
+	});
+	expect(response.status).toBe(413);
+	expect(mocks[handler]).not.toHaveBeenCalled();
+});
+
 it("drops ResizeObserver loop warnings before logging", async () => {
 	const error = vi.spyOn(console, "error").mockImplementation(() => {});
 	const { createApp } = await import("./app");
