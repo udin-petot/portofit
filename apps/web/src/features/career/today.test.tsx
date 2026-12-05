@@ -65,4 +65,21 @@ describe("Prepare overview", () => {
 		expect(await screen.findByText("Start here")).toBeTruthy();
 		expect(screen.queryByText("Start with the job you're chasing")).toBeNull();
 	});
+
+	it("points the start button at the next step once the first is done", async () => {
+		state.applications = [{ id: "app-1", status: "applied", activity: [], appliedAt: new Date().toISOString() }];
+		mount();
+
+		const next = await screen.findByRole("link", { name: "Add my first experience" });
+		expect(next.getAttribute("href")).toBe("/dashboard/career/knowledge/facts");
+		expect(screen.queryByRole("link", { name: "Add my first job" })).toBeNull();
+	});
+
+	it("keeps the start button on the job while that step is open", async () => {
+		state.facts = [{ id: "fact-1" }];
+		mount();
+
+		const next = await screen.findByRole("link", { name: "Add my first job" });
+		expect(next.getAttribute("href")).toBe("/dashboard/applications");
+	});
 });

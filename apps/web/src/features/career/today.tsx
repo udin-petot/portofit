@@ -187,20 +187,24 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 		);
 	}
 
+	const saveJob = {
+		done: hasApplication,
+		label: t`Save a job or record an application`,
+		hint: t`Start with the job you are chasing now.`,
+		action: t`Add my first job`,
+		to: "/dashboard/applications" as const,
+		search: { create: true },
+	};
+	const addExperience = {
+		done: hasProfile,
+		label: t`Add your first experience`,
+		hint: t`This is what the coach uses to ground its answers.`,
+		action: t`Add my first experience`,
+		to: "/dashboard/career/knowledge/facts" as const,
+	};
 	const steps = [
-		{
-			done: hasApplication,
-			label: t`Save a job or record an application`,
-			hint: t`Start with the job you are chasing now.`,
-			to: "/dashboard/applications" as const,
-			search: { create: true },
-		},
-		{
-			done: hasProfile,
-			label: t`Add your first experience`,
-			hint: t`This is what the coach uses to ground its answers.`,
-			to: "/dashboard/career/knowledge/facts" as const,
-		},
+		saveJob,
+		addExperience,
 		{
 			done: false,
 			label: t`Ask the coach`,
@@ -208,6 +212,8 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 			to: "/dashboard/career/coach/{-$conversationId}" as const,
 		},
 	];
+	// The button takes the first open step. The card is gone once both of these are done, so it never needs a third.
+	const next = hasApplication ? addExperience : saveJob;
 
 	return (
 		<section aria-labelledby="start-here" className={cn("rounded-xl border border-line bg-surface p-4", className)}>
@@ -247,12 +253,12 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 				))}
 			</ol>
 			<Link
-				to="/dashboard/applications"
-				search={{ create: true }}
+				to={next.to}
+				search={"search" in next ? next.search : undefined}
 				className={cn(buttonVariants({ size: "sm", variant: "secondary" }), "mt-2")}
 			>
 				<Icon name="plus" size={16} />
-				<Trans>Add my first job</Trans>
+				{next.action}
 			</Link>
 		</section>
 	);
