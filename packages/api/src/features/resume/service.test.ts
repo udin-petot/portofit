@@ -484,3 +484,41 @@ describe("statistics.recordDownload", () => {
 		expect(where.mock.calls[0]?.[0]).toContainEqual(["trashed_at"]);
 	});
 });
+
+describe("create", () => {
+	const captureInsert = () => {
+		let inserted: { data: ResumeData } | undefined;
+		dbMock.transaction.mockImplementationOnce(async (callback: (tx: unknown) => Promise<unknown>) =>
+			callback({
+				insert: () => ({
+					values: async (values: { data: ResumeData }) => {
+						inserted = values;
+					},
+				}),
+			}),
+		);
+		return () => inserted?.data;
+	};
+
+	it("opens a resume started from a template in that template's typefaces and accent", async () => {
+		const stored = captureInsert();
+
+		await resumeService.create({ userId: "u1", name: "CV", tags: [], locale: "id-ID", template: "timeline" });
+
+		const data = stored();
+		expect(data?.metadata.template).toBe("timeline");
+		expect(data?.metadata.typography.heading.fontFamily).toBe("Lato");
+		expect(data?.metadata.typography.body.fontFamily).toBe("Lato");
+		expect(data?.metadata.design.colors.primary).toBe("rgba(15, 118, 110, 1)");
+		expect(data?.metadata.typography.body.fontSize).toBe(defaultResumeData.metadata.typography.body.fontSize);
+	});
+
+	it("keeps the default design when no template was chosen", async () => {
+		const stored = captureInsert();
+
+		await resumeService.create({ userId: "u1", name: "CV", tags: [], locale: "id-ID" });
+
+		expect(stored()?.metadata.typography).toEqual(defaultResumeData.metadata.typography);
+		expect(stored()?.metadata.design.colors).toEqual(defaultResumeData.metadata.design.colors);
+	});
+});

@@ -1,3 +1,4 @@
+import type { Typography } from "./resume/data";
 import z from "zod";
 
 export const templateSchema = z.enum([
@@ -85,3 +86,81 @@ export const templateLayouts = {
 	// Humanist opens with a warm tinted band and a round photo slot, body in one plain column.
 	humanist: oneColumn,
 } as const satisfies Record<Template, TemplateLayout>;
+
+type FontWeight = Typography["heading"]["fontWeights"][number];
+
+/** The look a template starts with: its typefaces and its accent color. Everything else stays the candidate's. */
+export type TemplateDesign = {
+	heading: { fontFamily: string; fontWeight: FontWeight };
+	body: { fontFamily: string };
+	/** Accent color, dark enough to read on white: headings and rules use it. */
+	primary: string;
+};
+
+const design = (heading: string, fontWeight: FontWeight, body: string, primary: string): TemplateDesign => ({
+	heading: { fontFamily: heading, fontWeight },
+	body: { fontFamily: body },
+	primary,
+});
+
+const INK = "rgba(17, 17, 17, 1)";
+
+export const templateDesigns = {
+	azurill: design("Poppins", "600", "Poppins", "rgba(3, 105, 161, 1)"),
+	bronzor: design("Source Serif 4", "600", "Source Sans 3", "rgba(30, 58, 95, 1)"),
+	chikorita: design("Montserrat", "700", "Montserrat", "rgba(21, 128, 61, 1)"),
+	ditgar: design("IBM Plex Sans", "600", "IBM Plex Sans", "rgba(30, 41, 59, 1)"),
+	ditto: design("Tinos", "700", "Tinos", INK),
+	gengar: design("Lato", "700", "Lato", "rgba(67, 56, 202, 1)"),
+	glalie: design("EB Garamond", "600", "EB Garamond", "rgba(55, 65, 81, 1)"),
+	kakuna: design("Open Sans", "700", "Open Sans", "rgba(190, 24, 93, 1)"),
+	lapras: design("Source Serif 4", "600", "Source Sans 3", "rgba(30, 64, 175, 1)"),
+	leafish: design("Nunito", "700", "Nunito", "rgba(77, 99, 52, 1)"),
+	meowth: design("Inter", "600", "Inter", "rgba(185, 28, 28, 1)"),
+	onyx: design("Roboto", "700", "Roboto", "rgba(15, 23, 42, 1)"),
+	persian: design("Libre Baskerville", "700", "Libre Baskerville", "rgba(30, 58, 95, 1)"),
+	pikachu: design("Raleway", "700", "Raleway", "rgba(180, 83, 9, 1)"),
+	porygon: design("Carlito", "700", "Carlito", "rgba(14, 116, 144, 1)"),
+	rhyhorn: design("Work Sans", "600", "Work Sans", "rgba(64, 64, 64, 1)"),
+	scizor: design("Montserrat", "700", "Montserrat", "rgba(153, 27, 27, 1)"),
+	smeargle: design("Fraunces", "500", "Inter", "rgba(88, 28, 135, 1)"),
+	swiss: design("Inter", "600", "Inter", "rgba(17, 24, 39, 1)"),
+	compact: design("Source Sans 3", "700", "Source Sans 3", "rgba(29, 78, 216, 1)"),
+	studio: design("Instrument Serif", "400", "DM Sans", "rgba(30, 64, 120, 1)"),
+	bersih: design("Arimo", "700", "Arimo", INK),
+	rapi: design("DM Sans", "700", "DM Sans", "rgba(31, 41, 55, 1)"),
+	timeline: design("Lato", "700", "Lato", "rgba(15, 118, 110, 1)"),
+	banner: design("Inter", "700", "Inter", "rgba(30, 58, 110, 1)"),
+	technical: design("IBM Plex Sans", "600", "IBM Plex Sans", "rgba(37, 99, 235, 1)"),
+	academic: design("EB Garamond", "600", "EB Garamond", "rgba(127, 29, 29, 1)"),
+	humanist: design("Newsreader", "500", "DM Sans", "rgba(154, 52, 18, 1)"),
+} as const satisfies Record<Template, TemplateDesign>;
+
+type TemplateDesignTarget = {
+	typography: Pick<Typography, "heading" | "body">;
+	design: { colors: { primary: string } };
+};
+
+/**
+ * Switches a resume's typefaces and accent color to the template's own. Sizes, spacing, text and background colors,
+ * the photo and every section setting stay as the candidate set them. Works on plain objects and Immer drafts.
+ */
+export function applyTemplateDesign(metadata: TemplateDesignTarget, template: Template) {
+	const { heading, body, primary } = templateDesigns[template];
+	metadata.typography.heading.fontFamily = heading.fontFamily;
+	metadata.typography.heading.fontWeights = [heading.fontWeight];
+	metadata.typography.body.fontFamily = body.fontFamily;
+	metadata.typography.body.fontWeights = ["400", "700"];
+	metadata.design.colors.primary = primary;
+}
+
+/** A copy of the resume laid out in the template with the template's own typefaces and accent, for previews. */
+export function withTemplate<T extends { metadata: TemplateDesignTarget & { template: Template } }>(
+	data: T,
+	template: Template,
+): T {
+	const metadata = structuredClone(data.metadata);
+	metadata.template = template;
+	applyTemplateDesign(metadata, template);
+	return { ...data, metadata };
+}

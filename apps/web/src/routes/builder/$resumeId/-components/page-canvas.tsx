@@ -6,6 +6,7 @@ import { useLingui } from "@lingui/react";
 import { Plural, Trans } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
+import { withTemplate } from "@reactive-resume/schema/templates";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { cn } from "@reactive-resume/utils/style";
@@ -68,7 +69,7 @@ export function PageCanvas() {
 	const previewData = viewing
 		? viewing.data
 		: data && previewTemplate
-			? { ...data, metadata: { ...data.metadata, template: previewTemplate } }
+			? withTemplate(data, previewTemplate)
 			: data && marked.length > 0
 				? markProposals(data, marked)
 				: undefined;

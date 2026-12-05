@@ -13,6 +13,7 @@ import * as schema from "@reactive-resume/db/schema";
 import { detachEmbeddedLetters } from "@reactive-resume/resume/cover-letter";
 import { applyResumePatches, ResumePatchError } from "@reactive-resume/resume/patch";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
+import { applyTemplateDesign } from "@reactive-resume/schema/templates";
 import { generateId } from "@reactive-resume/utils/string";
 import { adoptEmbeddedLetters } from "../cover-letters/embedded";
 import { lockDocumentOwner } from "../documents/ownership";
@@ -590,7 +591,11 @@ export const resumeService = {
 		const id = input.id ?? generateId();
 		const data = parseWritableResumeData(structuredClone(input.data ?? defaultResumeData));
 		data.metadata.page.locale = input.locale;
-		if (input.template) data.metadata.template = input.template;
+		if (input.template) {
+			data.metadata.template = input.template;
+			// A resume started from a template opens in that template's own typefaces and accent.
+			applyTemplateDesign(data.metadata, input.template);
+		}
 
 		try {
 			const slug = input.slug ?? (await findFreeSlug(db, input.userId, input.name));

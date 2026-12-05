@@ -6,7 +6,7 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useId, useRef, useState } from "react";
-import { templateLayouts } from "@reactive-resume/schema/templates";
+import { applyTemplateDesign, templateLayouts } from "@reactive-resume/schema/templates";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { Slider } from "@reactive-resume/ui/components/slider";
@@ -37,8 +37,11 @@ const layoutTags = (id: Template) => {
 		.join(" · ");
 };
 
-/** Applies a template with the page's cross-fade and an Undo toast. Font, size and colour carry across. */
-function applyTemplate(template: Template) {
+/**
+ * Applies a template with the page's cross-fade and an Undo toast. The template brings its own typefaces and accent
+ * color; sizes, spacing and the rest of the design carry across, and one Undo puts all of it back.
+ */
+export function applyTemplate(template: Template) {
 	const { resume, updateResumeData, undo } = useResumeStore.getState();
 	useEditorStore.getState().setPreviewTemplate(null);
 	if (!resume || resume.data.metadata.template === template) return;
@@ -46,6 +49,7 @@ function applyTemplate(template: Template) {
 	updateResumeData(
 		(draft) => {
 			draft.metadata.template = template;
+			applyTemplateDesign(draft.metadata, template);
 		},
 		{ newStep: true },
 	);
