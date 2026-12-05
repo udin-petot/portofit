@@ -6,7 +6,6 @@ import { cn } from "@reactive-resume/utils/style";
 import { SUPPORT_WHATSAPP_URL } from "@reactive-resume/utils/support-faq";
 import { SCENE } from "./scroll";
 import { labelClass } from "./ui";
-import { LocaleToggle } from "@/features/locale/toggle";
 
 const licenseUrl = "/lisensi";
 const linkClass = "text-ink transition-colors hover:text-accent-text max-sm:flex max-sm:min-h-11 max-sm:items-center";
@@ -98,10 +97,6 @@ export function LandingFooter() {
 								</a>
 							</Trans>
 						</p>
-						<div className="mt-1 flex items-center gap-3">
-							<span className={labelClass}>{t`Language`}</span>
-							<LocaleToggle />
-						</div>
 					</div>
 				</div>
 

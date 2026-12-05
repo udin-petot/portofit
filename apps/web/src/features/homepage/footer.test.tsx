@@ -13,7 +13,6 @@ vi.mock("@tanstack/react-router", () => ({
 		</a>
 	),
 }));
-vi.mock("@/features/locale/toggle", () => ({ LocaleToggle: () => <span /> }));
 
 import { LandingFooter } from "./footer";
 
@@ -30,4 +29,5 @@ it("keeps the licence credit but drops the community line and the app version", 
 	expect(screen.getByText(/Licensed under/)).toBeInTheDocument();
 	expect(screen.queryByText(/By the community/)).toBeNull();
 	expect(screen.queryByText(/· v\d/)).toBeNull();
+	expect(screen.queryByRole("group", { name: "Bahasa / Language" })).toBeNull();
 });

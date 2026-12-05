@@ -12,7 +12,6 @@ vi.mock("./scroll", async (importOriginal) => ({
 }));
 
 vi.mock("./ui", () => ({ CtaLink: () => null }));
-vi.mock("@/features/locale/toggle", () => ({ LocaleToggle: () => null }));
 vi.mock("@/features/theme/provider", () => ({
 	useTheme: () => ({ theme: "light", resolvedTheme: "light", setTheme: vi.fn(), toggleTheme: vi.fn() }),
 }));
@@ -34,6 +33,12 @@ const renderHeader = () =>
 describe("LandingHeader menu", () => {
 	beforeAll(() => i18n.loadAndActivate({ locale: "en-US", messages: {} }));
 	afterEach(cleanup);
+
+	it("does not offer the incomplete English locale", () => {
+		renderHeader();
+
+		expect(screen.queryByRole("group", { name: "Bahasa / Language" })).toBeNull();
+	});
 
 	it("reports whether the menu is open and which panel it controls", async () => {
 		renderHeader();

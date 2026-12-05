@@ -6,7 +6,6 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@reactive-resume/
 import { cn } from "@reactive-resume/utils/style";
 import { goToScene, SCENE, useLanding } from "./scroll";
 import { CtaLink } from "./ui";
-import { LocaleToggle } from "@/features/locale/toggle";
 import { useTheme } from "@/features/theme/provider";
 
 const getStoryScenes = () =>
@@ -106,7 +105,6 @@ export function LandingHeader() {
 			</nav>
 
 			<div className="ms-auto flex items-center gap-2">
-				<LocaleToggle className="hidden sm:flex" />
 				{/* A real dialog trigger, so the button reports aria-expanded and aria-controls while the menu is open. */}
 				<Sheet
 					open={menuOpen}
