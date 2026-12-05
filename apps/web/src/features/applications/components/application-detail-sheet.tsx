@@ -655,18 +655,26 @@ function PostingDialog({ application, open, onOpenChange }: PostingDialogProps) 
 /** Opens the application's workspace on the tab for its stage: the panel's one primary action, since the work happens there. */
 export function OpenWorkspaceButton({ application }: { application: Application }) {
 	const navigate = useNavigate();
+	const hintId = useId();
 	return (
-		<Button
-			className="ms-auto"
-			onClick={() =>
-				void navigate({
-					to: "/dashboard/applications/$applicationId/{-$tab}",
-					params: { applicationId: application.id },
-				})
-			}
-		>
-			<Icon name="arrow-right" size={18} />
-			<Trans>Open workspace</Trans>
-		</Button>
+		<>
+			{/* First line of the footer, so the panel says what the workspace adds over itself. */}
+			<p id={hintId} className="order-first w-full text-xs text-ink-3">
+				<Trans>Prepare files and practise the interview in the workspace.</Trans>
+			</p>
+			<Button
+				className="ms-auto"
+				aria-describedby={hintId}
+				onClick={() =>
+					void navigate({
+						to: "/dashboard/applications/$applicationId/{-$tab}",
+						params: { applicationId: application.id },
+					})
+				}
+			>
+				<Icon name="arrow-right" size={18} />
+				<Trans>Open workspace</Trans>
+			</Button>
+		</>
 	);
 }

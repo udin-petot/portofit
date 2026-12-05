@@ -70,4 +70,12 @@ describe("application panel", () => {
 
 		expect(isPrimary(screen.getByRole("button", { name: "Open workspace" }))).toBe(true);
 	});
+
+	it("says what the workspace is for", () => {
+		mount(<OpenWorkspaceButton application={application} />);
+
+		const button = screen.getByRole("button", { name: "Open workspace" });
+		const hint = document.getElementById(button.getAttribute("aria-describedby") ?? "");
+		expect(hint?.textContent).toBe("Prepare files and practise the interview in the workspace.");
+	});
 });
