@@ -20,6 +20,7 @@ import { useNewDocumentsStore } from "./new-documents";
 import { useStartDocument } from "./use-start-document";
 import { useDialogStore } from "@/dialogs/store";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
+import { showApplicationCreditNeeded } from "@/features/billing/credit-toast";
 import { detectImportKind, ImportError, readResumeFile, summarizeImport } from "@/features/resume/import/read-file";
 import { AiProviderLoadState } from "@/features/settings/integrations/ai-provider-load-state";
 import { useHasUsableAiProvider } from "@/features/settings/integrations/hooks/use-has-usable-ai-provider";
@@ -547,11 +548,10 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCreated }: CopyFo
 		} catch (error) {
 			const creditCode = error instanceof ORPCError ? (error.data as { code?: string } | undefined)?.code : undefined;
 			if (creditCode === "CREDIT_REQUIRED") {
-				toast.add({
-					type: "error",
-					description: t`Out of application credits. Buy 1 credit to copy your resume to this job.`,
-					actionProps: { children: t`Buy credits`, onClick: () => void navigate({ to: "/dashboard/beli-kredit" }) },
-				});
+				showApplicationCreditNeeded(
+					t`Copying your resume to this job needs 1 application credit.`,
+					() => void navigate({ to: "/dashboard/beli-kredit" }),
+				);
 				return;
 			}
 			toast.add({ type: "error", description: getOrpcErrorMessage(error, { fallback: t`Couldn't copy the resume.` }) });

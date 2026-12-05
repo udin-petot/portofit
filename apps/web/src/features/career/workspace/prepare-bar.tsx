@@ -8,6 +8,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
 import { useDialogStore } from "@/dialogs/store";
+import { showApplicationCreditNeeded } from "@/features/billing/credit-toast";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
@@ -45,14 +46,10 @@ export function PrepareBar({ application, className }: PrepareBarProps) {
 		} catch (error) {
 			const code = error instanceof ORPCError ? (error.data as { code?: string } | undefined)?.code : undefined;
 			if (code === "CREDIT_REQUIRED") {
-				toast.add({
-					type: "error",
-					description: t`No application credit left. One credit covers this whole package.`,
-					actionProps: {
-						children: t`Buy a credit`,
-						onClick: () => void navigate({ to: "/dashboard/beli-kredit" }),
-					},
-				});
+				showApplicationCreditNeeded(
+					t`This package needs 1 application credit: a tailored resume, a cover letter, and a match score.`,
+					() => void navigate({ to: "/dashboard/beli-kredit" }),
+				);
 				return;
 			}
 			toast.add({

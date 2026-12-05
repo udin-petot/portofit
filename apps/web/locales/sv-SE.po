@@ -2561,7 +2561,7 @@ msgstr ""
 msgid "Buy {name}"
 msgstr ""
 
-#: src/features/career/workspace/prepare-bar.tsx
+#: src/features/billing/credit-toast.ts
 msgid "Buy a credit"
 msgstr ""
 
@@ -2574,7 +2574,6 @@ msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/billing/transactions.tsx
-#: src/features/documents/new-document-dialog.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 #: src/routes/dashboard/-components/nav-items.ts
 #: src/routes/dashboard/akun.tsx
@@ -3459,6 +3458,10 @@ msgstr "Kopiera texten från den exporterade filen och läs igenom den; åtgärd
 #: src/features/assistant/conversation.tsx
 msgid "Copy transcript"
 msgstr "Kopiera avskrift"
+
+#: src/features/documents/new-document-dialog.tsx
+msgid "Copying your resume to this job needs 1 application credit."
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "Correct"
@@ -7919,10 +7922,6 @@ msgstr "Inga aktiva jobbansökningar."
 msgid "No application"
 msgstr "Ingen jobbansökan"
 
-#: src/features/career/workspace/prepare-bar.tsx
-msgid "No application credit left. One credit covers this whole package."
-msgstr ""
-
 #. placeholder {0}: query.trim()
 #: src/routes/dashboard/applications/index.tsx
 msgid "No applications match “{0}”."
@@ -8817,10 +8816,6 @@ msgstr "Övriga dokument · {0}"
 #: src/features/ats-checker/report/score-header.tsx
 msgid "out of 100"
 msgstr "av 100"
-
-#: src/features/documents/new-document-dialog.tsx
-msgid "Out of application credits. Buy 1 credit to copy your resume to this job."
-msgstr ""
 
 #: src/features/resume/editor/proposals/proposal-list.tsx
 msgid "Out of date: the text has changed since."
@@ -12975,6 +12970,10 @@ msgstr "Denna månad"
 
 #: src/features/billing/payment-dialog.tsx
 msgid "This order can no longer be paid. Nothing was charged."
+msgstr ""
+
+#: src/features/career/workspace/prepare-bar.tsx
+msgid "This package needs 1 application credit: a tailored resume, a cover letter, and a match score."
 msgstr ""
 
 #: src/features/billing/payment-dialog.tsx
