@@ -1,11 +1,11 @@
 import type { IconName } from "@reactive-resume/ui/components/icon";
+import { Dialog } from "@base-ui/react/dialog";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useHotkey } from "@tanstack/react-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useMatchRoute, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { createPortal } from "react-dom";
 import { Avatar, AvatarFallback, AvatarImage } from "@reactive-resume/ui/components/avatar";
 import { BrandIcon } from "@reactive-resume/ui/components/brand-icon";
 import { Button } from "@reactive-resume/ui/components/button";
@@ -355,66 +355,63 @@ export function MobileTabs() {
 			>
 				{tab("tag", t`Buy credits`, isCurrent("/dashboard/beli-kredit"))}
 			</Link>
-			<button
-				type="button"
-				onClick={() => setMoreOpen(true)}
-				aria-current={moreCurrent ? "page" : undefined}
-				className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 transition-[scale] duration-quick ease-enter active:scale-[0.97]"
-			>
-				{tab("dots-three", t`Other`, moreCurrent)}
-			</button>
-
-			{/* Portalled: inside the sticky tab bar's stacking context the floating Help button painted over the menu. Both
-			    layers share Help's z-50 and come later in the document, so they cover it. */}
-			{moreOpen
-				? createPortal(
-						<>
-							<button
-								type="button"
-								aria-label={t`Tutup menu`}
-								className="fixed inset-0 z-50 bg-black/30"
+			{/* A real dialog: the trigger reports aria-expanded, focus moves into the menu and back, and Escape closes it.
+			    Portalled, because inside the sticky tab bar's stacking context the floating Help button painted over the
+			    menu. Both layers share Help's z-50 and come later in the document, so they cover it. */}
+			<Dialog.Root open={moreOpen} onOpenChange={setMoreOpen}>
+				<Dialog.Trigger
+					aria-current={moreCurrent ? "page" : undefined}
+					className="relative flex min-h-[52px] flex-col items-center justify-center gap-0.5 transition-[scale] duration-quick ease-enter active:scale-[0.97]"
+				>
+					{tab("dots-three", t`Other`, moreCurrent)}
+				</Dialog.Trigger>
+				<Dialog.Portal>
+					<Dialog.Backdrop className="fixed inset-0 z-50 bg-black/30" />
+					<Dialog.Popup
+						aria-label={t`Other`}
+						className="fixed inset-x-3 bottom-[calc(56px+env(safe-area-inset-bottom))] z-50 rounded-xl border border-line bg-surface p-2 shadow-lg outline-none"
+					>
+						<Link
+							to="/dashboard/jatah"
+							onClick={() => setMoreOpen(false)}
+							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+						>
+							<Icon name="chart-line-up" size={20} />
+							<Trans>AI allowance</Trans>
+						</Link>
+						<Link
+							to="/dashboard/akun"
+							onClick={() => setMoreOpen(false)}
+							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+						>
+							<Icon name="user-circle" size={20} />
+							<Trans>Account</Trans>
+						</Link>
+						<Link
+							to="/dashboard/transaksi"
+							onClick={() => setMoreOpen(false)}
+							className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+						>
+							<Icon name="list-numbers" size={20} />
+							<Trans>Transactions</Trans>
+						</Link>
+						{isAdmin ? (
+							<Link
+								to="/admin"
 								onClick={() => setMoreOpen(false)}
-							/>
-							<div className="fixed inset-x-3 bottom-[calc(56px+env(safe-area-inset-bottom))] z-50 rounded-xl border border-line bg-surface p-2 shadow-lg">
-								<Link
-									to="/dashboard/jatah"
-									onClick={() => setMoreOpen(false)}
-									className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-								>
-									<Icon name="chart-line-up" size={20} />
-									<Trans>AI allowance</Trans>
-								</Link>
-								<Link
-									to="/dashboard/akun"
-									onClick={() => setMoreOpen(false)}
-									className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-								>
-									<Icon name="user-circle" size={20} />
-									<Trans>Account</Trans>
-								</Link>
-								<Link
-									to="/dashboard/transaksi"
-									onClick={() => setMoreOpen(false)}
-									className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-								>
-									<Icon name="list-numbers" size={20} />
-									<Trans>Transactions</Trans>
-								</Link>
-								{isAdmin ? (
-									<Link
-										to="/admin"
-										onClick={() => setMoreOpen(false)}
-										className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
-									>
-										<Icon name="key" size={20} />
-										<Trans>Admin</Trans>
-									</Link>
-								) : null}
-							</div>
-						</>,
-						document.body,
-					)
-				: null}
+								className="flex items-center gap-3 rounded-lg px-3 py-3 text-sm text-ink hover:bg-sunken"
+							>
+								<Icon name="key" size={20} />
+								<Trans>Admin</Trans>
+							</Link>
+						) : null}
+						{/* Screen readers on a phone have no Escape key; this gives them a way out. Sighted users tap outside. */}
+						<Dialog.Close className="sr-only focus-visible:not-sr-only focus-visible:flex focus-visible:w-full focus-visible:rounded-lg focus-visible:px-3 focus-visible:py-3 focus-visible:text-sm focus-visible:text-ink">
+							{t`Close menu`}
+						</Dialog.Close>
+					</Dialog.Popup>
+				</Dialog.Portal>
+			</Dialog.Root>
 		</nav>
 	);
 }
