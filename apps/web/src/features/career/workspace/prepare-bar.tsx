@@ -7,7 +7,6 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
-import { showApplicationCreditNeeded } from "@/features/billing/credit-toast";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
@@ -43,14 +42,9 @@ export function PrepareBar({ application, className }: PrepareBarProps) {
 				viewTransition: false,
 			});
 		} catch (error) {
+			// The oRPC client already opens the credit dialog for this answer; a second message would repeat it.
 			const code = error instanceof ORPCError ? (error.data as { code?: string } | undefined)?.code : undefined;
-			if (code === "CREDIT_REQUIRED") {
-				showApplicationCreditNeeded(
-					t`Preparing this application needs 1 application credit: a tailored resume, a cover letter, and a match score.`,
-					() => void navigate({ to: "/dashboard/beli-kredit" }),
-				);
-				return;
-			}
+			if (code === "CREDIT_REQUIRED") return;
 			toast.add({
 				type: "error",
 				description: getOrpcErrorMessage(error, {

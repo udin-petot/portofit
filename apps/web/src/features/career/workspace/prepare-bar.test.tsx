@@ -77,18 +77,25 @@ it("offers Prepare once both are there", () => {
 	expect(screen.queryByText("Still needed:")).not.toBeInTheDocument();
 });
 
-it("asks for a credit without an error when the account has none, as a new account never had one", async () => {
-	i18n.loadAndActivate(await getLocaleMessages("id-ID"));
+it("leaves an account with no credit to the credit dialog, without a second message", async () => {
+	// The oRPC client opens the credit dialog for every CREDIT_REQUIRED answer; a toast here would say it twice.
 	prepare.mockRejectedValue(new ORPCError("FORBIDDEN", { data: { code: "CREDIT_REQUIRED" } }));
 	renderBar({ resumeId: "resume-1", jobDescription: "Posting" });
 
-	fireEvent.click(screen.getByRole("button", { name: /Siapkan/ }));
+	fireEvent.click(screen.getByRole("button", { name: /Prepare this application/ }));
+
+	await vi.waitFor(() => expect(prepare).toHaveBeenCalled());
+	await vi.waitFor(() => expect(screen.getByRole("button", { name: /Prepare this application/ })).toBeEnabled());
+	expect(toast.add).not.toHaveBeenCalled();
+	expect(navigate).not.toHaveBeenCalled();
+});
+
+it("still says when preparing fails for another reason", async () => {
+	prepare.mockRejectedValue(new ORPCError("INTERNAL_SERVER_ERROR"));
+	renderBar({ resumeId: "resume-1", jobDescription: "Posting" });
+
+	fireEvent.click(screen.getByRole("button", { name: /Prepare this application/ }));
 
 	await vi.waitFor(() => expect(toast.add).toHaveBeenCalled());
-	const shown = vi.mocked(toast.add).mock.calls[0]?.[0];
-	expect(shown?.type).toBeUndefined();
-	expect(shown?.description).toBe(
-		"Berkas lamaran ini butuh 1 kredit lamaran: resume dan surat lamaran yang disesuaikan, plus skor kecocokan.",
-	);
-	expect(String(shown?.description)).not.toMatch(/habis/);
+	expect(vi.mocked(toast.add).mock.calls[0]?.[0]?.type).toBe("error");
 });
