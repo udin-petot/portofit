@@ -1,7 +1,7 @@
 import type { RouterOutput } from "@/libs/orpc/client";
 import type { IconName } from "@reactive-resume/ui/components/icon";
-import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useMemo, useState } from "react";
 import { Badge } from "@reactive-resume/ui/components/badge";
 import { Button } from "@reactive-resume/ui/components/button";
 import {
@@ -14,16 +14,21 @@ import {
 } from "@reactive-resume/ui/components/dialog";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
-import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupText } from "@reactive-resume/ui/components/input-group";
+import {
+	InputGroup,
+	InputGroupAddon,
+	InputGroupInput,
+	InputGroupText,
+} from "@reactive-resume/ui/components/input-group";
 import { Label } from "@reactive-resume/ui/components/label";
 import { NativeSelect } from "@reactive-resume/ui/components/native-select";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
+import { formatRupiah } from "../billing/config";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
-import { formatRupiah } from "../billing/config";
 
 type Entry = RouterOutput["finance"]["list"]["entries"][number];
 type Kind = "pemasukan" | "pengeluaran";
@@ -272,7 +277,9 @@ export function FinanceView() {
 												{dateFormat.format(new Date(entry.occurredAt))}
 											</td>
 											<td className="px-3 py-2.5">
-												<Badge variant={entry.kind === "pemasukan" ? "accent" : "danger"}>{KIND_LABEL[entry.kind]}</Badge>
+												<Badge variant={entry.kind === "pemasukan" ? "accent" : "danger"}>
+													{KIND_LABEL[entry.kind]}
+												</Badge>
 											</td>
 											<td className="px-3 py-2.5 text-ink-2">{entry.category}</td>
 											<td className="px-3 py-2.5">
@@ -333,7 +340,7 @@ export function FinanceView() {
 											<span className="text-ink-2">
 												{row.category} <span className="text-ink-3">· {row.count}</span>
 											</span>
-											<span className="font-medium tabular-nums text-ink">{formatRupiah(row.totalIdr)}</span>
+											<span className="font-medium text-ink tabular-nums">{formatRupiah(row.totalIdr)}</span>
 										</div>
 										<div className="mt-1 h-1.5 overflow-hidden rounded-full bg-sunken">
 											<div
@@ -485,7 +492,7 @@ function StatCard({
 			{loading ? (
 				<Skeleton className="mt-3 h-7 w-28" />
 			) : (
-				<p className="mt-2.5 font-display text-2xl leading-none tracking-tight tabular-nums text-ink">{value}</p>
+				<p className="mt-2.5 font-display text-2xl leading-none tracking-tight text-ink tabular-nums">{value}</p>
 			)}
 			{hint ? <p className="mt-2 text-xs leading-4 text-ink-3">{hint}</p> : null}
 		</div>

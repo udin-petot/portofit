@@ -106,7 +106,8 @@ function nameOf(error: unknown): string {
 /** Whether the next model should be tried. `aborted` is the caller's own stop or run timeout, never retried. */
 export function shouldFallBack(error: unknown, aborted: boolean): boolean {
 	if (aborted) return false;
-	if (error instanceof FallbackTimeout || error instanceof FallbackEmpty || error instanceof FallbackForced) return true;
+	if (error instanceof FallbackTimeout || error instanceof FallbackEmpty || error instanceof FallbackForced)
+		return true;
 	if (nameOf(error) === "NoSuchModelError") return true;
 	// Our own abort reasons (user stop, run timeout) must not be retried; a bare AbortError from the provider is
 	// also treated as a stop, because the SDK cannot tell us which side aborted.
@@ -275,11 +276,7 @@ export function withModelFallback(models: LanguageModel[], options: WithFallback
 			try {
 				if (index === 0 && options.forcePrimaryFailure) throw new FallbackForced();
 				const result = await model.doStream(params);
-				const buffered = await readUntilContent(
-					result.stream,
-					timeouts[index] ?? 20_000,
-					abortSignalOf(params),
-				);
+				const buffered = await readUntilContent(result.stream, timeouts[index] ?? 20_000, abortSignalOf(params));
 				return { ...result, stream: replay(buffered) };
 			} catch (error) {
 				lastError = error;

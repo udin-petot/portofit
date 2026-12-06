@@ -548,7 +548,6 @@ function StylesheetEditorShell({ readOnly = false }: StylesheetEditorShellProps)
 				</span>
 			</p>
 
-
 			<div className={focusOpen ? "h-[55svh] sm:h-[calc(100svh-14rem)]" : "h-72"}>{editor}</div>
 		</div>
 	);

@@ -17,7 +17,9 @@ describe("order expiry authentication", () => {
 	it("menyembunyikan rute kalau secret belum diatur", async () => {
 		mocks.env.CRON_SECRET = undefined;
 		const { handleOrderExpiry } = await import("./order-expiry-jobs");
-		const response = await handleOrderExpiry(new Request("http://localhost:3000/api/cron/order-expiry", { method: "POST" }));
+		const response = await handleOrderExpiry(
+			new Request("http://localhost:3000/api/cron/order-expiry", { method: "POST" }),
+		);
 
 		expect(response.status).toBe(404);
 		expect(mocks.run).not.toHaveBeenCalled();

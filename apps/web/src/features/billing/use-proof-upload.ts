@@ -22,7 +22,9 @@ export function useProofUpload(orderId: string | null, note: string) {
 		const problem = proofFileProblem(file);
 		if (problem) {
 			const message =
-				problem === "type" ? t`The proof must be a JPG or PNG. PDF is not accepted.` : t`The proof can be at most 10 MB.`;
+				problem === "type"
+					? t`The proof must be a JPG or PNG. PDF is not accepted.`
+					: t`The proof can be at most 10 MB.`;
 			setError(message);
 			toast.add({ type: "error", description: message });
 			return false;

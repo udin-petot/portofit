@@ -29,6 +29,7 @@ export function paymentPhase({ status, expiresAt, now, isPending, statusErrors }
 	if (statusErrors >= 3) return "galat";
 	if (!status) return "menyiapkan";
 	if (isPending) return "mengunggah";
-	if (status === "menunggu_bayar") return expiresAt && now.getTime() >= expiresAt.getTime() ? "kedaluwarsa" : "menunggu";
+	if (status === "menunggu_bayar")
+		return expiresAt && now.getTime() >= expiresAt.getTime() ? "kedaluwarsa" : "menunggu";
 	return "menunggu";
 }

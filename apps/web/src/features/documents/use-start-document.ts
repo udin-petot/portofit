@@ -1,5 +1,5 @@
-import type { Locale } from "@reactive-resume/utils/locale";
 import type { Template } from "@reactive-resume/schema/templates";
+import type { Locale } from "@reactive-resume/utils/locale";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";

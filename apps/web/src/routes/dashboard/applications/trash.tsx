@@ -1,15 +1,19 @@
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
 import { useLingui } from "@lingui/react";
+import { Trans } from "@lingui/react/macro";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { toast } from "@reactive-resume/ui/components/toast";
+import {
+	applicationsListQueryKey,
+	trashedApplicationsQueryKey,
+	trashedApplicationsQueryOptions,
+} from "@/features/applications/queries";
 import { useConfirm } from "@/hooks/use-confirm";
 import { orpc } from "@/libs/orpc/client";
-import { applicationsListQueryKey, trashedApplicationsQueryKey, trashedApplicationsQueryOptions } from "@/features/applications/queries";
 
 export const Route = createFileRoute("/dashboard/applications/trash")({
 	component: TrashPage,
@@ -67,7 +71,10 @@ function TrashPage() {
 			</header>
 
 			{isError ? (
-				<div role="alert" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-4">
+				<div
+					role="alert"
+					className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-line p-4"
+				>
 					<p className="text-sm text-danger-text">
 						<Trans>Couldn't load the trash. Try again.</Trans>
 					</p>
@@ -101,7 +108,12 @@ function TrashPage() {
 								</p>
 							</div>
 							<div className="flex shrink-0 items-center gap-1.5">
-								<Button size="sm" variant="secondary" loading={restore.isPending} onClick={() => restore.mutate({ id: application.id })}>
+								<Button
+									size="sm"
+									variant="secondary"
+									loading={restore.isPending}
+									onClick={() => restore.mutate({ id: application.id })}
+								>
 									<Trans>Restore</Trans>
 								</Button>
 								<Button

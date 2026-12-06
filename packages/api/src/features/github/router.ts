@@ -16,7 +16,5 @@ export const githubRouter = {
 		})
 		.input(githubDto.repos.input)
 		.output(githubDto.repos.output)
-		.handler(({ context, input }) =>
-			githubService.repos({ userId: context.user.id, username: input.username }),
-		),
+		.handler(({ context, input }) => githubService.repos({ userId: context.user.id, username: input.username })),
 };

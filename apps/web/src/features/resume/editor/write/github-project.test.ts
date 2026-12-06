@@ -21,7 +21,12 @@ const repo = (overrides: Partial<Repo> = {}): Repo => ({
 
 describe("projectEntryFromRepo", () => {
 	it("writes only what GitHub returned", () => {
-		const entry = projectEntryFromRepo(repo()) as { name: string; dates: unknown; description: string; website: { url: string } };
+		const entry = projectEntryFromRepo(repo()) as {
+			name: string;
+			dates: unknown;
+			description: string;
+			website: { url: string };
+		};
 
 		expect(entry.name).toBe("portofit");
 		expect(entry.website.url).toBe("https://github.com/udin-petot/portofit");
@@ -33,7 +38,9 @@ describe("projectEntryFromRepo", () => {
 	});
 
 	it("does not invent a language or stars when GitHub has none", () => {
-		const entry = projectEntryFromRepo(repo({ language: null, stars: 0, description: null })) as { description: string };
+		const entry = projectEntryFromRepo(repo({ language: null, stars: 0, description: null })) as {
+			description: string;
+		};
 
 		expect(entry.description).not.toContain("Dibangun dengan");
 		expect(entry.description).not.toContain("bintang");

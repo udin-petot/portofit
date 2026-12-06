@@ -10,7 +10,9 @@ describe("paymentPhase", () => {
 	});
 
 	it("menunggu selama batas belum lewat", () => {
-		expect(paymentPhase({ ...base, status: "menunggu_bayar", expiresAt: new Date(now.getTime() + 60_000) })).toBe("menunggu");
+		expect(paymentPhase({ ...base, status: "menunggu_bayar", expiresAt: new Date(now.getTime() + 60_000) })).toBe(
+			"menunggu",
+		);
 	});
 
 	it("kedaluwarsa saat batas lewat walau status server belum berubah", () => {

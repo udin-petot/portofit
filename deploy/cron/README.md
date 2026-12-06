@@ -11,13 +11,13 @@ missing, orders never expire, invoice emails never leave the queue, and admin al
    The endpoints answer 404 when it is unset.
 3. Install the lines from `crontab.example` with `crontab -e`.
 
-| Job | Path | Schedule | What stops if it is missing |
-|---|---|---|---|
-| `order-expiry` | `/api/cron/order-expiry` | every minute | Expired orders keep the "continue payment" strip alive |
-| `invoice-mailer` | `/api/cron/invoice-mailer` | every minute | Paid orders never email their receipt |
-| `admin-alerts` | `/api/cron/admin-alerts` | every minute | The admin never hears that a proof is waiting |
-| `midtrans-reconcile` | `/api/cron/midtrans-reconcile` | every 5 minutes | A paid gateway order whose notification never arrived stays unpaid |
-| `career` | `/api/career/run` | every 15 minutes | Scheduled job searches and reminders stop |
+| Job                  | Path                           | Schedule         | What stops if it is missing                                        |
+| -------------------- | ------------------------------ | ---------------- | ------------------------------------------------------------------ |
+| `order-expiry`       | `/api/cron/order-expiry`       | every minute     | Expired orders keep the "continue payment" strip alive             |
+| `invoice-mailer`     | `/api/cron/invoice-mailer`     | every minute     | Paid orders never email their receipt                              |
+| `admin-alerts`       | `/api/cron/admin-alerts`       | every minute     | The admin never hears that a proof is waiting                      |
+| `midtrans-reconcile` | `/api/cron/midtrans-reconcile` | every 5 minutes  | A paid gateway order whose notification never arrived stays unpaid |
+| `career`             | `/api/career/run`              | every 15 minutes | Scheduled job searches and reminders stop                          |
 
 The app also serves its own trash retention timer. That is not a cron job.
 

@@ -41,6 +41,7 @@
 **Files:** `apps/web/src/features/billing/use-proof-upload.ts` + `use-proof-upload.test.ts`, `apps/web/src/features/billing/transactions.tsx`.
 
 **Produces:**
+
 - `useProofUpload(orderId: string): { upload: (file: File) => Promise<void>; isPending: boolean; fileName: string | null; error: string | null; reset: () => void }`
 
 - [ ] Pindahkan validasi tipe dan ukuran, `storage.uploadFile`, dan `billing.attachProof` dari `transactions.tsx` ke hook, tanpa mengubah pesan galat yang sudah ada.
@@ -53,6 +54,7 @@
 **Files:** `apps/web/src/features/billing/payment-phase.ts` + `payment-phase.test.ts`.
 
 **Produces:**
+
 - `type PaymentPhase = "menyiapkan" | "menunggu" | "mengunggah" | "menunggu_dicek" | "lunas" | "kedaluwarsa" | "ditolak" | "galat"`
 - `paymentPhase(input: { status?: string; expiresAt?: Date | null; now: Date; isPending: boolean; statusErrors: number }): PaymentPhase`
 
@@ -83,6 +85,7 @@
 **Files:** `packages/api/src/features/billing/service.ts`, `dto/billing.ts`, `router.ts`.
 
 **Produces:**
+
 - `billingService.orderStatus(userId, orderId)` membalas `{ status, paidAt, credits, planName, totalIdr, uniqueCode, expiresAt, rejectionReason, invoiceNumber }`.
 - `billingService.activeOrder(userId)` membalas pesanan `menunggu_bayar` dengan `expiresAt` paling dekat, atau null.
 - `createOrder` mengembalikan pesanan aktif untuk `planCode` yang sama bila belum lewat batas.

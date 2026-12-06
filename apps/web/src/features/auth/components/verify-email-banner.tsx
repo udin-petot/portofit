@@ -47,18 +47,11 @@ export function VerifyEmailBanner() {
 				<AlertDescription>
 					<p>
 						<Trans>
-							Your account works now. Verifying the address confirms it is yours and keeps password recovery
-							working.
+							Your account works now. Verifying the address confirms it is yours and keeps password recovery working.
 						</Trans>
 					</p>
 					{smtpEnabled ? (
-						<Button
-							variant="secondary"
-							size="sm"
-							className="mt-2"
-							loading={sending}
-							onClick={() => void resend()}
-						>
+						<Button variant="secondary" size="sm" className="mt-2" loading={sending} onClick={() => void resend()}>
 							<Trans>Send verification link</Trans>
 						</Button>
 					) : (

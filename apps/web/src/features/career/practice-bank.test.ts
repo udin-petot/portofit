@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { BANK_CATEGORIES, BANK_COUNT, PRACTICE_BANK, bankCategoryLabel, bankLevelLabel, practiceBankFor } from "./practice-bank";
+import {
+	BANK_CATEGORIES,
+	BANK_COUNT,
+	PRACTICE_BANK,
+	bankCategoryLabel,
+	bankLevelLabel,
+	practiceBankFor,
+} from "./practice-bank";
 import { PRACTICE_BANK_EN } from "./practice-bank-english";
 
 describe("practice bank", () => {

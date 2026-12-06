@@ -8,15 +8,15 @@ Halaman akun tidak cocok dengan sisa aplikasi. Dua rancangan sebelumnya menggant
 
 ## Bahasa visual Career, diukur dari halaman hidup
 
-| Hal | Nilai di Career | Nilai di halaman akun sekarang |
-|---|---|---|
-| Judul halaman | Newsreader, 30px, weight 500, line-height 36 | sans, 24px, weight 600 |
-| Subjudul | 14px, `text-ink-2` | 14px, sama |
-| Padding halaman | `px-4 py-5 md:px-10 md:py-7` | `max-w-[1080px] px-6 pt-8` |
-| Judul bagian | 17px/600, di luar panel, kadang dengan badge angka | 13-14px/600, di dalam kartu |
-| Panel | `rounded-xl border border-line bg-surface`, tanpa bayangan | `rounded-lg ... p-5`, judul di dalam |
-| Baris dalam panel | 14px judul, 13px isi, 12px meta, ikon 16-20px | campur, beberapa 22px |
-| Tata letak | kiri 1fr, rel kanan 380px | satu kolom lalu kartu selebar penuh |
+| Hal               | Nilai di Career                                            | Nilai di halaman akun sekarang       |
+| ----------------- | ---------------------------------------------------------- | ------------------------------------ |
+| Judul halaman     | Newsreader, 30px, weight 500, line-height 36               | sans, 24px, weight 600               |
+| Subjudul          | 14px, `text-ink-2`                                         | 14px, sama                           |
+| Padding halaman   | `px-4 py-5 md:px-10 md:py-7`                               | `max-w-[1080px] px-6 pt-8`           |
+| Judul bagian      | 17px/600, di luar panel, kadang dengan badge angka         | 13-14px/600, di dalam kartu          |
+| Panel             | `rounded-xl border border-line bg-surface`, tanpa bayangan | `rounded-lg ... p-5`, judul di dalam |
+| Baris dalam panel | 14px judul, 13px isi, 12px meta, ikon 16-20px              | campur, beberapa 22px                |
+| Tata letak        | kiri 1fr, rel kanan 380px                                  | satu kolom lalu kartu selebar penuh  |
 
 Tiga selisih yang paling terasa: typeface judul, letak judul bagian, dan tidak adanya rel kanan.
 

@@ -653,7 +653,10 @@ export const careerService = {
 			application: company === null ? null : { company, role: role ?? "" },
 			// Knowledge, the posting or documents changed since it was written.
 			outdated:
-				item.inputVersion !== "manual" && item.data.kind !== "answers" && context !== null && item.inputVersion !== context.version,
+				item.inputVersion !== "manual" &&
+				item.data.kind !== "answers" &&
+				context !== null &&
+				item.inputVersion !== context.version,
 		}));
 	},
 	/** A user-entered offer, without the coach: stored as a normal saved offer so the comparison page reads it. */

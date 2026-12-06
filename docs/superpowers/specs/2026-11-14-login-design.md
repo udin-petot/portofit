@@ -4,15 +4,15 @@ Tanggal 14 November 2026. Halaman login dirapikan mengikuti bahasa aplikasi, dan
 
 ## Keadaan sekarang, diukur dari halaman hidup
 
-| Hal | Nilai |
-|---|---|
-| Kolom | 384px, isi formulir 352px, di tengah layar 1440 |
-| Judul | "Sign in to your account", sans 24px/600 |
-| Panel | tidak ada, formulir mengambang di latar |
-| Ikon merek | 80px mengambang di atas formulir |
-| Tombol | Sign in, Passkey, Google, GitHub, LinkedIn dalam grid 2 kolom |
-| Baris kedua grid | satu tombol yatim (LinkedIn), sisa ruang kosong |
-| Tautan tamu | di luar formulir, terpisah |
+| Hal              | Nilai                                                         |
+| ---------------- | ------------------------------------------------------------- |
+| Kolom            | 384px, isi formulir 352px, di tengah layar 1440               |
+| Judul            | "Sign in to your account", sans 24px/600                      |
+| Panel            | tidak ada, formulir mengambang di latar                       |
+| Ikon merek       | 80px mengambang di atas formulir                              |
+| Tombol           | Sign in, Passkey, Google, GitHub, LinkedIn dalam grid 2 kolom |
+| Baris kedua grid | satu tombol yatim (LinkedIn), sisa ruang kosong               |
+| Tautan tamu      | di luar formulir, terpisah                                    |
 
 Empat hal yang bikin terlihat belum jadi: tidak ada panel padahal semua halaman lain memakai panel bergaris, judulnya bukan typeface display, passkey duduk sejajar dengan tombol sosial seolah jenis masuk yang sama, dan grid 2 kolom menyisakan lubang.
 

@@ -1,5 +1,5 @@
-import { usageService } from "./service";
 import type { UsageFeature } from "./taxonomy";
+import { usageService } from "./service";
 
 /**
  * Mencatat pemakaian dari dalam server. Tidak pernah menunggu dan tidak pernah melempar galat,

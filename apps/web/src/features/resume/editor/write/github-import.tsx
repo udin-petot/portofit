@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
-import type { RouterOutput } from "@/libs/orpc/client";
 import type { WriteSection } from "./model";
-import { useState } from "react";
+import type { RouterOutput } from "@/libs/orpc/client";
+import type { ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
 import {
 	Dialog,
@@ -16,11 +16,11 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
+import { addEntriesTo } from "./actions";
+import { projectEntriesFromRepos } from "./github-project";
 import { authClient } from "@/libs/auth/client";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
-import { addEntriesTo } from "./actions";
-import { projectEntriesFromRepos } from "./github-project";
 
 type Repo = RouterOutput["github"]["repos"]["repos"][number];
 
@@ -96,8 +96,8 @@ export function GithubImportDialog({
 				<DialogHeader>
 					<DialogTitle>Impor dari GitHub</DialogTitle>
 					<DialogDescription>
-						Pilih sampai {MAX_SELECTION} repo publik. Poin ditulis dari data repo (deskripsi, bahasa, bintang,
-						tanggal dorongan) dan bisa kamu sunting setelah ditambahkan.
+						Pilih sampai {MAX_SELECTION} repo publik. Poin ditulis dari data repo (deskripsi, bahasa, bintang, tanggal
+						dorongan) dan bisa kamu sunting setelah ditambahkan.
 					</DialogDescription>
 				</DialogHeader>
 
@@ -105,8 +105,8 @@ export function GithubImportDialog({
 					<div className="flex flex-col items-start gap-3 rounded-xl border border-line bg-sunken p-4">
 						<p className="text-sm text-ink">Akun GitHub belum terhubung.</p>
 						<p className="text-xs leading-5 text-ink-3">
-							PortoFit membaca repo lewat izin akunmu sendiri, bukan token bersama. Hubungkan sekali, lalu impor
-							kapan saja.
+							PortoFit membaca repo lewat izin akunmu sendiri, bukan token bersama. Hubungkan sekali, lalu impor kapan
+							saja.
 						</p>
 						<Button size="sm" onClick={() => void connect()}>
 							<Icon name="github" size={15} />
@@ -212,7 +212,6 @@ export function GithubImportDialog({
 		</Dialog>
 	);
 }
-
 
 /** A plain button that opens the GitHub picker. Used beside "Add project", where the feature is easier to find. */
 export function GithubImportButton({

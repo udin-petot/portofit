@@ -47,16 +47,16 @@ Aturan tambahan supaya tidak ada pesanan ganda:
 
 ## Keadaan popup
 
-| Keadaan | Isi | Pemicu | Tombol |
-|---|---|---|---|
-| Menyiapkan | Kerangka QR abu abu, satu baris teks | Popup dibuka | Tidak ada |
-| Menunggu bayar | QR 240px, total, kode unik, hitung mundur | Pesanan `menunggu_bayar` | Salin nominal, Unggah bukti bayar, WhatsApp, Tutup |
-| Mengunggah | Bar kemajuan di tempat tombol | Berkas sedang dikirim | Tidak ada |
-| Menunggu dicek | Ikon jam, kalimat bukti terkirim, rincian pesanan | Status `menunggu_verifikasi` | Tutup |
-| Lunas | Tanda centang, jumlah kredit masuk, nomor invoice | Status `lunas` | Lihat invoice, Selesai |
-| Kedaluwarsa | Tanda silang, kalimat waktu habis | Status `hangus` | Buat pesanan baru, Tutup |
-| Ditolak | Tanda silang, alasan dari admin | Status `ditolak` | Unggah bukti lain, Buat pesanan baru |
-| Galat | Tanda seru netral, kalimat koneksi | Unggahan gagal atau status tidak terbaca tiga kali | Coba lagi |
+| Keadaan        | Isi                                               | Pemicu                                             | Tombol                                             |
+| -------------- | ------------------------------------------------- | -------------------------------------------------- | -------------------------------------------------- |
+| Menyiapkan     | Kerangka QR abu abu, satu baris teks              | Popup dibuka                                       | Tidak ada                                          |
+| Menunggu bayar | QR 240px, total, kode unik, hitung mundur         | Pesanan `menunggu_bayar`                           | Salin nominal, Unggah bukti bayar, WhatsApp, Tutup |
+| Mengunggah     | Bar kemajuan di tempat tombol                     | Berkas sedang dikirim                              | Tidak ada                                          |
+| Menunggu dicek | Ikon jam, kalimat bukti terkirim, rincian pesanan | Status `menunggu_verifikasi`                       | Tutup                                              |
+| Lunas          | Tanda centang, jumlah kredit masuk, nomor invoice | Status `lunas`                                     | Lihat invoice, Selesai                             |
+| Kedaluwarsa    | Tanda silang, kalimat waktu habis                 | Status `hangus`                                    | Buat pesanan baru, Tutup                           |
+| Ditolak        | Tanda silang, alasan dari admin                   | Status `ditolak`                                   | Unggah bukti lain, Buat pesanan baru               |
+| Galat          | Tanda seru netral, kalimat koneksi                | Unggahan gagal atau status tidak terbaca tiga kali | Coba lagi                                          |
 
 Tanda centang, tanda silang, dan ikon jam menggantikan QR di kotak yang sama. Nominal dan nama paket tetap terlihat di semua keadaan supaya pembaca tidak kehilangan konteks.
 

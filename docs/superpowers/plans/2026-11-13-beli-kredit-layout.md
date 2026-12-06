@@ -25,6 +25,7 @@
 **Files:** `apps/web/src/features/billing/pricing.tsx`.
 
 **Produces:**
+
 - `PlanList({ signedIn, onOrder })` berisi baris paket saja.
 - `FreeNote({ signedIn })` satu baris ajakan coba gratis.
 - `HowToPay()` blok cara bayar yang bisa dilipat.

@@ -55,7 +55,13 @@ export const financeDto = {
 		input: z.object({
 			...rangeShape,
 			kind: financeKindSchema.optional(),
-			limit: z.number().int().min(1).max(500).optional().describe("Jumlah baris terbaru yang ditampilkan (default 200)."),
+			limit: z
+				.number()
+				.int()
+				.min(1)
+				.max(500)
+				.optional()
+				.describe("Jumlah baris terbaru yang ditampilkan (default 200)."),
 		}),
 		output: z.object({
 			entries: z.array(financeEntryOutputSchema),

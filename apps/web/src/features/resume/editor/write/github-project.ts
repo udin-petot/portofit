@@ -1,5 +1,5 @@
-import type { RouterOutput } from "@/libs/orpc/client";
 import type { Entry } from "./model";
+import type { RouterOutput } from "@/libs/orpc/client";
 import { createEntry } from "./model";
 
 type GithubRepo = RouterOutput["github"]["repos"]["repos"][number];
