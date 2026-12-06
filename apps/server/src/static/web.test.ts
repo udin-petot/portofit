@@ -116,6 +116,34 @@ describe("web app fallback classification", () => {
 		expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
 	});
 
+	// A template preview address used to answer 200 for any name, so a mistyped or removed template read as a page.
+	// It now answers 404, still with the app, which shows "Template not found" and its links.
+	describe("template preview addresses", () => {
+		it("serve a known template's preview", async () => {
+			const response = await handleWebApp(new Request("https://example.com/templates/formal"));
+
+			expect(response.status).toBe(200);
+		});
+
+		it.each(["/templates/does-not-exist", "/templates/formal/extra"])(
+			"answer 404 with the app for %s",
+			async (path) => {
+				const response = await handleWebApp(new Request(`https://example.com${path}`));
+
+				expect(response.status).toBe(404);
+				expect(response.headers.get("Content-Type")).toBe("text/html; charset=UTF-8");
+				expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
+				expect(await response.text()).toContain("<html>app</html>");
+			},
+		);
+
+		it("answer 404 to HEAD as well", async () => {
+			const response = await handleWebApp(new Request("https://example.com/templates/nope", { method: "HEAD" }));
+
+			expect(response.status).toBe(404);
+		});
+	});
+
 	describe("public resume social cards", () => {
 		const shell = `<html><head><title>Reactive Resume — A free and open-source resume builder</title><meta name="description" content="Marketing copy."></head><body></body></html>`;
 

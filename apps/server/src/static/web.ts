@@ -5,7 +5,7 @@ import fs from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { env } from "@reactive-resume/env/server";
-import { listedTemplates } from "@reactive-resume/schema/templates";
+import { listedTemplates, templateSchema } from "@reactive-resume/schema/templates";
 import {
 	defaultLocale,
 	getLocaleAlternates,
@@ -93,6 +93,17 @@ function getPathSegments(pathname: string) {
 
 function isNoindexShellPath(pathname: string): boolean {
 	return noindexShellPrefixes.some((prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`));
+}
+
+/**
+ * A template preview address that names no template. The app answers it with "Template not found", so the server
+ * sends the app with a 404 instead of letting any name read as a page.
+ */
+function isUnknownTemplatePath(pathname: string): boolean {
+	if (!pathname.startsWith("/templates/")) return false;
+	// The app drops an extension (an old /templates/<name>.pdf link), so the server does too (routes/templates/$.tsx).
+	const name = pathname.slice("/templates/".length).split(".")[0] ?? "";
+	return name !== "" && !templateSchema.safeParse(name).success;
 }
 
 function isPublicResumePath(pathname: string): boolean {
@@ -512,11 +523,12 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 	const headers = getFallbackResponseHeaders(pathname, nonce);
 	if (!headers) return notFoundResponse({ head: isHead, noindex: true });
 
-	if (isHead) return new Response(null, { status: 200, headers });
+	const status = isUnknownTemplatePath(pathname) ? 404 : 200;
+	if (isHead) return new Response(null, { status, headers });
 
 	const html = await readFile(indexHtmlPath);
 	const respond = (body: string, responseHeaders: Record<string, string> = headers) =>
-		new Response(withScriptNonce(body, nonce), { headers: responseHeaders });
+		new Response(withScriptNonce(body, nonce), { status, headers: responseHeaders });
 
 	if (pathname === "/" && env.ROOT_RESUME_ID) {
 		const canonicalUrl = new URL("/", env.APP_URL).toString();
