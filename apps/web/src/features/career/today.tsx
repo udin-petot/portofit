@@ -17,7 +17,6 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { getInitials } from "@reactive-resume/utils/string";
 import { cn } from "@reactive-resume/utils/style";
 import { CareerLoadError } from "./load-state";
-import { BANK_COUNT } from "./practice-bank";
 import { rollForward, ScheduleSheet, scheduleKind } from "./schedule-sheet";
 import { CollapseRow, Eyebrow, InfoChip, Swap, useCareerTime, useNow, withUndo } from "./shared";
 import {
@@ -36,7 +35,10 @@ type Opportunity = RouterOutput["career"]["opportunities"][number];
 
 type ScheduleProps = { schedule: string | undefined; onScheduleChange: (schedule: string | undefined) => void };
 
-/** Career → Overview: where to start, the three places to prepare in, and the next interview. */
+/**
+ * Career → Overview: where to start, then every interview still to come. It used to repeat the three tabs above it
+ * as shortcut cards, which told someone with an account nothing new (decided 2026-12-06).
+ */
 export function TodayPage() {
 	const now = useNow();
 	const applications = useQuery(applicationsListQueryOptions());
@@ -44,65 +46,14 @@ export function TodayPage() {
 	const ready = !applications.isPending && !facts.isPending && !applications.isError && !facts.isError;
 	const hasApplication = (applications.data?.length ?? 0) > 0;
 	const hasProfile = (facts.data?.length ?? 0) > 0;
-	// A new account gets one invitation, not three empty blocks and three shortcut cards under the page's own tabs.
+	// A new account gets one invitation, not an empty interview list under it as well.
 	const fresh = ready && !hasApplication && !hasProfile;
 
 	return (
-		// A row, not a grid: with no interview coming up, the cards take the full width instead of leaving a gap.
-		<div className="flex flex-col gap-6 lg:flex-row lg:items-start">
-			<div className="contents lg:flex lg:min-w-0 lg:flex-1 lg:flex-col lg:gap-7">
-				<StartHere
-					className="order-2 lg:order-none"
-					hasApplication={hasApplication}
-					hasProfile={hasProfile}
-					ready={ready}
-					fresh={fresh}
-				/>
-				{!fresh && <PrepareCards className="order-3 lg:order-none" />}
-			</div>
-			<ComingUp now={now} className="order-1 lg:order-none lg:w-80 lg:shrink-0 xl:w-[380px]" />
+		<div className="flex max-w-[720px] flex-col gap-6">
+			<StartHere hasApplication={hasApplication} hasProfile={hasProfile} ready={ready} fresh={fresh} />
+			{!fresh && <ComingUp now={now} />}
 		</div>
-	);
-}
-
-/** One card per place to prepare in, each with one line on what it is for. */
-export function PrepareCards({ className }: { className?: string }) {
-	const cards = [
-		{
-			to: "/dashboard/career/asisten/{-$conversationId}" as const,
-			icon: "sparkle" as const,
-			title: t`AI Assistant`,
-			hint: t`Ask about a CV, a posting or an interview you have coming up.`,
-		},
-		{
-			to: "/dashboard/career/knowledge/facts" as const,
-			icon: "books" as const,
-			title: t`Career Profile`,
-			hint: t`Your experience and stories, so answers sound like you.`,
-		},
-		{
-			to: "/dashboard/career/bank" as const,
-			icon: "question" as const,
-			title: t`Question bank`,
-			hint: t`${BANK_COUNT} interview questions with what is scored.`,
-		},
-	];
-
-	return (
-		<ul aria-label={t`Prepare`} className={cn("grid gap-3 sm:grid-cols-3", className)}>
-			{cards.map((card) => (
-				<li key={card.to}>
-					<Link
-						to={card.to}
-						className="flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition-colors hover:bg-hover"
-					>
-						<Icon name={card.icon} size={20} className="text-ink-2" />
-						<span className="text-sm font-semibold">{card.title}</span>
-						<span className="text-[13px] leading-5 text-ink-2">{card.hint}</span>
-					</Link>
-				</li>
-			))}
-		</ul>
 	);
 }
 
@@ -755,6 +706,7 @@ function RoleCard({ row, found, tracked, pending, onTrack, onUndo, onDismiss }: 
 
 type ComingUpProps = { now: Date; className?: string };
 
+/** Every interview still to come in an open application, soonest first; each row opens that application's Prepare tab. */
 function ComingUp({ now, className }: ComingUpProps) {
 	const { format, time, relative, locale } = useCareerTime();
 	const applicationQuery = useQuery(applicationsListQueryOptions());
@@ -773,68 +725,76 @@ function ComingUp({ now, className }: ComingUpProps) {
 	if (applicationQuery.isPending || briefingQuery.isPending)
 		return <Skeleton className={cn("h-36 rounded-xl", className)} />;
 	const open = (applications ?? []).filter((application) => application.status !== "closed");
-	const next = upcomingInterviews(collectInterviews(open), now)[0];
-	if (!next) return null;
-
-	const { application, interview, start } = next;
-	const kind = interviewKindOf(interview.kind)?.label ?? interview.kind;
-	const ready = briefings?.some((item) => item.interviewId === interview.id);
+	const upcoming = upcomingInterviews(collectInterviews(open), now);
 
 	return (
-		<section
-			aria-labelledby="coming-up"
-			className={cn("flex flex-col gap-3 rounded-xl border border-line bg-surface p-4", className)}
-		>
-			<Eyebrow>
-				<span id="coming-up">
-					<Trans>Coming up</Trans>
-				</span>
-			</Eyebrow>
-			<div className="flex items-start gap-3">
-				<span className="flex w-11 shrink-0 flex-col items-center rounded-[9px] bg-sunken py-1.5">
-					<span className="font-mono text-[11px] font-medium text-ink-3">
-						{format(start, { weekday: "short" }).toLocaleUpperCase(locale)}
-					</span>
-					<span className="font-display text-[22px] leading-[26px] font-medium">
-						{format(start, { day: "numeric" })}
-					</span>
-				</span>
-				<div className="grid min-w-0 gap-0.5">
-					<p className="flex items-center gap-1.5 text-sm font-semibold">
-						<span
-							aria-hidden="true"
-							className="size-2 shrink-0 rounded-full"
-							style={{ backgroundColor: `var(--stage-${application.status})` }}
-						/>
-						{t`${kind} interview`}
+		<section aria-labelledby="coming-up" className={cn("grid gap-3", className)}>
+			<SectionHeading id="coming-up" title={t`Coming up`} count={upcoming.length > 0 ? upcoming.length : undefined} />
+			{upcoming.length === 0 ? (
+				<div className="grid justify-items-start gap-3 rounded-xl border border-line bg-surface p-4">
+					<p className="text-sm text-ink-2">
+						<Trans>No interviews scheduled yet.</Trans>
 					</p>
-					<p className="text-[13px] text-ink-2">
-						{[application.company, time(start), formatDuration(interview.durationMinutes, locale)].join(" · ")}
-					</p>
-					<p className="text-xs text-ink-3">
-						{ready ? `${relative(start, now)} · ${t`Briefing ready`}` : relative(start, now)}
-					</p>
+					<Link to="/dashboard/career/bank" className={buttonVariants({ variant: "secondary", size: "sm" })}>
+						<Trans>Practise with the question bank</Trans>
+					</Link>
 				</div>
-			</div>
-			<Button
-				variant="secondary"
-				nativeButton={false}
-				className="h-8 w-full text-[13px]"
-				render={
-					<Link
-						to="/dashboard/applications/$applicationId/{-$tab}"
-						params={{ applicationId: application.id, tab: "prepare" }}
-					/>
-				}
-			>
-				<Trans>Open workspace</Trans>
-				<Icon name="arrow-right" size={18} className="rtl:-scale-x-100" />
-			</Button>
+			) : (
+				<ul
+					aria-labelledby="coming-up"
+					className="divide-y divide-line overflow-hidden rounded-xl border border-line bg-surface"
+				>
+					{upcoming.map(({ application, interview, start }) => {
+						const kind = interviewKindOf(interview.kind)?.label ?? interview.kind;
+						const ready = briefings?.some((item) => item.interviewId === interview.id);
+						return (
+							<li key={interview.id}>
+								<Link
+									to="/dashboard/applications/$applicationId/{-$tab}"
+									params={{ applicationId: application.id, tab: "prepare" }}
+									className="flex items-center gap-3 px-4 py-3 transition-colors duration-quick hover:bg-hover"
+								>
+									<span className="flex w-11 shrink-0 flex-col items-center rounded-[9px] bg-sunken py-1.5">
+										<span className="font-mono text-[11px] font-medium text-ink-3">
+											{format(start, { weekday: "short" }).toLocaleUpperCase(locale)}
+										</span>
+										<span className="font-display text-[22px] leading-[26px] font-medium">
+											{format(start, { day: "numeric" })}
+										</span>
+									</span>
+									<span className="grid min-w-0 flex-1 gap-0.5">
+										<span className="flex items-center gap-1.5 text-sm font-semibold">
+											<span
+												aria-hidden="true"
+												className="size-2 shrink-0 rounded-full"
+												style={{ backgroundColor: `var(--stage-${application.status})` }}
+											/>
+											{t`${kind} interview`}
+										</span>
+										<span className="truncate text-[13px] text-ink-2">
+											{[application.company, time(start), formatDuration(interview.durationMinutes, locale)].join(
+												" · ",
+											)}
+										</span>
+										<span className="text-xs text-ink-3">
+											{ready ? `${relative(start, now)} · ${t`Briefing ready`}` : relative(start, now)}
+										</span>
+									</span>
+									<span className="flex shrink-0 items-center gap-1.5 text-[13px] text-ink-2">
+										<span className="max-sm:hidden">
+											<Trans>Open workspace</Trans>
+										</span>
+										<Icon name="caret-right" size={18} className="rtl:-scale-x-100" />
+									</span>
+								</Link>
+							</li>
+						);
+					})}
+				</ul>
+			)}
 		</section>
 	);
 }
-
-type SchedulesProps = { deleted: string[]; onOpenSchedule: (schedule: string) => void; className?: string };
 
 const KIND_ORDER = ["discovery", "prepare", "follow-up"];
 
