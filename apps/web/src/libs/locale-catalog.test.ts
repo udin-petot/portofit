@@ -94,4 +94,33 @@ describe("id-ID catalog", () => {
 			.map((entry) => `${entry.id} => ${entry.translation}`);
 		expect(offending).toEqual([]);
 	});
+
+	// Decided 2026-12-06: the two paid actions keep two names. Copying a resume to a job is "Salin resume"; the AI
+	// package (tailored resume, cover letter, match score) is "Siapkan berkas lamaran", wherever it is named.
+	it("names the copy action Salin resume and the AI package Siapkan berkas lamaran", () => {
+		const loose = catalog
+			.filter((entry) =>
+				/\bsiapkan (berkas(?! lamaran)|resume|CV)|\bberkasnya\b|\bpaket ini\b/i.test(entry.translation),
+			)
+			.filter((entry) => entry.references.some((reference) => !reference.startsWith("src/features/homepage/")))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(loose).toEqual([]);
+
+		const copy = catalog.find(
+			(entry) =>
+				entry.references.includes("src/features/applications/components/detail/sent-documents.tsx") &&
+				/^Copy a resume$/.test(entry.id),
+		);
+		expect(copy?.translation).toBe("Salin resume");
+		expect(catalog.find((entry) => entry.id === "Copy a resume for a job")?.translation).toBe(
+			"Salin resume untuk lowongan",
+		);
+
+		const card = catalog.find(
+			(entry) =>
+				entry.references.includes("src/features/billing/credit-dialog.tsx") &&
+				entry.id.startsWith("One application credit"),
+		);
+		expect(card?.translation).toContain("berkas lamaran");
+	});
 });

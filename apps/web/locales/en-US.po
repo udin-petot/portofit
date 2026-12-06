@@ -1293,8 +1293,8 @@ msgid "Add an offer"
 msgstr "Add an offer"
 
 #: src/features/applications/components/add-application-dialog.tsx
-msgid "Add and prepare resume"
-msgstr "Add and prepare resume"
+msgid "Add and copy a resume"
+msgstr "Add and copy a resume"
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3387,6 +3387,10 @@ msgstr "Copied"
 msgid "Copy"
 msgstr "Copy"
 
+#: src/features/applications/components/detail/sent-documents.tsx
+msgid "Copy a resume"
+msgstr "Copy a resume"
+
 #: src/features/documents/new-document-dialog.tsx
 msgid "Copy a resume for a job"
 msgstr "Copy a resume for a job"
@@ -3729,8 +3733,8 @@ msgid "Couldn't move the applications to the trash. Try again."
 msgstr "Couldn't move the applications to the trash. Try again."
 
 #: src/features/career/workspace/prepare-bar.tsx
-msgid "Couldn't prepare the documents."
-msgstr "Couldn't prepare the documents."
+msgid "Couldn't prepare the application files."
+msgstr "Couldn't prepare the application files."
 
 #. placeholder {0}: part.errorText
 #: src/features/assistant/conversation.tsx
@@ -7008,8 +7012,8 @@ msgid "Link a resume"
 msgstr "Link a resume"
 
 #: src/routes/dashboard/applications/index.tsx
-msgid "Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score."
-msgstr "Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score."
+msgid "Link a resume and prepare the application: one credit covers a tailored resume, a cover letter and a match score."
+msgstr "Link a resume and prepare the application: one credit covers a tailored resume, a cover letter and a match score."
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -8481,8 +8485,8 @@ msgid "One application credit gets you a resume and cover letter tailored to one
 msgstr "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and AI Assistant messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 
 #: src/features/billing/credit-dialog.tsx
-msgid "One application package covers one set of files: a tailored resume, a cover letter, and a match score."
-msgstr "One application package covers one set of files: a tailored resume, a cover letter, and a match score."
+msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
+msgstr "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "One column"
@@ -9462,21 +9466,9 @@ msgstr "Prepare"
 msgid "Prepare a briefing"
 msgstr "Prepare a briefing"
 
-#: src/features/applications/components/detail/sent-documents.tsx
-msgid "Prepare a resume"
-msgstr "Prepare a resume"
-
 #: src/features/applications/next-step.ts
 msgid "Prepare and send your application"
 msgstr "Prepare and send your application"
-
-#: src/features/applications/components/application-detail-sheet.tsx
-msgid "Prepare files and practise the interview in the workspace."
-msgstr "Prepare files and practise the interview in the workspace."
-
-#: src/features/documents/start-guide.tsx
-msgid "Prepare files, then practise the interview"
-msgstr "Prepare files, then practise the interview"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Prepare me for the interview"
@@ -9485,6 +9477,14 @@ msgstr "Prepare me for the interview"
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Prepare this application"
 msgstr "Prepare this application"
+
+#: src/features/applications/components/application-detail-sheet.tsx
+msgid "Prepare this application and practise the interview in the workspace."
+msgstr "Prepare this application and practise the interview in the workspace."
+
+#: src/features/documents/start-guide.tsx
+msgid "Prepare this application, then practise the interview"
+msgstr "Prepare this application, then practise the interview"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Prepare your first application"
@@ -9497,6 +9497,10 @@ msgstr "Preparing {label} file…"
 #: src/features/assistant/conversation.tsx
 msgid "Preparing edits…"
 msgstr "Preparing edits…"
+
+#: src/features/career/workspace/prepare-bar.tsx
+msgid "Preparing this application needs 1 application credit: a tailored resume, a cover letter, and a match score."
+msgstr "Preparing this application needs 1 application credit: a tailored resume, a cover letter, and a match score."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Preparing your payment…"
@@ -10734,13 +10738,13 @@ msgstr "Save a job you have not applied to yet. It stays out of your application
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
 msgstr "Save an unprotected copy, with no password and no permissions restrictions."
 
+#: src/features/applications/components/add-application-dialog.tsx
+msgid "Save and copy a resume"
+msgstr "Save and copy a resume"
+
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Save and link"
 msgstr "Save and link"
-
-#: src/features/applications/components/add-application-dialog.tsx
-msgid "Save and prepare resume"
-msgstr "Save and prepare resume"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Save and test"
@@ -13012,10 +13016,6 @@ msgstr "This month"
 #: src/features/billing/payment-dialog.tsx
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr "This order can no longer be paid. Nothing was charged."
-
-#: src/features/career/workspace/prepare-bar.tsx
-msgid "This package needs 1 application credit: a tailored resume, a cover letter, and a match score."
-msgstr "This package needs 1 application credit: a tailored resume, a cover letter, and a match score."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "This page changes by itself once the payment arrives."

@@ -61,14 +61,14 @@ describe("application panel", () => {
 	it("keeps the panel's document buttons secondary", () => {
 		mount(<SentDocuments application={application} disabled={false} />);
 
-		expect(isPrimary(screen.getByRole("button", { name: "Prepare a resume" }))).toBe(false);
+		expect(isPrimary(screen.getByRole("button", { name: "Copy a resume" }))).toBe(false);
 		expect(isPrimary(screen.getByRole("button", { name: "Write a letter" }))).toBe(false);
 	});
 
 	it("offers only attachments once the application has been sent", () => {
 		mount(<SentDocuments application={{ ...application, status: "applied" } as Application} disabled={false} />);
 
-		expect(screen.queryByRole("button", { name: "Prepare a resume" })).toBeNull();
+		expect(screen.queryByRole("button", { name: "Copy a resume" })).toBeNull();
 		expect(screen.queryByRole("button", { name: "Write a letter" })).toBeNull();
 		expect(screen.queryByRole("button", { name: "Attach a file instead" })).toBeNull();
 		expect(screen.getByText("Attach a resume file (PDF)")).toBeTruthy();
@@ -86,6 +86,6 @@ describe("application panel", () => {
 
 		const button = screen.getByRole("button", { name: "Open workspace" });
 		const hint = document.getElementById(button.getAttribute("aria-describedby") ?? "");
-		expect(hint?.textContent).toBe("Prepare files and practise the interview in the workspace.");
+		expect(hint?.textContent).toBe("Prepare this application and practise the interview in the workspace.");
 	});
 });

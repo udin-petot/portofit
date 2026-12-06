@@ -32,7 +32,7 @@ export function StartGuide() {
 	const steps = [
 		{ label: t`First resume`, done: true },
 		{ label: t`Log an application and paste the posting`, done: false },
-		{ label: t`Prepare files, then practise the interview`, done: false },
+		{ label: t`Prepare this application, then practise the interview`, done: false },
 	];
 
 	return (

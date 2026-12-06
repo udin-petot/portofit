@@ -88,7 +88,7 @@ it("asks for a credit without an error when the account has none, as a new accou
 	const shown = vi.mocked(toast.add).mock.calls[0]?.[0];
 	expect(shown?.type).toBeUndefined();
 	expect(shown?.description).toBe(
-		"Paket ini butuh 1 kredit lamaran: resume dan surat lamaran yang disesuaikan, plus skor kecocokan.",
+		"Berkas lamaran ini butuh 1 kredit lamaran: resume dan surat lamaran yang disesuaikan, plus skor kecocokan.",
 	);
 	expect(String(shown?.description)).not.toMatch(/habis/);
 });

@@ -54,7 +54,8 @@ export function CreditDialog() {
 							</Trans>
 						) : (
 							<Trans>
-								One application package covers one set of files: a tailored resume, a cover letter, and a match score.
+								One application credit prepares one set of application files: a tailored resume, a cover letter, and a
+								match score.
 							</Trans>
 						)}
 					</DialogDescription>

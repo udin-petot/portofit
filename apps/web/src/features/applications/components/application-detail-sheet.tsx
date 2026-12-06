@@ -743,7 +743,7 @@ export function OpenWorkspaceButton({ application }: { application: Application 
 	return (
 		<>
 			<p id={hintId} className="text-xs leading-[17px] text-balance text-ink-3 sm:flex-1">
-				<Trans>Prepare files and practise the interview in the workspace.</Trans>
+				<Trans>Prepare this application and practise the interview in the workspace.</Trans>
 			</p>
 			<Button
 				className="max-sm:w-full"

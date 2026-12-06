@@ -524,7 +524,8 @@ function EmptyState({ onImport, onFindRoles }: EmptyStateProps) {
 				<li>
 					2.{" "}
 					<Trans>
-						Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score.
+						Link a resume and prepare the application: one credit covers a tailored resume, a cover letter and a match
+						score.
 					</Trans>
 				</li>
 				<li>

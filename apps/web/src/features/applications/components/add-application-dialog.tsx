@@ -584,7 +584,7 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 				</Button>
 				{offerPrepare ? (
 					<Button type="button" disabled={!ready} onClick={() => void add(true)}>
-						{stage === "saved" ? <Trans>Save and prepare resume</Trans> : <Trans>Add and prepare resume</Trans>}
+						{stage === "saved" ? <Trans>Save and copy a resume</Trans> : <Trans>Add and copy a resume</Trans>}
 					</Button>
 				) : null}
 			</DialogFooter>

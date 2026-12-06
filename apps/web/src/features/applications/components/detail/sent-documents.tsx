@@ -49,7 +49,7 @@ type SentDocumentsProps = { application: Application; disabled: boolean };
 
 /**
  * WHAT YOU SENT: the linked resume (opening the version that was sent, read-only, with a way back to the latest) and
- * the linked letter. Before applying, without them: Prepare a resume and Write a letter. After, only the PDFs that went out
+ * the linked letter. Before applying, without them: Copy a resume and Write a letter. After, only the PDFs that went out
  * can be attached.
  */
 export function SentDocuments({ application, disabled }: SentDocumentsProps) {
@@ -165,7 +165,7 @@ export function SentDocuments({ application, disabled }: SentDocumentsProps) {
 							onClick={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
 						>
 							<Icon name="copy" size={16} />
-							<Trans>Prepare a resume</Trans>
+							<Trans>Copy a resume</Trans>
 						</Button>
 					)}
 					{!application.coverLetterId && (

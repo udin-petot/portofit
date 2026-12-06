@@ -46,7 +46,7 @@ export function PrepareBar({ application, className }: PrepareBarProps) {
 			const code = error instanceof ORPCError ? (error.data as { code?: string } | undefined)?.code : undefined;
 			if (code === "CREDIT_REQUIRED") {
 				showApplicationCreditNeeded(
-					t`This package needs 1 application credit: a tailored resume, a cover letter, and a match score.`,
+					t`Preparing this application needs 1 application credit: a tailored resume, a cover letter, and a match score.`,
 					() => void navigate({ to: "/dashboard/beli-kredit" }),
 				);
 				return;
@@ -54,7 +54,7 @@ export function PrepareBar({ application, className }: PrepareBarProps) {
 			toast.add({
 				type: "error",
 				description: getOrpcErrorMessage(error, {
-					fallback: t`Couldn't prepare the documents.`,
+					fallback: t`Couldn't prepare the application files.`,
 					byCode: {
 						PRECONDITION_FAILED: t`This application is already marked as applied, so the version you sent can't be replaced. Prepare from an application you haven't sent yet.`,
 					},

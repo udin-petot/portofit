@@ -73,7 +73,7 @@ describe("application panel footer", () => {
 
 		const footer = (await screen.findByRole("button", { name: "Open workspace" })).closest("footer");
 		expect(footer?.querySelectorAll("button, a")).toHaveLength(1);
-		expect(footer?.textContent).toContain("Prepare files and practise the interview in the workspace.");
+		expect(footer?.textContent).toContain("Prepare this application and practise the interview in the workspace.");
 	});
 
 	it("moves closing the application into the options menu", async () => {

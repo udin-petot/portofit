@@ -1298,8 +1298,8 @@ msgid "Add an offer"
 msgstr "Tambah penawaran"
 
 #: src/features/applications/components/add-application-dialog.tsx
-msgid "Add and prepare resume"
-msgstr "Tambah dan siapkan CV"
+msgid "Add and copy a resume"
+msgstr "Tambah dan salin resume"
 
 #: src/features/applications/components/add-application-dialog.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -3392,9 +3392,13 @@ msgstr "Disalin"
 msgid "Copy"
 msgstr "Salin"
 
+#: src/features/applications/components/detail/sent-documents.tsx
+msgid "Copy a resume"
+msgstr "Salin resume"
+
 #: src/features/documents/new-document-dialog.tsx
 msgid "Copy a resume for a job"
-msgstr "Salin resume untuk suatu pekerjaan"
+msgstr "Salin resume untuk lowongan"
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Copy and store these backup codes in case you lose your device."
@@ -3734,8 +3738,8 @@ msgid "Couldn't move the applications to the trash. Try again."
 msgstr "Gagal memindahkan lamaran ke sampah. Coba lagi."
 
 #: src/features/career/workspace/prepare-bar.tsx
-msgid "Couldn't prepare the documents."
-msgstr "Berkasnya gagal disiapkan."
+msgid "Couldn't prepare the application files."
+msgstr "Berkas lamaran gagal disiapkan."
 
 #. placeholder {0}: part.errorText
 #: src/features/assistant/conversation.tsx
@@ -7013,8 +7017,8 @@ msgid "Link a resume"
 msgstr "Tautkan resume"
 
 #: src/routes/dashboard/applications/index.tsx
-msgid "Link a resume and prepare it: one credit covers a tailored resume, a cover letter and a match score."
-msgstr "Tautkan resume, lalu siapkan berkasnya: satu kredit untuk resume yang disesuaikan, surat lamaran, dan skor kecocokan."
+msgid "Link a resume and prepare the application: one credit covers a tailored resume, a cover letter and a match score."
+msgstr "Tautkan resume, lalu siapkan berkas lamaran: satu kredit untuk resume yang disesuaikan, surat lamaran, dan skor kecocokan."
 
 #: src/features/resume/editor/write/basics-card.tsx
 #: src/features/resume/editor/write/rich-text-editor.tsx
@@ -8486,8 +8490,8 @@ msgid "One application credit gets you a resume and cover letter tailored to one
 msgstr "Satu kredit lamaran memberimu resume dan surat lamaran yang disesuaikan ke satu lowongan, plus skor kecocokan. Latihan wawancara dan pesan Asisten AI dibayar dengan cara yang sama. Mulai gratis, tanpa langganan, tanpa janji lolos seleksi."
 
 #: src/features/billing/credit-dialog.tsx
-msgid "One application package covers one set of files: a tailored resume, a cover letter, and a match score."
-msgstr "Satu paket lamaran berisi satu set berkas: resume yang disesuaikan, surat lamaran, dan skor kecocokan."
+msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
+msgstr "Satu kredit lamaran menyiapkan satu set berkas lamaran: resume yang disesuaikan, surat lamaran, dan skor kecocokan."
 
 #: src/features/resume/editor/design/template-group.tsx
 msgid "One column"
@@ -9467,21 +9471,9 @@ msgstr "Persiapan"
 msgid "Prepare a briefing"
 msgstr "Siapkan briefing"
 
-#: src/features/applications/components/detail/sent-documents.tsx
-msgid "Prepare a resume"
-msgstr "Siapkan resume"
-
 #: src/features/applications/next-step.ts
 msgid "Prepare and send your application"
 msgstr "Siapkan lalu kirim lamaranmu"
-
-#: src/features/applications/components/application-detail-sheet.tsx
-msgid "Prepare files and practise the interview in the workspace."
-msgstr "Siapkan berkas dan latihan wawancara di ruang kerja."
-
-#: src/features/documents/start-guide.tsx
-msgid "Prepare files, then practise the interview"
-msgstr "Siapkan berkas, lalu latihan wawancara"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "Prepare me for the interview"
@@ -9490,6 +9482,14 @@ msgstr "Persiapkan saya untuk wawancara"
 #: src/features/career/workspace/prepare-bar.tsx
 msgid "Prepare this application"
 msgstr "Siapkan berkas lamaran"
+
+#: src/features/applications/components/application-detail-sheet.tsx
+msgid "Prepare this application and practise the interview in the workspace."
+msgstr "Siapkan berkas lamaran dan latihan wawancara di ruang kerja."
+
+#: src/features/documents/start-guide.tsx
+msgid "Prepare this application, then practise the interview"
+msgstr "Siapkan berkas lamaran, lalu latihan wawancara"
 
 #: src/routes/dashboard/applications/index.tsx
 msgid "Prepare your first application"
@@ -9502,6 +9502,10 @@ msgstr "Mempersiapkan file {label}…"
 #: src/features/assistant/conversation.tsx
 msgid "Preparing edits…"
 msgstr "Mempersiapkan pengeditan…"
+
+#: src/features/career/workspace/prepare-bar.tsx
+msgid "Preparing this application needs 1 application credit: a tailored resume, a cover letter, and a match score."
+msgstr "Berkas lamaran ini butuh 1 kredit lamaran: resume dan surat lamaran yang disesuaikan, plus skor kecocokan."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Preparing your payment…"
@@ -10739,13 +10743,13 @@ msgstr "Simpan lowongan yang belum kamu lamar. Lowongan ini tidak masuk daftar l
 msgid "Save an unprotected copy, with no password and no permissions restrictions."
 msgstr "Simpan salinan yang tidak dilindungi, tanpa kata sandi dan tanpa pembatasan izin."
 
+#: src/features/applications/components/add-application-dialog.tsx
+msgid "Save and copy a resume"
+msgstr "Simpan dan salin resume"
+
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Save and link"
 msgstr "Simpan dan tautkan"
-
-#: src/features/applications/components/add-application-dialog.tsx
-msgid "Save and prepare resume"
-msgstr "Simpan dan siapkan CV"
 
 #: src/features/settings/ai/providers.tsx
 msgid "Save and test"
@@ -13017,10 +13021,6 @@ msgstr "Bulan ini"
 #: src/features/billing/payment-dialog.tsx
 msgid "This order can no longer be paid. Nothing was charged."
 msgstr "Pesanan ini sudah tidak bisa dibayar. Tidak ada dana yang terpotong."
-
-#: src/features/career/workspace/prepare-bar.tsx
-msgid "This package needs 1 application credit: a tailored resume, a cover letter, and a match score."
-msgstr "Paket ini butuh 1 kredit lamaran: resume dan surat lamaran yang disesuaikan, plus skor kecocokan."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "This page changes by itself once the payment arrives."

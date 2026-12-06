@@ -323,7 +323,7 @@ it("asks for a resume once, with a button that links one", async () => {
 		</QueryClientProvider>,
 	);
 	expect(await screen.findByText("No files yet")).toBeTruthy();
-	expect(screen.queryByRole("button", { name: "Prepare files" })).toBeNull();
+	expect(screen.queryByRole("button", { name: /Prepare this application/ })).toBeNull();
 	expect(screen.queryByText("Still needed:")).toBeNull();
 	expect(screen.getAllByRole("button", { name: /Link a resume/ })).toHaveLength(1);
 	fireEvent.click(screen.getByRole("button", { name: /Link a resume/ }));
