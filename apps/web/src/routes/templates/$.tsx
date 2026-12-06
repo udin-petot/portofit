@@ -1,12 +1,11 @@
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
-import { templatePreviewResumeData } from "@reactive-resume/schema/resume/sample-preview-id";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { templates } from "@/dialogs/resume/template/data";
 import { labelClass } from "@/features/homepage/ui";
-import { createResumePdfBlob } from "@/features/resume/export/pdf-document";
 import { TemplateGallery } from "@/features/templates/gallery";
+import { previewPageCounts } from "@/features/templates/preview-pages";
 import { getTemplatesMeta } from "@/libs/seo";
 
 export const Route = createFileRoute("/templates/$")({
@@ -47,28 +46,18 @@ function TemplateNotFound() {
 	);
 }
 
-function TemplatePreview({ slug }: { slug: string }) {
+type TemplatePreviewProps = { slug: string };
+
+/**
+ * The sample resume, one image per page (tooling/templates/preview-pages.mjs). It used to be the PDF in an iframe, which
+ * phones cannot show: Chrome on Android has no inline PDF viewer and answered "This content is blocked".
+ */
+function TemplatePreview({ slug }: TemplatePreviewProps) {
 	const parsed = templateSchema.safeParse(slug);
-	const template = parsed.success ? parsed.data : null;
-	const [url, setUrl] = useState<string>();
-
-	useEffect(() => {
-		if (!template) return;
-		let objectUrl: string | undefined;
-		let cancelled = false;
-		void createResumePdfBlob(templatePreviewResumeData(template), template).then((blob) => {
-			if (cancelled) return;
-			objectUrl = URL.createObjectURL(blob);
-			setUrl(objectUrl);
-		});
-		return () => {
-			cancelled = true;
-			if (objectUrl) URL.revokeObjectURL(objectUrl);
-		};
-	}, [template]);
-
-	if (!template) return <TemplateNotFound />;
-	if (!url) return null;
+	if (!parsed.success) return <TemplateNotFound />;
+	const template = parsed.data;
+	const { name } = templates[template];
+	const pages = Array.from({ length: previewPageCounts[template] }, (_, index) => index + 1);
 
 	return (
 		<main id="main-content" className="flex min-h-svh flex-col">
@@ -76,7 +65,7 @@ function TemplatePreview({ slug }: { slug: string }) {
 				<a href="/templates" className="font-ui text-sm text-ink-2 transition-colors hover:text-ink">
 					<Trans>All templates</Trans>
 				</a>
-				<span className={labelClass}>{templates[template].name}</span>
+				<span className={labelClass}>{name}</span>
 				<a
 					href={`/dashboard?template=${encodeURIComponent(template)}`}
 					className="rounded-full bg-accent px-3.5 py-1.5 text-sm font-semibold text-on-accent transition-opacity hover:opacity-90"
@@ -84,7 +73,20 @@ function TemplatePreview({ slug }: { slug: string }) {
 					<Trans>Use this template</Trans>
 				</a>
 			</div>
-			<iframe title={`${template} template`} src={`${url}#toolbar=0`} className="min-h-0 w-full flex-1 border-0" />
+			<div className="grid flex-1 content-start justify-items-center gap-4 bg-sunken px-4 py-6 sm:gap-6 sm:py-10">
+				{pages.map((page) => (
+					<img
+						key={page}
+						src={`/templates/pages/${template}-${page}.webp`}
+						alt={t`${name} template, page ${page}`}
+						width={1020}
+						height={1443}
+						loading={page === 1 ? "eager" : "lazy"}
+						decoding="async"
+						className="h-auto w-full max-w-[816px] border border-line bg-white"
+					/>
+				))}
+			</div>
 		</main>
 	);
 }

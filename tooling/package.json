@@ -11,7 +11,8 @@
 		"typecheck": "tsgo --noEmit",
 		"pdf:translations": "tsx locales/generate.ts",
 		"perf:scroll": "node perf/scroll-probe.mjs",
-		"icons:pdf": "tsx icons/phosphor-pdf.ts"
+		"icons:pdf": "tsx icons/phosphor-pdf.ts",
+		"templates:pages": "node templates/preview-pages.mjs"
 	},
 	"dependencies": {
 		"@reactive-resume/schema": "workspace:*"
