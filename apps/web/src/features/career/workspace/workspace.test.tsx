@@ -246,6 +246,13 @@ it("drops the pre-submit checklist once the application was sent, even when it w
 	expect(screen.queryByRole("heading", { name: "What you sent" })).toBeNull();
 });
 
+it("does not point a sent application at a Saved tab that may not exist", () => {
+	mount(<ApplyTab {...props} application={{ ...application, status: "applied" }} />);
+	const banner = screen.getByText(/Submitted on/).parentElement;
+	expect(banner).toHaveTextContent("Edits here don't change what Harbor received.");
+	expect(banner).not.toHaveTextContent("Saved");
+});
+
 it("keeps copy and download for answers written on a sent application", () => {
 	const answer = { id: "answer", question: "Why this role?", answer: "Because of the team.", factIds: [] };
 	api.data.workspace = { ...EMPTY_WORKSPACE, answers: [answer] };

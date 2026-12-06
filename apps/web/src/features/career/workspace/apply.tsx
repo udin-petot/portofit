@@ -177,8 +177,8 @@ export function ApplyTab({ application, version }: WorkspaceTabProps) {
 						<Icon name="check-circle" size={18} className="mt-px shrink-0" />
 						<span>
 							<Trans>
-								<strong className="font-semibold">Submitted on {day(application.appliedAt)}.</strong> The versions you
-								sent are kept in Saved. Edits here don't change what {application.company} received.
+								<strong className="font-semibold">Submitted on {day(application.appliedAt)}.</strong> Edits here don't
+								change what {application.company} received.
 							</Trans>
 						</span>
 					</p>
