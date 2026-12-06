@@ -76,3 +76,15 @@ test.describe("template gallery on a phone", () => {
 		await expect(page.getByText("7 of 22 shown")).toBeVisible();
 	});
 });
+
+// A-07: the template pages sit outside the marketing layout, so they carry the skip link themselves.
+test("template pages start with a skip link", async ({ page }) => {
+	for (const path of ["/templates", "/templates/formal"]) {
+		await page.goto(path);
+		// The preview is rendered by the app, not prerendered: wait for it before the first Tab.
+		await expect(page.getByRole("main")).toBeVisible();
+		await page.keyboard.press("Tab");
+		await expect(page.locator(":focus")).toHaveText("Skip to main content");
+		await expect(page.locator(":focus")).toHaveAttribute("href", "#main-content");
+	}
+});

@@ -28,6 +28,16 @@ describe("TemplateGallery", () => {
 		expect(screen.getByText("site header")).toBeTruthy();
 	});
 
+	// The gallery is outside the marketing layout, which is where the other public pages get their skip link (A-07).
+	it("starts with a skip link to the content", () => {
+		renderGallery();
+
+		const [first] = screen.getAllByRole("link");
+		expect(first?.textContent).toBe("Skip to main content");
+		expect(first?.getAttribute("href")).toBe("#main-content");
+		expect(document.getElementById("main-content")).toBeTruthy();
+	});
+
 	// Every card used to repeat a capitalised "Preview" label and a paragraph of description.
 	it("labels each card with its name and layout only", () => {
 		renderGallery();

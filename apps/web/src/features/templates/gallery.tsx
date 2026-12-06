@@ -16,6 +16,7 @@ import { hiddenTemplates } from "@reactive-resume/schema/templates";
 import { matchesTemplateFilter, TemplateFilterChips, templateLayoutTags } from "./filters";
 import { templates } from "@/dialogs/resume/template/data";
 import { Header } from "@/routes/_home/-sections/header";
+import { SkipLink } from "@/routes/_home/-sections/skip-link";
 
 const listed = (Object.keys(templates) as Template[]).filter((id) => !hiddenTemplates.has(id));
 
@@ -28,6 +29,7 @@ export function TemplateGallery() {
 
 	return (
 		<>
+			<SkipLink />
 			<Header />
 			{/* The site header is fixed and 65px tall, so the page makes room for it. */}
 			<main id="main-content" className="min-h-svh pt-20">

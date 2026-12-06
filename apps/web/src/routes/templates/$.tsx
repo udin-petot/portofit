@@ -8,6 +8,7 @@ import { TemplateGallery } from "@/features/templates/gallery";
 import { previewPageCounts } from "@/features/templates/preview-pages";
 import { getTemplatesMeta } from "@/libs/seo";
 import { Header } from "@/routes/_home/-sections/header";
+import { SkipLink } from "@/routes/_home/-sections/skip-link";
 
 export const Route = createFileRoute("/templates/$")({
 	component: TemplateRoute,
@@ -25,6 +26,7 @@ export const Route = createFileRoute("/templates/$")({
 function TemplateNotFound() {
 	return (
 		<>
+			<SkipLink />
 			<Header />
 			<main id="main-content" className="grid min-h-svh place-items-center px-6">
 				<div className="grid max-w-md gap-3 text-center">
@@ -66,6 +68,7 @@ function TemplatePreview({ slug }: TemplatePreviewProps) {
 
 	return (
 		<>
+			<SkipLink />
 			<Header />
 			{/* The site header is fixed and 65px tall, so the page makes room for it. */}
 			<main id="main-content" className="flex min-h-svh flex-col pt-16">
