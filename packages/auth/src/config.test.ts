@@ -16,6 +16,14 @@ describe("social provider signup policy", () => {
 	);
 });
 
+describe("email verification", () => {
+	// Guests may open their verification link in the same browser. Verifying must sign nobody in: a new session there
+	// would let the anonymous plugin move the guest's documents into the link's account, whoever registered it.
+	it("never signs in from a verification link, so a guest session can verify safely", () => {
+		expect(auth.options.emailVerification?.autoSignInAfterVerification).toBe(false);
+	});
+});
+
 describe("session freshness", () => {
 	it("disables the freshness gate so provider unlinking works for week-old sessions", () => {
 		expect(auth.options.session?.freshAge).toBe(0);

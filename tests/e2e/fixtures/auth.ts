@@ -1,5 +1,6 @@
 import type { E2EAccount } from "./data";
 import type { APIRequestContext, Browser, BrowserContext, Page } from "@playwright/test";
+import { createHmac } from "node:crypto";
 import { expect } from "@playwright/test";
 import { verifyE2EUserEmail } from "./db";
 
@@ -22,6 +23,20 @@ export async function registerViaUi(page: Page, account: E2EAccount) {
 	await page.getByRole("button", { name: "Sign up", exact: true }).click();
 	await expect(page.getByText("Check your email", { exact: true })).toBeVisible();
 	await expect(page.getByText(account.email, { exact: true })).toBeVisible();
+}
+
+/**
+ * The link the verification email carries, signed as Better Auth signs it: an HS256 JWT of the address with the
+ * server's AUTH_SECRET, which the test run shares with the server it starts.
+ */
+export function emailVerificationUrl(account: E2EAccount, baseURL: string, callbackURL = "/auth/login") {
+	const secret = process.env.AUTH_SECRET;
+	if (!secret) throw new Error("AUTH_SECRET is needed to sign an email verification link.");
+	const encode = (value: object) => Buffer.from(JSON.stringify(value)).toString("base64url");
+	const now = Math.floor(Date.now() / 1000);
+	const unsigned = `${encode({ alg: "HS256" })}.${encode({ email: account.email.toLowerCase(), iat: now, exp: now + 3600 })}`;
+	const signature = createHmac("sha256", secret).update(unsigned).digest("base64url");
+	return `${baseURL}/api/auth/verify-email?token=${unsigned}.${signature}&callbackURL=${encodeURIComponent(callbackURL)}`;
 }
 
 export async function fillLoginForm(page: Page, account: E2EAccount, path = "/auth/login") {

@@ -203,17 +203,6 @@ const getAuthConfig = () => {
 				if (ctx.path === "/sign-in/anonymous" && (!env.FLAG_ENABLE_GUEST_LOGIN || env.FLAG_DISABLE_SIGNUPS)) {
 					throw new APIError("FORBIDDEN", { message: "Guest login is disabled." });
 				}
-				if (ctx.path === "/verify-email") {
-					// A verification link signs in as its account, and the anonymous plugin would then move the
-					// guest's documents into it, even when the link belongs to someone else.
-					const current = await auth.api.getSession({ headers: ctx.headers ?? new Headers() });
-					if (current?.user.isAnonymous) {
-						throw new APIError("FORBIDDEN", {
-							message: "Sign out of the guest session before verifying an email address.",
-						});
-					}
-					return;
-				}
 				if (ctx.path === "/passkey/generate-register-options" || ctx.path === "/passkey/verify-registration") {
 					// freshAge is 0 so old sessions can unlink providers; adding a passkey still needs a recent sign-in.
 					const current = await auth.api.getSession({ headers: ctx.headers ?? new Headers() });
@@ -349,6 +338,9 @@ const getAuthConfig = () => {
 			// Sign-up cannot prove the address belongs to the person registering, so verifying the address must not
 			// hand the clicker a session in an account whose password someone else chose. Verification only marks
 			// the address verified; the person signs in with the password they chose afterwards.
+			// It also keeps guests safe: a link that signed in would let the anonymous plugin move the guest's
+			// documents into that account, even one someone else registered. Since it signs nobody in, a guest who
+			// opens their own link in the same browser stays the guest, and signing in afterwards moves the work.
 			autoSignInAfterVerification: false,
 			sendVerificationEmail: async ({ user, url }) => {
 				await sendEmail({
