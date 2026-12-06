@@ -8,7 +8,7 @@ import { useState } from "react";
 import "@/libs/zod-config";
 import z from "zod";
 import { Alert, AlertDescription, AlertTitle } from "@reactive-resume/ui/components/alert";
-import { Button } from "@reactive-resume/ui/components/button";
+import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { FormControl, FormItem, FormLabel, FormMessage } from "@reactive-resume/ui/components/form";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Input } from "@reactive-resume/ui/components/input";
@@ -237,16 +237,12 @@ export function LoginPage({ disableEmailAuth, disableSignups, allowGuestLogin }:
 										<Trans comment="Label for password input on login form">Password</Trans>
 									</FormLabel>
 
-									<Button
-										variant="link"
-										nativeButton={false}
-										className="h-auto p-0 text-xs leading-none"
-										render={
-											<Link to="/auth/forgot-password">
-												<Trans comment="Link label to password reset page from login form">Forgot?</Trans>
-											</Link>
-										}
-									/>
+									<Link
+										to="/auth/forgot-password"
+										className={buttonVariants({ variant: "link", className: "h-auto p-0 text-xs leading-none" })}
+									>
+										<Trans>Forgot your password?</Trans>
+									</Link>
 								</div>
 								<FormControl
 									render={

@@ -64,6 +64,12 @@ function AuthAside() {
 export function AuthLayout() {
 	return (
 		<div className="min-h-svh w-full bg-raised lg:grid lg:place-items-center lg:bg-sunken lg:p-8">
+			<a
+				href="#main-content"
+				className="sr-only focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-100 focus:rounded-md focus:bg-bg focus:px-4 focus:py-2 focus:text-ink focus:shadow-lg focus:ring-2 focus:ring-accent"
+			>
+				<Trans>Skip to main content</Trans>
+			</a>
 			<div className="relative flex min-h-svh w-full overflow-hidden lg:min-h-[640px] lg:max-w-[1040px] lg:rounded-2xl lg:bg-raised lg:shadow-e3">
 				<AuthWave />
 				<AuthAside />
@@ -73,10 +79,13 @@ export function AuthLayout() {
 						<Brand />
 					</div>
 
-					<div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center pt-24 lg:pt-0">
+					<main
+						id="main-content"
+						className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center pt-24 lg:pt-0"
+					>
 						<AuthBackLink />
 						<Outlet />
-					</div>
+					</main>
 				</div>
 			</div>
 		</div>

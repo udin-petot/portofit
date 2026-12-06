@@ -89,6 +89,13 @@ function submitLogin(container: HTMLElement, identifier: string, passwordValue =
 	fireEvent.submit(form);
 }
 
+it("names the password reset link by what it is for, not just Forgot", () => {
+	renderLogin();
+	expect(screen.getByRole("link", { name: "Forgot your password?" }).getAttribute("href")).toBe(
+		"/auth/forgot-password",
+	);
+});
+
 describe("OAuth callback after sign-in", () => {
 	it("accepts a legacy password and prevents duplicate sign-in until a failed request finishes", async () => {
 		let finish: (() => void) | undefined;
@@ -280,9 +287,8 @@ describe("password recovery link", () => {
 	it("stays in the keyboard order", () => {
 		renderLogin();
 
-		const forgot = screen.getByText("Forgot?").closest("a");
-		expect(forgot).not.toBeNull();
-		expect(forgot?.tabIndex).toBe(0);
+		const forgot = screen.getByRole("link", { name: "Forgot your password?" });
+		expect(forgot.tabIndex).toBe(0);
 	});
 });
 
