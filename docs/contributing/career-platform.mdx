@@ -7,7 +7,7 @@ The career platform adds application-specific coaching, shared career knowledge,
 
 ## Availability
 
-All career features ship together and are available without a release flag: Today, the coach, Knowledge, offer comparison, the application workspace (fit checks, application answers, interview preparation, practice, debriefs and employer messages), discovery, reminders, and recorded voice practice.
+All career features ship together and are available without a release flag: Today, the AI assistant, Knowledge, offer comparison, the application workspace (fit checks, application answers, interview preparation, practice, debriefs and employer messages), discovery, reminders, and recorded voice practice.
 
 AI generation requires a usable AI connection. Voice can use a speech-capable connection or supported browser speech. Scheduled work requires a working deployment scheduler and explicit user opt-in. The verification section below covers deterministic checks and live-provider evaluation before production deployment.
 
@@ -18,8 +18,8 @@ The assistant uses the existing saved AI connections. Configure `ENCRYPTION_SECR
 The career platform has two places:
 
 - **Applications** (sidebar): **Needs action** above the list (notifications that wait for you, hidden when none do), the **Openings** view (new roles from discovery and the automatic searches) and **Offers** (two saved offers side by side, shown once an offer exists). The unread count sits on this sidebar item.
-- **Prepare** (sidebar, the `/dashboard/career` routes): **Overview** (where to start, one card each for the coach, Career Profile and question bank, and the next interview), **Coach** (conversations across your whole search), **Career Profile** (facts, STARR stories and preferences) and **Question bank**. Old `/dashboard/career?schedule=` and `/dashboard/career/offers` links redirect to Applications.
-- **The application workspace** (open an application, then **Open workspace**): one job in seven tabs, in the order a search happens. **Fit**, **Apply**, **Prepare**, **Practise**, **Debrief**, **Messages** and **Saved**. The workspace opens on the tab for the application's stage, and **Ask the coach** opens the coach beside any tab. A job can have several conversations: start a new one, or reopen or delete an earlier one from the sheet's history.
+- **Prepare** (sidebar, the `/dashboard/career` routes): **Overview** (where to start, one card each for the AI assistant, Career Profile and question bank, and the next interview), **AI Assistant** (conversations across your whole search), **Career Profile** (facts, STARR stories and preferences) and **Question bank**. Old `/dashboard/career?schedule=` and `/dashboard/career/offers` links redirect to Applications.
+- **The application workspace** (open an application, then **Open workspace**): one job in seven tabs, in the order a search happens. **Fit**, **Apply**, **Prepare**, **Practise**, **Debrief**, **Messages** and **Saved**. The workspace opens on the tab for the application's stage, and **Ask the AI assistant** opens the AI assistant beside any tab. A job can have several conversations: start a new one, or reopen or delete an earlier one from the sheet's history.
 
 Each workspace tab is a purpose-built tool. Its AI action (**Check fit**, **Plan my preparation**, **Get feedback**, **Review my answer**, **Read it for me**, **Draft** or **Tighten**) asks the default AI connection for one structured result and saves it to **Saved**. While it works, the button names each step in turn. The result arrives whole rather than streamed, because its actions (apply, tick, add evidence) need the complete, checked result. Checklists, plans, saved briefings and the offer table are stored data, so they open without a working provider; when a provider call fails, the error says what didn't run.
 
@@ -30,19 +30,19 @@ Each workspace tab is a purpose-built tool. Its AI action (**Check fit**, **Plan
 3. Switch on **Refresh the briefing 24 hours before** to run it again automatically. Editing the interview later moves that run with it.
 4. From 15 minutes before the start, **Prepare** becomes a short checklist that needs no AI or research, with **Rehearse one answer aloud**.
 
-The coach prioritizes the resume and letter versions recorded as sent for that application. If no sent version exists, it uses the linked current document, labelled as unsubmitted. Record submissions with **Mark as applied** (on **Apply**) so preparation has the correct snapshot.
+The AI assistant prioritizes the resume and letter versions recorded as sent for that application. If no sent version exists, it uses the linked current document, labelled as unsubmitted. Record submissions with **Mark as applied** (on **Apply**) so preparation has the correct snapshot.
 
 ## Control knowledge and what is sent
 
-**Knowledge** holds facts, stories and preferences separately from document formatting. Add a few relevant accomplishments, or tell the coach about them; no questionnaire is required.
+**Knowledge** holds facts, stories and preferences separately from document formatting. Add a few relevant accomplishments, or tell the AI assistant about them; no questionnaire is required.
 
-- **Remember facts from my messages** has three modes. **Ask first** (the default) shows a proposal under the coach's answer; nothing is saved until you choose **Remember**. **Automatically** saves facts you state and shows **Undo**. **Never** turns memory off. Mock answers are never remembered.
-- **Facts** show where they came from and their correction history. **Correct** keeps the original in the history and marks stories that use the fact for review. Switching a fact off stops the coach from reading it; a switched-off fact can't back a story. Facts private to one application are used only when coaching for it, until you choose **Use for all applications**.
+- **Remember facts from my messages** has three modes. **Ask first** (the default) shows a proposal under the AI assistant's answer; nothing is saved until you choose **Remember**. **Automatically** saves facts you state and shows **Undo**. **Never** turns memory off. Mock answers are never remembered.
+- **Facts** show where they came from and their correction history. **Correct** keeps the original in the history and marks stories that use the fact for review. Switching a fact off stops the AI assistant from reading it; a switched-off fact can't back a story. Facts private to one application are used only when coaching for it, until you choose **Use for all applications**.
 - **Forget** removes the fact after a six-second undo, unlinks it from stories and saved items, and keeps a content-free marker so it isn't re-extracted from the same source. The original resume, message or file isn't changed.
 - **STARR stories** contain Situation, Task, Action, Result and Reflection with the facts that back them. Leave a part blank until you can support it.
 - **Preferences** (target roles, places, what matters, minimum base salary, office days, notice period) feed discovery, the match chips on new roles, Fit's requirement checks and Offers. All times in Career are shown in the account's timezone, set in **Settings → Preferences** (UTC until changed).
 
-Every AI action shows a privacy line naming what is sent and to which connection. In **Coach**, the context chips decide what goes with the next message: **Applications** (summaries of your applications), **Knowledge** (switched-on facts, stories and preferences) and **Web research** (off by default; search terms go to your web search service). Choices persist per conversation. Turning context off can't recall information already sent to a provider. Comparing offers and editing Knowledge send nothing.
+Every AI action shows a privacy line naming what is sent and to which connection. In **AI Assistant**, the context chips decide what goes with the next message: **Applications** (summaries of your applications), **Knowledge** (switched-on facts, stories and preferences) and **Web research** (off by default; search terms go to your web search service). Choices persist per conversation. Turning context off can't recall information already sent to a provider. Comparing offers and editing Knowledge send nothing.
 
 ## Use the workspace tabs
 
@@ -54,9 +54,9 @@ Every AI action shows a privacy line naming what is sent and to which connection
 | Practise | One question at a time, typed or spoken, with feedback in a fixed shape: what works, what to strengthen and a stronger opening. Practice questions are simulated.                                                                                                   |
 | Debrief  | What they asked, what you said and how it landed, reviewed against your evidence, with a light plan for the week. Recalled questions become practisable.                                                                                                            |
 | Messages | Paste an employer message to get a summary, an editable reply you send yourself, and proposed changes to the application that only happen when you apply them: a stage, the next step (with a reminder when a reply is due) and offer terms to save for **Offers**. |
-| Saved    | Everything the coach wrote for this job; **Open in** shows a saved version read-only in its tab.                                                                                                                                                                    |
+| Saved    | Everything the AI assistant wrote for this job; **Open in** shows a saved version read-only in its tab.                                                                                                                                                             |
 
-**Offers** compares two saved offers in their own currency and pay period. Differences are marked only when the currency and period match, unknown or conditional values are flagged, and totals aren't added up. **Plan what to ask** opens the coach with both offers as context.
+**Offers** compares two saved offers in their own currency and pay period. Differences are marked only when the currency and period match, unknown or conditional values are flagged, and totals aren't added up. **Plan what to ask** opens the AI assistant with both offers as context.
 
 Undo replaces confirmation dialogs throughout: forgetting, deleting, dismissing and applying changes all show a six-second **Undo**.
 
