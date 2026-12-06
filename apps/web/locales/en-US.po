@@ -2353,10 +2353,6 @@ msgstr "Back to full on {resetLabel}."
 msgid "Back to now"
 msgstr "Back to now"
 
-#: src/features/career/coach.tsx
-msgid "Back to Prepare"
-msgstr "Back to Prepare"
-
 #. Action returning the visitor to the sign-in page after a failed sign-in
 #. Secondary navigation button on 2FA verification screen
 #: src/features/auth/layout.tsx
@@ -3016,6 +3012,7 @@ msgstr "Client ID"
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
+#: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
@@ -3320,6 +3317,14 @@ msgstr "Content is laid out in a grid."
 #: src/features/billing/payment-dialog.tsx
 msgid "Contents"
 msgstr "Contents"
+
+#: src/features/career/coach-thread.tsx
+msgid "Context"
+msgstr "Context"
+
+#: src/features/career/coach-thread.tsx
+msgid "Context · {count}"
+msgstr "Context · {count}"
 
 #. Final action button after saving backup codes
 #. Primary action button to proceed to next step in two-factor setup
@@ -6368,6 +6373,10 @@ msgstr "Interviewer"
 msgid "Interviews and follow-ups by date."
 msgstr "Interviews and follow-ups by date."
 
+#: src/features/career/coach.tsx
+msgid "into an interview story"
+msgstr "into an interview story"
+
 #: src/features/billing/invoice-sheet.tsx
 msgid "Invoice"
 msgstr "Invoice"
@@ -7407,6 +7416,10 @@ msgstr "Match “{0}”"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Match against a job"
 msgstr "Match against a job"
+
+#: src/features/career/coach.tsx
+msgid "Match opportunities"
+msgstr "Match opportunities"
 
 #: src/features/command-palette/pages/preferences/theme.tsx
 msgid "Match system theme"
@@ -9198,6 +9211,10 @@ msgstr "Pick an icon"
 #: src/features/homepage/design.tsx
 msgid "Pick from {templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like."
 msgstr "Pick from {templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like."
+
+#: src/features/career/coach.tsx
+msgid "Pick interview answers"
+msgstr "Pick interview answers"
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
@@ -13182,6 +13199,14 @@ msgstr "Title"
 msgid "To"
 msgstr "To"
 
+#: src/features/career/coach.tsx
+msgid "to my priorities"
+msgstr "to my priorities"
+
+#: src/features/career/coach.tsx
+msgid "to practise first"
+msgstr "to practise first"
+
 #. Hero headline, line 3 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
 #: src/features/homepage/hero.tsx
 msgid "to the job"
@@ -13327,6 +13352,10 @@ msgstr "Try this opening"
 #: src/libs/locale.ts
 msgid "Turkish"
 msgstr "Turkish"
+
+#: src/features/career/coach.tsx
+msgid "Turn an accomplishment"
+msgstr "Turn an accomplishment"
 
 #: src/features/ats-checker/messages.ts
 msgid "Turn off discretionary ligatures when exporting."
@@ -14134,10 +14163,6 @@ msgstr "What does PortoFit's AI do?"
 msgid "What formats can I download?"
 msgstr "What formats can I download?"
 
-#: src/features/career/coach-thread.tsx
-msgid "What gets sent"
-msgstr "What gets sent"
-
 #: src/features/resume/editor/write/add-section.tsx
 msgid "What goes in it?"
 msgstr "What goes in it?"
@@ -14791,6 +14816,10 @@ msgstr "Your margins are very narrow."
 #: src/features/career/coach.tsx
 msgid "your message"
 msgstr "your message"
+
+#: src/features/career/coach.tsx
+msgid "Your message and the context you switched on go to {connection}."
+msgstr "Your message and the context you switched on go to {connection}."
 
 #: src/features/assistant/conversation.tsx
 msgid "Your message is kept."

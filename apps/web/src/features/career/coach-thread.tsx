@@ -19,6 +19,7 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { IconButton } from "@reactive-resume/ui/components/icon-button";
 import { Popover, PopoverContent, PopoverTrigger } from "@reactive-resume/ui/components/popover";
+import { Sheet, SheetContent, SheetTitle } from "@reactive-resume/ui/components/sheet";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
@@ -196,7 +197,11 @@ type CoachThreadProps = {
 	header: (messages: readonly UIMessage[]) => ReactNode;
 	empty: (send: (text: string) => void) => ReactNode;
 	chips?: ReactNode;
+	/** How many context chips are on: the phone's Context button shows it. */
+	contextCount?: number;
 	privacy: ReactNode;
+	/** One short line under the box on a phone, until the first message; the full line moves to the Context sheet. */
+	privacyShort?: ReactNode;
 	placeholder: string;
 	/** Keeps the unsent draft when the thread closes (the sheet). */
 	draftKey?: string;
@@ -253,8 +258,9 @@ export function CoachThread(props: CoachThreadProps) {
 		return (
 			<div className="flex min-h-0 flex-1 flex-col">
 				{props.header([])}
-				<div className="min-h-0 flex-1 overflow-y-auto">
-					<div className={contentClass[props.variant]}>
+				{/* On a phone the empty state sits at the foot, right above the box. */}
+				<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+					<div className={cn(contentClass[props.variant], props.variant === "page" && "max-sm:mt-auto")}>
 						<Empty render={props.empty} send={(text) => void start(text)} />
 					</div>
 				</div>
@@ -998,9 +1004,12 @@ function AutoRemembered({ id, text, knowledge }: AutoRememberedProps) {
 
 type Upload = ChatAttachment & { size: number };
 
-type ComposerProps = Pick<CoachThreadProps, "placeholder" | "chips" | "privacy" | "draftKey" | "variant"> & {
+type ComposerProps = Pick<
+	CoachThreadProps,
+	"placeholder" | "chips" | "contextCount" | "privacy" | "privacyShort" | "draftKey" | "variant"
+> & {
 	streaming: boolean;
-	/** The conversation has messages: on a phone the privacy line then folds behind the lock. */
+	/** The conversation has messages: on a phone the short privacy line then leaves. */
 	started: boolean;
 	disabled: boolean;
 	ensureThread: () => Promise<string>;
@@ -1011,13 +1020,13 @@ type ComposerProps = Pick<CoachThreadProps, "placeholder" | "chips" | "privacy" 
 
 /**
  * A two-row box that grows to eight, with the context chips, attach and send (stop while writing). On a phone page it is
- * one row with a 44 px send, and the chips, attach and the privacy lock sit in one sideways row under it.
+ * one panel: the text on top, then attach, Context and a 44 px send. Context opens a sheet with the chips, the full
+ * privacy line and the quota.
  */
 function Composer(props: ComposerProps) {
 	const { i18n } = useLingui();
 	const id = useId();
-	const privacyId = useId();
-	const [privacyOpen, setPrivacyOpen] = useState(false);
+	const [contextOpen, setContextOpen] = useState(false);
 	const draft = useSessionDraft(props.draftKey ? `coach:${props.draftKey}` : null, "", (value) =>
 		typeof value === "string" ? value : undefined,
 	);
@@ -1144,104 +1153,121 @@ function Composer(props: ComposerProps) {
 		</Tooltip>
 	);
 
-	// Every AI action shows what it sends. On a phone, once the conversation has started, the line folds behind the lock.
-	const folded = compact && props.started;
+	const quotaLine = freeCoach ? (
+		<div className="flex flex-wrap items-center justify-between gap-2 text-[11px] leading-4 text-ink-3">
+			<span>
+				{freeCoach.remaining > 0 ? (
+					<Trans>{freeCoach.remaining} free AI Assistant messages left this week.</Trans>
+				) : paidCoach > 0 ? (
+					<Trans>{paidCoach} paid AI Assistant messages left.</Trans>
+				) : (
+					<Trans>Free AI Assistant messages are used up.</Trans>
+				)}
+			</span>
+			{noCoachLeft ? (
+				<Link
+					to="/dashboard/beli-kredit"
+					className="font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover"
+				>
+					<Trans>Buy AI Assistant messages</Trans>
+				</Link>
+			) : null}
+		</div>
+	) : null;
+
+	const textarea = (
+		<textarea
+			id={id}
+			value={text}
+			disabled={props.disabled}
+			placeholder={props.placeholder}
+			onChange={(event) => setText(event.target.value)}
+			onKeyDown={(event) => {
+				if (event.key === "Enter" && !event.shiftKey && !isImeComposing(event)) {
+					event.preventDefault();
+					void submit();
+				}
+				if (event.key === "Escape" && props.streaming) {
+					event.preventDefault();
+					props.onStop();
+				}
+			}}
+			className={cn(
+				"field-sizing-content w-full resize-none bg-transparent text-base leading-[22px] outline-none placeholder:text-ink-3 disabled:opacity-60",
+				compact
+					? "max-h-[132px] min-h-11 px-3.5 pt-3 pb-1"
+					: "max-h-[200px] min-h-[68px] px-4 pt-3 pb-1.5 md:text-[15px]",
+			)}
+		/>
+	);
+
+	const count = props.contextCount ?? 0;
+
+	if (compact)
+		return (
+			<div className="px-3 pt-1 pb-2.5">
+				<div className="grid gap-2">
+					{/* The quota lives in the Context sheet; it comes out only when nothing is left, with the way to buy more. */}
+					{noCoachLeft && quotaLine}
+					<div className="grid rounded-xl border border-line-2 bg-raised transition-colors duration-quick focus-within:border-accent">
+						<label htmlFor={id} className="sr-only">
+							<Trans>Message the AI assistant</Trans>
+						</label>
+						{textarea}
+						{attachmentChips.length > 0 && (
+							<div className="flex flex-wrap items-center gap-1.5 px-3 pb-1">{attachmentChips}</div>
+						)}
+						<div className="flex items-center gap-1 px-1.5 pb-1.5">
+							{attach}
+							<Button
+								variant="ghost"
+								size="sm"
+								onClick={() => setContextOpen(true)}
+								className="touch-target relative h-9 gap-1.5 text-ink-2"
+							>
+								<Icon name="sliders-horizontal" size={18} />
+								{count > 0 ? t`Context · ${count}` : t`Context`}
+							</Button>
+							<span className="flex-1" />
+							{send}
+						</div>
+					</div>
+					{!props.started && (props.privacyShort ?? props.privacy)}
+				</div>
+				<Sheet open={contextOpen} onOpenChange={setContextOpen}>
+					<SheetContent side="bottom" closeLabel={t`Close`} className="gap-0 pb-[env(safe-area-inset-bottom)]">
+						<div className="grid gap-4 overflow-y-auto overscroll-contain px-5 pt-2 pb-6">
+							<SheetTitle>
+								<Trans>Context</Trans>
+							</SheetTitle>
+							<div className="flex flex-wrap items-center gap-2">{props.chips}</div>
+							{props.privacy}
+							{quotaLine}
+						</div>
+					</SheetContent>
+				</Sheet>
+			</div>
+		);
 
 	return (
-		<div
-			className={page ? "border-t border-line px-6 py-3 max-sm:px-3 max-sm:pt-2 max-sm:pb-2.5" : "px-3.5 pt-2 pb-3.5"}
-		>
+		<div className={page ? "border-t border-line px-6 py-3" : "px-3.5 pt-2 pb-3.5"}>
 			<div className={cn("grid gap-2", page && "mx-auto w-full max-w-[720px]")}>
-				{freeCoach ? (
-					<div className="flex flex-wrap items-center justify-between gap-2 text-[11px] leading-4 text-ink-3">
-						<span>
-							{freeCoach.remaining > 0 ? (
-								<Trans>{freeCoach.remaining} free AI Assistant messages left this week.</Trans>
-							) : paidCoach > 0 ? (
-								<Trans>{paidCoach} paid AI Assistant messages left.</Trans>
-							) : (
-								<Trans>Free AI Assistant messages are used up.</Trans>
-							)}
-						</span>
-						{noCoachLeft ? (
-							<Link
-								to="/dashboard/beli-kredit"
-								className="font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover"
-							>
-								<Trans>Buy AI Assistant messages</Trans>
-							</Link>
-						) : null}
-					</div>
-				) : null}
-				<div
-					className={cn(
-						"rounded-xl border border-line-2 bg-raised transition-colors duration-quick focus-within:border-accent",
-						compact ? "flex items-end gap-1 p-1" : "grid",
-					)}
-				>
+				{quotaLine}
+				<div className="grid rounded-xl border border-line-2 bg-raised transition-colors duration-quick focus-within:border-accent">
 					<label htmlFor={id} className="sr-only">
 						<Trans>Message the AI assistant</Trans>
 					</label>
-					<textarea
-						id={id}
-						value={text}
-						disabled={props.disabled}
-						placeholder={props.placeholder}
-						onChange={(event) => setText(event.target.value)}
-						onKeyDown={(event) => {
-							if (event.key === "Enter" && !event.shiftKey && !isImeComposing(event)) {
-								event.preventDefault();
-								void submit();
-							}
-							if (event.key === "Escape" && props.streaming) {
-								event.preventDefault();
-								props.onStop();
-							}
-						}}
-						className={cn(
-							"field-sizing-content w-full resize-none bg-transparent text-base leading-[22px] outline-none placeholder:text-ink-3 disabled:opacity-60",
-							compact
-								? "max-h-[132px] min-h-11 min-w-0 flex-1 px-2.5 py-[11px]"
-								: "max-h-[200px] min-h-[68px] px-4 pt-3 pb-1.5 md:text-[15px]",
-						)}
-					/>
-					{compact ? (
-						send
-					) : (
-						<div className="flex items-end gap-1.5 px-3 pb-2.5">
-							<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-								{props.chips}
-								{attachmentChips}
-							</div>
-							{attach}
-							{send}
-						</div>
-					)}
-				</div>
-				{compact && (
-					<div className="-ms-3 flex items-center gap-0.5">
-						{/* The chips scroll sideways; the padding keeps their 44 px touch areas inside the scroller. */}
-						<div className="-my-2 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto py-2 ps-3 pe-1 [&>*]:shrink-0 [&>*]:whitespace-nowrap">
+					{textarea}
+					<div className="flex items-end gap-1.5 px-3 pb-2.5">
+						<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
 							{props.chips}
 							{attachmentChips}
 						</div>
 						{attach}
-						{folded && (
-							<IconButton
-								icon="lock"
-								label={t`What gets sent`}
-								size="icon-sm"
-								aria-expanded={privacyOpen}
-								aria-controls={privacyId}
-								className="touch-target relative text-ink-3 aria-expanded:text-ink"
-								onClick={() => setPrivacyOpen((open) => !open)}
-							/>
-						)}
+						{send}
 					</div>
-				)}
-				<div id={privacyId} hidden={folded && !privacyOpen}>
-					{props.privacy}
 				</div>
+				{props.privacy}
 			</div>
 		</div>
 	);

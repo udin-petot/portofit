@@ -2358,10 +2358,6 @@ msgstr "Kembali penuh {resetLabel}."
 msgid "Back to now"
 msgstr "Kembali ke sekarang"
 
-#: src/features/career/coach.tsx
-msgid "Back to Prepare"
-msgstr "Kembali ke Persiapan"
-
 #. Action returning the visitor to the sign-in page after a failed sign-in
 #. Secondary navigation button on 2FA verification screen
 #: src/features/auth/layout.tsx
@@ -3021,6 +3017,7 @@ msgstr "ID Klien"
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/invoice-sheet.tsx
 #: src/features/billing/payment-dialog.tsx
+#: src/features/career/coach-thread.tsx
 #: src/features/career/coach.tsx
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
@@ -3325,6 +3322,14 @@ msgstr "Konten ditata dalam bentuk kisi."
 #: src/features/billing/payment-dialog.tsx
 msgid "Contents"
 msgstr "Isi"
+
+#: src/features/career/coach-thread.tsx
+msgid "Context"
+msgstr "Konteks"
+
+#: src/features/career/coach-thread.tsx
+msgid "Context · {count}"
+msgstr "Konteks · {count}"
 
 #. Final action button after saving backup codes
 #. Primary action button to proceed to next step in two-factor setup
@@ -6373,6 +6378,10 @@ msgstr "Pewawancara"
 msgid "Interviews and follow-ups by date."
 msgstr "Wawancara dan susulan menurut tanggal."
 
+#: src/features/career/coach.tsx
+msgid "into an interview story"
+msgstr "jadi cerita wawancara"
+
 #: src/features/billing/invoice-sheet.tsx
 msgid "Invoice"
 msgstr "Invoice"
@@ -7412,6 +7421,10 @@ msgstr "Cocokkan “{0}”"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Match against a job"
 msgstr "Cocokkan dengan pekerjaan"
+
+#: src/features/career/coach.tsx
+msgid "Match opportunities"
+msgstr "Cocokkan peluang"
 
 #: src/features/command-palette/pages/preferences/theme.tsx
 msgid "Match system theme"
@@ -9203,6 +9216,10 @@ msgstr "Pilih ikon"
 #: src/features/homepage/design.tsx
 msgid "Pick from {templateCount} templates, then set the type, color and spacing. The words stay put, so try as many looks as you like."
 msgstr "Pilih dari {templateCount} templat, lalu atur font, warna, dan spasi. Teks kamu tetap sama, jadi cobalah desain sebanyak yang kamu suka."
+
+#: src/features/career/coach.tsx
+msgid "Pick interview answers"
+msgstr "Pilih jawaban wawancara"
 
 #: src/features/ats-checker/messages.ts
 msgid "Pick one format and use it everywhere."
@@ -13187,6 +13204,14 @@ msgstr "Judul"
 msgid "To"
 msgstr "Ke"
 
+#: src/features/career/coach.tsx
+msgid "to my priorities"
+msgstr "dengan prioritasku"
+
+#: src/features/career/coach.tsx
+msgid "to practise first"
+msgstr "yang perlu dilatih dulu"
+
 #. Hero headline, line 3 of 4: “Resume-mu, / disesuaikan / ke lowongan / incaranmu.”
 #: src/features/homepage/hero.tsx
 msgid "to the job"
@@ -13332,6 +13357,10 @@ msgstr "Coba pembuka ini"
 #: src/libs/locale.ts
 msgid "Turkish"
 msgstr "Turki"
+
+#: src/features/career/coach.tsx
+msgid "Turn an accomplishment"
+msgstr "Ubah pencapaian"
 
 #: src/features/ats-checker/messages.ts
 msgid "Turn off discretionary ligatures when exporting."
@@ -14139,10 +14168,6 @@ msgstr "AI PortoFit bisa apa saja?"
 msgid "What formats can I download?"
 msgstr "Format apa yang bisa saya unduh?"
 
-#: src/features/career/coach-thread.tsx
-msgid "What gets sent"
-msgstr "Apa yang dikirim"
-
 #: src/features/resume/editor/write/add-section.tsx
 msgid "What goes in it?"
 msgstr "Apa isinya?"
@@ -14796,6 +14821,10 @@ msgstr "Margin halaman kamu terlalu sempit."
 #: src/features/career/coach.tsx
 msgid "your message"
 msgstr "pesan kamu"
+
+#: src/features/career/coach.tsx
+msgid "Your message and the context you switched on go to {connection}."
+msgstr "Pesanmu dan konteks yang aktif dikirim ke {connection}."
 
 #: src/features/assistant/conversation.tsx
 msgid "Your message is kept."

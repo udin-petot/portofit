@@ -281,6 +281,16 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 		</PrivacyLine>
 	);
 
+	// Phones show one short line under the box until the first message; the full line is in the Context sheet. While
+	// Knowledge is loading or failed, the full line (which says so) shows instead.
+	const privacyShort =
+		chips.memory && (knowledge.isError || knowledge.isPending) ? undefined : (
+			<PrivacyLine>{t`Your message and the context you switched on go to ${connection}.`}</PrivacyLine>
+		);
+	const contextCount = [chips.application, chips.memory, chips.web, offerIds.length > 0 && chips.offers].filter(
+		Boolean,
+	).length;
+
 	const contextChips = (
 		<>
 			{chips.memory && knowledge.isError && <CareerLoadError onRetry={knowledge.retry} />}
@@ -326,35 +336,32 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 		/>
 	);
 
-	// Phones: the chat takes the screen under one thin bar, which also stands in for Prepare's header and tabs.
+	// Phones: the chat takes the screen under one thin bar, which also stands in for Prepare's header and tabs. The tab
+	// bar's Prepare leads back, so the bar holds history, the page's name and a new conversation.
 	const phoneHeader = (
-		<header className="flex h-12 shrink-0 items-center gap-1 border-b border-line px-1">
-			<Link
-				to="/dashboard/career"
-				aria-label={t`Back to Prepare`}
-				className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "touch-target relative text-ink-2")}
-			>
-				<Icon name="arrow-left" size={20} />
-			</Link>
-			<h1 className="me-auto min-w-0 truncate text-base font-semibold">
-				<Trans>AI Assistant</Trans>
-			</h1>
-			{connectionChip}
+		<header className="grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-line px-1">
 			<IconButton
 				icon="clock-counter-clockwise"
 				label={t`Conversations`}
 				size="icon"
-				className="touch-target relative text-ink-2"
+				iconSize={22}
+				className="touch-target relative justify-self-start text-ink-2"
 				onClick={() => setRailOpen(true)}
 			/>
-			<Link
-				to="/dashboard/career/asisten/{-$conversationId}"
-				params={{ conversationId: undefined }}
-				aria-label={t`New conversation`}
-				className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "touch-target relative text-ink-2")}
-			>
-				<Icon name="note-pencil" size={20} />
-			</Link>
+			<h1 className="min-w-0 truncate text-base font-semibold">
+				<Trans>AI Assistant</Trans>
+			</h1>
+			<div className="flex min-w-0 items-center justify-end gap-1">
+				{connectionChip}
+				<Link
+					to="/dashboard/career/asisten/{-$conversationId}"
+					params={{ conversationId: undefined }}
+					aria-label={t`New conversation`}
+					className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "touch-target relative text-ink-2")}
+				>
+					<Icon name="note-pencil" size={22} />
+				</Link>
+			</div>
 		</header>
 	);
 
@@ -480,12 +487,15 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 							header={header}
 							empty={(send) => (
 								<EmptyState
+									compact={phone}
 									disabled={noProvider || (chips.memory && (knowledge.isPending || knowledge.isError))}
 									onPick={send}
 								/>
 							)}
 							chips={contextChips}
+							contextCount={contextCount}
 							privacy={privacy}
+							privacyShort={privacyShort}
 							placeholder={t`Ask about your next career step…`}
 							disabled={noProvider || (chips.memory && (knowledge.isPending || knowledge.isError))}
 							variant="page"
@@ -497,17 +507,48 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 	);
 }
 
-type EmptyStateProps = { disabled: boolean; onPick: (text: string) => void };
+type EmptyStateProps = { compact?: boolean; disabled: boolean; onPick: (text: string) => void };
 
-function EmptyState({ disabled, onPick }: EmptyStateProps) {
-	const starters: Array<{ icon: IconName; text: string }> = [
-		{ icon: "list-magnifying-glass", text: t`Which opportunities best match my priorities?` },
+function EmptyState({ compact = false, disabled, onPick }: EmptyStateProps) {
+	// `title` and `rest` are the short phone card; picking one still sends the full `text`.
+	const starters: Array<{ icon: IconName; text: string; title: string; rest: string }> = [
+		{
+			icon: "list-magnifying-glass",
+			text: t`Which opportunities best match my priorities?`,
+			title: t`Match opportunities`,
+			rest: t`to my priorities`,
+		},
 		{
 			icon: "list-numbers",
 			text: t`Help me turn an accomplishment into a Situation, Task, Action, Result and Reflection story.`,
+			title: t`Turn an accomplishment`,
+			rest: t`into an interview story`,
 		},
-		{ icon: "user-sound", text: t`What interview answers should I practise?` },
+		{
+			icon: "user-sound",
+			text: t`What interview answers should I practise?`,
+			title: t`Pick interview answers`,
+			rest: t`to practise first`,
+		},
 	];
+	// Phones: no heading, just one row of short starters right above the box; it scrolls sideways.
+	if (compact)
+		return (
+			<div className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4">
+				{starters.map((starter) => (
+					<button
+						key={starter.icon}
+						type="button"
+						disabled={disabled}
+						onClick={() => onPick(starter.text)}
+						className="grid shrink-0 gap-0.5 rounded-xl border border-line bg-raised px-3.5 py-3 text-start text-sm leading-5 shadow-e1 transition-[box-shadow,scale] duration-quick ease-enter enabled:active:scale-[0.98] disabled:opacity-60"
+					>
+						<span className="font-semibold whitespace-nowrap">{starter.title}</span>
+						<span className="whitespace-nowrap text-ink-2">{starter.rest}</span>
+					</button>
+				))}
+			</div>
+		);
 	return (
 		<div className="grid gap-6 pt-[clamp(0px,6vh,48px)]">
 			<div className="grid gap-3">
