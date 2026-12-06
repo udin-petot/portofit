@@ -18,10 +18,11 @@ test.describe("template preview on a phone", () => {
 		await expect(page.getByRole("link", { name: "PortoFit - Go to homepage" })).toBeVisible();
 	});
 
-	test("shows every page of a two-page sample", async ({ page }) => {
+	// Klasik's sample used to spill "Inggris / Menengah" onto a second page; the sample now fits one page everywhere.
+	test("shows the sample on a single page", async ({ page }) => {
 		await page.goto("/templates/klasik");
 
-		await expect(page.getByRole("img", { name: /^Klasik template, page \d$/ })).toHaveCount(2);
+		await expect(page.getByRole("img", { name: /^Klasik template, page \d$/ })).toHaveCount(1);
 	});
 });
 

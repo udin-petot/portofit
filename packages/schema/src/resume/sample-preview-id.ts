@@ -10,14 +10,15 @@ const list = (...items: string[]) => `<ul>${items.map((item) => `<li>${item}</li
 /**
  * The CV the template gallery shows: the same invented persona as the starting example, filled out to a full page the
  * way Indonesian job seekers write theirs (three jobs with results, skills by category, a BNSP certificate), so every
- * thumbnail looks like a finished CV. New users still start from the shorter `indonesianSampleResumeData`.
+ * thumbnail looks like a finished CV. It is sized to fit one page on every listed template; a longer one spilled a
+ * line or a section onto a near-empty second page. New users still start from the shorter `indonesianSampleResumeData`.
  */
 export const indonesianPreviewResumeData: ResumeData = (() => {
 	const data = structuredClone(indonesianSampleResumeData);
 
 	data.basics.headline = "Staf Administrasi & Operasional";
 	data.summary.content =
-		"<p>Staf administrasi dengan 4 tahun pengalaman mengelola arsip, jadwal, dan anggaran operasional kantor. Terbiasa dengan Excel dan Google Workspace, rapi dalam dokumentasi, dan nyaman berkoordinasi lintas tim. Bersertifikat BNSP bidang administrasi perkantoran.</p>";
+		"<p>Staf administrasi dengan 4 tahun pengalaman mengelola arsip, jadwal, dan anggaran operasional kantor. Terbiasa dengan Excel dan Google Workspace, serta bersertifikat BNSP bidang administrasi perkantoran.</p>";
 
 	data.sections.experience.items = [
 		{
@@ -33,7 +34,6 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 				"Mengelola arsip digital 1.200 dokumen dan menyusun prosedur penamaan yang dipakai seluruh tim.",
 				"Menyiapkan jadwal rapat direksi, korespondensi vendor, dan rekap belanja kantor bulanan.",
 				"Memangkas waktu pengajuan reimburse dari 5 hari menjadi 2 hari dengan formulir Google Forms.",
-				"Mendampingi 6 karyawan baru dalam proses administrasi dan inventaris perangkat.",
 			),
 			roles: [],
 		},
@@ -48,7 +48,6 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 			website: noWebsite,
 			description: list(
 				"Mendata 1.200 pendaftar acara, mencocokkan pembayaran, dan mengirim konfirmasi ke peserta.",
-				"Merapikan surat masuk dan keluar ke dalam arsip digital departemen.",
 				"Menyusun laporan kas kecil mingguan tanpa selisih selama 18 bulan.",
 			),
 			roles: [],
@@ -62,10 +61,7 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 			period: "Januari 2021 – Maret 2021",
 			dates: { start: "2021-01", end: "2021-03", present: false },
 			website: noWebsite,
-			description: list(
-				"Melayani permohonan surat keterangan warga dan mencatatnya di buku register.",
-				"Membantu digitalisasi 800 berkas kependudukan ke spreadsheet.",
-			),
+			description: list("Membantu digitalisasi 800 berkas kependudukan ke spreadsheet."),
 			roles: [],
 		},
 	];
@@ -101,16 +97,6 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 			level: 3,
 			keywords: ["Kas kecil", "Rekap anggaran", "Reimburse"],
 		},
-		{
-			id: "a3c7f2d8-9b0e-4f1a-9c2d-3e4f5a6b7c8d",
-			hidden: false,
-			icon: "chat-text",
-			iconColor: "",
-			name: "Komunikasi",
-			proficiency: "Menengah",
-			level: 3,
-			keywords: ["Koordinasi lintas tim", "Layanan vendor", "Pelayanan publik"],
-		},
 	];
 
 	data.sections.languages.items = [
@@ -134,16 +120,11 @@ export const indonesianPreviewResumeData: ResumeData = (() => {
 			website: noWebsite,
 			description: "",
 		},
-		{
-			id: "e7a1d6b2-3f4c-4d5e-9a6b-7c8d9e0f1a2b",
-			hidden: false,
-			title: "Microsoft Office Specialist: Excel Associate",
-			issuer: "Microsoft",
-			date: "Oktober 2024",
-			website: noWebsite,
-			description: "",
-		},
 	];
+
+	// Four years of work speak for themselves, and without projects the CV fits one page on every listed template
+	// (apps/web/src/features/templates/preview-pages.ts).
+	data.sections.projects.items = [];
 
 	data.metadata.layout.pages = [
 		{
