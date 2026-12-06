@@ -531,22 +531,31 @@ function EmptyState({ compact = false, disabled, onPick }: EmptyStateProps) {
 			rest: t`to practise first`,
 		},
 	];
-	// Phones: no heading, just one row of short starters right above the box; it scrolls sideways.
+	// Phones: the question alone in the middle of the empty space, and one row of short starters right above the box
+	// that scrolls sideways.
 	if (compact)
 		return (
-			<div className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4">
-				{starters.map((starter) => (
-					<button
-						key={starter.icon}
-						type="button"
-						disabled={disabled}
-						onClick={() => onPick(starter.text)}
-						className="grid shrink-0 gap-0.5 rounded-xl border border-line bg-raised px-3.5 py-3 text-start text-sm leading-5 shadow-e1 transition-[box-shadow,scale] duration-quick ease-enter enabled:active:scale-[0.98] disabled:opacity-60"
-					>
-						<span className="font-semibold whitespace-nowrap">{starter.title}</span>
-						<span className="whitespace-nowrap text-ink-2">{starter.rest}</span>
-					</button>
-				))}
+			<div className="flex flex-col gap-4">
+				<div className="grid flex-1 place-content-center justify-items-center gap-3 text-center">
+					<Icon name="sparkle" size={28} className="text-accent-text" />
+					<h2 className="font-display text-2xl leading-8 font-medium">
+						<Trans>What are you working on?</Trans>
+					</h2>
+				</div>
+				<div className="-mx-4 flex [scrollbar-width:none] gap-2 overflow-x-auto px-4">
+					{starters.map((starter) => (
+						<button
+							key={starter.icon}
+							type="button"
+							disabled={disabled}
+							onClick={() => onPick(starter.text)}
+							className="grid shrink-0 gap-0.5 rounded-xl border border-line bg-raised px-3.5 py-3 text-start text-sm leading-5 shadow-e1 transition-[box-shadow,scale] duration-quick ease-enter enabled:active:scale-[0.98] disabled:opacity-60"
+						>
+							<span className="font-semibold whitespace-nowrap">{starter.title}</span>
+							<span className="whitespace-nowrap text-ink-2">{starter.rest}</span>
+						</button>
+					))}
+				</div>
 			</div>
 		);
 	return (

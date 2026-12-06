@@ -4,7 +4,8 @@ import { expect, test } from "../fixtures/test";
 
 // D-14: on a 390 px phone the AI Assistant left the messages 314 px of an 844 px screen and the page itself scrolled,
 // under Prepare's title, its tabs and three chips that wrapped onto their own rows. On phones the chat now takes the
-// screen: history, the title and a new conversation in one bar, starters in one row above the box, and the context,
+// screen: history, the title and a new conversation in one bar, a greeting in the middle of a new chat, starters in
+// one row above the box, and the context,
 // the full privacy line and the quota in a Context sheet; one short privacy line stays until the first message.
 
 let stub: Awaited<ReturnType<typeof startAiStub>> | undefined;
@@ -56,14 +57,16 @@ test.describe("AI Assistant on a phone", () => {
 		// The page fits the screen above the tab bar; only the messages scroll.
 		expect(await overflowOf(page)).toBeLessThanOrEqual(0);
 
-		// The starters sit in one row right above the box, without the big heading.
-		await expect(page.getByRole("heading", { name: "What are you working on?" })).toBeHidden();
+		// A new chat greets in the middle of the empty space; the starters sit in one row right above the box.
+		const greeting = await page.getByRole("heading", { name: "What are you working on?" }).boundingBox();
 		const starters = page.getByRole("button", { name: /^(Match opportunities|Turn an accomplishment|Pick interview)/ });
 		await expect(starters).toHaveCount(3);
 		const starterBoxes = await Promise.all((await starters.all()).map((starter) => starter.boundingBox()));
 		expect(new Set(starterBoxes.map((box) => Math.round(box?.y ?? -1))).size).toBe(1);
 		const box = await composerOf(page).boundingBox();
 		expect((box?.y ?? 0) - ((starterBoxes[0]?.y ?? 0) + (starterBoxes[0]?.height ?? 0))).toBeLessThan(48);
+		const middle = (48 + (starterBoxes[0]?.y ?? 0)) / 2;
+		expect(Math.abs((greeting?.y ?? 0) + (greeting?.height ?? 0) / 2 - middle)).toBeLessThan(60);
 
 		const send = await page.getByRole("button", { name: "Send" }).boundingBox();
 		expect(send?.width).toBeGreaterThanOrEqual(44);

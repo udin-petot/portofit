@@ -258,9 +258,14 @@ export function CoachThread(props: CoachThreadProps) {
 		return (
 			<div className="flex min-h-0 flex-1 flex-col">
 				{props.header([])}
-				{/* On a phone the empty state sits at the foot, right above the box. */}
+				{/* On a phone the empty state fills the space: a greeting in the middle, the starters right above the box. */}
 				<div className="flex min-h-0 flex-1 flex-col overflow-y-auto">
-					<div className={cn(contentClass[props.variant], props.variant === "page" && "max-sm:mt-auto")}>
+					<div
+						className={cn(
+							contentClass[props.variant],
+							props.variant === "page" && "max-sm:flex-1 max-sm:content-stretch",
+						)}
+					>
 						<Empty render={props.empty} send={(text) => void start(text)} />
 					</div>
 				</div>
