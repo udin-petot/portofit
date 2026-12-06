@@ -178,11 +178,13 @@ export const tabLabel = (tab: WorkspaceTab) =>
 		saved: t({ message: "Saved", context: "Application workspace tab: earlier results kept for this job" }),
 	})[tab];
 
-/** One plain sentence under the tabs: what the selected place is for. */
-export const tabHint = (tab: WorkspaceTab) =>
+/** One plain sentence under the tabs: what the selected place is for. Once sent, Apply only keeps what was written. */
+export const tabHint = (tab: WorkspaceTab, sent = false) =>
 	({
 		fit: t`Compare the posting with your experience before you apply.`,
-		apply: t`Write the answers and check the files you will send.`,
+		apply: sent
+			? t`The answers you wrote for this application, to copy or reuse.`
+			: t`Write the answers and check the files you will send.`,
 		prepare: t`Plan the interview with a short checklist and questions to ask.`,
 		practise: t`Rehearse an answer and get feedback on what you actually said.`,
 		debrief: t`Record what the interviewer asked while it is still fresh.`,

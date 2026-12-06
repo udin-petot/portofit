@@ -267,3 +267,19 @@ it("opens a sent application on Prepare, not on the Apply checklist", async () =
 	expect(await screen.findByRole("tab", { name: "Prepare", selected: true })).toBeTruthy();
 	expect(screen.getByRole("tab", { name: "Apply" })).toHaveAttribute("aria-selected", "false");
 });
+
+it("describes Apply as what was written, not what will be sent, once the application is sent", async () => {
+	const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+	clients.push(client);
+	client.setQueryData(["application"], { ...application, status: "applied" });
+	client.setQueryData(["workspace"], structuredClone(current));
+	render(
+		<QueryClientProvider client={client}>
+			<I18nProvider i18n={i18n}>
+				<Workspace applicationId={application.id} tab="apply" search={{}} />
+			</I18nProvider>
+		</QueryClientProvider>,
+	);
+	expect(await screen.findByText("The answers you wrote for this application, to copy or reuse.")).toBeTruthy();
+	expect(screen.queryByText("Write the answers and check the files you will send.")).toBeNull();
+});
