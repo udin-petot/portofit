@@ -251,3 +251,19 @@ it("explains a missing linked document during loading and offers retry after fai
 	fireEvent.click(screen.getByRole("button", { name: "Try again" }));
 	await waitFor(() => expect(screen.getByRole("link", { name: /Harbor resume/ })).toBeTruthy());
 });
+
+it("opens a sent application on Prepare, not on the Apply checklist", async () => {
+	const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+	clients.push(client);
+	client.setQueryData(["application"], { ...application, status: "applied" });
+	client.setQueryData(["workspace"], structuredClone(current));
+	render(
+		<QueryClientProvider client={client}>
+			<I18nProvider i18n={i18n}>
+				<Workspace applicationId={application.id} tab={undefined} search={{}} />
+			</I18nProvider>
+		</QueryClientProvider>,
+	);
+	expect(await screen.findByRole("tab", { name: "Prepare", selected: true })).toBeTruthy();
+	expect(screen.getByRole("tab", { name: "Apply" })).toHaveAttribute("aria-selected", "false");
+});

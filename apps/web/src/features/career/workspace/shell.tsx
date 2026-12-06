@@ -90,8 +90,8 @@ function defaultTab(application: Application, now: Date): WorkspaceTab {
 	switch (application.status) {
 		case "saved":
 			return "fit";
+		// Sent: the form is done, what comes next is getting ready for the call.
 		case "applied":
-			return "apply";
 		case "screening":
 		case "interview":
 			return ended ? "debrief" : "prepare";
