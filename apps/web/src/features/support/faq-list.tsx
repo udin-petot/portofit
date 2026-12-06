@@ -11,19 +11,12 @@ const TOPIC_ORDER: SupportTopic[] = ["refund", "pembayaran", "kredit", "akun"];
 
 type Props = {
 	items?: readonly SupportFaq[];
-	priceLine?: string | undefined;
 };
 
 /** Daftar FAQ dari sumber yang sama dengan prompt CS, supaya jawaban halaman dan jawaban AI tidak berbeda. */
-export function FaqList({ items = SUPPORT_FAQ, priceLine }: Props) {
+export function FaqList({ items = SUPPORT_FAQ }: Props) {
 	return (
 		<div className="grid gap-10">
-			{/*
-			 * The price line fills in once the plans arrive, so its space is reserved: an empty line of text pushing the
-			 * whole FAQ list down is a layout shift of its own (0.09 CLS on a phone). A page without a price line passes
-			 * nothing, and nothing is reserved.
-			 */}
-			{priceLine === undefined ? null : <p className="min-h-[5.25rem] text-[15px] leading-7 text-ink-2">{priceLine}</p>}
 			{TOPIC_ORDER.map((topic) => {
 				const entries = items.filter((item) => item.topic === topic);
 				if (entries.length === 0) return null;
