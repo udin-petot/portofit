@@ -4,8 +4,7 @@ import { expect, test } from "../fixtures/test";
 test("fresh account prepares a linked blank resume and selects only submitted attachments", async ({
 	authPage: page,
 }) => {
-	await page.goto("/dashboard/applications");
-	await page.getByRole("button", { name: "Save job", exact: true }).first().click();
+	await page.goto("/dashboard/applications?create=saved");
 	const save = page.getByRole("dialog", { name: "Save a job", exact: true });
 	await save.getByLabel("Job link or posting text").fill("Write useful software for Fresh Company.");
 	await save.getByLabel("Role", { exact: true }).fill("Engineer");
@@ -26,6 +25,8 @@ test("fresh account prepares a linked blank resume and selects only submitted at
 	});
 	await expect(attachment).toBeOK();
 	await page.goto("/dashboard/applications");
+	// A saved job stays out of the applications list until it is applied to; the toolbar shows it.
+	await page.getByRole("button", { name: "Saved jobs", exact: true }).click();
 	await page.getByText("Engineer", { exact: true }).first().click();
 	await page.getByRole("button", { name: "Mark as applied", exact: true }).click();
 	const confirm = page.getByRole("dialog", { name: "Mark as applied", exact: true });
@@ -44,8 +45,7 @@ test("save, manually prepare a copy, and confirm submitted documents without ser
 	// oxlint-disable-next-line typescript/no-non-null-assertion -- The dashboard fixture waits for the builder URL before returning.
 	const baseId = new URL(page.url()).pathname.split("/").at(-1)!;
 	const original = await (await page.request.get(`/api/openapi/resumes/${baseId}`)).json();
-	await page.goto("/dashboard/applications");
-	await page.getByRole("button", { name: "Save job", exact: true }).first().click();
+	await page.goto("/dashboard/applications?create=saved");
 	const save = page.getByRole("dialog", { name: "Save a job", exact: true });
 	await save
 		.getByLabel("Job link or posting text")
@@ -74,6 +74,8 @@ test("save, manually prepare a copy, and confirm submitted documents without ser
 	expect((await (await page.request.get(`/api/openapi/resumes/${baseId}`)).json()).data).toEqual(original.data);
 
 	await page.goto("/dashboard/applications");
+	// A saved job stays out of the applications list until it is applied to; the toolbar shows it.
+	await page.getByRole("button", { name: "Saved jobs", exact: true }).click();
 	await page.getByText("Engineer", { exact: true }).first().click();
 	await page.getByRole("button", { name: "Mark as applied", exact: true }).click();
 	const confirm = page.getByRole("dialog", { name: "Mark as applied", exact: true });
@@ -106,8 +108,7 @@ test("save, manually prepare a copy, and confirm submitted documents without ser
 test("unreadable link preserves fields and source while offering immediate paste recovery", async ({
 	authPage: page,
 }) => {
-	await page.goto("/dashboard/applications");
-	await page.getByRole("button", { name: "Save job", exact: true }).first().click();
+	await page.goto("/dashboard/applications?create=saved");
 	const dialog = page.getByRole("dialog", { name: "Save a job", exact: true });
 	const source = "https://127.0.0.1/job";
 	await dialog.getByLabel("Job link or posting text").fill(source);
@@ -134,8 +135,7 @@ test("unreadable link preserves fields and source while offering immediate paste
 test("pasted descriptions announce clipping before preparation and preserve bounded evidence", async ({
 	authPage: page,
 }) => {
-	await page.goto("/dashboard/applications");
-	await page.getByRole("button", { name: "Save job", exact: true }).first().click();
+	await page.goto("/dashboard/applications?create=saved");
 	const dialog = page.getByRole("dialog", { name: "Save a job", exact: true });
 	await dialog.getByLabel("Job link or posting text").fill("Description ".repeat(2000));
 	await expect(dialog.getByRole("alert")).toContainText("clipped or incomplete");
