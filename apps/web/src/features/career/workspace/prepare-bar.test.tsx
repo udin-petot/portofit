@@ -50,17 +50,15 @@ it("shows what one credit buys even before the resume and posting are there", ()
 	renderBar({ resumeId: null, jobDescription: null });
 
 	expect(screen.getByText(/One credit: a tailored resume, a cover letter, and a match score/)).toBeVisible();
-	expect(screen.getByText("Still needed:")).toBeVisible();
 	expect(screen.queryByRole("button", { name: /Prepare this application/ })).not.toBeInTheDocument();
 });
 
-it("links a resume through the new-document copy step for this application", () => {
+it("leaves a missing resume to the next-step bar instead of repeating it", () => {
 	renderBar({ resumeId: null, jobDescription: "Posting" });
 
-	fireEvent.click(screen.getByRole("button", { name: /Link a resume/ }));
-
-	expect(openDialog).toHaveBeenCalledWith("document.new", { step: "copy", applicationId: "app-1" });
-	expect(screen.queryByRole("button", { name: /Add the job posting/ })).not.toBeInTheDocument();
+	expect(screen.queryByRole("button", { name: /Link a resume/ })).not.toBeInTheDocument();
+	expect(screen.queryByText("Still needed:")).not.toBeInTheDocument();
+	expect(screen.queryByRole("button", { name: /Prepare this application/ })).not.toBeInTheDocument();
 });
 
 it("leaves a missing posting to the workspace's own notice instead of repeating it", () => {

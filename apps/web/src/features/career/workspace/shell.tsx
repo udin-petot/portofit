@@ -31,6 +31,7 @@ import { PractiseTab } from "./practise";
 import { PrepareTab } from "./prepare";
 import { PrepareBar } from "./prepare-bar";
 import { SavedTab } from "./saved";
+import { useDialogStore } from "@/dialogs/store";
 import { ApplicationNotes } from "@/features/applications/components/application-notes";
 import { InterviewDialog } from "@/features/applications/components/interview-dialog";
 import { buildIcs } from "@/features/applications/ics";
@@ -424,6 +425,7 @@ type NextStepBarProps = {
  * Tab lain tetap ada, tapi pengguna baru tidak perlu menebak harus mulai dari mana.
  */
 function NextStepBar({ application, tab, interview, now, go, onAddInterview }: NextStepBarProps) {
+	const openDialog = useDialogStore((state) => state.openDialog);
 	if (application.status === "closed") return null;
 
 	// Di tahap tawaran, langkah berikutnya bukan melamar lagi, tapi membaca balasan dan memutuskan.
@@ -458,9 +460,9 @@ function NextStepBar({ application, tab, interview, now, go, onAddInterview }: N
 			<Bar
 				icon="file-text"
 				title={t`No files yet`}
-				why={t`A tailored resume and a cover letter are one click on the Prepare tab.`}
-				action={t`Prepare files`}
-				run={() => go("prepare")}
+				why={t`Link the resume you'll send. One credit can then tailor it and write the cover letter.`}
+				action={t`Link a resume`}
+				run={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
 			/>
 		);
 	}

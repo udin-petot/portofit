@@ -7,7 +7,6 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
-import { useDialogStore } from "@/dialogs/store";
 import { showApplicationCreditNeeded } from "@/features/billing/credit-toast";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
@@ -19,13 +18,12 @@ type PrepareBarProps = {
 
 /**
  * Satu tombol, satu kredit: CV disesuaikan, surat lamaran, dan skor kecocokan.
- * Selalu tampil sampai lamaran dikirim, supaya pengguna tahu apa yang bisa dibeli di sini. Kalau CV belum ada, bar
- * menyebutnya dengan tombol untuk menautkan. Lowongan yang belum ada sudah disebut sekali oleh ruang kerja (bar langkah
- * berikutnya, atau kartu tempel di tab Lamar), jadi di sini bar cuma tidak menawarkan Siapkan yang tidak mungkin jalan.
+ * Selalu tampil sampai lamaran dikirim, supaya pengguna tahu apa yang bisa dibeli di sini. CV atau lowongan yang belum
+ * ada sudah disebut sekali oleh ruang kerja (bar langkah berikutnya, atau kartu tempel di tab Lamar), jadi di sini bar
+ * cuma tidak menawarkan Siapkan yang tidak mungkin jalan.
  */
 export function PrepareBar({ application, className }: PrepareBarProps) {
 	const navigate = useNavigate();
-	const openDialog = useDialogStore((state) => state.openDialog);
 	const balances = useQuery(orpc.billing.balances.queryOptions());
 	const prepare = useMutation(orpc.applications.ai.prepare.mutationOptions());
 
@@ -81,21 +79,7 @@ export function PrepareBar({ application, className }: PrepareBarProps) {
 					</>
 				) : null}
 			</p>
-			{needsResume ? (
-				<div className="flex flex-wrap items-center gap-2">
-					<span className="text-xs text-ink-2">
-						<Trans>Still needed:</Trans>
-					</span>
-					<Button
-						size="sm"
-						variant="secondary"
-						onClick={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
-					>
-						<Icon name="copy" size={16} />
-						<Trans>Link a resume</Trans>
-					</Button>
-				</div>
-			) : needsPosting ? null : (
+			{needsResume || needsPosting ? null : (
 				<Button size="sm" loading={prepare.isPending} onClick={() => void run()}>
 					<Icon name="sparkle" size={16} />
 					{prepare.isPending ? <Trans>Preparing…</Trans> : <Trans>Prepare this application</Trans>}

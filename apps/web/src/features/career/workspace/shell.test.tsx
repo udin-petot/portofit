@@ -17,6 +17,11 @@ const api = vi.hoisted(() => ({
 	documents: vi.fn(),
 	save: vi.fn(),
 	navigate: vi.fn(),
+	openDialog: vi.fn(),
+}));
+vi.mock("@/dialogs/store", () => ({
+	useDialogStore: (select: (state: { openDialog: typeof api.openDialog }) => unknown) =>
+		select({ openDialog: api.openDialog }),
 }));
 vi.mock("@/libs/orpc/client", () => {
 	const endpoint = (name: string, queryFn = async (): Promise<unknown> => [], mutationFn = vi.fn()) => ({
@@ -303,4 +308,24 @@ it.each([
 	expect(screen.queryByRole("button", { name: /Add the job posting/ })).toBeNull();
 	if (tab === "apply") expect(screen.queryByRole("button", { name: "Paste the posting" })).toBeNull();
 	else expect(screen.getByRole("button", { name: "Paste the posting" })).toBeTruthy();
+});
+
+it("asks for a resume once, with a button that links one", async () => {
+	const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+	clients.push(client);
+	client.setQueryData(["application"], { ...application, jobDescription: "A posting long enough to read." });
+	client.setQueryData(["workspace"], structuredClone(current));
+	render(
+		<QueryClientProvider client={client}>
+			<I18nProvider i18n={i18n}>
+				<Workspace applicationId={application.id} tab="fit" search={{}} />
+			</I18nProvider>
+		</QueryClientProvider>,
+	);
+	expect(await screen.findByText("No files yet")).toBeTruthy();
+	expect(screen.queryByRole("button", { name: "Prepare files" })).toBeNull();
+	expect(screen.queryByText("Still needed:")).toBeNull();
+	expect(screen.getAllByRole("button", { name: /Link a resume/ })).toHaveLength(1);
+	fireEvent.click(screen.getByRole("button", { name: /Link a resume/ }));
+	expect(api.openDialog).toHaveBeenCalledWith("document.new", { step: "copy", applicationId: application.id });
 });
