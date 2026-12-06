@@ -125,8 +125,13 @@
 	--color-graphite: var(--graphite);
 }
 
-.landing {
+:root {
+	/* The side padding of the public pages. The template gallery and previews use it too, outside `.landing`; defined
+	   only there, it was unset on those pages and their content sat against the screen edge. */
 	--gutter: clamp(18px, 3vw, 44px);
+}
+
+.landing {
 	--paper-shadow:
 		0 1px 2px oklch(0.2 0.01 95 / 0.12), 0 40px 80px -30px oklch(0.2 0.01 95 / 0.5), 0 0 0 1px oklch(0.2 0.01 95 / 0.04);
 	--graphite: oklch(0.38 0.01 95 / 0.3);

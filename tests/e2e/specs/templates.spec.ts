@@ -22,3 +22,26 @@ test.describe("template preview on a phone", () => {
 		await expect(page.getByRole("img", { name: /^Klasik template, page \d$/ })).toHaveCount(2);
 	});
 });
+
+// The gallery and the preview pad their sides with --gutter, which only the landing page used to define, so their
+// logo, links and button sat against the screen edge.
+for (const viewport of [
+	{ width: 390, height: 844 },
+	{ width: 1280, height: 800 },
+]) {
+	test.describe(`template pages at ${viewport.width} px`, () => {
+		test.use({ viewport });
+
+		test("keep their content off the screen edge", async ({ page }) => {
+			const leftOf = async (name: string) => (await page.getByRole("link", { name, exact: true }).boundingBox())?.x;
+
+			await page.goto("/templates");
+			expect(await leftOf("PortoFit")).toBeGreaterThanOrEqual(16);
+
+			await page.goto("/templates/formal");
+			expect(await leftOf("All templates")).toBeGreaterThanOrEqual(16);
+			const button = await page.getByRole("link", { name: "Use this template", exact: true }).boundingBox();
+			expect(viewport.width - ((button?.x ?? 0) + (button?.width ?? 0))).toBeGreaterThanOrEqual(16);
+		});
+	});
+}
