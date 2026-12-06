@@ -54,11 +54,13 @@ const packageNameOf = (id: string) =>
 const shouldBundle = (id: string) =>
 	id.startsWith("@reactive-resume/") || bundledInteropPackages.has(packageNameOf(id));
 
-const shouldExternalizeThirdParty = (id: string) => {
+export const shouldExternalizeThirdParty = (id: string) => {
 	if (shouldBundle(id)) return false;
 	// Subpath imports (`#…`) are resolved by the workspace package that declares them, so they're bundled with it.
 	if (id.startsWith("@/") || id.startsWith("#") || id.startsWith(".") || id.startsWith("/") || id.startsWith("\0"))
 		return false;
+	// A resolved path on Windows starts with its drive (`C:\…`) where Linux has `/`; it is a workspace file too.
+	if (/^[A-Za-z]:[\\/]/.test(id)) return false;
 
 	return true;
 };
