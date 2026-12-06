@@ -205,6 +205,9 @@ export const env = createEnv({
 		AI_BASE_URL: z.url({ protocol: /^https?$/ }).optional(),
 		// Comma separated, same provider and key as AI_MODEL. Empty means the fallback chain is off.
 		AI_FALLBACK_MODELS: z.string().trim().optional(),
+		// Reasoning effort for the assistant on the openai-compatible server model. Names follow the model ("max" is the
+		// highest for GLM 5.3); unset keeps the provider's default.
+		AI_REASONING_EFFORT: z.enum(["none", "minimal", "low", "medium", "high", "xhigh", "max"]).optional(),
 		// How long an attempt may take to start answering before the next model is tried.
 		AI_FALLBACK_FIRST_TOKEN_MS: z.coerce.number().int().positive().max(120_000).optional(),
 		// Drill only: makes the primary model fail once per request so the chain can be proven in production.

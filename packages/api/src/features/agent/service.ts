@@ -19,9 +19,11 @@ import { and, asc, count, desc, eq, inArray, isNull, or, sql } from "drizzle-orm
 import { agentWebSources } from "@reactive-resume/ai/tools/agent-tool-contracts";
 import { db } from "@reactive-resume/db/client";
 import * as schema from "@reactive-resume/db/schema";
+import { env } from "@reactive-resume/env/server";
 import { generateId } from "@reactive-resume/utils/string";
 import { aiProvidersService } from "../ai-providers/service";
 import { assertAgentEnvironment } from "../ai/credentials";
+import { agentReasoningOptions } from "../ai/reasoning";
 import { getAgentModelWithFallback } from "../ai/service";
 import { careerService, requireCareerApplication } from "../career/service";
 import { buildCareerTools, buildCareerInstructions } from "../career/tools";
@@ -318,9 +320,7 @@ function attachmentLabel(attachment: AgentAttachmentRecord) {
 	return `${attachment.filename} (${attachment.mediaType}, ${attachment.size} bytes, attachmentId: ${attachment.id})`;
 }
 
-function buildAttachmentModelParts(
-	input: AttachmentModelInput[],
-): Promise<Array<TextPart | ImagePart | FilePart>> {
+function buildAttachmentModelParts(input: AttachmentModelInput[]): Promise<Array<TextPart | ImagePart | FilePart>> {
 	return Promise.all(
 		input.map(async ({ attachment, data }) => {
 			if (READABLE_ATTACHMENT_TYPES.has(attachment.mediaType)) {
@@ -877,8 +877,7 @@ function createAgent(input: {
 			}),
 			readPage: timedToolHandler("read_page", async (url: string, signal: AbortSignal) => {
 				// Applies in every scope: a URL the model invented came from untrusted text, not from the user.
-				if (!allowedSources.has(url))
-					throw new Error("Read only retrieved URLs or public links supplied by the user.");
+				if (!allowedSources.has(url)) throw new Error("Read only retrieved URLs or public links supplied by the user.");
 				const { html: _html, ...page } = await readPage(url, {
 					connection: input.connection,
 					userId: input.userId,
@@ -921,6 +920,12 @@ function createAgent(input: {
 				canReadPage: "read_page" in tools,
 			});
 
+	const reasoningOptions = agentReasoningOptions({
+		serverProvider: env.AI_PROVIDER,
+		provider: input.provider.provider,
+		effort: env.AI_REASONING_EFFORT,
+	});
+
 	return new ToolLoopAgent({
 		// Providers without native inputExamples support get them appended to the tool description.
 		model: wrapLanguageModel({
@@ -938,6 +943,8 @@ function createAgent(input: {
 						},
 					}
 				: instructionsText,
+		// AI_REASONING_EFFORT for the server-managed model; without it the provider's default applies.
+		...(reasoningOptions ? { providerOptions: reasoningOptions } : {}),
 		repairToolCall: repairAgentToolCall,
 		stopWhen: isStepCount(MAX_AGENT_STEPS),
 		maxOutputTokens: MAX_AGENT_OUTPUT_TOKENS,
