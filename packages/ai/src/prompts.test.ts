@@ -61,8 +61,17 @@ describe("career system prompt", () => {
 
 	it("rules out the list and label habits", () => {
 		expect(careerSystemPromptTemplate).toMatch(/tanpa label tebal/);
-		expect(careerSystemPromptTemplate).toMatch(/Jangan membuka paragraf dengan label/);
+		expect(careerSystemPromptTemplate).toMatch(/Jangan membuka paragraf atau kalimat dengan label bertitik dua/);
 		expect(careerSystemPromptTemplate).toMatch(/"Berikut"/);
+	});
+
+	// Decided 2026-12-06: after the first fix a third of the replies to "halo" still opened like a help desk ("ada yang bisa
+	// dibantu"), answers opened sentences with "Saran kecil:" or "Praktisnya:", and offers came before the question too
+	// ("Biar aku bantu latihan, posisi apa…?") or announced the next step after it ("Aku bantu sesuaikan drafnya").
+	it("rules out help-desk greetings, sentence labels and announcing the next step", () => {
+		expect(careerSystemPromptTemplate).toContain("Ada yang bisa dibantu?");
+		expect(careerSystemPromptTemplate).toContain("Saran kecil:");
+		expect(careerSystemPromptTemplate).toMatch(/Jangan menulis apa yang akan kamu lakukan sesudah pengguna menjawab/);
 	});
 
 	it("limits the 'bukan X, tapi Y' turn and semicolons, and has none of its own", () => {
