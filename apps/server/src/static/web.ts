@@ -38,14 +38,14 @@ const noindexShellPrefixes = ["/auth", "/dashboard", "/admin", "/builder", "/age
 // The dashboard is client-rendered behind auth, so the first paint would otherwise wait for the session,
 // the documents query and the whole route chunk. Paint the page title immediately; React replaces it on
 // mount. Kept to the exact title block so the swap does not move the rest of the page.
-const dashboardBootShell = (html: string) =>
+const dashboardBootShell = (html: string, heading: string) =>
 	html.replace(
 		'<div id="app"></div>',
 		() => `<div id="app"><style>
 #dashboard-boot { width: 100%; max-width: 1180px; margin: 0 auto; padding: 32px 32px 0; }
 #dashboard-boot h1 { margin: 0; color: var(--ink, #1c1a17); font-family: var(--font-display, ui-serif, Georgia, serif); font-size: 30px; font-weight: 500; line-height: 36px; }
 @media (max-width: 640px) { #dashboard-boot { padding: 20px 16px 0; } #dashboard-boot h1 { font-size: 46px; line-height: 54px; } }
-</style><main id="main-content"><div id="dashboard-boot"><h1>Documents</h1></div></main></div>`,
+</style><main id="main-content"><div id="dashboard-boot"><h1>${heading}</h1></div></main></div>`,
 	);
 /**
  * Marketing pages the SPA owns that search engines should index.
@@ -145,6 +145,9 @@ const ROOT_TITLE = "PortoFit — Job preparation from resume to interview";
 // description, and the social cards reuse them.
 const ROOT_DESCRIPTION =
 	"PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads.";
+const SHELL_TITLE_ID = "PortoFit — Persiapan kerja dari resume sampai wawancara";
+const SHELL_DESCRIPTION_ID =
+	"PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan incaran, menunjukkan skor kecocokan, lalu membantumu latihan wawancara. Mulai gratis, tanpa iklan.";
 const ATS_CHECKER_TITLE = "Free ATS resume checker — PortoFit";
 const ATS_CHECKER_DESCRIPTION =
 	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
@@ -429,6 +432,19 @@ function notFoundResponse(options: { head?: boolean; noindex?: boolean } = {}) {
 	});
 }
 
+/**
+ * The app shell's language, title and description, before the client renders the page. Folded the way the indexed
+ * pages are: an English edition gets the English copy, every other language the Indonesian default.
+ */
+function shellCopy(locale: Locale) {
+	return indexedLocaleFor(locale) === "en-US"
+		? { lang: "en-US", title: ROOT_TITLE, description: ROOT_DESCRIPTION, dashboardHeading: "Documents" }
+		: { lang: "id-ID", title: SHELL_TITLE_ID, description: SHELL_DESCRIPTION_ID, dashboardHeading: "Dokumen" };
+}
+
+const localizedShell = (html: string, copy: ReturnType<typeof shellCopy>) =>
+	withMeta(html, copy).replace(/<html lang="[^"]*"/, `<html lang="${copy.lang}"`);
+
 const withMeta = (html: string, meta: { title: string; description: string }) =>
 	html
 		.replace(/<title>[^<]*<\/title>/, `<title>${meta.title}</title>`)
@@ -595,9 +611,11 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 		}
 	}
 
+	const copy = shellCopy(getPageLocale(request).locale);
+	const shell = localizedShell(html, copy);
 	if (pathname === "/dashboard" || pathname === "/dashboard/") {
-		return respond(dashboardBootShell(html));
+		return respond(dashboardBootShell(shell, copy.dashboardHeading));
 	}
 
-	return respond(html);
+	return respond(shell);
 }

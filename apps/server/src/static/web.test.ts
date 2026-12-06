@@ -237,7 +237,7 @@ describe("web app fallback classification", () => {
 		expect(html).not.toContain("Resume templates — PortoFit");
 	});
 
-	it("paints the dashboard title before the client renders", async () => {
+	it("paints the dashboard title before the client renders, in the visitor's language", async () => {
 		vi.mocked(fs.readFile).mockResolvedValue('<html><body><div id="app"></div></body></html>');
 		const response = await handleWebApp(new Request("https://example.com/dashboard"));
 
@@ -245,8 +245,42 @@ describe("web app fallback classification", () => {
 		expect(response.headers.get("X-Robots-Tag")).toBe("noindex, follow");
 		const html = await response.text();
 		expect(html).toContain('<div id="app"><style>');
-		expect(html).toContain("<h1>Documents</h1>");
+		expect(html).toContain("<h1>Dokumen</h1>");
 		expect(html).toContain("font-size: 46px");
+
+		const english = await handleWebApp(
+			new Request("https://example.com/dashboard", { headers: { cookie: "locale=en-US" } }),
+		);
+		expect(await english.text()).toContain("<h1>Documents</h1>");
+	});
+
+	describe("app shell before the client renders", () => {
+		const shell =
+			'<!doctype html><html lang="id"><head><meta name="description" content="Marketing copy."><title>Marketing title</title></head><body><div id="app"></div></body></html>';
+
+		it.each(["/auth/login", "/auth/register", "/dashboard", "/dashboard/applications"])(
+			"titles %s in Indonesian by default",
+			async (path) => {
+				vi.mocked(fs.readFile).mockResolvedValue(shell);
+				const html = await (await handleWebApp(new Request(`https://example.com${path}`))).text();
+
+				expect(html).toContain('<html lang="id-ID">');
+				expect(html).toContain("<title>PortoFit — Persiapan kerja dari resume sampai wawancara</title>");
+				expect(html).toContain('<meta name="description" content="PortoFit menyesuaikan resume');
+				expect(html).not.toContain("Marketing");
+			},
+		);
+
+		it("titles the shell in English for a visitor who chose English", async () => {
+			vi.mocked(fs.readFile).mockResolvedValue(shell);
+			const html = await (
+				await handleWebApp(new Request("https://example.com/auth/login", { headers: { cookie: "locale=en-US" } }))
+			).text();
+
+			expect(html).toContain('<html lang="en-US">');
+			expect(html).toContain("<title>PortoFit — Job preparation from resume to interview</title>");
+			expect(html).not.toContain("Marketing");
+		});
 	});
 });
 
