@@ -39,6 +39,12 @@ describe("career system prompt", () => {
 		expect(careerSystemPromptTemplate).toMatch(/Poin CV hanya berisi yang disebut pengguna/);
 	});
 
+	// Decided 2026-12-06: the page is called Asisten AI, so the assistant may say it is one when asked.
+	it("gives the assistant its name and lets it say it is an AI when asked", () => {
+		expect(careerSystemPromptTemplate).toContain("Namamu Asisten AI PortoFit.");
+		expect(careerSystemPromptTemplate).not.toContain("jangan menyebut dirimu sebagai AI atau model");
+	});
+
 	it("keeps the safety rules", () => {
 		for (const rule of [
 			"Jangan mengarang angka, peran, tanggal, kualifikasi, atau pencapaian.",

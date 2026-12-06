@@ -3,13 +3,13 @@ import z from "zod";
 import { protectedProcedure } from "../../context";
 import { agentThreadSchema, agentConversationSchema } from "../../dto/agent";
 import { paginate, paginationShape } from "../../pagination";
-import { mapAgentEnvironmentError } from "./routing";
 import { billingService } from "../billing/service";
 import { quotaService } from "../quota/service";
+import { mapAgentEnvironmentError } from "./routing";
 import { agentService } from "./service";
 
 /**
- * A send the Coach allowance cannot pay for is rejected before anything is stored, so opening the conversation first
+ * A send the AI Assistant allowance cannot pay for is rejected before anything is stored, so opening the conversation first
  * would only leave an empty thread in the history. Check the allowance before the thread is created.
  */
 async function assertCoachAllowance(userId: string) {
@@ -19,7 +19,7 @@ async function assertCoachAllowance(userId: string) {
 	const balances = await billingService.balances(userId);
 	if ((balances.coach ?? 0) > 0) return;
 	throw new ORPCError("FORBIDDEN", {
-		message: "Pesan Coach habis. Beli paket Coach untuk melanjutkan.",
+		message: "Pesan Asisten AI habis. Beli paket Asisten AI untuk melanjutkan.",
 		data: { code: "QUOTA_EXHAUSTED", feature: "coach", balance: balances.coach ?? 0 },
 	});
 }

@@ -19,7 +19,7 @@ export const USAGE_FEATURES = {
 	interview_session: { label: "Latihan wawancara", group: "Wawancara" },
 	ai_review: { label: "Review CV AI", group: "AI" },
 	ai_improve: { label: "Perbaiki baris AI", group: "AI" },
-	coach_message: { label: "Tanya coach", group: "AI" },
+	coach_message: { label: "Tanya Asisten AI", group: "AI" },
 	job_match: { label: "Skor kecocokan", group: "AI" },
 	posting_read: { label: "Baca lowongan AI", group: "AI" },
 } as const;

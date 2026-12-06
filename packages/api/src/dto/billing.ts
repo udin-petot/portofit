@@ -2,7 +2,7 @@ import z from "zod";
 
 export const creditKindSchema = z
 	.enum(["application", "interview", "coach"])
-	.describe("Jenis kredit yang bisa dipakai: per lamaran, per sesi wawancara, atau per pesan Coach.");
+	.describe("Jenis kredit yang bisa dipakai: per lamaran, per sesi wawancara, atau per pesan Asisten AI.");
 export const planKindSchema = z
 	.enum(["application", "interview", "coach", "bundle"])
 	.describe("Jenis paket. Bundle berisi beberapa jenis kredit dan dibaca dari daftar item.");

@@ -1,9 +1,13 @@
 import type { CareerActionJob } from "@reactive-resume/db/schema";
 import { ORPCError } from "@orpc/client";
-import { and, eq, or, sql } from "drizzle-orm";
+import { and, eq, inArray, or, sql } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import { application, careerActionProposal } from "@reactive-resume/db/schema";
 import { generateId } from "@reactive-resume/utils/string";
+
+/** The source on a job the assistant saved. Before 2026-12-06 it said "AI Coach"; those rows still count toward today's cap. */
+const PROPOSAL_SOURCE = "Asisten AI";
+const LEGACY_PROPOSAL_SOURCES = ["AI Coach"];
 
 const PROPOSAL_TTL_MS = 24 * 60 * 60 * 1000;
 const MAX_JOBS = 5;
@@ -63,7 +67,7 @@ export const careerActionProposals = {
 					.update(careerActionProposal)
 					.set({ status: "expired", updatedAt: new Date() })
 					.where(eq(careerActionProposal.id, proposal.id));
-				throw new ORPCError("BAD_REQUEST", { message: "This proposal has expired. Ask the coach again." });
+				throw new ORPCError("BAD_REQUEST", { message: "This proposal has expired. Ask the AI assistant again." });
 			}
 
 			const startOfDay = new Date();
@@ -78,7 +82,7 @@ export const careerActionProposals = {
 				.where(
 					and(
 						eq(application.userId, input.userId),
-						sql`${application.source} = 'AI Coach'`,
+						inArray(application.source, [PROPOSAL_SOURCE, ...LEGACY_PROPOSAL_SOURCES]),
 						sql`${application.createdAt} >= ${startOfDay}`,
 					),
 				);
@@ -109,7 +113,7 @@ export const careerActionProposals = {
 					location: job.location,
 					salary: job.salary,
 					sourceUrl: job.sourceUrl,
-					source: "AI Coach",
+					source: PROPOSAL_SOURCE,
 					jobDescription: job.description,
 					requirements: job.requirements,
 					status: "saved",

@@ -860,7 +860,7 @@ export const billingService = {
 				throw new ORPCError("FORBIDDEN", {
 					message:
 						input.kind === "coach"
-							? "Pesan Coach habis. Beli paket Coach untuk melanjutkan."
+							? "Pesan Asisten AI habis. Beli paket Asisten AI untuk melanjutkan."
 							: "Kredit habis. Beli paket di halaman harga untuk melanjutkan.",
 					data: { code: "CREDIT_REQUIRED", kind: input.kind, balance: current },
 				});

@@ -122,7 +122,9 @@ export async function generateCareer(input: GenerateInput) {
 		: null;
 	const provider = chosen ?? (await aiProvidersService.getDefaultRunnable({ userId: input.userId }));
 	if (!provider)
-		throw new ORPCError("PRECONDITION_FAILED", { message: "Connect an AI provider in Settings to use the coach." });
+		throw new ORPCError("PRECONDITION_FAILED", {
+			message: "Connect an AI provider in Settings to use the AI assistant.",
+		});
 	const model = getModelWithFallback({
 		provider: provider.provider,
 		model: provider.model,
