@@ -1,4 +1,4 @@
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@reactive-resume/ui/components/button";
 import {
@@ -10,6 +10,7 @@ import {
 	DialogTitle,
 } from "@reactive-resume/ui/components/dialog";
 import { closeCreditDialog, useCreditGate } from "@/features/billing/credit-gate";
+import { getPlanCopy } from "@/features/billing/plan-copy";
 import { orpc } from "@/libs/orpc/client";
 
 const rupiah = (amount: number) =>
@@ -23,6 +24,9 @@ export function CreditDialog() {
 	const current = useCreditGate();
 	const plans = useQuery({ ...orpc.billing.plans.queryOptions(), enabled: current.open });
 	const plan = plans.data?.plans.find((item) => item.kind === current.kind);
+	const { i18n } = useLingui();
+	// The stored name is the admin's label and may predate a rename; readers see the same copy as the pricing page.
+	const planName = plan ? getPlanCopy(plan, i18n.locale.startsWith("en")).name : null;
 
 	return (
 		<Dialog open={current.open} onOpenChange={(open) => (open ? undefined : closeCreditDialog())}>
@@ -32,7 +36,7 @@ export function CreditDialog() {
 						{current.kind === "interview" ? (
 							<Trans>Practise this interview with AI feedback</Trans>
 						) : current.kind === "coach" ? (
-							<Trans>Keep going with Coach</Trans>
+							<Trans>Keep going with the AI Assistant</Trans>
 						) : (
 							<Trans>Get a tailored resume for this job</Trans>
 						)}
@@ -45,8 +49,8 @@ export function CreditDialog() {
 							</Trans>
 						) : current.kind === "coach" ? (
 							<Trans>
-								The five free Coach messages this week are used up. A Coach package adds paid messages that do not
-								expire.
+								The five free AI Assistant messages this week are used up. An AI Assistant package adds paid messages
+								that do not expire.
 							</Trans>
 						) : (
 							<Trans>
@@ -60,7 +64,7 @@ export function CreditDialog() {
 					<span>
 						{plan ? (
 							<>
-								{plan.name} · {rupiah(plan.priceIdr)}
+								{planName} · {rupiah(plan.priceIdr)}
 							</>
 						) : (
 							<Trans>Buy credits to continue.</Trans>
@@ -73,7 +77,7 @@ export function CreditDialog() {
 						<Trans>Not now</Trans>
 					</Button>
 					<Button onClick={() => window.location.assign("/dashboard/beli-kredit")}>
-						{current.kind === "coach" ? <Trans>Buy Coach messages</Trans> : <Trans>Buy credits</Trans>}
+						{current.kind === "coach" ? <Trans>Buy AI Assistant messages</Trans> : <Trans>Buy credits</Trans>}
 					</Button>
 				</DialogFooter>
 			</DialogContent>

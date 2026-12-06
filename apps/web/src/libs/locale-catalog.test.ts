@@ -60,6 +60,19 @@ describe("id-ID catalog", () => {
 		expect(formal).toEqual([]);
 	});
 
+	// Decided 2026-12-06: Coach is now Asisten AI, one name for the career chat and the editor panel.
+	it("names the assistant Asisten AI, never Coach", () => {
+		const coach = catalog
+			.filter((entry) => /\b[Cc]oach\b/.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(coach).toEqual([]);
+
+		const unnamed = catalog
+			.filter((entry) => /\bAI [Aa]ssistant\b/.test(entry.id) && !entry.translation.includes("Asisten AI"))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(unnamed).toEqual([]);
+	});
+
 	// Decided 2026-12-05: the job a user is after is the one they "incar", as on the homepage; Prepare also said "kejar".
 	it("names the job a user is after with one verb", () => {
 		const kejar = catalog

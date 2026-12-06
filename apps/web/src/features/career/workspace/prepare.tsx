@@ -51,7 +51,7 @@ export function PrepareTab({ application, version, interview, now, go }: Workspa
 				<Notice title={t`How did it go?`}>
 					<p className="max-w-[340px] text-sm text-ink-2">
 						<Trans>
-							Write down what they asked while it's fresh. The coach compares your answers with your stories.
+							Write down what they asked while it's fresh. The AI assistant compares your answers with your stories.
 						</Trans>
 					</p>
 					<Button onClick={() => go("debrief")}>

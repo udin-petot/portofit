@@ -30,7 +30,8 @@ function BalanceLine({ data }: { data?: Balances | undefined }) {
 	return (
 		<p aria-label={t`Your balance`} className="mt-3 text-sm text-ink-2">
 			<Trans>
-				Balance: {value(data?.application)} application, {value(data?.interview)} interview, {value(data?.coach)} Coach
+				Balance: {value(data?.application)} application, {value(data?.interview)} interview, {value(data?.coach)} AI
+				Assistant
 			</Trans>
 		</p>
 	);

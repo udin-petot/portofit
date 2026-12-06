@@ -22,7 +22,7 @@ describe("referencePriceIdr", () => {
 		expect(referencePriceIdr(lamaran3, plans)).toBe(30_000);
 	});
 
-	it("never strikes out a unit plan, including the Coach pack that sets the Coach price", () => {
+	it("never strikes out a unit plan, including the AI Assistant pack that sets the AI Assistant price", () => {
 		expect(referencePriceIdr(lamaran, plans)).toBeNull();
 		expect(referencePriceIdr(coach, plans)).toBeNull();
 	});

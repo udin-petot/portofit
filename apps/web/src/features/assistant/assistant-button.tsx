@@ -11,7 +11,7 @@ export function AssistantButton() {
 	return (
 		<IconButton
 			icon="sparkle"
-			label={t`Assistant`}
+			label={t`AI Assistant`}
 			shortcut="⌘J"
 			aria-pressed={open}
 			data-assistant-toggle=""

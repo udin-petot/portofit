@@ -637,7 +637,7 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCreated }: CopyFo
 				</div>
 				{job && (
 					<span className="text-xs text-ink-3">
-						<Trans>The copy is linked to the application, so Check and the assistant use its posting.</Trans>
+						<Trans>The copy is linked to the application, so Check and the AI assistant use its posting.</Trans>
 					</span>
 				)}
 			</fieldset>

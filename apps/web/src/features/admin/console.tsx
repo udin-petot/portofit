@@ -118,13 +118,13 @@ const STATUS_COLOR: Record<string, string> = {
 const KIND_LABEL: Record<PlanKind, string> = {
 	application: "CV + cover letter",
 	interview: "Latihan wawancara",
-	coach: "Pesan Coach",
+	coach: "Pesan Asisten AI",
 	bundle: "Bundel karier",
 };
 const KIND_NOUN: Record<PlanKind, string> = {
 	application: "lamaran",
 	interview: "wawancara",
-	coach: "pesan Coach",
+	coach: "pesan Asisten AI",
 	bundle: "paket",
 };
 

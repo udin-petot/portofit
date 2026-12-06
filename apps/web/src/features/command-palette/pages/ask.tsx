@@ -51,7 +51,7 @@ export function AskCommandGroup() {
 			<CommandItem value={`ask ${question}`} onSelect={() => void ask()}>
 				<Icon name="sparkle" size={16} />
 				<span className="min-w-0 truncate">
-					<Trans>Ask the assistant “{question}”</Trans>
+					<Trans>Ask the AI assistant “{question}”</Trans>
 				</span>
 			</CommandItem>
 		</BaseCommandGroup>

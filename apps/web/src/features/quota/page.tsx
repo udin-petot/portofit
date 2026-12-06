@@ -11,7 +11,7 @@ import { orpc } from "@/libs/orpc/client";
 export const QUOTA_LABEL = {
 	review: t`Writing review`,
 	improve: t`Line rewrites`,
-	coach: t`Coach messages`,
+	coach: t`AI Assistant messages`,
 	job_match: t`Deep job match`,
 	posting_read: t`Job posting reads`,
 } as const;
@@ -96,12 +96,12 @@ export function QuotaPage() {
 
 			<section className="mt-8 rounded-lg border border-line bg-surface p-5">
 				<h2 className="text-sm font-semibold text-ink">
-					<Trans>Coach messages</Trans>
+					<Trans>AI Assistant messages</Trans>
 				</h2>
 				<p className="mt-2 text-sm leading-6 text-ink-2">
 					<Trans>
-						Five messages are free every week. After they run out, Coach uses paid messages from a Coach package. Paid
-						messages do not expire and are not reset on Monday.
+						Five messages are free every week. After they run out, the AI Assistant uses paid messages from an AI
+						Assistant package. Paid messages do not expire and are not reset on Monday.
 					</Trans>
 				</p>
 				<div className="mt-3 flex flex-wrap items-center gap-3">
@@ -109,14 +109,14 @@ export function QuotaPage() {
 						{balances.isLoading ? "—" : (balances.data?.coach ?? 0)}
 					</span>
 					<span className="text-xs text-ink-3">
-						<Trans>paid Coach messages left</Trans>
+						<Trans>paid AI Assistant messages left</Trans>
 					</span>
 					<Link
 						to="/dashboard/beli-kredit"
 						className={buttonVariants({ variant: "secondary", size: "sm", className: "ms-auto" })}
 					>
 						<Icon name="chat-text" size={16} />
-						<Trans>Buy Coach messages</Trans>
+						<Trans>Buy AI Assistant messages</Trans>
 					</Link>
 				</div>
 			</section>

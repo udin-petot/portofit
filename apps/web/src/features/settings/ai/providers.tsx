@@ -69,11 +69,11 @@ export function ProvidersSection() {
 				</h2>
 				<p className="max-w-[60ch] text-[13px] leading-5 text-ink-3">
 					{managed ? (
-						<Trans>Writing help, tailored suggestions and the assistant, included with your PortoFit account.</Trans>
+						<Trans>Writing help, tailored suggestions and the AI assistant, included with your PortoFit account.</Trans>
 					) : (
 						<Trans>
-							Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick
-							one. Your keys stay encrypted.
+							Writing help, tailored suggestions and the AI assistant. The default provider is used wherever you don't
+							pick one. Your keys stay encrypted.
 						</Trans>
 					)}
 				</p>

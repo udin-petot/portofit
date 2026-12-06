@@ -38,7 +38,7 @@ function CareerLayout() {
 			to: "/dashboard/career/coach/{-$conversationId}",
 			match: "/dashboard/career/coach",
 			icon: "sparkle",
-			label: t`Coach`,
+			label: t`AI Assistant`,
 			hint: t`Ask about your search, a document, or an interview you have coming up.`,
 		},
 		{
@@ -46,7 +46,7 @@ function CareerLayout() {
 			match: "/dashboard/career/knowledge",
 			icon: "books",
 			label: t`Career Profile`,
-			hint: t`Your experience, stories and work preferences. The coach and interview practice use them.`,
+			hint: t`Your experience, stories and work preferences. The AI assistant and interview practice use them.`,
 		},
 		{
 			to: "/dashboard/career/bank",
@@ -65,7 +65,7 @@ function CareerLayout() {
 			<header className="relative z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 [view-transition-name:career-header]">
 				<div className="grid min-w-0 gap-1">
 					<h1 className="font-display text-[30px] leading-9 font-medium">
-						{coach ? <Trans>Coach</Trans> : <Trans>Prepare</Trans>}
+						{coach ? <Trans>AI Assistant</Trans> : <Trans>Prepare</Trans>}
 					</h1>
 					<p className="text-sm text-ink-2">
 						{coach ? current.hint : <Trans>Practise for interviews and keep your experience in one place.</Trans>}

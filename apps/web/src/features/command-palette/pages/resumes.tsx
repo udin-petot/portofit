@@ -50,12 +50,12 @@ export function ResumesCommandGroup() {
 				</CommandItem>
 
 				<CommandItem
-					keywords={[t`Conversations`, t`Assistant`, t`Threads`]}
+					keywords={[t`Conversations`, t`AI Assistant`, t`Threads`]}
 					value="search.threads"
 					onSelect={() => pushPage("threads")}
 				>
 					<Icon name="chat-text" size={16} />
-					<Trans>Assistant conversations</Trans>
+					<Trans>AI Assistant conversations</Trans>
 				</CommandItem>
 			</BaseCommandGroup>
 
@@ -198,7 +198,7 @@ function ThreadsPage({ page }: SearchPageProps) {
 	};
 
 	return (
-		<BaseCommandGroup page={page} heading={<Trans>Assistant conversations</Trans>}>
+		<BaseCommandGroup page={page} heading={<Trans>AI Assistant conversations</Trans>}>
 			{isLoading ? (
 				<CommandLoading>
 					<Trans>Loading conversations…</Trans>

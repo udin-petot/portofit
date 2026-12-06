@@ -63,7 +63,9 @@ export function WebAccessSection() {
 					<Trans>Web access</Trans>
 				</h2>
 				<p className="max-w-[60ch] text-[13px] leading-5 text-ink-3">
-					<Trans>Read the job links you save. Saving and preparing jobs still works when web access isn't connected.</Trans>
+					<Trans>
+						Read the job links you save. Saving and preparing jobs still works when web access isn't connected.
+					</Trans>
 				</p>
 			</header>
 
@@ -116,8 +118,8 @@ export function WebAccessSection() {
 						</div>
 						<p className="max-w-[58ch] text-[13px] leading-5 text-ink-3">
 							<Trans>
-								Search from Applications and the assistant, and read pages the built-in reader can't. One service covers
-								both.
+								Search from Applications and the AI assistant, and read pages the built-in reader can't. One service
+								covers both.
 							</Trans>
 						</p>
 					</div>
@@ -359,13 +361,16 @@ export function WebAccessSection() {
 						<AiProviderLoadState state={providerState} />
 					) : !hasUsableProvider ? (
 						<Trans>
-							Connect an AI provider above to use the assistant. Saving and preparing jobs doesn't need one.
+							Connect an AI provider above to use the AI assistant. Saving and preparing jobs doesn't need one.
 						</Trans>
 					) : connectedProvider ? (
-						<Trans>The assistant searches and reads pages with {connectedProvider}, whichever AI provider you use.</Trans>
+						<Trans>
+							The AI assistant searches and reads pages with {connectedProvider}, whichever AI provider you use.
+						</Trans>
 					) : (
 						<Trans>
-							The assistant uses your provider's own web search where supported, and reads links with the built-in reader.
+							The AI assistant uses your provider's own web search where supported, and reads links with the built-in
+							reader.
 						</Trans>
 					)}
 				</div>

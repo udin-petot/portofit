@@ -43,11 +43,11 @@ it("doesn't offer self-hosting, and keeps the credit to Reactive Resume", async 
 	).toBeInTheDocument();
 });
 
-it("names the paid outcomes and Coach in the Indonesian AI answer", async () => {
+it("names the paid outcomes and the AI assistant in the Indonesian AI answer", async () => {
 	await questions("id-ID");
 
 	expect(screen.getByText("AI PortoFit bisa apa saja?")).toBeInTheDocument();
-	expect(screen.getByText(/menyesuaikan resume dan surat lamaranmu.*skor kecocokan.*Coach/)).toBeInTheDocument();
+	expect(screen.getByText(/menyesuaikan resume dan surat lamaranmu.*skor kecocokan.*Asisten AI/)).toBeInTheDocument();
 	expect(screen.queryByText("Bisakah saya menyimpannya sendiri?")).not.toBeInTheDocument();
 });
 

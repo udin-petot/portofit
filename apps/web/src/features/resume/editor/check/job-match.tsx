@@ -212,7 +212,7 @@ export function JobMatchTab({ match }: JobMatchTabProps) {
 										</Button>
 										<Button size="sm" variant="secondary" disabled={locked} onClick={() => askAssistant(open.label)}>
 											<Icon name="sparkle" size={16} />
-											<Trans>Ask the assistant to work it in</Trans>
+											<Trans>Ask the AI assistant to work it in</Trans>
 										</Button>
 										<Button size="sm" variant="ghost" disabled={locked} onClick={() => hideTerm(open)}>
 											<Trans>Not true for me, hide it</Trans>

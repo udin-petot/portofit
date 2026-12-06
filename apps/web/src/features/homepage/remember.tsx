@@ -134,7 +134,7 @@ export function Remember() {
 						{t`Same you. Less starting over.`}
 					</p>
 					<p className="font-display text-[clamp(17px,1.35vw,20px)] leading-[1.45] text-pretty text-ink-2">
-						{t`Write a story once, with the facts behind it, and the coach uses it in 3 places. Switch a fact off and nothing leans on it.`}
+						{t`Write a story once, with the facts behind it, and the AI assistant uses it in 3 places. Switch a fact off and nothing leans on it.`}
 					</p>
 				</div>
 			</div>
@@ -224,7 +224,7 @@ export function Remember() {
 									setSwitched(true);
 								}}
 								label={t`Used in coaching`}
-								description={withResult ? undefined : t`Off: the coach won’t see it or claim it.`}
+								description={withResult ? undefined : t`Off: the AI assistant won’t see it or claim it.`}
 								className="mt-2 border-t border-line pt-2.5"
 							/>
 						</div>
@@ -328,7 +328,7 @@ export function Remember() {
 							</span>
 							<span className="flex items-start gap-1.5">
 								<Icon name="lock" size={15} className="mt-px shrink-0" />
-								{t`Sends this story and the facts switched on to the AI service you use, only when you ask the coach.`}
+								{t`Sends this story and the facts switched on to the AI service you use, only when you ask the AI assistant.`}
 							</span>
 						</div>
 					</div>

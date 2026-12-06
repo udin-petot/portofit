@@ -42,7 +42,7 @@ function creditNoun(kind: string, count: number) {
 	if (kind === "interview") return count === 1 ? t`interview credit` : t`interview credits`;
 	if (kind === "coach") {
 		// A count inside a sentence ("10 pesan Coach"), not the heading "Pesan Coach" used elsewhere.
-		return count === 1 ? t`Coach message` : t({ context: "credit count", message: "Coach messages" });
+		return count === 1 ? t`AI Assistant message` : t({ context: "credit count", message: "AI Assistant messages" });
 	}
 	return count === 1 ? t`application credit` : t`application credits`;
 }

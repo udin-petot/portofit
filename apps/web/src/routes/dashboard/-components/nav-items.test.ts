@@ -13,20 +13,26 @@ it("names the career routes Prepare and keeps them without a count", () => {
 	const prepare = items.find((item) => item.to === "/dashboard/career");
 
 	expect(prepare).toEqual({ to: "/dashboard/career", icon: "compass", label: "Prepare" });
-	expect(items.map((item) => item.label)).toEqual(["Documents", "Applications", "Prepare", "Coach", "Buy credits"]);
+	expect(items.map((item) => item.label)).toEqual([
+		"Documents",
+		"Applications",
+		"Prepare",
+		"AI Assistant",
+		"Buy credits",
+	]);
 });
 
-it("gives Coach its own item, one click from anywhere, without a count", () => {
+it("gives AI Assistant its own item, one click from anywhere, without a count", () => {
 	const { items } = buildNavItems({ counts, notifications: [unread], isAdmin: false });
 
-	expect(items.find((item) => item.label === "Coach")).toEqual({
+	expect(items.find((item) => item.label === "AI Assistant")).toEqual({
 		to: "/dashboard/career/coach/{-$conversationId}",
 		icon: "sparkle",
-		label: "Coach",
+		label: "AI Assistant",
 	});
 });
 
-it("tells Coach's pages apart from the rest of Prepare", () => {
+it("tells AI Assistant's pages apart from the rest of Prepare", () => {
 	expect(isCoachPath("/dashboard/career/coach")).toBe(true);
 	expect(isCoachPath("/dashboard/career/coach/conversation-1")).toBe(true);
 	expect(isCoachPath("/dashboard/career")).toBe(false);
@@ -34,7 +40,7 @@ it("tells Coach's pages apart from the rest of Prepare", () => {
 	expect(isCoachPath("/dashboard/career/coaching")).toBe(false);
 });
 
-it("keeps Help off Coach at every width, where it would sit on the composer's privacy line", () => {
+it("keeps Help off AI Assistant at every width, where it would sit on the composer's privacy line", () => {
 	expect(hidesSupport("/dashboard/career/coach", { mobile: false })).toBe(true);
 	expect(hidesSupport("/dashboard/career/coach/conversation-1", { mobile: false })).toBe(true);
 	expect(hidesSupport("/dashboard/career/coach", { mobile: true })).toBe(true);

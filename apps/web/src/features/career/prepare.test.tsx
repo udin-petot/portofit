@@ -30,7 +30,7 @@ it("opens Prepare on its three places: coach, career profile and question bank",
 		"/dashboard/career/knowledge/facts",
 		"/dashboard/career/bank",
 	]);
-	expect(cards[0]).toHaveTextContent("Coach");
+	expect(cards[0]).toHaveTextContent("AI Assistant");
 	expect(cards[1]).toHaveTextContent("Career Profile");
 	expect(cards[2]).toHaveTextContent(`${BANK_COUNT} interview questions`);
 });

@@ -780,12 +780,12 @@ export function Composer(props: ComposerProps) {
 				<div className="flex flex-wrap items-center justify-between gap-2 text-[11px] leading-4 text-ink-3">
 					<span>
 						{freeCoach.remaining > 0 ? (
-							<Trans>{freeCoach.remaining} free Coach messages left this week.</Trans>
+							<Trans>{freeCoach.remaining} free AI Assistant messages left this week.</Trans>
 						) : balancesLoaded ? (
 							paidCoach > 0 ? (
-								<Trans>{paidCoach} paid Coach messages left.</Trans>
+								<Trans>{paidCoach} paid AI Assistant messages left.</Trans>
 							) : (
-								<Trans>Free Coach messages are used up.</Trans>
+								<Trans>Free AI Assistant messages are used up.</Trans>
 							)
 						) : null}
 					</span>
@@ -794,7 +794,7 @@ export function Composer(props: ComposerProps) {
 							to="/dashboard/beli-kredit"
 							className="font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover"
 						>
-							<Trans>Buy Coach messages</Trans>
+							<Trans>Buy AI Assistant messages</Trans>
 						</Link>
 					) : null}
 				</div>
@@ -838,7 +838,7 @@ export function Composer(props: ComposerProps) {
 
 			<div className="flex items-end gap-1.5 rounded-xl border border-line-2 bg-raised p-1.5 transition-[border-color,box-shadow] focus-within:border-accent focus-within:ring-3 focus-within:ring-accent-soft">
 				<label htmlFor={id} className="sr-only">
-					<Trans>Message the assistant</Trans>
+					<Trans>Message the AI assistant</Trans>
 				</label>
 				<textarea
 					id={id}
@@ -937,7 +937,7 @@ async function copyTranscript(messages: readonly UIMessage[]) {
 		await navigator.clipboard.writeText(
 			transcriptOf(messages, {
 				user: t`You`,
-				assistant: t`Assistant`,
+				assistant: t`AI Assistant`,
 				sources: t`Sources`,
 			}),
 		);

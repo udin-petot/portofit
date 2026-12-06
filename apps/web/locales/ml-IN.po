@@ -292,7 +292,7 @@ msgstr "{0} കണ്ടെത്തി, {unreadable} വായിക്കാ�
 #. placeholder {0}: freeCoach.remaining
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
-msgid "{0} free Coach messages left this week."
+msgid "{0} free AI Assistant messages left this week."
 msgstr ""
 
 #. placeholder {0}: Math.round(minutes / 60)
@@ -505,11 +505,11 @@ msgid "{count} selected"
 msgstr "{count} എണ്ണം തിരഞ്ഞെടുത്തു"
 
 #: src/features/billing/pricing.tsx
-msgid "{credits, plural, one {# application} other {# applications}}"
+msgid "{credits, plural, one {# AI Assistant message} other {# AI Assistant messages}}"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
-msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
+msgid "{credits, plural, one {# application} other {# applications}}"
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -689,7 +689,7 @@ msgstr "{pageCount, plural, one {# പേജ്} other {# പേജുകൾ}}"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
-msgid "{paidCoach} paid Coach messages left."
+msgid "{paidCoach} paid AI Assistant messages left."
 msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -1634,6 +1634,41 @@ msgstr ""
 msgid "AI allowance"
 msgstr ""
 
+#: src/features/assistant/assistant-button.tsx
+#: src/features/assistant/assistant-panel.tsx
+#: src/features/assistant/conversation.tsx
+#: src/features/assistant/dock.tsx
+#: src/features/career/coach.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/coach-sheet.tsx
+#: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/write.tsx
+#: src/routes/dashboard/-components/nav-items.ts
+#: src/routes/dashboard/akun.tsx
+#: src/routes/dashboard/career/route.tsx
+msgid "AI Assistant"
+msgstr ""
+
+#: src/features/command-palette/pages/resumes.tsx
+msgid "AI Assistant conversations"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+#: src/routes/dashboard/akun.tsx
+msgid "AI Assistant message"
+msgstr ""
+
+#: src/features/billing/plan-copy.ts
+#: src/features/quota/page.tsx
+#: src/routes/dashboard/akun.tsx
+msgid "AI Assistant messages"
+msgstr ""
+
+#: src/features/billing/payment-dialog.tsx
+msgctxt "credit count"
+msgid "AI Assistant messages"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
 msgstr "AI കണക്ഷൻ"
@@ -2144,8 +2179,8 @@ msgid "Ask about your search, or bring an accomplishment you want to explain bet
 msgstr "നിങ്ങളുടെ ജോലി തിരയലിനെക്കുറിച്ച് ചോദിക്കുക, അല്ലെങ്കിൽ കൂടുതൽ നന്നായി വിശദീകരിക്കാൻ ആഗ്രഹിക്കുന്ന ഒരു നേട്ടം കൊണ്ടുവരിക. താഴെ ഓണാക്കിയവയാണ് ഉത്തരങ്ങൾ ഉപയോഗിക്കുന്നത്, എന്തിനെ ആശ്രയിച്ചു എന്നും അവ പറയും."
 
 #: src/features/career/workspace/coach-sheet.tsx
-msgid "Ask anything about this job. The coach reads the posting, your notes and what you sent, and knows you're on {tabName}."
-msgstr "ഈ ജോലിയെക്കുറിച്ച് എന്തും ചോദിക്കുക. കോച്ച് പോസ്റ്റിംഗും നിങ്ങളുടെ കുറിപ്പുകളും നിങ്ങൾ അയച്ചതും വായിക്കുന്നു, നിങ്ങൾ {tabName} ടാബിലാണെന്ന് അറിയുകയും ചെയ്യുന്നു."
+msgid "Ask anything about this job. The AI assistant reads the posting, your notes and what you sent, and knows you're on {tabName}."
+msgstr ""
 
 #: src/features/career/offers.tsx
 msgid "Ask before deciding."
@@ -2163,18 +2198,18 @@ msgstr "ആദ്യം ചോദിക്കുക"
 msgid "Ask for something else…"
 msgstr "വേറെ എന്തെങ്കിലും ചോദിക്കൂ..."
 
-#: src/features/command-palette/pages/ask.tsx
-msgid "Ask the assistant “{question}”"
-msgstr "അസിസ്റ്റൻ്റിനോട് “{question}” ചോദിക്കുക"
-
-#: src/features/resume/editor/check/job-match.tsx
-msgid "Ask the assistant to work it in"
-msgstr "അതിൽ പ്രവർത്തിക്കാൻ അസിസ്റ്റൻ്റിനോട് ആവശ്യപ്പെടുക"
-
 #: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
-msgid "Ask the coach"
-msgstr "കോച്ചിനോട് ചോദിക്കുക"
+msgid "Ask the AI assistant"
+msgstr ""
+
+#: src/features/command-palette/pages/ask.tsx
+msgid "Ask the AI assistant “{question}”"
+msgstr ""
+
+#: src/features/resume/editor/check/job-match.tsx
+msgid "Ask the AI assistant to work it in"
+msgstr ""
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Ask your server administrator to enable credential encryption or configure a shared web connection."
@@ -2195,19 +2230,6 @@ msgstr "നിങ്ങളുടെ ഓൺബോർഡിംഗ് ജോലി�
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Aspect Ratio"
 msgstr "ആസ്പെക്ട് റേഷ്യോ"
-
-#: src/features/assistant/assistant-button.tsx
-#: src/features/assistant/assistant-panel.tsx
-#: src/features/assistant/conversation.tsx
-#: src/features/assistant/dock.tsx
-#: src/features/command-palette/pages/resumes.tsx
-#: src/features/homepage/write.tsx
-msgid "Assistant"
-msgstr "അസിസ്റ്റൻ്റ്"
-
-#: src/features/command-palette/pages/resumes.tsx
-msgid "Assistant conversations"
-msgstr "അസിസ്റ്റൻ്റ് സംഭാഷണങ്ങൾ"
 
 #: src/features/homepage/prepare.tsx
 msgid "At Sinarpagi Labs I led research for our onboarding redesign. I interviewed 14 customers, found three drop-off points, and we shipped a shorter setup. Activation rose from 31% to 44%."
@@ -2373,7 +2395,7 @@ msgstr ""
 #. placeholder {1}: value(data?.interview)
 #. placeholder {2}: value(data?.coach)
 #: src/routes/dashboard/beli-kredit.tsx
-msgid "Balance: {0} application, {1} interview, {2} Coach"
+msgid "Balance: {0} application, {1} interview, {2} AI Assistant"
 msgstr ""
 
 #: src/features/homepage/sheet.tsx
@@ -2577,7 +2599,7 @@ msgstr ""
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/quota/page.tsx
-msgid "Buy Coach messages"
+msgid "Buy AI Assistant messages"
 msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
@@ -3027,8 +3049,8 @@ msgid "Close menu"
 msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
-msgid "Close the assistant"
-msgstr "അസിസ്റ്റൻ്റ് അടയ്ക്കുക"
+msgid "Close the AI assistant"
+msgstr ""
 
 #: src/features/applications/components/detail/close-dialog.tsx
 msgid "Close this application"
@@ -3049,31 +3071,6 @@ msgstr "അടച്ചു"
 #: src/routes/dashboard/akun.tsx
 msgctxt "order status"
 msgid "Closed"
-msgstr ""
-
-#: src/features/career/coach.tsx
-#: src/features/career/today.tsx
-#: src/features/career/workspace/coach-sheet.tsx
-#: src/routes/dashboard/-components/nav-items.ts
-#: src/routes/dashboard/akun.tsx
-#: src/routes/dashboard/career/route.tsx
-msgid "Coach"
-msgstr "കോച്ച്"
-
-#: src/features/billing/payment-dialog.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Coach message"
-msgstr ""
-
-#: src/features/billing/plan-copy.ts
-#: src/features/quota/page.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Coach messages"
-msgstr ""
-
-#: src/features/billing/payment-dialog.tsx
-msgctxt "credit count"
-msgid "Coach messages"
 msgstr ""
 
 #: src/features/billing/transactions.tsx
@@ -3149,8 +3146,8 @@ msgid "Compare the posting with your experience before you apply."
 msgstr ""
 
 #: src/features/career/offers.tsx
-msgid "Compared in their original currency and pay period. Comparing doesn't share anything with the coach."
-msgstr "യഥാർത്ഥ കറൻസിയിലും ശമ്പള കാലയളവിലുമാണ് താരതമ്യം ചെയ്യുന്നത്. താരതമ്യം ചെയ്യുമ്പോൾ കോച്ചുമായി ഒന്നും പങ്കിടില്ല."
+msgid "Compared in their original currency and pay period. Comparing doesn't share anything with the AI assistant."
+msgstr ""
 
 #: src/features/career/workspace/practise.tsx
 msgid "Compared with your stories and the posting."
@@ -3214,8 +3211,8 @@ msgid "Connect an AI provider"
 msgstr "ഒരു AI ദാതാവിനെ ബന്ധിപ്പിക്കുക"
 
 #: src/features/settings/ai/web-access.tsx
-msgid "Connect an AI provider above to use the assistant. Saving and preparing jobs doesn't need one."
-msgstr "അസിസ്റ്റൻ്റ് ഉപയോഗിക്കാൻ മുകളിൽ ഒരു AI ദാതാവിനെ ബന്ധിപ്പിക്കുക. ജോലികൾ സംരക്ഷിക്കുന്നതിനും തയ്യാറാക്കുന്നതിനും ഒരെണ്ണം ആവശ്യമില്ല."
+msgid "Connect an AI provider above to use the AI assistant. Saving and preparing jobs doesn't need one."
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/fit.tsx
@@ -5082,8 +5079,8 @@ msgstr "എല്ലാ ആഴ്ചയും"
 
 #. placeholder {0}: application.company
 #: src/features/career/workspace/saved.tsx
-msgid "Everything the coach wrote for {0}, newest first."
-msgstr "{0}-നായി കോച്ച് എഴുതിയതെല്ലാം, ഏറ്റവും പുതിയത് ആദ്യം."
+msgid "Everything the AI assistant wrote for {0}, newest first."
+msgstr ""
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Exit focus mode"
@@ -5433,7 +5430,7 @@ msgid "fitted"
 msgstr ""
 
 #: src/features/quota/page.tsx
-msgid "Five messages are free every week. After they run out, Coach uses paid messages from a Coach package. Paid messages do not expire and are not reset on Monday."
+msgid "Five messages are free every week. After they run out, the AI Assistant uses paid messages from an AI Assistant package. Paid messages do not expire and are not reset on Monday."
 msgstr ""
 
 #: src/features/resume/editor/check/issues.ts
@@ -5620,14 +5617,14 @@ msgstr ""
 msgid "Free AI actions reset every Monday at 00:00 WIB. Nothing carries over."
 msgstr ""
 
+#: src/features/assistant/conversation.tsx
+#: src/features/career/coach-thread.tsx
+msgid "Free AI Assistant messages are used up."
+msgstr ""
+
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "സൗജന്യ ATS റെസ്യൂമെ ചെക്കർ"
-
-#: src/features/assistant/conversation.tsx
-#: src/features/career/coach-thread.tsx
-msgid "Free Coach messages are used up."
-msgstr ""
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5670,8 +5667,8 @@ msgid "From Fit"
 msgstr "അനുയോജ്യതയിൽ നിന്ന്"
 
 #: src/features/resume/share/format.ts
-msgid "from the assistant or API"
-msgstr "അസിസ്റ്റൻ്റിൽ നിന്നോ API-ൽ നിന്നോ"
+msgid "from the AI assistant or API"
+msgstr ""
 
 #: src/features/career/knowledge/facts.tsx
 msgid "From your cover letter"
@@ -6456,7 +6453,7 @@ msgid "IT interview question bank"
 msgstr ""
 
 #: src/routes/dashboard/career/knowledge/route.tsx
-msgid "It is not an article. It is a record of your experience, stories and work preferences. The coach and interview practice read it to give answers that are actually yours. Start with one experience, then add more when you need them."
+msgid "It is not an article. It is a record of your experience, stories and work preferences. The AI assistant and interview practice read it to give answers that are actually yours. Start with one experience, then add more when you need them."
 msgstr ""
 
 #: src/features/career/knowledge/stories.tsx
@@ -6621,7 +6618,7 @@ msgid "Keep editing"
 msgstr "എഡിറ്റിംഗ് തുടരുക"
 
 #: src/features/billing/credit-dialog.tsx
-msgid "Keep going with Coach"
+msgid "Keep going with the AI Assistant"
 msgstr ""
 
 #: src/features/documents/document-actions.tsx
@@ -6898,8 +6895,8 @@ msgid "Length is not a defect, and there is no universal one-page rule. Keep the
 msgstr "നീളം ഒരു കുറവല്ല, ഒരു സാർവത്രിക ഒറ്റ-പേജ് നിയമവുമില്ല. അർഹമായ പേജുകൾ നിലനിർത്തുക."
 
 #: src/features/career/coach.tsx
-msgid "Lets the coach search public pages through your web search service"
-msgstr "നിങ്ങളുടെ വെബ് തിരയൽ സേവനം വഴി പൊതു പേജുകൾ തിരയാൻ കോച്ചിനെ അനുവദിക്കുന്നു"
+msgid "Lets the AI assistant search public pages through your web search service"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "letter"
@@ -7452,12 +7449,9 @@ msgid "Message copied"
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
-msgid "Message the assistant"
-msgstr "അസിസ്റ്റൻ്റിന് സന്ദേശം അയക്കുക"
-
 #: src/features/career/coach-thread.tsx
-msgid "Message the coach"
-msgstr "കോച്ചിന് സന്ദേശം അയയ്ക്കുക"
+msgid "Message the AI assistant"
+msgstr ""
 
 #: src/features/career/shared.tsx
 #: src/features/homepage/prepare.tsx
@@ -8411,8 +8405,8 @@ msgid "Off"
 msgstr "ഓഫ്"
 
 #: src/features/homepage/remember.tsx
-msgid "Off: the coach won’t see it or claim it."
-msgstr "ഓഫ്: കോച്ച് ഇത് കാണുകയോ അവകാശപ്പെടുകയോ ചെയ്യില്ല."
+msgid "Off: the AI assistant won’t see it or claim it."
+msgstr ""
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Off. Only you can see this resume."
@@ -8479,7 +8473,7 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "നിങ്ങൾ കുറച്ച് ജോലി അപേക്ഷകൾ അയച്ചുകഴിഞ്ഞാൽ, അവർ എത്രത്തോളം എത്തുന്നുവെന്നും ആളുകൾ എത്ര വേഗത്തിൽ മറുപടി നൽകുന്നുവെന്നും ഇത് കാണിക്കുന്നു."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
+msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and AI Assistant messages are paid the same way. Start free, no subscription, no promise of passing a selection."
 msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
@@ -8906,12 +8900,12 @@ msgstr ""
 msgid "Paid {0}"
 msgstr ""
 
-#: src/features/billing/payment-dialog.tsx
-msgid "Paid but the credits have not arrived?"
+#: src/features/quota/page.tsx
+msgid "paid AI Assistant messages left"
 msgstr ""
 
-#: src/features/quota/page.tsx
-msgid "paid Coach messages left"
+#: src/features/billing/payment-dialog.tsx
+msgid "Paid but the credits have not arrived?"
 msgstr ""
 
 #: src/features/settings/account/profile.tsx
@@ -8941,7 +8935,7 @@ msgid "Partly supported"
 msgstr "ഭാഗികമായി പിന്തുണയുണ്ട്"
 
 #: src/features/homepage/faq.tsx
-msgid "Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more Coach messages come in low-cost paid packages. No ads, no third-party trackers."
+msgid "Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more AI Assistant messages come in low-cost paid packages. No ads, no third-party trackers."
 msgstr ""
 
 #. Authentication provider display name in account settings
@@ -8999,7 +8993,7 @@ msgid "Paste a job posting"
 msgstr ""
 
 #: src/features/homepage/faq.tsx
-msgid "Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. Coach helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
+msgid "Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. AI Assistant helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
 msgstr ""
 
 #: src/features/homepage/tailor.tsx
@@ -9048,7 +9042,7 @@ msgid "Paste the posting link or its text. The posting stays with the job."
 msgstr ""
 
 #: src/features/career/workspace/apply.tsx
-msgid "Paste the posting text below. Fit, the assistant and the letter read it, so without it they can only guess."
+msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx
@@ -9290,7 +9284,7 @@ msgid "PortoFit {__APP_VERSION__} · MIT"
 msgstr ""
 
 #: src/features/homepage/sections.tsx
-msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume and cover letter tailored to one job, interview practice and Coach messages. No ads, no third-party trackers."
+msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume and cover letter tailored to one job, interview practice and AI Assistant messages. No ads, no third-party trackers."
 msgstr ""
 
 #: src/libs/seo.ts
@@ -11049,8 +11043,8 @@ msgid "Search for…"
 msgstr "… തിരയുക"
 
 #: src/features/settings/ai/web-access.tsx
-msgid "Search from Applications and the assistant, and read pages the built-in reader can't. One service covers both."
-msgstr "ജോലി അപേക്ഷകളിൽ നിന്നും അസിസ്റ്റൻ്റിൽ നിന്നും തിരയുക, ബിൽറ്റ്-ഇൻ റീഡർക്ക് കഴിയാത്ത പേജുകൾ വായിക്കുക. ഒരു സേവനം രണ്ടും ഉൾക്കൊള്ളുന്നു."
+msgid "Search from Applications and the AI assistant, and read pages the built-in reader can't. One service covers both."
+msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Search job postings"
@@ -11271,7 +11265,7 @@ msgid "Sends this resume to {provider}{withKey} only when you press send."
 msgstr ""
 
 #: src/features/homepage/remember.tsx
-msgid "Sends this story and the facts switched on to the AI service you use, only when you ask the coach."
+msgid "Sends this story and the facts switched on to the AI service you use, only when you ask the AI assistant."
 msgstr ""
 
 #: src/features/assistant/conversation.tsx
@@ -12470,6 +12464,42 @@ msgstr "{label} ഫയൽ സൃഷ്ടിക്കാൻ കഴിഞ്ഞ�
 msgid "The 13-point activation lift. Your Knowledge has the before and after."
 msgstr "ആക്റ്റിവേഷനിലെ 13 പോയിന്റ് വർദ്ധനവ്. മുമ്പും ശേഷവുമുള്ള കണക്കുകൾ നിങ്ങളുടെ അറിവിലുണ്ട്."
 
+#: src/features/career/knowledge/facts.tsx
+msgid "The AI assistant doesn't remember anything from your messages."
+msgstr ""
+
+#: src/features/assistant/assistant-panel.tsx
+msgid "The AI assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Everything else works without it."
+msgstr ""
+
+#: src/features/career/coach.tsx
+msgid "The AI assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Knowledge, Offers and your applications work without it."
+msgstr ""
+
+#: src/features/career/knowledge/facts.tsx
+msgid "The AI assistant proposes each fact in the chat. Nothing is saved until you agree."
+msgstr ""
+
+#: src/features/career/workspace/shell.tsx
+msgid "The AI assistant reads these for this application only."
+msgstr ""
+
+#: src/features/career/knowledge/facts.tsx
+msgid "The AI assistant saves facts you state, and tells you. You can undo."
+msgstr ""
+
+#: src/features/settings/ai/web-access.tsx
+msgid "The AI assistant searches and reads pages with {connectedProvider}, whichever AI provider you use."
+msgstr ""
+
+#: src/features/assistant/provider-setup.tsx
+msgid "The AI assistant uses your own key. Nothing is sent anywhere until you connect one."
+msgstr ""
+
+#: src/features/settings/ai/web-access.tsx
+msgid "The AI assistant uses your provider's own web search where supported, and reads links with the built-in reader."
+msgstr ""
+
 #: src/libs/orpc/client.ts
 msgid "The AI features are paused for a moment. Try again shortly."
 msgstr ""
@@ -12486,22 +12516,6 @@ msgstr "നിങ്ങളെ ഇവിടേക്ക് അയച്ച ആപ
 msgid "The application this letter is for."
 msgstr "ഈ കത്ത് ജോലിക്കുള്ള അപേക്ഷയാണ്."
 
-#: src/features/assistant/assistant-panel.tsx
-msgid "The assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Everything else works without it."
-msgstr "ഈ സെർവറിൽ അസിസ്റ്റൻ്റ് സജ്ജീകരിച്ചിട്ടില്ല. അത് പ്രവർത്തിപ്പിക്കുന്നവർ ENCRYPTION_SECRET സജ്ജീകരിക്കേണ്ടതുണ്ട്. മറ്റെല്ലാം അതില്ലാതെ പ്രവർത്തിക്കുന്നു."
-
-#: src/features/settings/ai/web-access.tsx
-msgid "The assistant searches and reads pages with {connectedProvider}, whichever AI provider you use."
-msgstr ""
-
-#: src/features/assistant/provider-setup.tsx
-msgid "The assistant uses your own key. Nothing is sent anywhere until you connect one."
-msgstr "അസിസ്റ്റൻ്റ് നിങ്ങളുടെ സ്വന്തം കീ ഉപയോഗിക്കുന്നു. നിങ്ങൾ ഒരെണ്ണം ബന്ധിപ്പിക്കുന്നത് വരെ ഒന്നും എവിടെയും അയക്കില്ല."
-
-#: src/features/settings/ai/web-access.tsx
-msgid "The assistant uses your provider's own web search where supported, and reads links with the built-in reader."
-msgstr ""
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The built-in reader remains active."
 msgstr "ബിൽറ്റ്-ഇൻ റീഡർ സജീവമായി തുടരുന്നു."
@@ -12510,29 +12524,9 @@ msgstr "ബിൽറ്റ്-ഇൻ റീഡർ സജീവമായി ത�
 msgid "The checks are mechanical. This asks a language model how a reader might react to your bullets and suggests rewrites. It isn't part of the score."
 msgstr "പരിശോധനകൾ മെക്കാനിക്കൽ ആണ്. നിങ്ങളുടെ ലിസ്റ്റ് എൻട്രികളോട് ഒരു വായനക്കാരൻ എങ്ങനെ പ്രതികരിക്കുമെന്ന് ഇത് ഒരു ഭാഷാ മോഡലിനോട് ചോദിക്കുകയും വീണ്ടും എഴുതാൻ നിർദ്ദേശിക്കുകയും ചെയ്യുന്നു. അത് സ്‌കോറിൻ്റെ ഭാഗമല്ല."
 
-#: src/features/career/knowledge/facts.tsx
-msgid "The coach doesn't remember anything from your messages."
-msgstr "നിങ്ങളുടെ സന്ദേശങ്ങളിൽ നിന്ന് കോച്ച് ഒന്നും ഓർമ്മിക്കുന്നില്ല."
-
-#: src/features/career/coach.tsx
-msgid "The coach isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Knowledge, Offers and your applications work without it."
-msgstr "ഈ സെർവറിൽ കോച്ച് സജ്ജമാക്കിയിട്ടില്ല. സെർവർ നടത്തുന്നയാൾ ENCRYPTION_SECRET സജ്ജമാക്കണം. അറിവ്, ഓഫറുകൾ, നിങ്ങളുടെ അപേക്ഷകൾ എന്നിവ ഇതില്ലാതെയും പ്രവർത്തിക്കും."
-
-#: src/features/career/knowledge/facts.tsx
-msgid "The coach proposes each fact in the chat. Nothing is saved until you agree."
-msgstr "കോച്ച് ഓരോ വസ്തുതയും ചാറ്റിൽ നിർദ്ദേശിക്കുന്നു. നിങ്ങൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും സേവ് ചെയ്യില്ല."
-
-#: src/features/career/workspace/shell.tsx
-msgid "The coach reads these for this application only."
-msgstr "ഈ അപേക്ഷയ്ക്കായി മാത്രം കോച്ച് ഇവ വായിക്കുന്നു."
-
-#: src/features/career/knowledge/facts.tsx
-msgid "The coach saves facts you state, and tells you. You can undo."
-msgstr "നിങ്ങൾ പറയുന്ന വസ്തുതകൾ കോച്ച് സേവ് ചെയ്യുകയും നിങ്ങളെ അറിയിക്കുകയും ചെയ്യുന്നു. നിങ്ങൾക്ക് പഴയപടിയാക്കാം."
-
 #: src/features/documents/new-document-dialog.tsx
-msgid "The copy is linked to the application, so Check and the assistant use its posting."
-msgstr "പകർപ്പ് ജോലി അപേക്ഷയുമായി ലിങ്ക് ചെയ്‌തിരിക്കുന്നു, അതിനാൽ പരിശോധിച്ച് അസിസ്റ്റൻ്റ് അതിൻ്റെ ജോലി പോസ്റ്റിംഗ് ഉപയോഗിക്കുന്നു."
+msgid "The copy is linked to the application, so Check and the AI assistant use its posting."
+msgstr ""
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
@@ -12559,7 +12553,7 @@ msgid "The fit check didn't finish. Try again in a moment."
 msgstr ""
 
 #: src/features/billing/credit-dialog.tsx
-msgid "The five free Coach messages this week are used up. A Coach package adds paid messages that do not expire."
+msgid "The five free AI Assistant messages this week are used up. An AI Assistant package adds paid messages that do not expire."
 msgstr ""
 
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -12979,7 +12973,7 @@ msgid "This is not a common resume page size."
 msgstr "ഇത് സാധാരണ റിസ്യൂം പേജ് വലുപ്പമല്ല."
 
 #: src/features/career/today.tsx
-msgid "This is what the coach uses to ground its answers."
+msgid "This is what the AI assistant uses to ground its answers."
 msgstr ""
 
 #: src/features/applications/start/start-page.tsx
@@ -13800,8 +13794,8 @@ msgid "Used in coaching"
 msgstr "കോച്ചിംഗിൽ ഉപയോഗിക്കുന്നു"
 
 #: src/features/career/knowledge/preferences.tsx
-msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
-msgstr "റോളുകളും ഓഫറുകളും പരിശോധിക്കാൻ ഉപയോഗിക്കുന്നു. ഓരോന്നും ഒരു സംഖ്യയാണ്, അതിനാൽ ഊഹിക്കാതെ കോച്ചിന് താരതമ്യം ചെയ്യാം."
+msgid "Used to check roles and offers. Each is a number, so the AI assistant can compare without guessing."
+msgstr ""
 
 #: src/features/quota/page.tsx
 msgid "Used up. It comes back on Monday."
@@ -14024,7 +14018,7 @@ msgid "We read \"{0}\". Pick a month so it sorts and prints consistently."
 msgstr "ഞങ്ങൾ \"{0}\" വായിക്കുന്നു. ഒരു മാസം തിരഞ്ഞെടുക്കുക, അങ്ങനെ അത് സ്ഥിരമായി അടുക്കുകയും പ്രിൻ്റ് ചെയ്യുകയും ചെയ്യുന്നു."
 
 #: src/features/applications/components/add-application-dialog.tsx
-msgid "We read the page and save the posting for fit checks, the coach and your cover letter."
+msgid "We read the page and save the posting for fit checks, the AI assistant and your cover letter."
 msgstr ""
 
 #: src/features/settings/account/profile.tsx
@@ -14418,20 +14412,20 @@ msgid "Write a letter"
 msgstr "ഒരു കത്ത് എഴുതുക"
 
 #: src/features/homepage/remember.tsx
-msgid "Write a story once, with the facts behind it, and the coach uses it in 3 places. Switch a fact off and nothing leans on it."
-msgstr "പിന്നിലെ വസ്തുതകൾ സഹിതം ഒരു കഥ ഒരിക്കൽ എഴുതുക, കോച്ച് അത് 3 ഇടങ്ങളിൽ ഉപയോഗിക്കും. ഒരു വസ്തുത ഓഫാക്കിയാൽ ഒന്നും അതിനെ ആശ്രയിക്കില്ല."
+msgid "Write a story once, with the facts behind it, and the AI assistant uses it in 3 places. Switch a fact off and nothing leans on it."
+msgstr ""
 
 #: src/features/homepage/write.tsx
-msgid "Write beside a live page. It saves as you type and keeps every version. Ask the assistant for a sharper line: it suggests, you decide."
-msgstr "ഒരു തത്സമയ പേജിനരികിൽ എഴുതുക. ടൈപ്പ് ചെയ്യുമ്പോൾ തന്നെ സേവ് ആകും, എല്ലാ പതിപ്പുകളും സൂക്ഷിക്കും. മികച്ച ഒരു വരിക്കായി അസിസ്റ്റന്റിനോട് ചോദിക്കുക: അത് നിർദ്ദേശിക്കുന്നു, നിങ്ങൾ തീരുമാനിക്കുന്നു."
+msgid "Write beside a live page. It saves as you type and keeps every version. Ask the AI assistant for a sharper line: it suggests, you decide."
+msgstr ""
 
 #: src/features/career/workspace/shell.tsx
 msgid "Write down what they asked while it is still fresh."
 msgstr ""
 
 #: src/features/career/workspace/prepare.tsx
-msgid "Write down what they asked while it's fresh. The coach compares your answers with your stories."
-msgstr "ഓർമ്മയിൽ പുതുമയുള്ളപ്പോൾ അവർ ചോദിച്ചത് എഴുതിവയ്ക്കുക. കോച്ച് നിങ്ങളുടെ ഉത്തരങ്ങളെ നിങ്ങളുടെ കഥകളുമായി താരതമ്യം ചെയ്യും."
+msgid "Write down what they asked while it's fresh. The AI assistant compares your answers with your stories."
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -14488,12 +14482,12 @@ msgid "Writing an answer…"
 msgstr "ഒരു ഉത്തരം എഴുതുന്നു…"
 
 #: src/features/settings/ai/providers.tsx
-msgid "Writing help, tailored suggestions and the assistant, included with your PortoFit account."
+msgid "Writing help, tailored suggestions and the AI assistant, included with your PortoFit account."
 msgstr ""
 
 #: src/features/settings/ai/providers.tsx
-msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
-msgstr "എഴുത്ത് സഹായം, ക്രമീകരിച്ച നിർദ്ദേശങ്ങൾ, അസിസ്റ്റന്റ്. നിങ്ങൾ ഒന്ന് തിരഞ്ഞെടുക്കാത്തിടത്തെല്ലാം ഡിഫോൾട്ട് ദാതാവിനെ ഉപയോഗിക്കും. നിങ്ങളുടെ കീകൾ എൻക്രിപ്റ്റ് ചെയ്ത നിലയിൽ തുടരും."
+msgid "Writing help, tailored suggestions and the AI assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
+msgstr ""
 
 #: src/features/quota/page.tsx
 msgid "Writing review"
@@ -14743,7 +14737,7 @@ msgid "Your experience, stories and work preferences can be sent to your AI conn
 msgstr ""
 
 #: src/routes/dashboard/career/route.tsx
-msgid "Your experience, stories and work preferences. The coach and interview practice use them."
+msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr ""
 
 #: src/features/ats-checker/checker.tsx

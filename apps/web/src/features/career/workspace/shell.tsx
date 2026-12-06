@@ -585,7 +585,7 @@ function WorkspaceHeader({ application, onAskCoach }: WorkspaceHeaderProps) {
 						onClick={onAskCoach}
 					>
 						<Icon name="sparkle" size={18} />
-						<Trans>Ask the coach</Trans>
+						<Trans>Ask the AI assistant</Trans>
 					</Button>
 				</div>
 			</div>
@@ -790,7 +790,7 @@ function ContextColumn({ application, interview, now, onEdit }: ContextColumnPro
 			<section className="grid gap-1.5">
 				<ApplicationNotes key={application.id} application={application} />
 				<p className="text-xs text-ink-3">
-					<Trans>The coach reads these for this application only.</Trans>
+					<Trans>The AI assistant reads these for this application only.</Trans>
 				</p>
 			</section>
 		</>

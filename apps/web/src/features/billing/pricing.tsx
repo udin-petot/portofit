@@ -24,7 +24,7 @@ const creditLine = (kind: string, credits: number) => {
 	if (kind === "application") return plural(credits, { one: "# application", other: "# applications" });
 	if (kind === "interview")
 		return plural(credits, { one: "# interview practice session", other: "# interview practice sessions" });
-	if (kind === "coach") return plural(credits, { one: "# Coach message", other: "# Coach messages" });
+	if (kind === "coach") return plural(credits, { one: "# AI Assistant message", other: "# AI Assistant messages" });
 	return `${credits} ${kind}`;
 };
 
@@ -308,7 +308,7 @@ export function HowToPay({ gateway }: { gateway?: "manual" | "midtrans" | "paywu
 						<dd className="inline text-ink-2">{t`one practice session for one interview.`}</dd>
 					</div>
 					<div>
-						<dt className="inline font-medium text-ink">Coach: </dt>
+						<dt className="inline font-medium text-ink">AI Assistant: </dt>
 						<dd className="inline text-ink-2">{t`one message once this week's free messages are used.`}</dd>
 					</div>
 				</dl>
@@ -353,7 +353,7 @@ export function PricingPage({ signedIn }: { signedIn: boolean }) {
 				<header className="max-w-2xl">
 					<h1 className="text-4xl font-semibold tracking-tight text-ink">{t`Pay for each job you apply to`}</h1>
 					<p className="mt-4 text-base leading-relaxed text-ink-2">
-						{t`One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection.`}
+						{t`One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and AI Assistant messages are paid the same way. Start free, no subscription, no promise of passing a selection.`}
 					</p>
 				</header>
 				<div className="mt-10">

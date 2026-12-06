@@ -224,7 +224,7 @@ it("omits the key phrase for a managed connection", () => {
 	expect(container.textContent).not.toContain("with your key");
 });
 
-it("shows the Coach count and blocks sending when none are left", () => {
+it("shows the AI Assistant count and blocks sending when none are left", () => {
 	mocks.quota = { features: [{ feature: "coach", remaining: 0 }] };
 	mocks.balances = { coach: 0 };
 	render(
@@ -243,7 +243,7 @@ it("shows the Coach count and blocks sending when none are left", () => {
 			/>
 		</I18nProvider>,
 	);
-	expect(screen.getByText("Free Coach messages are used up.")).toBeDefined();
+	expect(screen.getByText("Free AI Assistant messages are used up.")).toBeDefined();
 	fireEvent.change(screen.getByRole("textbox"), { target: { value: "Please review this" } });
 	const send = screen.getByRole("button", { name: "Send" }) as HTMLButtonElement;
 	expect(send.disabled).toBe(true);
@@ -255,7 +255,7 @@ it("does not claim a quota-rejected message was kept", () => {
 		sendMessage: vi.fn(),
 		status: "ready",
 		error: new ORPCError("FORBIDDEN", {
-			message: "Coach messages are used up.",
+			message: "AI Assistant messages are used up.",
 			data: { code: "QUOTA_EXHAUSTED" },
 		}),
 		clearError: vi.fn(),
@@ -291,7 +291,7 @@ it("offers the rejected message for copying so it isn't lost", async () => {
 		sendMessage: vi.fn(),
 		status: "ready",
 		error: new ORPCError("FORBIDDEN", {
-			message: "Coach messages are used up.",
+			message: "AI Assistant messages are used up.",
 			data: { code: "CREDIT_REQUIRED" },
 		}),
 		clearError: vi.fn(),

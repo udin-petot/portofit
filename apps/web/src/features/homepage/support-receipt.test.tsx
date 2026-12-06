@@ -20,23 +20,24 @@ async function renderReceipt(locale: string) {
 	return within(receipt);
 }
 
-it("doesn't list Coach or the assistant at Rp 0, since both are paid past the weekly allowance", async () => {
+it("doesn't list the AI assistant at Rp 0, since it is paid past the weekly allowance", async () => {
 	const receipt = await renderReceipt("en-US");
 
 	expect(receipt.queryByText("Career coach")).not.toBeInTheDocument();
 	expect(receipt.queryByText("Assistant")).not.toBeInTheDocument();
+	expect(receipt.queryByText("AI Assistant")).not.toBeInTheDocument();
 	expect(receipt.getByText("Weekly AI allowance")).toBeInTheDocument();
 });
 
-it("names Coach messages among the paid packages", async () => {
+it("names AI Assistant messages among the paid packages", async () => {
 	await renderReceipt("en-US");
 
-	expect(screen.getByText(/interview practice and Coach messages/)).toBeInTheDocument();
+	expect(screen.getByText(/interview practice and AI Assistant messages/)).toBeInTheDocument();
 });
 
-it("shows the weekly allowance, not a free Coach, on the Indonesian receipt", async () => {
+it("shows the weekly allowance, not a free AI Assistant, on the Indonesian receipt", async () => {
 	const receipt = await renderReceipt("id-ID");
 
 	expect(receipt.getByText("Jatah AI mingguan")).toBeInTheDocument();
-	expect(receipt.queryByText("Coach karier")).not.toBeInTheDocument();
+	expect(receipt.queryByText("Asisten AI karier")).not.toBeInTheDocument();
 });

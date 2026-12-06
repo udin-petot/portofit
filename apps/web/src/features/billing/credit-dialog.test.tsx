@@ -14,7 +14,13 @@ vi.mock("@/libs/orpc/client", () => ({
 			plans: {
 				queryOptions: () => ({
 					queryKey: ["plans"],
-					queryFn: async () => ({ plans: [{ kind: "application", name: "Lamaran", priceIdr: 10_000 }] }),
+					queryFn: async () => ({
+						plans: [
+							{ code: "lamaran-1", kind: "application", name: "Lamaran", description: null, priceIdr: 10_000 },
+							// The stored name predates the rename; the dialog shows the plan copy instead.
+							{ code: "coach-20", kind: "coach", name: "Paket Coach 20", description: null, priceIdr: 12_000 },
+						],
+					}),
 				}),
 			},
 		},
@@ -41,7 +47,7 @@ async function openPaywall(locale: string, kind: "application" | "interview" | "
 it.each([
 	["application", "Get a tailored resume for this job"],
 	["interview", "Practise this interview with AI feedback"],
-	["coach", "Keep going with Coach"],
+	["coach", "Keep going with the AI Assistant"],
 ] as const)("names what a %s credit buys instead of saying it is used up", async (kind, title) => {
 	await openPaywall("en-US", kind);
 
@@ -55,4 +61,11 @@ it("shows the package and price without a warning icon", async () => {
 	expect(await screen.findByText("Dapatkan resume yang disesuaikan untuk lowongan ini")).toBeVisible();
 	expect(await screen.findByText(/Lamaran ·/)).toBeVisible();
 	expect(screen.getByRole("dialog").querySelector("svg.text-warn-text")).toBeNull();
+});
+
+it("names the AI Assistant package from the plan copy, not the stored plan name", async () => {
+	await openPaywall("id-ID", "coach");
+
+	expect(await screen.findByText(/Paket Asisten AI 20 ·/)).toBeVisible();
+	expect(screen.queryByText(/Paket Coach 20/)).not.toBeInTheDocument();
 });

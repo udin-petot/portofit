@@ -164,7 +164,9 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 						<Trans>Requirements</Trans>
 					</h3>
 					<p className="text-xs text-ink-3">
-						<Trans>Used to check roles and offers. Each is a number, so the coach can compare without guessing.</Trans>
+						<Trans>
+							Used to check roles and offers. Each is a number, so the AI assistant can compare without guessing.
+						</Trans>
 					</p>
 				</div>
 

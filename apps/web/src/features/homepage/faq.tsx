@@ -25,12 +25,12 @@ function useQuestions(): Question[] {
 		{
 			id: "ai",
 			question: t`What does PortoFit's AI do?`,
-			answer: t`Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. Coach helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature.`,
+			answer: t`Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. AI Assistant helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature.`,
 		},
 		{
 			id: "free",
 			question: t`Is PortoFit free?`,
-			answer: t`Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more Coach messages come in low-cost paid packages. No ads, no third-party trackers.`,
+			answer: t`Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more AI Assistant messages come in low-cost paid packages. No ads, no third-party trackers.`,
 			link: { label: t`See the prices`, href: "/harga" },
 		},
 		{

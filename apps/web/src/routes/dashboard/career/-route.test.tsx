@@ -44,10 +44,10 @@ function renderAt(pathname: string) {
 	);
 }
 
-it("names Coach in the header on Coach's pages, the item the sidebar marks there", () => {
+it("names AI Assistant in the header on AI Assistant's pages, the item the sidebar marks there", () => {
 	renderAt("/dashboard/career/coach/conversation-1");
 
-	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Coach");
+	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("AI Assistant");
 	expect(screen.getAllByText("Ask about your search, a document, or an interview you have coming up.")).toHaveLength(1);
 });
 
@@ -62,7 +62,9 @@ it("keeps the hint under the tabs on the other places", () => {
 	renderAt("/dashboard/career/knowledge/facts");
 
 	expect(
-		screen.getByText("Your experience, stories and work preferences. The coach and interview practice use them."),
+		screen.getByText(
+			"Your experience, stories and work preferences. The AI assistant and interview practice use them.",
+		),
 	).toBeTruthy();
 });
 

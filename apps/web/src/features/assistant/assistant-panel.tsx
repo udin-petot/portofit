@@ -177,11 +177,11 @@ export function AssistantPanel({ document, onClose }: AssistantPanelProps) {
 	const notSetUp = threads.error instanceof ORPCError && threads.error.code === "PRECONDITION_FAILED";
 
 	return (
-		<section aria-label={t`Assistant`} className="flex h-full min-h-0 flex-col bg-surface">
+		<section aria-label={t`AI Assistant`} className="flex h-full min-h-0 flex-col bg-surface">
 			<header className="flex h-[52px] shrink-0 items-center gap-1 border-b border-line ps-4 pe-2">
 				<Icon name="sparkle" size={20} className="text-accent-text" />
 				<h2 className="me-auto text-[15px] font-semibold">
-					<Trans>Assistant</Trans>
+					<Trans>AI Assistant</Trans>
 				</h2>
 
 				{usable.length > 0 && (
@@ -218,7 +218,7 @@ export function AssistantPanel({ document, onClose }: AssistantPanelProps) {
 				/>
 				<IconButton
 					icon="x"
-					label={t`Close the assistant`}
+					label={t`Close the AI assistant`}
 					shortcut="⌘J"
 					className="text-ink-2"
 					data-assistant-initial-focus=""
@@ -229,8 +229,8 @@ export function AssistantPanel({ document, onClose }: AssistantPanelProps) {
 			{notSetUp ? (
 				<Notice>
 					<Trans>
-						The assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Everything else
-						works without it.
+						The AI assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Everything
+						else works without it.
 					</Trans>
 				</Notice>
 			) : providers.error ? (

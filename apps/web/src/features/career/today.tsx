@@ -71,7 +71,7 @@ export function PrepareCards({ className }: { className?: string }) {
 		{
 			to: "/dashboard/career/coach/{-$conversationId}" as const,
 			icon: "sparkle" as const,
-			title: t`Coach`,
+			title: t`AI Assistant`,
 			hint: t`Ask about a CV, a posting or an interview you have coming up.`,
 		},
 		{
@@ -195,7 +195,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 	const addExperience = {
 		done: hasProfile,
 		label: t`Add your first experience`,
-		hint: t`This is what the coach uses to ground its answers.`,
+		hint: t`This is what the AI assistant uses to ground its answers.`,
 		action: t`Add my first experience`,
 		to: "/dashboard/career/knowledge/facts" as const,
 	};
@@ -204,7 +204,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 		addExperience,
 		{
 			done: false,
-			label: t`Ask the coach`,
+			label: t`Ask the AI assistant`,
 			hint: t`Use it for a CV review or an interview you have coming up.`,
 			to: "/dashboard/career/coach/{-$conversationId}" as const,
 		},

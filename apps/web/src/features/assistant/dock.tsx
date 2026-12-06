@@ -202,7 +202,7 @@ export function AssistantOverlay({ place, children }: AssistantOverlayProps) {
 					ref={panel}
 					role="dialog"
 					aria-modal="true"
-					aria-label={t`Assistant`}
+					aria-label={t`AI Assistant`}
 					tabIndex={-1}
 					key={place}
 					custom={custom}

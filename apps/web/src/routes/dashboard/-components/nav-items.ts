@@ -46,7 +46,7 @@ export function buildNavItems({ counts, notifications, isAdmin }: NavItemsInput)
 			...(unread ? { count: unread } : {}),
 		},
 		{ to: "/dashboard/career", icon: "compass", label: t`Prepare` },
-		{ to: "/dashboard/career/coach/{-$conversationId}", icon: "sparkle", label: t`Coach` },
+		{ to: "/dashboard/career/coach/{-$conversationId}", icon: "sparkle", label: t`AI Assistant` },
 		{ to: "/dashboard/beli-kredit", icon: "tag", label: t`Buy credits` },
 	];
 	if (isAdmin) items.push({ to: "/admin", icon: "key", label: t`Admin` });

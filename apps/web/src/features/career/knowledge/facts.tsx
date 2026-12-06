@@ -193,9 +193,9 @@ function MemoryCard() {
 	const labelId = useId();
 	const mode = profile?.memoryMode;
 	const hints: Record<MemoryMode, string> = {
-		ask: t`The coach proposes each fact in the chat. Nothing is saved until you agree.`,
-		auto: t`The coach saves facts you state, and tells you. You can undo.`,
-		off: t`The coach doesn't remember anything from your messages.`,
+		ask: t`The AI assistant proposes each fact in the chat. Nothing is saved until you agree.`,
+		auto: t`The AI assistant saves facts you state, and tells you. You can undo.`,
+		off: t`The AI assistant doesn't remember anything from your messages.`,
 	};
 	const modes: [MemoryMode, string][] = [
 		["ask", t`Ask first`],

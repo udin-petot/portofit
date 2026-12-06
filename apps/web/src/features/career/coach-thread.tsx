@@ -1077,11 +1077,11 @@ function Composer(props: ComposerProps) {
 					<div className="flex flex-wrap items-center justify-between gap-2 text-[11px] leading-4 text-ink-3">
 						<span>
 							{freeCoach.remaining > 0 ? (
-								<Trans>{freeCoach.remaining} free Coach messages left this week.</Trans>
+								<Trans>{freeCoach.remaining} free AI Assistant messages left this week.</Trans>
 							) : paidCoach > 0 ? (
-								<Trans>{paidCoach} paid Coach messages left.</Trans>
+								<Trans>{paidCoach} paid AI Assistant messages left.</Trans>
 							) : (
-								<Trans>Free Coach messages are used up.</Trans>
+								<Trans>Free AI Assistant messages are used up.</Trans>
 							)}
 						</span>
 						{noCoachLeft ? (
@@ -1089,14 +1089,14 @@ function Composer(props: ComposerProps) {
 								to="/dashboard/beli-kredit"
 								className="font-medium text-accent-text underline underline-offset-4 hover:text-accent-hover"
 							>
-								<Trans>Buy Coach messages</Trans>
+								<Trans>Buy AI Assistant messages</Trans>
 							</Link>
 						) : null}
 					</div>
 				) : null}
 				<div className="grid rounded-xl border border-line-2 bg-raised transition-colors duration-quick focus-within:border-accent">
 					<label htmlFor={id} className="sr-only">
-						<Trans>Message the coach</Trans>
+						<Trans>Message the AI assistant</Trans>
 					</label>
 					<textarea
 						id={id}

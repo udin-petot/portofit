@@ -299,7 +299,7 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 				pressed={chips.web}
 				onPressedChange={(web) => setChips({ ...chips, web })}
 				label={t`Web research`}
-				tooltip={t`Lets the coach search public pages through your web search service`}
+				tooltip={t`Lets the AI assistant search public pages through your web search service`}
 				offIcon="globe-hemisphere-west"
 			/>
 			{offerIds.length > 0 && (
@@ -344,7 +344,7 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 				disabled={messages.length === 0}
 				onClick={() =>
 					void copyToClipboard(
-						transcriptOf(messages, { user: t`You`, assistant: t`Coach`, sources: t`Sources` }),
+						transcriptOf(messages, { user: t`You`, assistant: t`AI Assistant`, sources: t`Sources` }),
 						t`Conversation copied`,
 					)
 				}
@@ -383,7 +383,7 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 				)}
 
 				<section
-					aria-label={t`Coach`}
+					aria-label={t`AI Assistant`}
 					className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface"
 				>
 					{notSetUp ? (
@@ -391,8 +391,8 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 							{header([])}
 							<p className="m-6 rounded-xl bg-sunken p-4 text-sm text-ink-2">
 								<Trans>
-									The coach isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Knowledge,
-									Offers and your applications work without it.
+									The AI assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET.
+									Knowledge, Offers and your applications work without it.
 								</Trans>
 							</p>
 						</>

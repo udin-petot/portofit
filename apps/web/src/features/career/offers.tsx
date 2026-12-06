@@ -133,7 +133,8 @@ export function OffersPage({ a, b }: OffersPageProps) {
 				<div className="flex flex-wrap items-center justify-between gap-3">
 					<p className="text-sm text-ink-2">
 						<Trans>
-							Compared in their original currency and pay period. Comparing doesn't share anything with the coach.
+							Compared in their original currency and pay period. Comparing doesn't share anything with the AI
+							assistant.
 						</Trans>
 					</p>
 					<div className="flex flex-wrap gap-2">

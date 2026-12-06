@@ -23,19 +23,19 @@ async function resumeJson(page: Page, resumeId: string) {
 
 /** D1: connects the stub through the assistant's inline setup. */
 async function connectStub(page: Page) {
-	const assistant = page.getByRole("region", { name: "Assistant" });
+	const assistant = page.getByRole("region", { name: "AI Assistant" });
 	await assistant.getByRole("button", { name: "Other · OpenAI-compatible" }).click();
 	await assistant.getByLabel("Base URL").fill(stub.baseURL);
 	await assistant.getByLabel("API key").fill("stub-key");
 	await assistant.getByLabel("Model").fill("stub");
 	await assistant.getByRole("button", { name: "Connect" }).click();
-	await expect(assistant.getByLabel("Message the assistant")).toBeVisible({ timeout: 20_000 });
+	await expect(assistant.getByLabel("Message the AI assistant")).toBeVisible({ timeout: 20_000 });
 }
 
 async function send(page: Page, text: string) {
 	// Send turns into Stop while a reply streams.
 	await expect(page.getByRole("button", { name: "Send" }).last()).toBeVisible({ timeout: 20_000 });
-	const composer = page.getByLabel("Message the assistant");
+	const composer = page.getByLabel("Message the AI assistant");
 	await composer.fill(text);
 	// Enter is ignored until the previous reply has fully settled; the text stays, so press again.
 	await expect(async () => {
@@ -51,7 +51,7 @@ test("proposes edits that change nothing until accepted, asks before assuming, a
 	await createSampleResumeFromDashboard(page, testInfo);
 	const resumeId = resumeIdOf(page);
 
-	await page.getByRole("button", { name: "Assistant", exact: true }).click();
+	await page.getByRole("button", { name: "AI Assistant", exact: true }).click();
 	await connectStub(page);
 
 	await send(page, "Tighten my resume");

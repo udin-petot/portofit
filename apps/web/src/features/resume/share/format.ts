@@ -84,7 +84,7 @@ export function getVersionDetail(version: Pick<VersionSummary, "kind">) {
 		case "before-restore":
 			return t`autosaved`;
 		case "ai":
-			return t`from the assistant or API`;
+			return t`from the AI assistant or API`;
 		default:
 			return t`saved`;
 	}

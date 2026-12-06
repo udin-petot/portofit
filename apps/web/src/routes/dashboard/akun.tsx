@@ -124,8 +124,8 @@ function AccountPage() {
 					: t`interview credits`
 				: kind === "coach"
 					? Math.abs(delta) === 1
-						? t`Coach message`
-						: t`Coach messages`
+						? t`AI Assistant message`
+						: t`AI Assistant messages`
 					: Math.abs(delta) === 1
 						? t`application credit`
 						: t`application credits`;
@@ -207,7 +207,7 @@ function AccountPage() {
 							</div>
 							<div className="border-l border-line p-4">
 								<p className="text-xs text-ink-3">
-									<Trans>Coach</Trans>
+									<Trans>AI Assistant</Trans>
 								</p>
 								<p className="mt-0.5 text-[34px] leading-10 font-semibold text-ink tabular-nums">
 									{balances.isLoading ? "—" : (balances.data?.coach ?? 0)}

@@ -103,7 +103,7 @@ export function SavedTab({ application, go }: WorkspaceTabProps) {
 						</FilterChip>
 					))}
 				</div>
-				<p className="text-xs text-ink-3">{t`Everything the coach wrote for ${application.company}, newest first.`}</p>
+				<p className="text-xs text-ink-3">{t`Everything the AI assistant wrote for ${application.company}, newest first.`}</p>
 			</div>
 
 			<div role="list" className="overflow-hidden rounded-xl border border-line bg-surface">

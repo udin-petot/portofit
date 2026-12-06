@@ -28,25 +28,26 @@ const PLAN_COPY: Record<"en" | "id", Record<string, PlanCopy>> = {
 			unit: "interview session credits",
 		},
 		"coach-20": {
-			name: "Coach 20 Messages",
-			description: "Twenty Coach messages for strategy, job search, and interview answer reviews.",
-			unit: "Coach messages",
+			name: "AI Assistant 20 Messages",
+			description: "Twenty AI Assistant messages for strategy, job search, and interview answer reviews.",
+			unit: "AI Assistant messages",
 		},
 		"mulai-cepat": {
 			name: "Quick Start",
-			description: "One application, one interview session, and ten Coach messages to try the whole flow.",
+			description: "One application, one interview session, and ten AI Assistant messages to try the whole flow.",
 			unit: "mixed credits",
 			tagline: "Try the whole flow once.",
 		},
 		"karier-lengkap": {
 			name: "Complete Career Bundle",
-			description: "Three applications, two interview sessions, and thirty Coach messages for one full job hunt.",
+			description:
+				"Three applications, two interview sessions, and thirty AI Assistant messages for one full job hunt.",
 			unit: "mixed credits",
 			tagline: "For one full job hunt.",
 		},
 		"karier-pro": {
 			name: "Career Pro Bundle",
-			description: "Five applications, three interview sessions, and fifty Coach messages for a serious search.",
+			description: "Five applications, three interview sessions, and fifty AI Assistant messages for a serious search.",
 			unit: "mixed credits",
 			tagline: "For a longer, serious search.",
 		},
@@ -75,25 +76,26 @@ const PLAN_COPY: Record<"en" | "id", Record<string, PlanCopy>> = {
 			unit: "kredit sesi wawancara",
 		},
 		"coach-20": {
-			name: "Paket Coach 20",
-			description: "Dua puluh pesan Coach untuk strategi, cari lowongan, dan bedah jawaban wawancara.",
-			unit: "pesan Coach",
+			name: "Paket Asisten AI 20",
+			description: "Dua puluh pesan Asisten AI untuk strategi, cari lowongan, dan bedah jawaban wawancara.",
+			unit: "pesan Asisten AI",
 		},
 		"mulai-cepat": {
 			name: "Mulai Cepat",
-			description: "Satu lamaran, satu sesi wawancara, dan sepuluh pesan Coach untuk mencoba seluruh alur.",
+			description: "Satu lamaran, satu sesi wawancara, dan sepuluh pesan Asisten AI untuk mencoba seluruh alur.",
 			unit: "kredit campuran",
 			tagline: "Coba seluruh alur sekali.",
 		},
 		"karier-lengkap": {
 			name: "Karier Lengkap",
-			description: "Tiga lamaran, dua sesi wawancara, dan tiga puluh pesan Coach untuk satu siklus pencarian kerja.",
+			description:
+				"Tiga lamaran, dua sesi wawancara, dan tiga puluh pesan Asisten AI untuk satu siklus pencarian kerja.",
 			unit: "kredit campuran",
 			tagline: "Untuk satu siklus pencarian kerja.",
 		},
 		"karier-pro": {
 			name: "Karier Pro",
-			description: "Lima lamaran, tiga sesi wawancara, dan lima puluh pesan Coach untuk pencarian yang serius.",
+			description: "Lima lamaran, tiga sesi wawancara, dan lima puluh pesan Asisten AI untuk pencarian yang serius.",
 			unit: "kredit campuran",
 			tagline: "Untuk pencarian kerja yang lebih panjang.",
 		},
@@ -113,7 +115,7 @@ export function getPlanCopy(plan: PlanLike, english: boolean): PlanCopy {
 			plan.kind === "interview"
 				? t`interview session credit`
 				: plan.kind === "coach"
-					? t`Coach messages`
+					? t`AI Assistant messages`
 					: plan.kind === "bundle"
 						? t`mixed credits`
 						: t`application credit`,

@@ -293,8 +293,8 @@ msgstr "{0} ditemukan, {unreadable} tidak dapat dibaca"
 #. placeholder {0}: freeCoach.remaining
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
-msgid "{0} free Coach messages left this week."
-msgstr "Sisa {0} pesan Coach gratis minggu ini."
+msgid "{0} free AI Assistant messages left this week."
+msgstr "Sisa {0} pesan Asisten AI gratis minggu ini."
 
 #. placeholder {0}: Math.round(minutes / 60)
 #: src/features/career/workspace/shell.tsx
@@ -506,12 +506,12 @@ msgid "{count} selected"
 msgstr "{count} dipilih"
 
 #: src/features/billing/pricing.tsx
-msgid "{credits, plural, one {# application} other {# applications}}"
-msgstr "{credits, plural, one {# lamaran} other {# lamaran}}"
+msgid "{credits, plural, one {# AI Assistant message} other {# AI Assistant messages}}"
+msgstr "{credits, plural, one {# pesan Asisten AI} other {# pesan Asisten AI}}"
 
 #: src/features/billing/pricing.tsx
-msgid "{credits, plural, one {# Coach message} other {# Coach messages}}"
-msgstr "{credits, plural, one {# pesan Coach} other {# pesan Coach}}"
+msgid "{credits, plural, one {# application} other {# applications}}"
+msgstr "{credits, plural, one {# lamaran} other {# lamaran}}"
 
 #: src/features/billing/pricing.tsx
 msgid "{credits, plural, one {# interview practice session} other {# interview practice sessions}}"
@@ -690,8 +690,8 @@ msgstr "{pageCount, plural, one {halaman #} other {# halaman}}"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
-msgid "{paidCoach} paid Coach messages left."
-msgstr "Sisa {paidCoach} pesan Coach berbayar."
+msgid "{paidCoach} paid AI Assistant messages left."
+msgstr "Sisa {paidCoach} pesan Asisten AI berbayar."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "{pairing} type"
@@ -1635,6 +1635,41 @@ msgstr "AI"
 msgid "AI allowance"
 msgstr "Penggunaan AI"
 
+#: src/features/assistant/assistant-button.tsx
+#: src/features/assistant/assistant-panel.tsx
+#: src/features/assistant/conversation.tsx
+#: src/features/assistant/dock.tsx
+#: src/features/career/coach.tsx
+#: src/features/career/today.tsx
+#: src/features/career/workspace/coach-sheet.tsx
+#: src/features/command-palette/pages/resumes.tsx
+#: src/features/homepage/write.tsx
+#: src/routes/dashboard/-components/nav-items.ts
+#: src/routes/dashboard/akun.tsx
+#: src/routes/dashboard/career/route.tsx
+msgid "AI Assistant"
+msgstr "Asisten AI"
+
+#: src/features/command-palette/pages/resumes.tsx
+msgid "AI Assistant conversations"
+msgstr "Percakapan Asisten AI"
+
+#: src/features/billing/payment-dialog.tsx
+#: src/routes/dashboard/akun.tsx
+msgid "AI Assistant message"
+msgstr "pesan Asisten AI"
+
+#: src/features/billing/plan-copy.ts
+#: src/features/quota/page.tsx
+#: src/routes/dashboard/akun.tsx
+msgid "AI Assistant messages"
+msgstr "Pesan Asisten AI"
+
+#: src/features/billing/payment-dialog.tsx
+msgctxt "credit count"
+msgid "AI Assistant messages"
+msgstr "pesan Asisten AI"
+
 #: src/features/career/schedule-sheet.tsx
 msgid "AI connection"
 msgstr "Koneksi AI"
@@ -2145,8 +2180,8 @@ msgid "Ask about your search, or bring an accomplishment you want to explain bet
 msgstr "Tanyakan tentang pencarian kamu, atau bawa pencapaian yang ingin kamu jelaskan dengan lebih baik. Jawaban memakai apa yang diaktifkan di bawah dan menyebutkan apa yang menjadi dasarnya."
 
 #: src/features/career/workspace/coach-sheet.tsx
-msgid "Ask anything about this job. The coach reads the posting, your notes and what you sent, and knows you're on {tabName}."
-msgstr "Tanyakan apa saja tentang pekerjaan ini. Coach membaca lowongan, catatan kamu, dan apa yang kamu kirim, serta tahu bahwa kamu sedang di {tabName}."
+msgid "Ask anything about this job. The AI assistant reads the posting, your notes and what you sent, and knows you're on {tabName}."
+msgstr "Tanyakan apa saja tentang pekerjaan ini. Asisten AI membaca lowongan, catatan kamu, dan apa yang kamu kirim, serta tahu bahwa kamu sedang di {tabName}."
 
 #: src/features/career/offers.tsx
 msgid "Ask before deciding."
@@ -2164,18 +2199,18 @@ msgstr "Tanya dulu"
 msgid "Ask for something else…"
 msgstr "Minta sesuatu yang lain…"
 
-#: src/features/command-palette/pages/ask.tsx
-msgid "Ask the assistant “{question}”"
-msgstr "Tanyakan kepada asisten “{question}”"
-
-#: src/features/resume/editor/check/job-match.tsx
-msgid "Ask the assistant to work it in"
-msgstr "Minta asisten untuk mengerjakannya"
-
 #: src/features/career/today.tsx
 #: src/features/career/workspace/shell.tsx
-msgid "Ask the coach"
-msgstr "Tanya Coach"
+msgid "Ask the AI assistant"
+msgstr "Tanya Asisten AI"
+
+#: src/features/command-palette/pages/ask.tsx
+msgid "Ask the AI assistant “{question}”"
+msgstr "Tanyakan kepada Asisten AI “{question}”"
+
+#: src/features/resume/editor/check/job-match.tsx
+msgid "Ask the AI assistant to work it in"
+msgstr "Minta Asisten AI untuk mengerjakannya"
 
 #: src/features/settings/ai/web-access.tsx
 msgid "Ask your server administrator to enable credential encryption or configure a shared web connection."
@@ -2196,19 +2231,6 @@ msgstr "Meminta contoh pekerjaan onboarding kamu."
 #: src/features/resume/editor/write/picture-settings.tsx
 msgid "Aspect Ratio"
 msgstr "Rasio Aspek"
-
-#: src/features/assistant/assistant-button.tsx
-#: src/features/assistant/assistant-panel.tsx
-#: src/features/assistant/conversation.tsx
-#: src/features/assistant/dock.tsx
-#: src/features/command-palette/pages/resumes.tsx
-#: src/features/homepage/write.tsx
-msgid "Assistant"
-msgstr "Asisten"
-
-#: src/features/command-palette/pages/resumes.tsx
-msgid "Assistant conversations"
-msgstr "Percakapan asisten"
 
 #: src/features/homepage/prepare.tsx
 msgid "At Sinarpagi Labs I led research for our onboarding redesign. I interviewed 14 customers, found three drop-off points, and we shipped a shorter setup. Activation rose from 31% to 44%."
@@ -2374,8 +2396,8 @@ msgstr "Saldo sekarang: {balanceText}."
 #. placeholder {1}: value(data?.interview)
 #. placeholder {2}: value(data?.coach)
 #: src/routes/dashboard/beli-kredit.tsx
-msgid "Balance: {0} application, {1} interview, {2} Coach"
-msgstr "Saldo: {0} lamaran, {1} wawancara, {2} Coach"
+msgid "Balance: {0} application, {1} interview, {2} AI Assistant"
+msgstr "Saldo: {0} lamaran, {1} wawancara, {2} Asisten AI"
 
 #: src/features/homepage/sheet.tsx
 msgid "Banner"
@@ -2578,8 +2600,8 @@ msgstr "Beli satu kredit"
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/quota/page.tsx
-msgid "Buy Coach messages"
-msgstr "Beli pesan Coach"
+msgid "Buy AI Assistant messages"
+msgstr "Beli pesan Asisten AI"
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/billing/transactions.tsx
@@ -3028,8 +3050,8 @@ msgid "Close menu"
 msgstr "Tutup menu"
 
 #: src/features/assistant/assistant-panel.tsx
-msgid "Close the assistant"
-msgstr "Tutup asisten"
+msgid "Close the AI assistant"
+msgstr "Tutup Asisten AI"
 
 #: src/features/applications/components/detail/close-dialog.tsx
 msgid "Close this application"
@@ -3051,31 +3073,6 @@ msgstr "Tertutup"
 msgctxt "order status"
 msgid "Closed"
 msgstr "Ditutup"
-
-#: src/features/career/coach.tsx
-#: src/features/career/today.tsx
-#: src/features/career/workspace/coach-sheet.tsx
-#: src/routes/dashboard/-components/nav-items.ts
-#: src/routes/dashboard/akun.tsx
-#: src/routes/dashboard/career/route.tsx
-msgid "Coach"
-msgstr "Coach"
-
-#: src/features/billing/payment-dialog.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Coach message"
-msgstr "pesan Coach"
-
-#: src/features/billing/plan-copy.ts
-#: src/features/quota/page.tsx
-#: src/routes/dashboard/akun.tsx
-msgid "Coach messages"
-msgstr "Pesan Coach"
-
-#: src/features/billing/payment-dialog.tsx
-msgctxt "credit count"
-msgid "Coach messages"
-msgstr "pesan Coach"
 
 #: src/features/billing/transactions.tsx
 msgid "code"
@@ -3150,8 +3147,8 @@ msgid "Compare the posting with your experience before you apply."
 msgstr "Bandingkan lowongan dengan pengalamanmu sebelum melamar."
 
 #: src/features/career/offers.tsx
-msgid "Compared in their original currency and pay period. Comparing doesn't share anything with the coach."
-msgstr "Dibandingkan dalam mata uang dan periode pembayaran aslinya. Membandingkan tidak membagikan apa pun dengan coach."
+msgid "Compared in their original currency and pay period. Comparing doesn't share anything with the AI assistant."
+msgstr "Dibandingkan dalam mata uang dan periode pembayaran aslinya. Membandingkan tidak membagikan apa pun dengan Asisten AI."
 
 #: src/features/career/workspace/practise.tsx
 msgid "Compared with your stories and the posting."
@@ -3215,8 +3212,8 @@ msgid "Connect an AI provider"
 msgstr "Hubungkan penyedia AI"
 
 #: src/features/settings/ai/web-access.tsx
-msgid "Connect an AI provider above to use the assistant. Saving and preparing jobs doesn't need one."
-msgstr "Hubungkan penyedia AI di atas untuk menggunakan asisten. Menyimpan dan menyiapkan pekerjaan tidak memerlukannya."
+msgid "Connect an AI provider above to use the AI assistant. Saving and preparing jobs doesn't need one."
+msgstr "Hubungkan penyedia AI di atas untuk menggunakan Asisten AI. Menyimpan dan menyiapkan pekerjaan tidak memerlukannya."
 
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/fit.tsx
@@ -5083,8 +5080,8 @@ msgstr "Setiap minggu"
 
 #. placeholder {0}: application.company
 #: src/features/career/workspace/saved.tsx
-msgid "Everything the coach wrote for {0}, newest first."
-msgstr "Semua yang ditulis coach untuk {0}, yang terbaru di atas."
+msgid "Everything the AI assistant wrote for {0}, newest first."
+msgstr "Semua yang ditulis Asisten AI untuk {0}, yang terbaru di atas."
 
 #: src/features/resume/stylesheet/toolbar.tsx
 msgid "Exit focus mode"
@@ -5434,8 +5431,8 @@ msgid "fitted"
 msgstr "disesuaikan"
 
 #: src/features/quota/page.tsx
-msgid "Five messages are free every week. After they run out, Coach uses paid messages from a Coach package. Paid messages do not expire and are not reset on Monday."
-msgstr "Lima pesan gratis setiap minggu. Setelah habis, Coach memakai pesan berbayar dari paket Coach. Pesan berbayar tidak kedaluwarsa dan tidak direset hari Senin."
+msgid "Five messages are free every week. After they run out, the AI Assistant uses paid messages from an AI Assistant package. Paid messages do not expire and are not reset on Monday."
+msgstr "Lima pesan gratis setiap minggu. Setelah habis, Asisten AI memakai pesan berbayar dari paket Asisten AI. Pesan berbayar tidak kedaluwarsa dan tidak direset hari Senin."
 
 #: src/features/resume/editor/check/issues.ts
 msgid "Fix the date"
@@ -5621,14 +5618,14 @@ msgstr "Gratis · sisa {left} minggu ini"
 msgid "Free AI actions reset every Monday at 00:00 WIB. Nothing carries over."
 msgstr "Penggunaan AI gratis kembali penuh setiap Senin pukul 00.00 WIB. Sisa penggunaan tidak dibawa ke pekan berikutnya."
 
+#: src/features/assistant/conversation.tsx
+#: src/features/career/coach-thread.tsx
+msgid "Free AI Assistant messages are used up."
+msgstr "Pesan Asisten AI gratis sudah habis."
+
 #: src/libs/seo.ts
 msgid "Free ATS resume checker"
 msgstr "Pemeriksa resume ATS gratis"
-
-#: src/features/assistant/conversation.tsx
-#: src/features/career/coach-thread.tsx
-msgid "Free Coach messages are used up."
-msgstr "Pesan Coach gratis sudah habis."
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5671,8 +5668,8 @@ msgid "From Fit"
 msgstr "Dari Kecocokan"
 
 #: src/features/resume/share/format.ts
-msgid "from the assistant or API"
-msgstr "dari asisten atau API"
+msgid "from the AI assistant or API"
+msgstr "dari Asisten AI atau API"
 
 #: src/features/career/knowledge/facts.tsx
 msgid "From your cover letter"
@@ -6457,8 +6454,8 @@ msgid "IT interview question bank"
 msgstr "Bank soal wawancara IT"
 
 #: src/routes/dashboard/career/knowledge/route.tsx
-msgid "It is not an article. It is a record of your experience, stories and work preferences. The coach and interview practice read it to give answers that are actually yours. Start with one experience, then add more when you need them."
-msgstr "Ini bukan artikel. Ini catatan pengalaman, cerita, dan preferensi kerjamu. Coach dan latihan wawancara membacanya agar jawaban benar-benar berasal dari kamu. Mulai dari satu pengalaman, lalu tambah saat perlu."
+msgid "It is not an article. It is a record of your experience, stories and work preferences. The AI assistant and interview practice read it to give answers that are actually yours. Start with one experience, then add more when you need them."
+msgstr "Ini bukan artikel. Ini catatan pengalaman, cerita, dan preferensi kerjamu. Asisten AI dan latihan wawancara membacanya agar jawaban benar-benar berasal dari kamu. Mulai dari satu pengalaman, lalu tambah saat perlu."
 
 #: src/features/career/knowledge/stories.tsx
 msgid "It may have been deleted. Choose another story or add a new one."
@@ -6622,8 +6619,8 @@ msgid "Keep editing"
 msgstr "Lanjutkan mengedit"
 
 #: src/features/billing/credit-dialog.tsx
-msgid "Keep going with Coach"
-msgstr "Lanjutkan bersama Coach"
+msgid "Keep going with the AI Assistant"
+msgstr "Lanjutkan bersama Asisten AI"
 
 #: src/features/documents/document-actions.tsx
 msgid "Keep in Trash"
@@ -6899,8 +6896,8 @@ msgid "Length is not a defect, and there is no universal one-page rule. Keep the
 msgstr "Panjang bukan cacat, dan tidak ada aturan satu halaman yang berlaku universal. Pertahankan halaman yang memang pantas ada."
 
 #: src/features/career/coach.tsx
-msgid "Lets the coach search public pages through your web search service"
-msgstr "Memungkinkan coach mencari halaman publik melalui layanan pencarian web kamu"
+msgid "Lets the AI assistant search public pages through your web search service"
+msgstr "Memungkinkan Asisten AI mencari halaman publik melalui layanan pencarian web kamu"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "letter"
@@ -7453,12 +7450,9 @@ msgid "Message copied"
 msgstr "Pesan disalin"
 
 #: src/features/assistant/conversation.tsx
-msgid "Message the assistant"
-msgstr "Kirim pesan ke asisten"
-
 #: src/features/career/coach-thread.tsx
-msgid "Message the coach"
-msgstr "Kirim pesan ke coach"
+msgid "Message the AI assistant"
+msgstr "Kirim pesan ke Asisten AI"
 
 #: src/features/career/shared.tsx
 #: src/features/homepage/prepare.tsx
@@ -8412,8 +8406,8 @@ msgid "Off"
 msgstr "Mati"
 
 #: src/features/homepage/remember.tsx
-msgid "Off: the coach won’t see it or claim it."
-msgstr "Nonaktif: coach tidak akan melihat atau mengklaimnya."
+msgid "Off: the AI assistant won’t see it or claim it."
+msgstr "Nonaktif: Asisten AI tidak akan melihat atau mengklaimnya."
 
 #: src/features/resume/share/link-tab.tsx
 msgid "Off. Only you can see this resume."
@@ -8480,8 +8474,8 @@ msgid "Once you've sent a few applications, this shows how far they get and how 
 msgstr "Setelah kamu mengirimkan beberapa lamaran pekerjaan, ini menunjukkan seberapa jauh kemajuan mereka dan seberapa cepat orang membalas."
 
 #: src/features/billing/pricing.tsx
-msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and Coach messages are paid the same way. Start free, no subscription, no promise of passing a selection."
-msgstr "Satu kredit lamaran memberimu resume dan surat lamaran yang disesuaikan ke satu lowongan, plus skor kecocokan. Latihan wawancara dan pesan Coach dibayar dengan cara yang sama. Mulai gratis, tanpa langganan, tanpa janji lolos seleksi."
+msgid "One application credit gets you a resume and cover letter tailored to one job, with a match score. Interview practice and AI Assistant messages are paid the same way. Start free, no subscription, no promise of passing a selection."
+msgstr "Satu kredit lamaran memberimu resume dan surat lamaran yang disesuaikan ke satu lowongan, plus skor kecocokan. Latihan wawancara dan pesan Asisten AI dibayar dengan cara yang sama. Mulai gratis, tanpa langganan, tanpa janji lolos seleksi."
 
 #: src/features/billing/credit-dialog.tsx
 msgid "One application package covers one set of files: a tailored resume, a cover letter, and a match score."
@@ -8907,13 +8901,13 @@ msgstr "LUNAS"
 msgid "Paid {0}"
 msgstr "Dibayar {0}"
 
+#: src/features/quota/page.tsx
+msgid "paid AI Assistant messages left"
+msgstr "pesan Asisten AI berbayar tersisa"
+
 #: src/features/billing/payment-dialog.tsx
 msgid "Paid but the credits have not arrived?"
 msgstr "Sudah bayar tapi kredit belum masuk?"
-
-#: src/features/quota/page.tsx
-msgid "paid Coach messages left"
-msgstr "pesan Coach berbayar tersisa"
 
 #: src/features/settings/account/profile.tsx
 msgid "Pakai nomor Indonesia: 08xx, 62xx, atau +62."
@@ -8942,8 +8936,8 @@ msgid "Partly supported"
 msgstr "Didukung sebagian"
 
 #: src/features/homepage/faq.tsx
-msgid "Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more Coach messages come in low-cost paid packages. No ads, no third-party trackers."
-msgstr "Sebagian. Membuat resume, memeriksa keterbacaan PDF, dan menyimpan lamaran gratis, plus jatah AI gratis setiap minggu. Resume dan surat lamaran yang disesuaikan ke satu lowongan, sesi latihan wawancara, dan tambahan pesan Coach tersedia dalam paket berbayar murah. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
+msgid "Partly. Building a resume, checking PDF readability and saving applications are free, and every week comes with a small free AI allowance. A resume and cover letter tailored to one job, interview practice sessions and more AI Assistant messages come in low-cost paid packages. No ads, no third-party trackers."
+msgstr "Sebagian. Membuat resume, memeriksa keterbacaan PDF, dan menyimpan lamaran gratis, plus jatah AI gratis setiap minggu. Resume dan surat lamaran yang disesuaikan ke satu lowongan, sesi latihan wawancara, dan tambahan pesan Asisten AI tersedia dalam paket berbayar murah. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
 
 #. Authentication provider display name in account settings
 #: src/features/settings/account/auth-hooks.ts
@@ -9000,8 +8994,8 @@ msgid "Paste a job posting"
 msgstr "Tempel lowongan"
 
 #: src/features/homepage/faq.tsx
-msgid "Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. Coach helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
-msgstr "Tempel lowongan, lalu PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan itu, memberi skor kecocokan, dan mengajakmu latihan wawancara. Coach membantu strategi cari kerja dan membedah jawaban wawancaramu. Layanan AI sudah disiapkan PortoFit, jadi kamu tidak perlu kunci API sendiri. Isi lamaranmu hanya dikirim ke layanan AI saat kamu memakai fitur itu."
+msgid "Paste a job posting and PortoFit tailors your resume and cover letter to it, scores how well you match, and lets you practise the interview. AI Assistant helps with your job search strategy and reviews your interview answers. PortoFit provides the AI service, so you do not need your own API key. Your application is only sent to the AI service when you use that feature."
+msgstr "Tempel lowongan, lalu PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan itu, memberi skor kecocokan, dan mengajakmu latihan wawancara. Asisten AI membantu strategi cari kerja dan membedah jawaban wawancaramu. Layanan AI sudah disiapkan PortoFit, jadi kamu tidak perlu kunci API sendiri. Isi lamaranmu hanya dikirim ke layanan AI saat kamu memakai fitur itu."
 
 #: src/features/homepage/tailor.tsx
 msgid "Paste a job posting once. It feeds a tailored copy of your resume, a match score, a cover letter draft and a place to track the role."
@@ -9049,8 +9043,8 @@ msgid "Paste the posting link or its text. The posting stays with the job."
 msgstr "Tempel tautan atau teks lowongannya. Lowongan disimpan bersama lamaran ini."
 
 #: src/features/career/workspace/apply.tsx
-msgid "Paste the posting text below. Fit, the assistant and the letter read it, so without it they can only guess."
-msgstr "Tempel teks lowongannya di bawah. Pemeriksaan kecocokan, asisten, dan surat lamaran membaca teks ini, jadi tanpa itu mereka hanya menebak."
+msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
+msgstr "Tempel teks lowongannya di bawah. Pemeriksaan kecocokan, Asisten AI, dan surat lamaran membaca teks ini, jadi tanpa itu mereka hanya menebak."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Paste the posting to see which of its terms your resume already has."
@@ -9291,8 +9285,8 @@ msgid "PortoFit {__APP_VERSION__} · MIT"
 msgstr "PortoFit {__APP_VERSION__} · MIT"
 
 #: src/features/homepage/sections.tsx
-msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume and cover letter tailored to one job, interview practice and Coach messages. No ads, no third-party trackers."
-msgstr "PortoFit dikembangkan kelompok mahasiswa sebagai proyek kewirausahaan, dengan fondasi open source berlisensi MIT. Versi dasarnya gratis, dan ada paket berbayar murah untuk resume dan surat lamaran yang disesuaikan ke satu lowongan, latihan wawancara, serta pesan Coach. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
+msgid "PortoFit is built by a student team as an entrepreneurship project on an MIT-licensed open source foundation. The core version is free, with low-cost paid packages for a resume and cover letter tailored to one job, interview practice and AI Assistant messages. No ads, no third-party trackers."
+msgstr "PortoFit dikembangkan kelompok mahasiswa sebagai proyek kewirausahaan, dengan fondasi open source berlisensi MIT. Versi dasarnya gratis, dan ada paket berbayar murah untuk resume dan surat lamaran yang disesuaikan ke satu lowongan, latihan wawancara, serta pesan Asisten AI. Tidak ada iklan dan tidak ada pelacak pihak ketiga."
 
 #: src/libs/seo.ts
 msgid "PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads."
@@ -11050,8 +11044,8 @@ msgid "Search for…"
 msgstr "Cari…"
 
 #: src/features/settings/ai/web-access.tsx
-msgid "Search from Applications and the assistant, and read pages the built-in reader can't. One service covers both."
-msgstr "Cari dari lamaran pekerjaan dan asisten, dan baca halaman yang tidak dapat dilakukan oleh pembaca internal. Satu layanan mencakup keduanya."
+msgid "Search from Applications and the AI assistant, and read pages the built-in reader can't. One service covers both."
+msgstr "Cari dari lamaran pekerjaan dan Asisten AI, dan baca halaman yang tidak dapat dilakukan oleh pembaca internal. Satu layanan mencakup keduanya."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "Search job postings"
@@ -11272,8 +11266,8 @@ msgid "Sends this resume to {provider}{withKey} only when you press send."
 msgstr "Mengirim CV ini ke {provider}{withKey}, hanya saat kamu menekan kirim."
 
 #: src/features/homepage/remember.tsx
-msgid "Sends this story and the facts switched on to the AI service you use, only when you ask the coach."
-msgstr "Mengirim cerita ini dan fakta yang diaktifkan ke layanan AI yang kamu pakai, hanya saat kamu bertanya ke coach."
+msgid "Sends this story and the facts switched on to the AI service you use, only when you ask the AI assistant."
+msgstr "Mengirim cerita ini dan fakta yang diaktifkan ke layanan AI yang kamu pakai, hanya saat kamu bertanya ke Asisten AI."
 
 #: src/features/assistant/conversation.tsx
 msgid "Sends your message and the posting to {provider}{withKey} only when you press send."
@@ -12471,6 +12465,42 @@ msgstr "File {label} tidak dapat dibuat. Coba lagi, atau unduh PDF."
 msgid "The 13-point activation lift. Your Knowledge has the before and after."
 msgstr "Kenaikan aktivasi 13 poin. Profil Karier kamu memiliki data sebelum dan sesudahnya."
 
+#: src/features/career/knowledge/facts.tsx
+msgid "The AI assistant doesn't remember anything from your messages."
+msgstr "Asisten AI tidak mengingat apa pun dari pesanmu."
+
+#: src/features/assistant/assistant-panel.tsx
+msgid "The AI assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Everything else works without it."
+msgstr "Asisten AI belum disiapkan di server ini. Siapa pun yang menjalankannya perlu menyetel ENCRYPTION_SECRET. Segala sesuatu yang lain berfungsi tanpanya."
+
+#: src/features/career/coach.tsx
+msgid "The AI assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Knowledge, Offers and your applications work without it."
+msgstr "Asisten AI belum diatur di server ini. Pengelolanya perlu mengatur ENCRYPTION_SECRET. Profil Karier, Penawaran, dan lamaran kamu tetap berfungsi tanpanya."
+
+#: src/features/career/knowledge/facts.tsx
+msgid "The AI assistant proposes each fact in the chat. Nothing is saved until you agree."
+msgstr "Asisten AI mengusulkan setiap pengalaman di chat. Tidak ada yang disimpan sampai kamu setuju."
+
+#: src/features/career/workspace/shell.tsx
+msgid "The AI assistant reads these for this application only."
+msgstr "Asisten AI membaca ini hanya untuk lamaran ini."
+
+#: src/features/career/knowledge/facts.tsx
+msgid "The AI assistant saves facts you state, and tells you. You can undo."
+msgstr "Asisten AI menyimpan pengalaman yang kamu sebutkan dan memberi tahu kamu. Kamu bisa membatalkannya."
+
+#: src/features/settings/ai/web-access.tsx
+msgid "The AI assistant searches and reads pages with {connectedProvider}, whichever AI provider you use."
+msgstr "Asisten AI mencari dan membaca halaman dengan {connectedProvider}, apa pun penyedia AI yang kamu pilih."
+
+#: src/features/assistant/provider-setup.tsx
+msgid "The AI assistant uses your own key. Nothing is sent anywhere until you connect one."
+msgstr "Asisten AI menggunakan kunci kamu sendiri. Tidak ada yang dikirim ke mana pun sampai kamu menghubungkannya."
+
+#: src/features/settings/ai/web-access.tsx
+msgid "The AI assistant uses your provider's own web search where supported, and reads links with the built-in reader."
+msgstr "Asisten AI memakai pencarian web penyedia AI kamu bila didukung, dan membaca tautan dengan pembaca bawaan."
+
 #: src/libs/orpc/client.ts
 msgid "The AI features are paused for a moment. Try again shortly."
 msgstr "Fitur AI sedang dijeda sebentar. Coba lagi nanti."
@@ -12487,22 +12517,6 @@ msgstr "Aplikasi yang mengirim kamu ke sini membuat permintaan otorisasi yang ti
 msgid "The application this letter is for."
 msgstr "Lamaran pekerjaan untuk surat ini."
 
-#: src/features/assistant/assistant-panel.tsx
-msgid "The assistant isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Everything else works without it."
-msgstr "Asisten belum disiapkan di server ini. Siapa pun yang menjalankannya perlu menyetel ENCRYPTION_SECRET. Segala sesuatu yang lain berfungsi tanpanya."
-
-#: src/features/settings/ai/web-access.tsx
-msgid "The assistant searches and reads pages with {connectedProvider}, whichever AI provider you use."
-msgstr "Asisten mencari dan membaca halaman dengan {connectedProvider}, apa pun penyedia AI yang kamu pilih."
-
-#: src/features/assistant/provider-setup.tsx
-msgid "The assistant uses your own key. Nothing is sent anywhere until you connect one."
-msgstr "Asisten menggunakan kunci kamu sendiri. Tidak ada yang dikirim ke mana pun sampai kamu menghubungkannya."
-
-#: src/features/settings/ai/web-access.tsx
-msgid "The assistant uses your provider's own web search where supported, and reads links with the built-in reader."
-msgstr "Asisten memakai pencarian web penyedia AI kamu bila didukung, dan membaca tautan dengan pembaca bawaan."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The built-in reader remains active."
 msgstr "Pembaca internal tetap aktif."
@@ -12511,29 +12525,9 @@ msgstr "Pembaca internal tetap aktif."
 msgid "The checks are mechanical. This asks a language model how a reader might react to your bullets and suggests rewrites. It isn't part of the score."
 msgstr "Pemeriksaannya bersifat mekanis. Ini menanyakan model bahasa bagaimana reaksi pembaca terhadap entri daftar kamu dan menyarankan penulisan ulang. Itu bukan bagian dari skor."
 
-#: src/features/career/knowledge/facts.tsx
-msgid "The coach doesn't remember anything from your messages."
-msgstr "Coach tidak mengingat apa pun dari pesanmu."
-
-#: src/features/career/coach.tsx
-msgid "The coach isn't set up on this server. Whoever runs it needs to set ENCRYPTION_SECRET. Knowledge, Offers and your applications work without it."
-msgstr "Coach belum diatur di server ini. Pengelolanya perlu mengatur ENCRYPTION_SECRET. Profil Karier, Penawaran, dan lamaran kamu tetap berfungsi tanpanya."
-
-#: src/features/career/knowledge/facts.tsx
-msgid "The coach proposes each fact in the chat. Nothing is saved until you agree."
-msgstr "Coach mengusulkan setiap pengalaman di chat. Tidak ada yang disimpan sampai kamu setuju."
-
-#: src/features/career/workspace/shell.tsx
-msgid "The coach reads these for this application only."
-msgstr "Coach membaca ini hanya untuk lamaran ini."
-
-#: src/features/career/knowledge/facts.tsx
-msgid "The coach saves facts you state, and tells you. You can undo."
-msgstr "Coach menyimpan pengalaman yang kamu sebutkan dan memberi tahu kamu. Kamu bisa membatalkannya."
-
 #: src/features/documents/new-document-dialog.tsx
-msgid "The copy is linked to the application, so Check and the assistant use its posting."
-msgstr "Salinannya ditautkan ke lamaran pekerjaan, jadi Periksa dan asisten menggunakan postingan pekerjaannya."
+msgid "The copy is linked to the application, so Check and the AI assistant use its posting."
+msgstr "Salinannya ditautkan ke lamaran pekerjaan, jadi Periksa dan Asisten AI menggunakan postingan pekerjaannya."
 
 #: src/features/resume/editor/write/dates-field.tsx
 msgid "The end is before the start."
@@ -12560,8 +12554,8 @@ msgid "The fit check didn't finish. Try again in a moment."
 msgstr "Pemeriksaan kecocokan belum selesai. Coba lagi sebentar lagi."
 
 #: src/features/billing/credit-dialog.tsx
-msgid "The five free Coach messages this week are used up. A Coach package adds paid messages that do not expire."
-msgstr "Lima pesan Coach gratis minggu ini sudah habis. Paket Coach menambah pesan berbayar yang tidak kedaluwarsa."
+msgid "The five free AI Assistant messages this week are used up. An AI Assistant package adds paid messages that do not expire."
+msgstr "Lima pesan Asisten AI gratis minggu ini sudah habis. Paket Asisten AI menambah pesan berbayar yang tidak kedaluwarsa."
 
 #: src/routes/builder/letter/-components/write-panel.tsx
 msgid "The greeting follows the name."
@@ -12980,8 +12974,8 @@ msgid "This is not a common resume page size."
 msgstr "Ini bukan ukuran halaman resume yang umum."
 
 #: src/features/career/today.tsx
-msgid "This is what the coach uses to ground its answers."
-msgstr "Ini yang dipakai Coach untuk menjawab berdasarkan pengalamanmu."
+msgid "This is what the AI assistant uses to ground its answers."
+msgstr "Ini yang dipakai Asisten AI untuk menjawab berdasarkan pengalamanmu."
 
 #: src/features/applications/start/start-page.tsx
 msgid "This job has no posting saved yet."
@@ -13801,8 +13795,8 @@ msgid "Used in coaching"
 msgstr "Dipakai dalam coaching"
 
 #: src/features/career/knowledge/preferences.tsx
-msgid "Used to check roles and offers. Each is a number, so the coach can compare without guessing."
-msgstr "Dipakai untuk memeriksa posisi dan penawaran. Masing-masing berupa angka, jadi coach bisa membandingkan tanpa menebak."
+msgid "Used to check roles and offers. Each is a number, so the AI assistant can compare without guessing."
+msgstr "Dipakai untuk memeriksa posisi dan penawaran. Masing-masing berupa angka, jadi Asisten AI bisa membandingkan tanpa menebak."
 
 #: src/features/quota/page.tsx
 msgid "Used up. It comes back on Monday."
@@ -14025,8 +14019,8 @@ msgid "We read \"{0}\". Pick a month so it sorts and prints consistently."
 msgstr "Kita membaca \"{0}\". Pilih bulan agar dapat disortir dan dicetak secara konsisten."
 
 #: src/features/applications/components/add-application-dialog.tsx
-msgid "We read the page and save the posting for fit checks, the coach and your cover letter."
-msgstr "Kami membaca halaman dan menyimpan lowongan untuk cek kecocokan, Coach, dan surat lamaranmu."
+msgid "We read the page and save the posting for fit checks, the AI assistant and your cover letter."
+msgstr "Kami membaca halaman dan menyimpan lowongan untuk cek kecocokan, Asisten AI, dan surat lamaranmu."
 
 #: src/features/settings/account/profile.tsx
 msgid "We sent a confirmation link to {email}. Open it to finish the change."
@@ -14419,20 +14413,20 @@ msgid "Write a letter"
 msgstr "Tulis surat"
 
 #: src/features/homepage/remember.tsx
-msgid "Write a story once, with the facts behind it, and the coach uses it in 3 places. Switch a fact off and nothing leans on it."
-msgstr "Tulis cerita sekali, beserta fakta di baliknya, dan coach memakainya di 3 tempat. Nonaktifkan sebuah fakta, dan tidak ada yang bergantung padanya."
+msgid "Write a story once, with the facts behind it, and the AI assistant uses it in 3 places. Switch a fact off and nothing leans on it."
+msgstr "Tulis cerita sekali, beserta fakta di baliknya, dan Asisten AI memakainya di 3 tempat. Nonaktifkan sebuah fakta, dan tidak ada yang bergantung padanya."
 
 #: src/features/homepage/write.tsx
-msgid "Write beside a live page. It saves as you type and keeps every version. Ask the assistant for a sharper line: it suggests, you decide."
-msgstr "Menulis di samping halaman langsung. Tersimpan saat kamu mengetik dan menyimpan setiap versi. Minta asisten kalimat yang lebih tajam: asisten menyarankan, kamu yang memutuskan."
+msgid "Write beside a live page. It saves as you type and keeps every version. Ask the AI assistant for a sharper line: it suggests, you decide."
+msgstr "Menulis di samping halaman langsung. Tersimpan saat kamu mengetik dan menyimpan setiap versi. Minta kalimat yang lebih tajam ke Asisten AI: dia menyarankan, kamu yang memutuskan."
 
 #: src/features/career/workspace/shell.tsx
 msgid "Write down what they asked while it is still fresh."
 msgstr "Catat pertanyaannya selagi masih ingat."
 
 #: src/features/career/workspace/prepare.tsx
-msgid "Write down what they asked while it's fresh. The coach compares your answers with your stories."
-msgstr "Catat apa yang mereka tanyakan selagi masih segar. Coach membandingkan jawaban kamu dengan cerita kamu."
+msgid "Write down what they asked while it's fresh. The AI assistant compares your answers with your stories."
+msgstr "Catat apa yang mereka tanyakan selagi masih segar. Asisten AI membandingkan jawaban kamu dengan cerita kamu."
 
 #: src/features/ats-checker/messages.ts
 msgid "Write each role as a clear title and company line, with the dates alongside."
@@ -14489,12 +14483,12 @@ msgid "Writing an answer…"
 msgstr "Menulis jawaban…"
 
 #: src/features/settings/ai/providers.tsx
-msgid "Writing help, tailored suggestions and the assistant, included with your PortoFit account."
-msgstr "Bantuan menulis, saran yang disesuaikan, dan asisten, termasuk dalam akun PortoFit kamu."
+msgid "Writing help, tailored suggestions and the AI assistant, included with your PortoFit account."
+msgstr "Bantuan menulis, saran yang disesuaikan, dan Asisten AI, termasuk dalam akun PortoFit kamu."
 
 #: src/features/settings/ai/providers.tsx
-msgid "Writing help, tailored suggestions and the assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
-msgstr "Bantuan menulis, saran yang disesuaikan, dan asisten. Penyedia default dipakai di mana pun kamu tidak memilihnya. Kunci kamu tetap terenkripsi."
+msgid "Writing help, tailored suggestions and the AI assistant. The default provider is used wherever you don't pick one. Your keys stay encrypted."
+msgstr "Bantuan menulis, saran yang disesuaikan, dan Asisten AI. Penyedia default dipakai di mana pun kamu tidak memilihnya. Kunci kamu tetap terenkripsi."
 
 #: src/features/quota/page.tsx
 msgid "Writing review"
@@ -14744,8 +14738,8 @@ msgid "Your experience, stories and work preferences can be sent to your AI conn
 msgstr "Pengalaman, cerita, dan preferensi kerjamu bisa dikirim ke koneksi AI saat kamu memakai alat coaching atau persiapan wawancara terjadwal. Di chat, sakelar Profil Karier menentukan apa yang ditambahkan ke setiap pesan."
 
 #: src/routes/dashboard/career/route.tsx
-msgid "Your experience, stories and work preferences. The coach and interview practice use them."
-msgstr "Pengalaman, cerita, dan preferensi kerjamu. Coach dan latihan wawancara memakainya."
+msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
+msgstr "Pengalaman, cerita, dan preferensi kerjamu. Asisten AI dan latihan wawancara memakainya."
 
 #: src/features/ats-checker/checker.tsx
 msgid "Your file"

@@ -153,7 +153,7 @@ function CoachSheetBody({
 			<Icon name="sparkle" size={20} className="me-1.5 shrink-0 text-accent-text" />
 			<div className="grid min-w-0 flex-1">
 				<SheetTitle className="font-sans text-[15px] leading-5 font-semibold">
-					<Trans>Coach</Trans>
+					<Trans>AI Assistant</Trans>
 				</SheetTitle>
 				<SheetDescription className="truncate text-xs text-ink-3">
 					{application.company} · {tabLabel(tab)}
@@ -220,8 +220,8 @@ function CoachSheetBody({
 				empty={() => (
 					<p className="text-sm text-ink-2">
 						<Trans>
-							Ask anything about this job. The coach reads the posting, your notes and what you sent, and knows you're
-							on {tabName}.
+							Ask anything about this job. The AI assistant reads the posting, your notes and what you sent, and knows
+							you're on {tabName}.
 						</Trans>
 					</p>
 				)}

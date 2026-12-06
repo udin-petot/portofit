@@ -36,7 +36,7 @@ export function ProviderSetup() {
 					<Trans>Connect an AI provider</Trans>
 				</h3>
 				<p className="text-sm text-ink-2">
-					<Trans>The assistant uses your own key. Nothing is sent anywhere until you connect one.</Trans>
+					<Trans>The AI assistant uses your own key. Nothing is sent anywhere until you connect one.</Trans>
 				</p>
 			</div>
 

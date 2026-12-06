@@ -106,9 +106,9 @@ function KnowledgeLayout() {
 						</p>
 						<p className="mt-1 max-w-[620px] text-[13px] leading-5 text-ink-2">
 							<Trans>
-								It is not an article. It is a record of your experience, stories and work preferences. The coach and
-								interview practice read it to give answers that are actually yours. Start with one experience, then add
-								more when you need them.
+								It is not an article. It is a record of your experience, stories and work preferences. The AI assistant
+								and interview practice read it to give answers that are actually yours. Start with one experience, then
+								add more when you need them.
 							</Trans>
 						</p>
 					</section>
