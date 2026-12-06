@@ -14,6 +14,8 @@ test.describe("template preview on a phone", () => {
 		await expect(first).toBeVisible();
 		await expect.poll(() => first.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
 		await expect(page.locator("iframe")).toHaveCount(0);
+		// Under the site header, like the gallery: the preview used to have no way back to the homepage.
+		await expect(page.getByRole("link", { name: "PortoFit - Go to homepage" })).toBeVisible();
 	});
 
 	test("shows every page of a two-page sample", async ({ page }) => {
