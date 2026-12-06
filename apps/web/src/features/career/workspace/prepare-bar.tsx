@@ -19,8 +19,9 @@ type PrepareBarProps = {
 
 /**
  * Satu tombol, satu kredit: CV disesuaikan, surat lamaran, dan skor kecocokan.
- * Selalu tampil sampai lamaran dikirim, supaya pengguna tahu apa yang bisa dibeli di sini. Kalau CV atau lowongan
- * belum ada, bar menyebut yang kurang dengan tombol untuk melengkapinya, bukan tombol Siapkan yang tidak mungkin jalan.
+ * Selalu tampil sampai lamaran dikirim, supaya pengguna tahu apa yang bisa dibeli di sini. Kalau CV belum ada, bar
+ * menyebutnya dengan tombol untuk menautkan. Lowongan yang belum ada sudah disebut sekali oleh ruang kerja (bar langkah
+ * berikutnya, atau kartu tempel di tab Lamar), jadi di sini bar cuma tidak menawarkan Siapkan yang tidak mungkin jalan.
  */
 export function PrepareBar({ application, className }: PrepareBarProps) {
 	const navigate = useNavigate();
@@ -80,39 +81,21 @@ export function PrepareBar({ application, className }: PrepareBarProps) {
 					</>
 				) : null}
 			</p>
-			{needsResume || needsPosting ? (
+			{needsResume ? (
 				<div className="flex flex-wrap items-center gap-2">
 					<span className="text-xs text-ink-2">
 						<Trans>Still needed:</Trans>
 					</span>
-					{needsResume ? (
-						<Button
-							size="sm"
-							variant="secondary"
-							onClick={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
-						>
-							<Icon name="copy" size={16} />
-							<Trans>Link a resume</Trans>
-						</Button>
-					) : null}
-					{needsPosting ? (
-						<Button
-							size="sm"
-							variant="secondary"
-							onClick={() =>
-								void navigate({
-									to: "/dashboard/applications/$applicationId/{-$tab}",
-									params: { applicationId: application.id, tab: "apply" },
-									viewTransition: false,
-								})
-							}
-						>
-							<Icon name="clipboard-text" size={16} />
-							<Trans>Add the job posting</Trans>
-						</Button>
-					) : null}
+					<Button
+						size="sm"
+						variant="secondary"
+						onClick={() => openDialog("document.new", { step: "copy", applicationId: application.id })}
+					>
+						<Icon name="copy" size={16} />
+						<Trans>Link a resume</Trans>
+					</Button>
 				</div>
-			) : (
+			) : needsPosting ? null : (
 				<Button size="sm" loading={prepare.isPending} onClick={() => void run()}>
 					<Icon name="sparkle" size={16} />
 					{prepare.isPending ? <Trans>Preparing…</Trans> : <Trans>Prepare this application</Trans>}

@@ -283,3 +283,24 @@ it("describes Apply as what was written, not what will be sent, once the applica
 	expect(await screen.findByText("The answers you wrote for this application, to copy or reuse.")).toBeTruthy();
 	expect(screen.queryByText("Write the answers and check the files you will send.")).toBeNull();
 });
+
+it.each([
+	{ tab: "apply" as const, place: "the paste card on Apply" },
+	{ tab: "prepare" as const, place: "the next-step bar elsewhere" },
+])("says the posting is missing once, through $place", async ({ tab }) => {
+	const client = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+	clients.push(client);
+	client.setQueryData(["application"], { ...application, resumeId: "resume-1" });
+	client.setQueryData(["workspace"], structuredClone(current));
+	render(
+		<QueryClientProvider client={client}>
+			<I18nProvider i18n={i18n}>
+				<Workspace applicationId={application.id} tab={tab} search={{}} />
+			</I18nProvider>
+		</QueryClientProvider>,
+	);
+	expect(await screen.findAllByText("The job posting is missing")).toHaveLength(1);
+	expect(screen.queryByRole("button", { name: /Add the job posting/ })).toBeNull();
+	if (tab === "apply") expect(screen.queryByRole("button", { name: "Paste the posting" })).toBeNull();
+	else expect(screen.getByRole("button", { name: "Paste the posting" })).toBeTruthy();
+});

@@ -63,12 +63,12 @@ it("links a resume through the new-document copy step for this application", () 
 	expect(screen.queryByRole("button", { name: /Add the job posting/ })).not.toBeInTheDocument();
 });
 
-it("sends the user to the Apply tab to add a missing posting", () => {
+it("leaves a missing posting to the workspace's own notice instead of repeating it", () => {
 	renderBar({ resumeId: "resume-1", jobDescription: null });
 
-	fireEvent.click(screen.getByRole("button", { name: /Add the job posting/ }));
-
-	expect(navigate).toHaveBeenCalledWith(expect.objectContaining({ params: { applicationId: "app-1", tab: "apply" } }));
+	expect(screen.queryByRole("button", { name: /Add the job posting/ })).not.toBeInTheDocument();
+	expect(screen.queryByText("Still needed:")).not.toBeInTheDocument();
+	expect(screen.queryByRole("button", { name: /Prepare this application/ })).not.toBeInTheDocument();
 	expect(screen.queryByRole("button", { name: /Link a resume/ })).not.toBeInTheDocument();
 });
 

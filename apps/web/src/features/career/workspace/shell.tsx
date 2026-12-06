@@ -202,6 +202,7 @@ export function Workspace({ applicationId, tab: requested, search }: WorkspacePr
 			<WorkspaceHeader application={application} onAskCoach={() => openSearch({ coach: true })} />
 			<NextStepBar
 				application={application}
+				tab={tab}
 				interview={interview}
 				now={now}
 				go={go}
@@ -411,6 +412,7 @@ type WorkspaceHeaderProps = { application: Application; onAskCoach: () => void }
 
 type NextStepBarProps = {
 	application: Application;
+	tab: WorkspaceTab;
 	interview: InterviewTimelineEntry | undefined;
 	now: Date;
 	go: (tab: WorkspaceTab) => void;
@@ -421,7 +423,7 @@ type NextStepBarProps = {
  * Satu aksi yang membawa pengguna maju, dipilih dari keadaan lamaran.
  * Tab lain tetap ada, tapi pengguna baru tidak perlu menebak harus mulai dari mana.
  */
-function NextStepBar({ application, interview, now, go, onAddInterview }: NextStepBarProps) {
+function NextStepBar({ application, tab, interview, now, go, onAddInterview }: NextStepBarProps) {
 	if (application.status === "closed") return null;
 
 	// Di tahap tawaran, langkah berikutnya bukan melamar lagi, tapi membaca balasan dan memutuskan.
@@ -438,6 +440,8 @@ function NextStepBar({ application, interview, now, go, onAddInterview }: NextSt
 	}
 
 	if (!application.jobDescription) {
+		// Apply holds the paste card itself; a bar sending you to the tab you are on would say it twice.
+		if (tab === "apply") return null;
 		return (
 			<Bar
 				icon="text-align-left"
