@@ -336,18 +336,28 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 		/>
 	);
 
-	// Phones: the chat takes the screen under one thin bar, which also stands in for Prepare's header and tabs. The tab
-	// bar's Prepare leads back, so the bar holds history, the page's name and a new conversation.
+	// Phones: the chat takes the screen under one thin bar, which also stands in for Prepare's header and tabs. The bar
+	// holds a close back to Prepare, history, the page's name and a new conversation: the tab bar's Prepare is already
+	// marked current there, so it did not read as a way out.
 	const phoneHeader = (
 		<header className="grid h-12 shrink-0 grid-cols-[1fr_auto_1fr] items-center border-b border-line px-1">
-			<IconButton
-				icon="clock-counter-clockwise"
-				label={t`Conversations`}
-				size="icon"
-				iconSize={22}
-				className="touch-target relative justify-self-start text-ink-2"
-				onClick={() => setRailOpen(true)}
-			/>
+			<div className="flex min-w-0 items-center gap-1">
+				<Link
+					to="/dashboard/career"
+					aria-label={t`Close`}
+					className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "touch-target relative text-ink-2")}
+				>
+					<Icon name="x" size={22} />
+				</Link>
+				<IconButton
+					icon="clock-counter-clockwise"
+					label={t`Conversations`}
+					size="icon"
+					iconSize={22}
+					className="touch-target relative text-ink-2"
+					onClick={() => setRailOpen(true)}
+				/>
+			</div>
 			<h1 className="min-w-0 truncate text-base font-semibold">
 				<Trans>AI Assistant</Trans>
 			</h1>

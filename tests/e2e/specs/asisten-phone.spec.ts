@@ -4,9 +4,9 @@ import { expect, test } from "../fixtures/test";
 
 // D-14: on a 390 px phone the AI Assistant left the messages 314 px of an 844 px screen and the page itself scrolled,
 // under Prepare's title, its tabs and three chips that wrapped onto their own rows. On phones the chat now takes the
-// screen: history, the title and a new conversation in one bar, a greeting in the middle of a new chat, starters in
-// one row above the box, and the context,
-// the full privacy line and the quota in a Context sheet; one short privacy line stays until the first message.
+// screen: a close, history, the title and a new conversation in one bar, a greeting in the middle of a new chat,
+// starters in one row above the box, and the context, the full privacy line and the quota in a Context sheet; one short
+// privacy line stays until the first message.
 
 let stub: Awaited<ReturnType<typeof startAiStub>> | undefined;
 test.afterAll(async () => {
@@ -43,10 +43,19 @@ async function openAssistant(page: Page) {
 test.describe("AI Assistant on a phone", () => {
 	test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
 
+	// The chat hides Prepare's title and tabs, so its own bar has to lead out: the tab bar's Prepare, already marked
+	// current, did not read as a way back, and the bar had no close.
+	test("closes back to Prepare", async ({ authPage: page }) => {
+		await page.goto("/dashboard/career/asisten");
+		await page.getByRole("region", { name: "AI Assistant" }).getByRole("link", { name: "Close", exact: true }).click();
+		await page.waitForURL(/\/dashboard\/career$/);
+		await expect(page.getByRole("navigation", { name: "Prepare" })).toBeVisible();
+	});
+
 	test("gives the chat the screen", async ({ authPage: page }) => {
 		await openAssistant(page);
 
-		// Prepare's title and tabs step aside for one bar: history, the page's name, a new conversation.
+		// Prepare's title and tabs step aside for one bar: a close, history, the page's name, a new conversation.
 		await expect(page.getByRole("navigation", { name: "Prepare" })).toBeHidden();
 		const title = await page.getByRole("heading", { level: 1, name: "AI Assistant" }).boundingBox();
 		const history = await page.getByRole("button", { name: "Conversations" }).boundingBox();
