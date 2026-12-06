@@ -234,6 +234,28 @@ it("submits the visible draft immediately and pauses autosave until submission f
 	});
 });
 
+it("drops the pre-submit checklist once the application was sent, even when it was moved on the board", () => {
+	const sent = { ...application, status: "applied" as const };
+	mount(<ApplyTab {...props} application={sent} />);
+	expect(screen.queryByText("0 of 5")).toBeNull();
+	expect(screen.queryByRole("progressbar")).toBeNull();
+	expect(screen.queryByRole("checkbox")).toBeNull();
+	expect(screen.queryByText("Mark the application as applied to keep the versions you sent.")).toBeNull();
+	expect(screen.queryByRole("button", { name: "Mark as applied" })).toBeNull();
+	// Nothing written, nothing to copy: the card has nothing to offer.
+	expect(screen.queryByRole("heading", { name: "What you sent" })).toBeNull();
+});
+
+it("keeps copy and download for answers written on a sent application", () => {
+	const answer = { id: "answer", question: "Why this role?", answer: "Because of the team.", factIds: [] };
+	api.data.workspace = { ...EMPTY_WORKSPACE, answers: [answer] };
+	mount(<ApplyTab {...props} application={{ ...application, status: "interview" }} />);
+	expect(screen.getByRole("heading", { name: "What you sent" })).toBeTruthy();
+	expect(screen.getByRole("button", { name: "Copy answers" })).toBeEnabled();
+	expect(screen.queryByRole("progressbar")).toBeNull();
+	expect(screen.queryByRole("checkbox")).toBeNull();
+});
+
 it("blocks submission until an over-limit draft is shortened", async () => {
 	const answer = { id: "answer", question: "Why this role?", answer: "x".repeat(6001), factIds: [] };
 	api.data.workspace = { ...EMPTY_WORKSPACE, answers: [answer] };

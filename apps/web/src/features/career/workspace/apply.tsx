@@ -152,6 +152,8 @@ export function ApplyTab({ application, version }: WorkspaceTabProps) {
 			answers: workspace.current().answers.map((answer) => (answer.id === id ? { ...answer, ...patch } : answer)),
 		});
 	const currentAnswers = () => shown.map((answer) => drafts.current.get(answer.id)?.() ?? answer);
+	// After sending there is nothing left to tick; the card stays only to copy what was written.
+	const showChecklist = application.status === "saved" || shown.some((answer) => answer.answer.trim());
 	const removeAnswer = (id: string) => {
 		setRemoved((ids) => [...ids, id]);
 		withUndo({
@@ -162,7 +164,12 @@ export function ApplyTab({ application, version }: WorkspaceTabProps) {
 	};
 
 	return (
-		<div className="grid items-start gap-5 @3xl:grid-cols-[minmax(0,1fr)_280px] @5xl:grid-cols-[minmax(0,1fr)_320px]">
+		<div
+			className={cn(
+				"grid items-start gap-5",
+				showChecklist && "@3xl:grid-cols-[minmax(0,1fr)_280px] @5xl:grid-cols-[minmax(0,1fr)_320px]",
+			)}
+		>
 			<div className="grid gap-4">
 				{!application.jobDescription && !readOnlyVersion && <PostingMissing application={application} />}
 				{application.status !== "saved" && (
@@ -254,15 +261,17 @@ export function ApplyTab({ application, version }: WorkspaceTabProps) {
 				)}
 			</div>
 
-			<Checklist
-				application={application}
-				answers={shown}
-				currentAnswers={currentAnswers}
-				readOnly={!!readOnlyVersion}
-				canSubmit={canSubmit}
-				submitting={submitting}
-				onSubmittingChange={setSubmitting}
-			/>
+			{showChecklist && (
+				<Checklist
+					application={application}
+					answers={shown}
+					currentAnswers={currentAnswers}
+					readOnly={!!readOnlyVersion}
+					canSubmit={canSubmit}
+					submitting={submitting}
+					onSubmittingChange={setSubmitting}
+				/>
+			)}
 		</div>
 	);
 }
@@ -554,7 +563,10 @@ type ChecklistProps = {
 	onSubmittingChange: (value: boolean) => void;
 };
 
-/** "Before you submit": five ticks stored with the application, copy/download, and Mark as applied before submission. */
+/**
+ * "Before you submit": five ticks stored with the application, copy/download, and Mark as applied. Once the
+ * application is sent (by Mark as applied or by moving it on the board) the ticks are moot: only copy/download stays.
+ */
 function Checklist({
 	application,
 	answers,
@@ -636,11 +648,44 @@ function Checklist({
 		}
 	};
 
+	const exportActions = (
+		<>
+			<Button variant="secondary" size="sm" disabled={written.length === 0} onClick={() => void copy()}>
+				<Icon name="copy" size={16} />
+				<Trans>Copy answers</Trans>
+			</Button>
+			<DropdownMenu>
+				<DropdownMenuTrigger render={<Button variant="ghost" size="sm" disabled={written.length === 0} />}>
+					<Icon name="download-simple" size={16} />
+					<Trans>Download</Trans>
+				</DropdownMenuTrigger>
+				<DropdownMenuContent>
+					<DropdownMenuItem onClick={() => download("md")}>
+						<Trans>Markdown (.md)</Trans>
+					</DropdownMenuItem>
+					<DropdownMenuItem onClick={() => download("txt")}>
+						<Trans>Plain text (.txt)</Trans>
+					</DropdownMenuItem>
+				</DropdownMenuContent>
+			</DropdownMenu>
+		</>
+	);
+
+	if (submitted)
+		return (
+			<aside className="grid gap-3 rounded-xl border border-line bg-surface p-4">
+				<h2 className="text-sm font-semibold">
+					<Trans>What you sent</Trans>
+				</h2>
+				<div className="flex flex-wrap gap-1.5">{exportActions}</div>
+			</aside>
+		);
+
 	return (
 		<aside className="grid gap-3.5 rounded-xl border border-line bg-surface p-4">
 			<div className="flex items-baseline justify-between gap-3">
 				<h2 className="text-sm font-semibold">
-					{submitted ? <Trans>What you sent</Trans> : <Trans>Before you submit</Trans>}
+					<Trans>Before you submit</Trans>
 				</h2>
 				<span className="font-mono text-xs font-medium tracking-[0.04em] text-ink-2 uppercase">
 					{t`${done} of ${items.length}`}
@@ -661,7 +706,7 @@ function Checklist({
 			</div>
 			<ul className="grid gap-2.5">
 				{items.map((label, index) =>
-					!submitted && !readOnly && index === items.length - 1 ? (
+					!readOnly && index === items.length - 1 ? (
 						<li key={label}>
 							<Button className="w-full" disabled={!canSubmit} loading={submitting} onClick={() => void markApplied()}>
 								<Trans>Mark as applied</Trans>
@@ -693,26 +738,7 @@ function Checklist({
 					</Trans>
 				</p>
 			)}
-			<div className="flex flex-wrap gap-1.5 border-t border-line pt-3.5">
-				<Button variant="secondary" size="sm" disabled={written.length === 0} onClick={() => void copy()}>
-					<Icon name="copy" size={16} />
-					<Trans>Copy answers</Trans>
-				</Button>
-				<DropdownMenu>
-					<DropdownMenuTrigger render={<Button variant="ghost" size="sm" disabled={written.length === 0} />}>
-						<Icon name="download-simple" size={16} />
-						<Trans>Download</Trans>
-					</DropdownMenuTrigger>
-					<DropdownMenuContent>
-						<DropdownMenuItem onClick={() => download("md")}>
-							<Trans>Markdown (.md)</Trans>
-						</DropdownMenuItem>
-						<DropdownMenuItem onClick={() => download("txt")}>
-							<Trans>Plain text (.txt)</Trans>
-						</DropdownMenuItem>
-					</DropdownMenuContent>
-				</DropdownMenu>
-			</div>
+			<div className="flex flex-wrap gap-1.5 border-t border-line pt-3.5">{exportActions}</div>
 			<p className="text-xs leading-[17px] text-ink-3">
 				<Trans>You submit on the employer's site yourself. Marking it applied keeps the exact versions you sent.</Trans>
 			</p>
