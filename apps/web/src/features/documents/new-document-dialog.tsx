@@ -5,7 +5,6 @@ import type { CSSProperties, Dispatch, SetStateAction } from "react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
 import { Trans } from "@lingui/react/macro";
-import { ORPCError } from "@orpc/client";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useId, useRef, useState } from "react";
@@ -20,7 +19,6 @@ import { useNewDocumentsStore } from "./new-documents";
 import { useStartDocument } from "./use-start-document";
 import { useDialogStore } from "@/dialogs/store";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
-import { showApplicationCreditNeeded } from "@/features/billing/credit-toast";
 import { detectImportKind, ImportError, readResumeFile, summarizeImport } from "@/features/resume/import/read-file";
 import { AiProviderLoadState } from "@/features/settings/integrations/ai-provider-load-state";
 import { useHasUsableAiProvider } from "@/features/settings/integrations/hooks/use-has-usable-ai-provider";
@@ -516,7 +514,6 @@ type CopyForJobProps = {
 /** Pick a resume and a job; the copy is named from both and linked to the application. */
 function CopyForJob({ initialSourceId, initialJobId, onBack, onCreated }: CopyForJobProps) {
 	const { i18n } = useLingui();
-	const navigate = useNavigate();
 	const nameId = useId();
 	const { data: documents } = useQuery(orpc.documents.list.queryOptions({ input: { trashed: false } }));
 	const { data: applications } = useQuery(applicationsListQueryOptions());
@@ -546,14 +543,7 @@ function CopyForJob({ initialSourceId, initialJobId, onBack, onCreated }: CopyFo
 			toast.add({ description: message });
 			onCreated(resumeId, Boolean(job));
 		} catch (error) {
-			const creditCode = error instanceof ORPCError ? (error.data as { code?: string } | undefined)?.code : undefined;
-			if (creditCode === "CREDIT_REQUIRED") {
-				showApplicationCreditNeeded(
-					t`Copying your resume to this job needs 1 application credit.`,
-					() => void navigate({ to: "/dashboard/beli-kredit" }),
-				);
-				return;
-			}
+			// Copying is never paid (`documents.copyForJob` charges nothing), so there is no credit message to give here.
 			toast.add({ type: "error", description: getOrpcErrorMessage(error, { fallback: t`Couldn't copy the resume.` }) });
 		}
 	};
