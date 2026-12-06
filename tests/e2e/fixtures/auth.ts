@@ -1,5 +1,6 @@
 import type { E2EAccount } from "./data";
 import type { APIRequestContext, Browser, BrowserContext, Page } from "@playwright/test";
+import { expect } from "@playwright/test";
 import { verifyE2EUserEmail } from "./db";
 
 async function assertAuthResponse(response: Awaited<ReturnType<APIRequestContext["post"]>>) {
@@ -8,22 +9,30 @@ async function assertAuthResponse(response: Awaited<ReturnType<APIRequestContext
 	throw new Error(`Authentication request failed with ${response.status()}: ${await response.text()}`);
 }
 
-export async function registerViaUi(page: Page, account: E2EAccount, callbackURL?: string) {
-	await page.goto(`/auth/register${callbackURL ? `?callbackURL=${encodeURIComponent(callbackURL)}` : ""}`);
+/**
+ * Fills in the sign-up form. The server derives the username from the email, and the account starts no session: it
+ * waits on "Check your email" until the address is verified (`verifyE2EUserEmail`), then signs in.
+ */
+export async function registerViaUi(page: Page, account: E2EAccount) {
+	await page.goto("/auth/register");
 	await page.getByRole("textbox", { name: "Name", exact: true }).fill(account.name);
-	await page.getByLabel("Username").fill(account.username);
 	await page.getByLabel("Email Address", { exact: true }).fill(account.email);
 	await page.getByLabel("Password", { exact: true }).fill(account.password);
-	await page.getByRole("button", { name: "Sign up" }).click();
-	await page.getByRole("button", { name: "Continue" }).click();
-	await page.waitForURL(/\/dashboard/);
+	await page.getByRole("checkbox", { name: "Agree to the Terms of Service and Privacy Policy" }).check();
+	await page.getByRole("button", { name: "Sign up", exact: true }).click();
+	await expect(page.getByText("Check your email", { exact: true })).toBeVisible();
+	await expect(page.getByText(account.email, { exact: true })).toBeVisible();
+}
+
+export async function fillLoginForm(page: Page, account: E2EAccount, path = "/auth/login") {
+	await page.goto(path);
+	await page.getByLabel("Email or username", { exact: true }).fill(account.email);
+	await page.getByLabel("Password", { exact: true }).fill(account.password);
+	await page.getByRole("button", { name: "Sign in", exact: true }).click();
 }
 
 export async function loginViaUi(page: Page, account: E2EAccount, path = "/auth/login") {
-	await page.goto(path);
-	await page.getByLabel("Email Address", { exact: true }).fill(account.email);
-	await page.getByLabel("Password", { exact: true }).fill(account.password);
-	await page.getByRole("button", { name: "Sign in" }).click();
+	await fillLoginForm(page, account, path);
 	await page.waitForURL(/\/dashboard/);
 }
 
@@ -33,7 +42,11 @@ export async function logoutViaUi(page: Page, account: E2EAccount) {
 		.getByRole("complementary")
 		.getByRole("button", { name: new RegExp(account.name) })
 		.click();
-	await page.getByRole("menuitem", { name: "Sign out" }).click();
+	await page.getByRole("menuitem", { name: "Log out", exact: true }).click();
+	await page
+		.getByRole("alertdialog", { name: "Log out of this account?" })
+		.getByRole("button", { name: "Confirm", exact: true })
+		.click();
 	await page.waitForURL(/\/auth\/login/);
 }
 
