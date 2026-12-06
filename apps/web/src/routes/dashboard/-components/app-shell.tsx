@@ -44,7 +44,7 @@ function useIsCurrent({ coachApart = false }: { coachApart?: boolean } = {}) {
 	const matchRoute = useMatchRoute();
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	return (to: NavItem["to"]) => {
-		if (to === "/dashboard/career/coach/{-$conversationId}") return isCoachPath(pathname);
+		if (to === "/dashboard/career/asisten/{-$conversationId}") return isCoachPath(pathname);
 		if (coachApart && to === "/dashboard/career" && isCoachPath(pathname)) return false;
 		return Boolean(matchRoute({ to, fuzzy: to !== "/dashboard" }));
 	};

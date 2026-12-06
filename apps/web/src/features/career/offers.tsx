@@ -149,7 +149,7 @@ export function OffersPage({ a, b }: OffersPageProps) {
 						<Button
 							onClick={() =>
 								void navigate({
-									to: "/dashboard/career/coach/{-$conversationId}",
+									to: "/dashboard/career/asisten/{-$conversationId}",
 									params: { conversationId: undefined },
 									search: { offers: pair.map((offer) => offer.id) },
 								})

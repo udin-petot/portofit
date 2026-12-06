@@ -26,24 +26,24 @@ it("gives AI Assistant its own item, one click from anywhere, without a count", 
 	const { items } = buildNavItems({ counts, notifications: [unread], isAdmin: false });
 
 	expect(items.find((item) => item.label === "AI Assistant")).toEqual({
-		to: "/dashboard/career/coach/{-$conversationId}",
+		to: "/dashboard/career/asisten/{-$conversationId}",
 		icon: "sparkle",
 		label: "AI Assistant",
 	});
 });
 
 it("tells AI Assistant's pages apart from the rest of Prepare", () => {
-	expect(isCoachPath("/dashboard/career/coach")).toBe(true);
-	expect(isCoachPath("/dashboard/career/coach/conversation-1")).toBe(true);
+	expect(isCoachPath("/dashboard/career/asisten")).toBe(true);
+	expect(isCoachPath("/dashboard/career/asisten/conversation-1")).toBe(true);
 	expect(isCoachPath("/dashboard/career")).toBe(false);
 	expect(isCoachPath("/dashboard/career/bank")).toBe(false);
-	expect(isCoachPath("/dashboard/career/coaching")).toBe(false);
+	expect(isCoachPath("/dashboard/career/asistenku")).toBe(false);
 });
 
 it("keeps Help off AI Assistant at every width, where it would sit on the composer's privacy line", () => {
-	expect(hidesSupport("/dashboard/career/coach", { mobile: false })).toBe(true);
-	expect(hidesSupport("/dashboard/career/coach/conversation-1", { mobile: false })).toBe(true);
-	expect(hidesSupport("/dashboard/career/coach", { mobile: true })).toBe(true);
+	expect(hidesSupport("/dashboard/career/asisten", { mobile: false })).toBe(true);
+	expect(hidesSupport("/dashboard/career/asisten/conversation-1", { mobile: false })).toBe(true);
+	expect(hidesSupport("/dashboard/career/asisten", { mobile: true })).toBe(true);
 	expect(hidesSupport("/dashboard/career", { mobile: false })).toBe(false);
 	expect(hidesSupport("/dashboard/applications", { mobile: false })).toBe(false);
 });

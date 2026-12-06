@@ -26,7 +26,7 @@ it("opens Prepare on its three places: coach, career profile and question bank",
 
 	const cards = within(screen.getByRole("list", { name: "Prepare" })).getAllByRole("link");
 	expect(cards.map((card) => card.getAttribute("href"))).toEqual([
-		"/dashboard/career/coach/{-$conversationId}",
+		"/dashboard/career/asisten/{-$conversationId}",
 		"/dashboard/career/knowledge/facts",
 		"/dashboard/career/bank",
 	]);

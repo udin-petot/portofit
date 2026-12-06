@@ -1,18 +1,16 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import "@/libs/zod-config";
 import z from "zod";
-import { CoachPage } from "@/features/career/coach";
 
+// Coach became Asisten AI on 2026-12-06. Old links and bookmarks land on the same conversation at its new address.
 export const Route = createFileRoute("/dashboard/career/coach/{-$conversationId}")({
-	// `offers`: saved offer ids to add as context ("Plan what to ask" from Offers).
 	validateSearch: z.object({ offers: z.array(z.string()).max(2).optional().catch(undefined) }),
-	component: RouteComponent,
+	beforeLoad: ({ params, search }) => {
+		throw redirect({
+			to: "/dashboard/career/asisten/{-$conversationId}",
+			params: { conversationId: params.conversationId },
+			search,
+			replace: true,
+		});
+	},
 });
-
-function RouteComponent() {
-	const { conversationId } = Route.useParams();
-	const { offers } = Route.useSearch();
-	// Not keyed by the conversation: the page keeps a new conversation's chat mounted (and streaming) when the URL moves
-	// to its id, and starts a fresh one for any other change.
-	return <CoachPage conversationId={conversationId} offerIds={offers ?? []} />;
-}

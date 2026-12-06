@@ -69,7 +69,7 @@ export function TodayPage() {
 export function PrepareCards({ className }: { className?: string }) {
 	const cards = [
 		{
-			to: "/dashboard/career/coach/{-$conversationId}" as const,
+			to: "/dashboard/career/asisten/{-$conversationId}" as const,
 			icon: "sparkle" as const,
 			title: t`AI Assistant`,
 			hint: t`Ask about a CV, a posting or an interview you have coming up.`,
@@ -206,7 +206,7 @@ function StartHere({ className, ready, hasApplication, hasProfile, fresh }: Star
 			done: false,
 			label: t`Ask the AI assistant`,
 			hint: t`Use it for a CV review or an interview you have coming up.`,
-			to: "/dashboard/career/coach/{-$conversationId}" as const,
+			to: "/dashboard/career/asisten/{-$conversationId}" as const,
 		},
 	];
 	// The button takes the first open step. The card is gone once both of these are done, so it never needs a third.

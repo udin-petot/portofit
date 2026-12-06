@@ -14,7 +14,7 @@ export const Route = createFileRoute("/dashboard/career")({
 type Place = {
 	to:
 		| "/dashboard/career"
-		| "/dashboard/career/coach/{-$conversationId}"
+		| "/dashboard/career/asisten/{-$conversationId}"
 		| "/dashboard/career/knowledge/facts"
 		| "/dashboard/career/bank";
 	match: string;
@@ -35,8 +35,8 @@ function CareerLayout() {
 			label: t`Overview`,
 		},
 		{
-			to: "/dashboard/career/coach/{-$conversationId}",
-			match: "/dashboard/career/coach",
+			to: "/dashboard/career/asisten/{-$conversationId}",
+			match: "/dashboard/career/asisten",
 			icon: "sparkle",
 			label: t`AI Assistant`,
 			hint: t`Ask about your search, a document, or an interview you have coming up.`,
@@ -58,7 +58,7 @@ function CareerLayout() {
 	];
 	const current = places.find((place) => matchRoute({ to: place.match, fuzzy: place.match !== "/dashboard/career/" }));
 	// Coach has its own sidebar item, so its pages are titled Coach; the pills still lead there on phones.
-	const coach = current?.match === "/dashboard/career/coach";
+	const coach = current?.match === "/dashboard/career/asisten";
 
 	return (
 		<div className="flex min-h-svh flex-col gap-6 px-4 py-5 md:px-10 md:py-7">

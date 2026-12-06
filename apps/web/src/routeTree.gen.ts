@@ -69,6 +69,7 @@ import { Route as DashboardSettingsJobSearchRouteImport } from "./routes/dashboa
 import { Route as DashboardSettingsPreferencesRouteImport } from "./routes/dashboard/settings/preferences";
 import { Route as DashboardSettingsProfileRouteImport } from "./routes/dashboard/settings/profile";
 import { Route as DashboardApplicationsApplicationIdChar123TabChar125RouteImport } from "./routes/dashboard/applications/$applicationId.{-$tab}";
+import { Route as DashboardCareerAsistenChar123ConversationIdChar125RouteImport } from "./routes/dashboard/career/asisten.{-$conversationId}";
 import { Route as DashboardCareerCoachChar123ConversationIdChar125RouteImport } from "./routes/dashboard/career/coach.{-$conversationId}";
 import { Route as DashboardCareerKnowledgeIndexRouteImport } from "./routes/dashboard/career/knowledge/index";
 import { Route as DashboardCareerKnowledgeFactsRouteImport } from "./routes/dashboard/career/knowledge/facts";
@@ -388,6 +389,12 @@ const DashboardApplicationsApplicationIdChar123TabChar125Route =
     path: "/applications/$applicationId/{-$tab}",
     getParentRoute: () => DashboardRouteRoute,
   } as any);
+const DashboardCareerAsistenChar123ConversationIdChar125Route =
+  DashboardCareerAsistenChar123ConversationIdChar125RouteImport.update({
+    id: "/asisten/{-$conversationId}",
+    path: "/asisten/{-$conversationId}",
+    getParentRoute: () => DashboardCareerRouteRoute,
+  } as any);
 const DashboardCareerCoachChar123ConversationIdChar125Route =
   DashboardCareerCoachChar123ConversationIdChar125RouteImport.update({
     id: "/coach/{-$conversationId}",
@@ -485,6 +492,7 @@ export interface FileRoutesByFullPath {
   "/dashboard/resumes/": typeof DashboardResumesIndexRoute;
   "/dashboard/settings/": typeof DashboardSettingsIndexRoute;
   "/dashboard/applications/$applicationId/{-$tab}": typeof DashboardApplicationsApplicationIdChar123TabChar125Route;
+  "/dashboard/career/asisten/{-$conversationId}": typeof DashboardCareerAsistenChar123ConversationIdChar125Route;
   "/dashboard/career/coach/{-$conversationId}": typeof DashboardCareerCoachChar123ConversationIdChar125Route;
   "/dashboard/career/knowledge/facts": typeof DashboardCareerKnowledgeFactsRoute;
   "/dashboard/career/knowledge/preferences": typeof DashboardCareerKnowledgePreferencesRoute;
@@ -545,6 +553,7 @@ export interface FileRoutesByTo {
   "/dashboard/resumes": typeof DashboardResumesIndexRoute;
   "/dashboard/settings": typeof DashboardSettingsIndexRoute;
   "/dashboard/applications/$applicationId/{-$tab}": typeof DashboardApplicationsApplicationIdChar123TabChar125Route;
+  "/dashboard/career/asisten/{-$conversationId}": typeof DashboardCareerAsistenChar123ConversationIdChar125Route;
   "/dashboard/career/coach/{-$conversationId}": typeof DashboardCareerCoachChar123ConversationIdChar125Route;
   "/dashboard/career/knowledge/facts": typeof DashboardCareerKnowledgeFactsRoute;
   "/dashboard/career/knowledge/preferences": typeof DashboardCareerKnowledgePreferencesRoute;
@@ -614,6 +623,7 @@ export interface FileRoutesById {
   "/dashboard/resumes/": typeof DashboardResumesIndexRoute;
   "/dashboard/settings/": typeof DashboardSettingsIndexRoute;
   "/dashboard/applications/$applicationId/{-$tab}": typeof DashboardApplicationsApplicationIdChar123TabChar125Route;
+  "/dashboard/career/asisten/{-$conversationId}": typeof DashboardCareerAsistenChar123ConversationIdChar125Route;
   "/dashboard/career/coach/{-$conversationId}": typeof DashboardCareerCoachChar123ConversationIdChar125Route;
   "/dashboard/career/knowledge/facts": typeof DashboardCareerKnowledgeFactsRoute;
   "/dashboard/career/knowledge/preferences": typeof DashboardCareerKnowledgePreferencesRoute;
@@ -683,6 +693,7 @@ export interface FileRouteTypes {
     | "/dashboard/resumes/"
     | "/dashboard/settings/"
     | "/dashboard/applications/$applicationId/{-$tab}"
+    | "/dashboard/career/asisten/{-$conversationId}"
     | "/dashboard/career/coach/{-$conversationId}"
     | "/dashboard/career/knowledge/facts"
     | "/dashboard/career/knowledge/preferences"
@@ -743,6 +754,7 @@ export interface FileRouteTypes {
     | "/dashboard/resumes"
     | "/dashboard/settings"
     | "/dashboard/applications/$applicationId/{-$tab}"
+    | "/dashboard/career/asisten/{-$conversationId}"
     | "/dashboard/career/coach/{-$conversationId}"
     | "/dashboard/career/knowledge/facts"
     | "/dashboard/career/knowledge/preferences"
@@ -811,6 +823,7 @@ export interface FileRouteTypes {
     | "/dashboard/resumes/"
     | "/dashboard/settings/"
     | "/dashboard/applications/$applicationId/{-$tab}"
+    | "/dashboard/career/asisten/{-$conversationId}"
     | "/dashboard/career/coach/{-$conversationId}"
     | "/dashboard/career/knowledge/facts"
     | "/dashboard/career/knowledge/preferences"
@@ -1253,6 +1266,13 @@ declare module "@tanstack/react-router" {
       preLoaderRoute: typeof DashboardApplicationsApplicationIdChar123TabChar125RouteImport;
       parentRoute: typeof DashboardRouteRoute;
     };
+    "/dashboard/career/asisten/{-$conversationId}": {
+      id: "/dashboard/career/asisten/{-$conversationId}";
+      path: "/asisten/{-$conversationId}";
+      fullPath: "/dashboard/career/asisten/{-$conversationId}";
+      preLoaderRoute: typeof DashboardCareerAsistenChar123ConversationIdChar125RouteImport;
+      parentRoute: typeof DashboardCareerRouteRoute;
+    };
     "/dashboard/career/coach/{-$conversationId}": {
       id: "/dashboard/career/coach/{-$conversationId}";
       path: "/coach/{-$conversationId}";
@@ -1397,6 +1417,7 @@ interface DashboardCareerRouteRouteChildren {
   DashboardCareerBankRoute: typeof DashboardCareerBankRoute;
   DashboardCareerOffersRoute: typeof DashboardCareerOffersRoute;
   DashboardCareerIndexRoute: typeof DashboardCareerIndexRoute;
+  DashboardCareerAsistenChar123ConversationIdChar125Route: typeof DashboardCareerAsistenChar123ConversationIdChar125Route;
   DashboardCareerCoachChar123ConversationIdChar125Route: typeof DashboardCareerCoachChar123ConversationIdChar125Route;
 }
 
@@ -1406,6 +1427,8 @@ const DashboardCareerRouteRouteChildren: DashboardCareerRouteRouteChildren = {
   DashboardCareerBankRoute: DashboardCareerBankRoute,
   DashboardCareerOffersRoute: DashboardCareerOffersRoute,
   DashboardCareerIndexRoute: DashboardCareerIndexRoute,
+  DashboardCareerAsistenChar123ConversationIdChar125Route:
+    DashboardCareerAsistenChar123ConversationIdChar125Route,
   DashboardCareerCoachChar123ConversationIdChar125Route:
     DashboardCareerCoachChar123ConversationIdChar125Route,
 };

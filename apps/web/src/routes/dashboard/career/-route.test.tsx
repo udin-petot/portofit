@@ -45,7 +45,7 @@ function renderAt(pathname: string) {
 }
 
 it("names AI Assistant in the header on AI Assistant's pages, the item the sidebar marks there", () => {
-	renderAt("/dashboard/career/coach/conversation-1");
+	renderAt("/dashboard/career/asisten/conversation-1");
 
 	expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("AI Assistant");
 	expect(screen.getAllByText("Ask about your search, a document, or an interview you have coming up.")).toHaveLength(1);
