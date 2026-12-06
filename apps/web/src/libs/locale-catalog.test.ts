@@ -90,6 +90,15 @@ describe("id-ID catalog", () => {
 		expect(offending).toEqual([]);
 	});
 
+	// Decided 2026-12-06: one word for a layout. The menu, footer and gallery said "template" while the editor and the
+	// preview said "templat"; the Indonesian copy now says "template" everywhere.
+	it("calls a layout a template, never a templat", () => {
+		const templat = catalog
+			.filter((entry) => /templat/i.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(templat).toEqual([]);
+	});
+
 	// Decided 2026-12-06: the two paid actions keep two names. Copying a resume to a job is "Salin resume"; the AI
 	// package (tailored resume, cover letter, match score) is "Siapkan berkas lamaran", wherever it is named.
 	it("names the copy action Salin resume and the AI package Siapkan berkas lamaran", () => {
