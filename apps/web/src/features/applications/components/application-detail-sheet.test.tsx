@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { getLocaleMessages } from "@/libs/locale";
 
 const mocks = vi.hoisted(() => ({ breakpoint: "mobile" }));
 
@@ -80,6 +81,13 @@ describe("application panel footer", () => {
 
 		fireEvent.click(await screen.findByRole("button", { name: "Application options" }));
 		expect(await screen.findByRole("menuitem", { name: /Close application/ })).toBeTruthy();
+	});
+
+	it("names the options menu in Indonesian like the app's other option menus", async () => {
+		i18n.loadAndActivate(await getLocaleMessages("id-ID"));
+		mount(base);
+
+		expect(await screen.findByRole("button", { name: "Opsi lamaran" })).toBeTruthy();
 	});
 });
 

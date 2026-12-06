@@ -22,6 +22,7 @@ import {
 import { Textarea } from "@reactive-resume/ui/components/textarea";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { applicationsListQueryKey } from "../queries";
+import { getStageLabel } from "../stages";
 import { FileAttachmentField } from "./file-attachment-field";
 import { Combobox } from "@/components/ui/combobox";
 import { useClosingValue } from "@/hooks/use-closing-value";
@@ -330,7 +331,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 						{(id) => <Input id={id} value={form.role} onChange={(event) => set("role", event.target.value)} />}
 					</Field>
 
-					<div className="grid grid-cols-2 gap-3">
+					<div className="grid gap-3 sm:grid-cols-2">
 						<Field label={t`Location`}>
 							{(id) => (
 								<>
@@ -354,7 +355,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 						</Field>
 					</div>
 
-					<div className="grid grid-cols-2 gap-3">
+					<div className="grid gap-3 sm:grid-cols-2">
 						<Field label={t`Source`}>
 							{(id) => (
 								<>
@@ -379,7 +380,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 									id={id}
 									className="w-full"
 									value={form.status}
-									options={STAGES.map((s) => ({ value: s.value, label: s.label }))}
+									options={STAGES.map((s) => ({ value: s.value, label: getStageLabel(s.value) }))}
 									onValueChange={(value) => value && set("status", value)}
 								/>
 							)}
@@ -420,7 +421,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 									className="w-full"
 									value={form.resumeId || null}
 									options={resumeOptions}
-									placeholder={t`Link a PortoFit (recommended)`}
+									placeholder={t`Pick a resume from PortoFit (recommended)`}
 									showClear
 									emptyMessage={t`No resumes yet.`}
 									onValueChange={(value) => set("resumeId", value ?? "")}
@@ -431,7 +432,7 @@ export function ApplicationFormSheet({ open, onOpenChange, application: requeste
 									onChange={(value) => set("resumeFile", value)}
 								/>
 								<p className="text-[11px] text-ink-3">
-									<Trans>Link a PortoFit to use AI match scoring and tailoring.</Trans>
+									<Trans>Link a PortoFit resume for an AI match score and tailoring.</Trans>
 								</p>
 							</div>
 						)}
