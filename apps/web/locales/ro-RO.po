@@ -319,11 +319,6 @@ msgstr "{0} interviu"
 msgid "{0} is waiting for payment."
 msgstr ""
 
-#. placeholder {0}: entries.length
-#: src/features/templates/gallery.tsx
-msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
-msgstr ""
-
 #. placeholder {0}: limit - used
 #: src/features/quota/page.tsx
 msgid "{0} left this week."
@@ -364,12 +359,6 @@ msgstr "Modificările {0} din {1} sunt acceptate"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "{0} of {1} posting terms appear"
 msgstr "Apar {0} din {1} termeni din anunț"
-
-#. placeholder {0}: shown.length
-#. placeholder {1}: offered.length
-#: src/features/resume/editor/design/template-group.tsx
-msgid "{0} of {1} shown"
-msgstr "{0} din {1} este afișat"
 
 #. placeholder {0}: outcomes.tailored.replied
 #. placeholder {1}: outcomes.tailored.sent
@@ -715,6 +704,10 @@ msgstr "{proposed, plural, one {# propus} other {# propus}}"
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {Secțiunea #} other {# secțiuni}}"
+
+#: src/features/templates/filters.tsx
+msgid "{shown} of {total} shown"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1726,7 +1719,7 @@ msgstr "Aliniere la dreapta"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/career/workspace/saved.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "All"
 msgstr "Toate"
 
@@ -2234,7 +2227,7 @@ msgstr "Verificator ATS"
 msgid "ATS readability"
 msgstr "Lizibilitatea ATS"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "ATS-safe"
 msgstr "ATS-sigur"
 
@@ -2517,13 +2510,13 @@ msgstr "Actualizarea briefingului este activă · {0}"
 msgid "Briefing refresh paused"
 msgstr "Actualizarea briefingului este în pauză"
 
+#: src/features/templates/gallery.tsx
+msgid "Build a free resume"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
-
-#: src/features/templates/gallery.tsx
-msgid "Build your resume"
-msgstr "Construiește-ți CV-ul"
 
 #. Screen-reader dialog title for the command palette in the resume builder
 #: src/features/command-palette/index.tsx
@@ -5006,10 +4999,6 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
 msgstr ""
 
-#: src/features/templates/gallery.tsx
-msgid "Every template, on one page."
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "În fiecare săptămână"
@@ -5553,10 +5542,6 @@ msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Free to <0>start.</0>"
-msgstr ""
-
-#: src/features/templates/gallery.tsx
-msgid "Free to browse. No account needed to look around."
 msgstr ""
 
 #: src/features/resume/editor/design/style-groups.tsx
@@ -8381,7 +8366,7 @@ msgstr ""
 msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 msgstr ""
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "One column"
 msgstr "O coloană"
 
@@ -8427,6 +8412,10 @@ msgstr ""
 
 #: src/features/billing/pricing.tsx
 msgid "one practice session for one interview."
+msgstr ""
+
+#: src/features/templates/gallery.tsx
+msgid "One-column templates are the safest for ATS."
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9075,6 +9064,10 @@ msgstr "Poza pe pagina."
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
 
+#: src/features/templates/gallery.tsx
+msgid "Pick a resume template"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "Alegeți o oră ulterioară momentului actual."
@@ -9409,10 +9402,6 @@ msgstr "Apăsați <0>{RETURN_KEY}</0> pentru a adăuga sau salva cuvântul cheie
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Press <0>Enter</0> to open"
 msgstr "Apăsați <0>Enter</0> pentru a deschide"
-
-#: src/features/templates/gallery.tsx
-msgid "Preview"
-msgstr ""
 
 #. placeholder {0}: templates[previewTemplate].name
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -10552,6 +10541,10 @@ msgstr ""
 msgid "Same you. Less starting over."
 msgstr "Aceeași persoană. Mai puțin de luat de la capăt."
 
+#: src/features/templates/gallery.tsx
+msgid "Sample {name} resume"
+msgstr ""
+
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume"
 msgstr ""
@@ -11353,7 +11346,7 @@ msgstr "Afișați imaginea"
 msgid "Show saved jobs"
 msgstr ""
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Show templates"
 msgstr "Afișați șabloanele"
 
@@ -13195,7 +13188,7 @@ msgstr "Activați linkul public pentru a număra vizionările și descărcările
 msgid "Turn this schedule on"
 msgstr "Activați această programare"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Two columns"
 msgstr "Două coloane"
 

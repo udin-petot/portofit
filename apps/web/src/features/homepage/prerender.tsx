@@ -45,7 +45,7 @@ const iconContextValue: IconProps = { size: 16, weight: "regular" };
 const pages = {
 	home: { path: "/", meta: getHomepageMeta, render: () => <Homepage /> },
 	// The /_home layout renders the shared header around every marketing page for a signed-out visitor
-	// (routes/_home/route.tsx). The homepage and the gallery ship their own.
+	// (routes/_home/route.tsx). The homepage ships its own; the gallery renders the shared one itself.
 	harga: {
 		path: "/harga",
 		meta: getPricingMeta,

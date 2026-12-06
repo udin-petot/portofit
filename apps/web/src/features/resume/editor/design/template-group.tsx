@@ -1,8 +1,7 @@
+import type { TemplateFilter } from "@/features/templates/filters";
 import type { ResumeData } from "@reactive-resume/schema/resume/data";
 import type { Template } from "@reactive-resume/schema/templates";
 import type { FocusEvent, KeyboardEvent, PointerEvent } from "react";
-import { Radio } from "@base-ui/react/radio";
-import { RadioGroup } from "@base-ui/react/radio-group";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { useEffect, useId, useRef, useState } from "react";
@@ -17,29 +16,13 @@ import { useEditorStore } from "../store";
 import { useTemplateThumbnail } from "./thumbnails";
 import { templates } from "@/dialogs/resume/template/data";
 import { useResumeData, useResumeStore, useUpdateResumeData } from "@/features/resume/builder/draft";
-
-type Filter = "all" | "one" | "two" | "ats";
+import { matchesTemplateFilter, TemplateFilterChips, templateLayoutTags } from "@/features/templates/filters";
 
 const TEMPLATE_IDS = Object.keys(templates) as Template[];
 
 /** The cards Design offers, in gallery order: the listed templates, plus the resume's own if it is a hidden one. */
 export const templateCardIds = (current: Template) =>
 	TEMPLATE_IDS.filter((id) => !hiddenTemplates.has(id) || id === current);
-
-const matchesFilter = (id: Template, filter: Filter) => {
-	const layout = templateLayouts[id];
-	if (filter === "one") return layout.columns === 1;
-	if (filter === "two") return layout.columns === 2;
-	if (filter === "ats") return layout.atsSafe;
-	return true;
-};
-
-const layoutTags = (id: Template) => {
-	const layout = templateLayouts[id];
-	return [layout.columns === 1 ? t`One column` : t`Two columns`, layout.atsSafe ? t`ATS-safe` : null]
-		.filter(Boolean)
-		.join(" · ");
-};
 
 /**
  * Applies a template with the page's cross-fade and an Undo toast. The template brings its own typefaces and accent
@@ -77,7 +60,7 @@ type TemplateGroupProps = {
  */
 export function TemplateGroup({ layout = "grid" }: TemplateGroupProps) {
 	const data = useResumeData();
-	const [filter, setFilter] = useState<Filter>("all");
+	const [filter, setFilter] = useState<TemplateFilter>("all");
 	const setPreview = useEditorStore((state) => state.setPreviewTemplate);
 	// Leaving Design (by shortcut, say) never leaves a preview on the page.
 	useEffect(() => () => setPreview(null), [setPreview]);
@@ -85,13 +68,7 @@ export function TemplateGroup({ layout = "grid" }: TemplateGroupProps) {
 
 	const current = data.metadata.template;
 	const offered = templateCardIds(current);
-	const shown = offered.filter((id) => matchesFilter(id, filter));
-	const filters: { id: Filter; label: string }[] = [
-		{ id: "all", label: t`All` },
-		{ id: "one", label: t`One column` },
-		{ id: "two", label: t`Two columns` },
-		{ id: "ats", label: t`ATS-safe` },
-	];
+	const shown = offered.filter((id) => matchesTemplateFilter(id, filter));
 
 	const onGridBlur = (event: FocusEvent<HTMLDivElement>) => {
 		if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPreview(null);
@@ -104,27 +81,7 @@ export function TemplateGroup({ layout = "grid" }: TemplateGroupProps) {
 
 	return (
 		<div className="grid gap-3">
-			<RadioGroup
-				aria-label={t`Show templates`}
-				value={filter}
-				onValueChange={(value) => setFilter(value as Filter)}
-				className="flex flex-wrap items-center gap-1.5"
-			>
-				{filters.map((option) => (
-					<Radio.Root
-						key={option.id}
-						value={option.id}
-						className="flex h-7 cursor-pointer items-center rounded-full border border-line-2 px-3 text-[13px] text-ink-2 transition-colors duration-quick hover:bg-hover data-checked:border-accent data-checked:bg-accent-soft data-checked:font-medium data-checked:text-accent-text"
-					>
-						{option.label}
-					</Radio.Root>
-				))}
-				<span className="ms-auto text-xs text-ink-3">
-					<Trans>
-						{shown.length} of {offered.length} shown
-					</Trans>
-				</span>
-			</RadioGroup>
+			<TemplateFilterChips value={filter} onValueChange={setFilter} shown={shown.length} total={offered.length} />
 
 			{/* oxlint-disable-next-line jsx-a11y/no-static-element-interactions -- listens for Esc and pointer exit from the cards; each card is a button. */}
 			<div
@@ -208,7 +165,7 @@ function TemplateCard({ id, data, selected, onPreview }: TemplateCardProps) {
 				)}
 			</span>
 			<span className="text-sm leading-4 font-medium">{metadata.name}</span>
-			<span className="text-xs leading-4 text-ink-3">{layoutTags(id)}</span>
+			<span className="text-xs leading-4 text-ink-3">{templateLayoutTags(id)}</span>
 		</button>
 	);
 }

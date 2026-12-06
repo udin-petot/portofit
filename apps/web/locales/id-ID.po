@@ -320,11 +320,6 @@ msgstr "Wawancara {0}"
 msgid "{0} is waiting for payment."
 msgstr "{0} menunggu pembayaran."
 
-#. placeholder {0}: entries.length
-#: src/features/templates/gallery.tsx
-msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
-msgstr "{0} tata letak, semuanya mengekspor PDF berbasis teks dengan urutan kata yang benar. Buka satu, lalu pilih di editor."
-
 #. placeholder {0}: limit - used
 #: src/features/quota/page.tsx
 msgid "{0} left this week."
@@ -365,12 +360,6 @@ msgstr "{0} dari {1} pengeditan diterima"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "{0} of {1} posting terms appear"
 msgstr "{0} dari persyaratan postingan pekerjaan {1} muncul"
-
-#. placeholder {0}: shown.length
-#. placeholder {1}: offered.length
-#: src/features/resume/editor/design/template-group.tsx
-msgid "{0} of {1} shown"
-msgstr "{0} dari {1} ditampilkan"
 
 #. placeholder {0}: outcomes.tailored.replied
 #. placeholder {1}: outcomes.tailored.sent
@@ -716,6 +705,10 @@ msgstr "{proposed, plural, one {# diusulkan} other {# diusulkan}}"
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {Bagian #} other {Bagian #}}"
+
+#: src/features/templates/filters.tsx
+msgid "{shown} of {total} shown"
+msgstr "{shown} dari {total} ditampilkan"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1727,7 +1720,7 @@ msgstr "Rata kanan"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/career/workspace/saved.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "All"
 msgstr "Semua"
 
@@ -2235,7 +2228,7 @@ msgstr "Pemeriksa ATS"
 msgid "ATS readability"
 msgstr "Keterbacaan ATS"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "ATS-safe"
 msgstr "ATS-aman"
 
@@ -2518,13 +2511,13 @@ msgstr "Penyegaran briefing aktif · {0}"
 msgid "Briefing refresh paused"
 msgstr "Penyegaran briefing dijeda"
 
+#: src/features/templates/gallery.tsx
+msgid "Build a free resume"
+msgstr "Buat CV gratis"
+
 #: src/features/homepage/sections.tsx
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr "Bikin resume, cocokkan ke lowongan, latihan wawancara"
-
-#: src/features/templates/gallery.tsx
-msgid "Build your resume"
-msgstr "Bangun resume kamu"
 
 #. Screen-reader dialog title for the command palette in the resume builder
 #: src/features/command-palette/index.tsx
@@ -5007,10 +5000,6 @@ msgstr "Semua bagian sudah ada isinya. Tinggal diganti dengan isimu sendiri."
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
 msgstr "Setiap templat mengekspor PDF berbasis teks dengan kata-kata dalam urutan baca, yang dibutuhkan sistem pelacakan pelamar (ATS) untuk membaca resume. Di editor, Periksa menunjukkan teks yang dibaca software dari resume kamu dan apa yang perlu diperbaiki."
 
-#: src/features/templates/gallery.tsx
-msgid "Every template, on one page."
-msgstr "Semua templat, dalam satu halaman."
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "Setiap minggu"
@@ -5555,10 +5544,6 @@ msgstr "Skor kecocokan gratis"
 #: src/features/homepage/sections.tsx
 msgid "Free to <0>start.</0>"
 msgstr "Gratis untuk <0>mulai.</0>"
-
-#: src/features/templates/gallery.tsx
-msgid "Free to browse. No account needed to look around."
-msgstr "Bebas dilihat. Tidak perlu akun untuk melihat."
 
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -8382,7 +8367,7 @@ msgstr "Satu kredit lamaran memberimu resume dan surat lamaran yang disesuaikan 
 msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 msgstr "Satu kredit lamaran menyiapkan satu set berkas lamaran: resume yang disesuaikan, surat lamaran, dan skor kecocokan."
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "One column"
 msgstr "Satu kolom"
 
@@ -8429,6 +8414,10 @@ msgstr "satu pesan setelah jatah pesan gratis pekan ini habis."
 #: src/features/billing/pricing.tsx
 msgid "one practice session for one interview."
 msgstr "satu sesi latihan untuk satu wawancara."
+
+#: src/features/templates/gallery.tsx
+msgid "One-column templates are the safest for ATS."
+msgstr "Yang satu kolom paling aman dibaca ATS."
 
 #: src/features/billing/pricing.tsx
 msgid "one-time"
@@ -9076,6 +9065,10 @@ msgstr "Foto di halaman."
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr "Pilih resume dari PortoFit (disarankan)"
 
+#: src/features/templates/gallery.tsx
+msgid "Pick a resume template"
+msgstr "Pilih template CV"
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "Pilih waktu setelah saat ini."
@@ -9410,10 +9403,6 @@ msgstr "Tekan <0>{RETURN_KEY}</0> untuk menambahkan atau menyimpan kata kunci sa
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Press <0>Enter</0> to open"
 msgstr "Tekan <0>Enter</0> untuk membuka"
-
-#: src/features/templates/gallery.tsx
-msgid "Preview"
-msgstr "Pratinjau"
 
 #. placeholder {0}: templates[previewTemplate].name
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -10553,6 +10542,10 @@ msgstr "Periode sama dengan gaji pokok, kosongkan kalau belum tahu"
 msgid "Same you. Less starting over."
 msgstr "Tetap kamu. Lebih jarang mulai dari awal."
 
+#: src/features/templates/gallery.tsx
+msgid "Sample {name} resume"
+msgstr "Contoh template CV {name}"
+
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume"
 msgstr "Contoh resume"
@@ -11354,7 +11347,7 @@ msgstr "Tampilkan gambar"
 msgid "Show saved jobs"
 msgstr "Tampilkan lowongan tersimpan"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Show templates"
 msgstr "Tampilkan templat"
 
@@ -13196,7 +13189,7 @@ msgstr "Aktifkan tautan publik untuk menghitung penayangan dan unduhan. Jumlah p
 msgid "Turn this schedule on"
 msgstr "Aktifkan jadwal ini"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Two columns"
 msgstr "Dua kolom"
 

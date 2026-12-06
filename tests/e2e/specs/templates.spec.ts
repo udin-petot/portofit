@@ -35,8 +35,10 @@ for (const viewport of [
 		test("keep their content off the screen edge", async ({ page }) => {
 			const leftOf = async (name: string) => (await page.getByRole("link", { name, exact: true }).boundingBox())?.x;
 
+			// The gallery sits under the site header, which keeps its own padding; its content follows --gutter.
 			await page.goto("/templates");
-			expect(await leftOf("PortoFit")).toBeGreaterThanOrEqual(16);
+			const heading = await page.getByRole("heading", { level: 1 }).boundingBox();
+			expect(heading?.x).toBeGreaterThanOrEqual(16);
 
 			await page.goto("/templates/formal");
 			expect(await leftOf("All templates")).toBeGreaterThanOrEqual(16);
@@ -45,3 +47,29 @@ for (const viewport of [
 		});
 	});
 }
+
+// The gallery: two cards to a row on a phone, the editor's layout chips, and each card only its name and layout.
+test.describe("template gallery on a phone", () => {
+	test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+
+	test("shows two cards to a row and filters by layout", async ({ page, request }) => {
+		const html = await (await request.get("/templates")).text();
+		expect(html).toContain('addEventListener("load",load');
+
+		await page.goto("/templates");
+		const cards = page.getByRole("list", { name: "Templates" }).getByRole("listitem");
+		await expect(cards).toHaveCount(22);
+
+		const [first, second] = await Promise.all([cards.nth(0).boundingBox(), cards.nth(1).boundingBox()]);
+		expect(second?.y).toBe(first?.y);
+		expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+
+		// The chips need the app, which the gallery starts on load (checked in the markup above). Until React has rendered
+		// the page a tap still does nothing, so tap until it takes.
+		await expect(async () => {
+			await page.getByRole("radio", { name: "Two columns" }).tap();
+			await expect(cards).toHaveCount(7, { timeout: 1_000 });
+		}).toPass({ timeout: 15_000 });
+		await expect(page.getByText("7 of 22 shown")).toBeVisible();
+	});
+});

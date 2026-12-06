@@ -319,11 +319,6 @@ msgstr "Rozhovor {0}"
 msgid "{0} is waiting for payment."
 msgstr ""
 
-#. placeholder {0}: entries.length
-#: src/features/templates/gallery.tsx
-msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
-msgstr ""
-
 #. placeholder {0}: limit - used
 #: src/features/quota/page.tsx
 msgid "{0} left this week."
@@ -364,12 +359,6 @@ msgstr "Akceptované sú úpravy {0} zo {1}"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "{0} of {1} posting terms appear"
 msgstr "Nájdené výrazy z inzerátu: {0} z {1}"
-
-#. placeholder {0}: shown.length
-#. placeholder {1}: offered.length
-#: src/features/resume/editor/design/template-group.tsx
-msgid "{0} of {1} shown"
-msgstr "Zobrazené {0} z {1}"
 
 #. placeholder {0}: outcomes.tailored.replied
 #. placeholder {1}: outcomes.tailored.sent
@@ -715,6 +704,10 @@ msgstr "{proposed, plural, one {Navrhnuté #} other {Navrhnuté #}}"
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {Sekcia #} other {Sekcie #}}"
+
+#: src/features/templates/filters.tsx
+msgid "{shown} of {total} shown"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1726,7 +1719,7 @@ msgstr "Zarovnať doprava"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/career/workspace/saved.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "All"
 msgstr "Všetky"
 
@@ -2234,7 +2227,7 @@ msgstr "Kontrola ATS"
 msgid "ATS readability"
 msgstr "Čitateľnosť ATS"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "ATS-safe"
 msgstr "ATS-bezpečné"
 
@@ -2517,13 +2510,13 @@ msgstr "Obnovovanie brífingu je zapnuté · {0}"
 msgid "Briefing refresh paused"
 msgstr "Obnovovanie brífingu je pozastavené"
 
+#: src/features/templates/gallery.tsx
+msgid "Build a free resume"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
-
-#: src/features/templates/gallery.tsx
-msgid "Build your resume"
-msgstr "Zostavte si svoj životopis"
 
 #. Screen-reader dialog title for the command palette in the resume builder
 #: src/features/command-palette/index.tsx
@@ -5006,10 +4999,6 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
 msgstr ""
 
-#: src/features/templates/gallery.tsx
-msgid "Every template, on one page."
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "Každý týždeň"
@@ -5553,10 +5542,6 @@ msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Free to <0>start.</0>"
-msgstr ""
-
-#: src/features/templates/gallery.tsx
-msgid "Free to browse. No account needed to look around."
 msgstr ""
 
 #: src/features/resume/editor/design/style-groups.tsx
@@ -8381,7 +8366,7 @@ msgstr ""
 msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 msgstr ""
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "One column"
 msgstr "Jeden stĺpec"
 
@@ -8427,6 +8412,10 @@ msgstr ""
 
 #: src/features/billing/pricing.tsx
 msgid "one practice session for one interview."
+msgstr ""
+
+#: src/features/templates/gallery.tsx
+msgid "One-column templates are the safest for ATS."
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9075,6 +9064,10 @@ msgstr "Foto na stránke."
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
 
+#: src/features/templates/gallery.tsx
+msgid "Pick a resume template"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "Vyberte čas v budúcnosti."
@@ -9409,10 +9402,6 @@ msgstr "Stlačte <0>{RETURN_KEY}</0> na pridanie alebo uloženie aktuálneho kľ
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Press <0>Enter</0> to open"
 msgstr "Stlačením tlačidla <0>Enter</0> otvoríte"
-
-#: src/features/templates/gallery.tsx
-msgid "Preview"
-msgstr ""
 
 #. placeholder {0}: templates[previewTemplate].name
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -10552,6 +10541,10 @@ msgstr ""
 msgid "Same you. Less starting over."
 msgstr "Stále vy. Menej začínania odznova."
 
+#: src/features/templates/gallery.tsx
+msgid "Sample {name} resume"
+msgstr ""
+
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume"
 msgstr ""
@@ -11353,7 +11346,7 @@ msgstr "Zobraziť obrázok"
 msgid "Show saved jobs"
 msgstr ""
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Show templates"
 msgstr "Zobraziť šablóny"
 
@@ -13195,7 +13188,7 @@ msgstr "Zapnite verejný odkaz na počítanie zobrazení a stiahnutí. Počty po
 msgid "Turn this schedule on"
 msgstr "Zapnúť túto naplánovanú úlohu"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Two columns"
 msgstr "Dva stĺpce"
 

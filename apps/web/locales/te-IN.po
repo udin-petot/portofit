@@ -319,11 +319,6 @@ msgstr "{0} ఇంటర్వ్యూ"
 msgid "{0} is waiting for payment."
 msgstr ""
 
-#. placeholder {0}: entries.length
-#: src/features/templates/gallery.tsx
-msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
-msgstr ""
-
 #. placeholder {0}: limit - used
 #: src/features/quota/page.tsx
 msgid "{0} left this week."
@@ -364,12 +359,6 @@ msgstr "{1} యొక్క {0} సవరణలు ఆమోదించబడ�
 #: src/features/resume/editor/check/job-match.tsx
 msgid "{0} of {1} posting terms appear"
 msgstr "ఉద్యోగ పోస్టింగ్‌లోని {1} పదాలలో {0} కనిపిస్తున్నాయి"
-
-#. placeholder {0}: shown.length
-#. placeholder {1}: offered.length
-#: src/features/resume/editor/design/template-group.tsx
-msgid "{0} of {1} shown"
-msgstr "{1} యొక్క {0} చూపబడింది"
 
 #. placeholder {0}: outcomes.tailored.replied
 #. placeholder {1}: outcomes.tailored.sent
@@ -715,6 +704,10 @@ msgstr "{proposed, plural, one {# ప్రతిపాదించబడిం�
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {# విభాగం} other {# విభాగాలు}}"
+
+#: src/features/templates/filters.tsx
+msgid "{shown} of {total} shown"
+msgstr ""
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1726,7 +1719,7 @@ msgstr "కుడికి సమలేఖనం"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/career/workspace/saved.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "All"
 msgstr "అన్నీ"
 
@@ -2234,7 +2227,7 @@ msgstr "ATS చెకర్"
 msgid "ATS readability"
 msgstr "ATS రీడబిలిటీ"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "ATS-safe"
 msgstr "ATS-సురక్షితమైనది"
 
@@ -2517,13 +2510,13 @@ msgstr "బ్రీఫింగ్ రిఫ్రెష్ ఆన్‌లో 
 msgid "Briefing refresh paused"
 msgstr "బ్రీఫింగ్ రిఫ్రెష్ నిలిపివేయబడింది"
 
+#: src/features/templates/gallery.tsx
+msgid "Build a free resume"
+msgstr ""
+
 #: src/features/homepage/sections.tsx
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr ""
-
-#: src/features/templates/gallery.tsx
-msgid "Build your resume"
-msgstr "మీ రెజ్యూమేని రూపొందించండి"
 
 #. Screen-reader dialog title for the command palette in the resume builder
 #: src/features/command-palette/index.tsx
@@ -5006,10 +4999,6 @@ msgstr ""
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
 msgstr ""
 
-#: src/features/templates/gallery.tsx
-msgid "Every template, on one page."
-msgstr ""
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "ప్రతి వారం"
@@ -5553,10 +5542,6 @@ msgstr ""
 
 #: src/features/homepage/sections.tsx
 msgid "Free to <0>start.</0>"
-msgstr ""
-
-#: src/features/templates/gallery.tsx
-msgid "Free to browse. No account needed to look around."
 msgstr ""
 
 #: src/features/resume/editor/design/style-groups.tsx
@@ -8381,7 +8366,7 @@ msgstr ""
 msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 msgstr ""
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "One column"
 msgstr "ఒక నిలువు వరుస"
 
@@ -8427,6 +8412,10 @@ msgstr ""
 
 #: src/features/billing/pricing.tsx
 msgid "one practice session for one interview."
+msgstr ""
+
+#: src/features/templates/gallery.tsx
+msgid "One-column templates are the safest for ATS."
 msgstr ""
 
 #: src/features/billing/pricing.tsx
@@ -9075,6 +9064,10 @@ msgstr "పేజీలో ఫోటో."
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
 
+#: src/features/templates/gallery.tsx
+msgid "Pick a resume template"
+msgstr ""
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "ఇప్పటి తర్వాతి సమయాన్ని ఎంచుకోండి."
@@ -9409,10 +9402,6 @@ msgstr "ప్రస్తుత కీవర్డ్‌ను జోడిం�
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Press <0>Enter</0> to open"
 msgstr "తెరవడానికి <0>ఎంటర్</0> నొక్కండి"
-
-#: src/features/templates/gallery.tsx
-msgid "Preview"
-msgstr ""
 
 #. placeholder {0}: templates[previewTemplate].name
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -10552,6 +10541,10 @@ msgstr ""
 msgid "Same you. Less starting over."
 msgstr "అదే మీరు. మళ్లీ మొదటి నుంచి మొదలుపెట్టడం తక్కువ."
 
+#: src/features/templates/gallery.tsx
+msgid "Sample {name} resume"
+msgstr ""
+
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume"
 msgstr ""
@@ -11353,7 +11346,7 @@ msgstr "చిత్రాన్ని చూపించు"
 msgid "Show saved jobs"
 msgstr ""
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Show templates"
 msgstr "టెంప్లేట్‌లను చూపించు"
 
@@ -13195,7 +13188,7 @@ msgstr "వీక్షణలు మరియు డౌన్‌లోడ్‌�
 msgid "Turn this schedule on"
 msgstr "ఈ షెడ్యూల్‌ను ఆన్ చేయి"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Two columns"
 msgstr "రెండు నిలువు వరుసలు"
 

@@ -315,11 +315,6 @@ msgstr "{0} interview"
 msgid "{0} is waiting for payment."
 msgstr "{0} is waiting for payment."
 
-#. placeholder {0}: entries.length
-#: src/features/templates/gallery.tsx
-msgid "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
-msgstr "{0} layouts, all exporting a text-based PDF with the words in reading order. Open one, then pick it in the editor."
-
 #. placeholder {0}: limit - used
 #: src/features/quota/page.tsx
 msgid "{0} left this week."
@@ -360,12 +355,6 @@ msgstr "{0} of {1} edits accepted"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "{0} of {1} posting terms appear"
 msgstr "{0} of {1} posting terms appear"
-
-#. placeholder {0}: shown.length
-#. placeholder {1}: offered.length
-#: src/features/resume/editor/design/template-group.tsx
-msgid "{0} of {1} shown"
-msgstr "{0} of {1} shown"
 
 #. placeholder {0}: outcomes.tailored.replied
 #. placeholder {1}: outcomes.tailored.sent
@@ -711,6 +700,10 @@ msgstr "{proposed, plural, one {# proposed} other {# proposed}}"
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {# section} other {# sections}}"
+
+#: src/features/templates/filters.tsx
+msgid "{shown} of {total} shown"
+msgstr "{shown} of {total} shown"
 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "{since, plural, =0 {since today} one {for # day} other {for # days}}"
@@ -1722,7 +1715,7 @@ msgstr "Align right"
 #: src/features/career/knowledge/facts.tsx
 #: src/features/career/workspace/saved.tsx
 #: src/features/documents/documents-page.tsx
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "All"
 msgstr "All"
 
@@ -2230,7 +2223,7 @@ msgstr "ATS checker"
 msgid "ATS readability"
 msgstr "ATS readability"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "ATS-safe"
 msgstr "ATS-safe"
 
@@ -2513,13 +2506,13 @@ msgstr "Briefing refresh is on · {0}"
 msgid "Briefing refresh paused"
 msgstr "Briefing refresh paused"
 
+#: src/features/templates/gallery.tsx
+msgid "Build a free resume"
+msgstr "Build a free resume"
+
 #: src/features/homepage/sections.tsx
 msgid "Build a resume, match it to a job, practise interviews"
 msgstr "Build a resume, match it to a job, practise interviews"
-
-#: src/features/templates/gallery.tsx
-msgid "Build your resume"
-msgstr "Build your resume"
 
 #. Screen-reader dialog title for the command palette in the resume builder
 #: src/features/command-palette/index.tsx
@@ -5002,10 +4995,6 @@ msgstr "Every section already has content. Replace it with your own."
 msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
 msgstr "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
 
-#: src/features/templates/gallery.tsx
-msgid "Every template, on one page."
-msgstr "Every template, on one page."
-
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
 msgstr "Every week"
@@ -5550,10 +5539,6 @@ msgstr "Free match score"
 #: src/features/homepage/sections.tsx
 msgid "Free to <0>start.</0>"
 msgstr "Free to <0>start.</0>"
-
-#: src/features/templates/gallery.tsx
-msgid "Free to browse. No account needed to look around."
-msgstr "Free to browse. No account needed to look around."
 
 #: src/features/resume/editor/design/style-groups.tsx
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -8377,7 +8362,7 @@ msgstr "One application credit gets you a resume and cover letter tailored to on
 msgid "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 msgstr "One application credit prepares one set of application files: a tailored resume, a cover letter, and a match score."
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "One column"
 msgstr "One column"
 
@@ -8424,6 +8409,10 @@ msgstr "one message once this week's free messages are used."
 #: src/features/billing/pricing.tsx
 msgid "one practice session for one interview."
 msgstr "one practice session for one interview."
+
+#: src/features/templates/gallery.tsx
+msgid "One-column templates are the safest for ATS."
+msgstr "One-column templates are the safest for ATS."
 
 #: src/features/billing/pricing.tsx
 msgid "one-time"
@@ -9071,6 +9060,10 @@ msgstr "Photo on the page."
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr "Pick a resume from PortoFit (recommended)"
 
+#: src/features/templates/gallery.tsx
+msgid "Pick a resume template"
+msgstr "Pick a resume template"
+
 #: src/features/career/schedule-sheet.tsx
 msgid "Pick a time after now."
 msgstr "Pick a time after now."
@@ -9405,10 +9398,6 @@ msgstr "Press <0>{RETURN_KEY}</0> to add or save the current keyword."
 #: src/features/command-palette/pages/resumes.tsx
 msgid "Press <0>Enter</0> to open"
 msgstr "Press <0>Enter</0> to open"
-
-#: src/features/templates/gallery.tsx
-msgid "Preview"
-msgstr "Preview"
 
 #. placeholder {0}: templates[previewTemplate].name
 #: src/routes/builder/$resumeId/-components/page-canvas.tsx
@@ -10548,6 +10537,10 @@ msgstr "Same pay period as the base salary, blank when unknown"
 msgid "Same you. Less starting over."
 msgstr "Same you. Less starting over."
 
+#: src/features/templates/gallery.tsx
+msgid "Sample {name} resume"
+msgstr "Sample {name} resume"
+
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume"
 msgstr "Sample resume"
@@ -11349,7 +11342,7 @@ msgstr "Show picture"
 msgid "Show saved jobs"
 msgstr "Show saved jobs"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Show templates"
 msgstr "Show templates"
 
@@ -13191,7 +13184,7 @@ msgstr "Turn on the public link to count views and downloads. Counts are anonymo
 msgid "Turn this schedule on"
 msgstr "Turn this schedule on"
 
-#: src/features/resume/editor/design/template-group.tsx
+#: src/features/templates/filters.tsx
 msgid "Two columns"
 msgstr "Two columns"
 

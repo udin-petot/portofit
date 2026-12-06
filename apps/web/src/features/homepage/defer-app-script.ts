@@ -8,12 +8,13 @@
  * trackpad never taps, so they reached those scenes empty for up to eight seconds.
  *
  * Pages whose content only exists once the app runs cannot wait that long. Prices come from the server, so a visitor who
- * only scrolled saw "Loading plans…" for eight seconds. Those pages start the app as soon as the page has loaded, after the stylesheet and
+ * only scrolled saw "Loading plans…" for eight seconds, and the template gallery's layout chips do nothing in static
+ * HTML, so a first tap on one was swallowed. Those pages start the app as soon as the page has loaded, after the stylesheet and
  * fonts have painted it, or on an earlier first interaction.
  */
 export type AppLoadTrigger = "interaction" | "load";
 
-const PAGES_THAT_NEED_THE_APP = new Set(["harga"]);
+const PAGES_THAT_NEED_THE_APP = new Set(["harga", "templates"]);
 
 export const APP_LOAD_DELAY_MS = 8000;
 
