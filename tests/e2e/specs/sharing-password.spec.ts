@@ -1,7 +1,12 @@
+import { newVisitorPage } from "../fixtures/auth";
 import { createSampleResumeFromDashboard, makeResumePublic } from "../fixtures/resume";
 import { expect, test } from "../fixtures/test";
 
-test("password-protects a public resume and unlocks it as a visitor", async ({ browser, authPage: page }, testInfo) => {
+test("password-protects a public resume and unlocks it as a visitor", async ({
+	browser,
+	baseURL,
+	authPage: page,
+}, testInfo) => {
 	await createSampleResumeFromDashboard(page, testInfo);
 	const publicUrl = await makeResumePublic(page);
 
@@ -17,7 +22,7 @@ test("password-protects a public resume and unlocks it as a visitor", async ({ b
 	await dialog.getByRole("button", { name: "Set Password" }).click();
 	await expect(requirePassword).toBeChecked();
 
-	const anonymous = await browser.newPage();
+	const anonymous = await newVisitorPage(browser, String(baseURL));
 	try {
 		// Anonymous visitors hit the password gate first
 		await anonymous.goto(publicUrl);
@@ -29,6 +34,6 @@ test("password-protects a public resume and unlocks it as a visitor", async ({ b
 		// The correct password reveals the actual resume
 		await expect(anonymous.getByRole("button", { name: "Download PDF" }).first()).toBeVisible();
 	} finally {
-		await anonymous.close();
+		await anonymous.context().close();
 	}
 });

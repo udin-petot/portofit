@@ -1,7 +1,7 @@
 import type { E2EAccount } from "./data";
 import type { Page } from "@playwright/test";
 import { test as base, expect } from "@playwright/test";
-import { createAuthenticatedContext } from "./auth";
+import { createAuthenticatedContext, setEnglishLocale } from "./auth";
 import { createAccount } from "./data";
 import { deleteE2EUser } from "./db";
 
@@ -11,6 +11,11 @@ type Fixtures = {
 };
 
 export const test = base.extend<Fixtures>({
+	// Signed-out pages read the English copy too.
+	context: async ({ context }, use, testInfo) => {
+		await setEnglishLocale(context, String(testInfo.project.use.baseURL ?? "http://localhost:3000"));
+		await use(context);
+	},
 	account: async ({ baseURL: _baseURL }, use, testInfo) => {
 		const account = createAccount(testInfo);
 

@@ -1,8 +1,13 @@
 import { readFile } from "node:fs/promises";
+import { newVisitorPage } from "../fixtures/auth";
 import { createSampleResumeFromDashboard, makeResumePublic } from "../fixtures/resume";
 import { expect, test } from "../fixtures/test";
 
-test("counts a visitor's PDF download without counting the preview", async ({ browser, authPage: page }, testInfo) => {
+test("counts a visitor's PDF download without counting the preview", async ({
+	browser,
+	baseURL,
+	authPage: page,
+}, testInfo) => {
 	test.setTimeout(60_000);
 	await createSampleResumeFromDashboard(page, testInfo);
 	const resumeId = new URL(page.url()).pathname.split("/")[2];
@@ -14,7 +19,7 @@ test("counts a visitor's PDF download without counting the preview", async ({ br
 	};
 	const publicUrl = await makeResumePublic(page);
 
-	const anonymous = await browser.newPage();
+	const anonymous = await newVisitorPage(browser, String(baseURL));
 	try {
 		await anonymous.goto(publicUrl);
 		await expect(anonymous.getByRole("button", { name: "Download PDF" }).first()).toBeVisible();
@@ -35,6 +40,6 @@ test("counts a visitor's PDF download without counting the preview", async ({ br
 		expect(days.reduce((sum, day) => sum + day.views, 0)).toBe(1);
 		expect(days.reduce((sum, day) => sum + day.downloads, 0)).toBe(1);
 	} finally {
-		await anonymous.close();
+		await anonymous.context().close();
 	}
 });
