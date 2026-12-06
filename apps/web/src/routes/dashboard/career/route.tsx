@@ -24,7 +24,7 @@ type Place = {
 	hint?: string;
 };
 
-/** Prepare (the career routes): Overview, Coach, Career Profile and Question bank under one header. The selected place's pill slides between them. */
+/** Prepare (the career routes): Overview, AI Assistant, Career Profile and Question bank under one header. The selected place's pill slides between them. */
 function CareerLayout() {
 	const matchRoute = useMatchRoute();
 	const places: Place[] = [
@@ -57,12 +57,23 @@ function CareerLayout() {
 		},
 	];
 	const current = places.find((place) => matchRoute({ to: place.match, fuzzy: place.match !== "/dashboard/career/" }));
-	// Coach has its own sidebar item, so its pages are titled Coach; the pills still lead there on phones.
+	// The AI Assistant has its own sidebar item, so its pages are titled AI Assistant. On phones its chat takes the
+	// screen: this header steps aside and the chat's own bar leads back to Prepare.
 	const coach = current?.match === "/dashboard/career/asisten";
 
 	return (
-		<div className="flex min-h-svh flex-col gap-6 px-4 py-5 md:px-10 md:py-7">
-			<header className="relative z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 [view-transition-name:career-header]">
+		<div
+			className={cn(
+				"flex min-h-svh flex-col gap-6 px-4 py-5 md:px-10 md:py-7",
+				coach && "max-sm:min-h-0 max-sm:flex-1 max-sm:gap-0 max-sm:p-0",
+			)}
+		>
+			<header
+				className={cn(
+					"relative z-10 flex flex-wrap items-end justify-between gap-x-6 gap-y-4 [view-transition-name:career-header]",
+					coach && "max-sm:hidden",
+				)}
+			>
 				<div className="grid min-w-0 gap-1">
 					<h1 className="font-display text-[30px] leading-9 font-medium">
 						{coach ? <Trans>AI Assistant</Trans> : <Trans>Prepare</Trans>}

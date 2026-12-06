@@ -63,6 +63,8 @@ export function AppShell({ children }: AppShellProps) {
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
 	// The workspace route pattern also matches /applications/offers and /trash, so the path decides.
 	const tabs = breakpoint === "mobile" && !isApplicationWorkspacePath(pathname);
+	// On phones the AI Assistant's chat is exactly one screen above the tab bar: only its messages scroll.
+	const fullScreenChat = tabs && isCoachPath(pathname);
 	const hideSupport = hidesSupport(pathname, { mobile: breakpoint === "mobile" });
 
 	useHotkey("N", () => {
@@ -73,7 +75,8 @@ export function AppShell({ children }: AppShellProps) {
 	return (
 		<div
 			className={cn(
-				"grid min-h-svh bg-bg",
+				"grid bg-bg",
+				fullScreenChat ? "h-svh" : "min-h-svh",
 				breakpoint === "mobile"
 					? tabs
 						? "grid-rows-[minmax(0,1fr)_auto]"
@@ -90,7 +93,7 @@ export function AppShell({ children }: AppShellProps) {
 				<Trans>Skip to main content</Trans>
 			</a>
 			{breakpoint !== "mobile" && (breakpoint === "tablet" ? <Rail /> : <Sidebar />)}
-			<main id="main-content" className="min-w-0 max-sm:pb-24">
+			<main id="main-content" className={cn("min-w-0", fullScreenChat ? "flex min-h-0 flex-col" : "max-sm:pb-24")}>
 				<GuestBanner />
 				<VerifyEmailBanner />
 				{children}

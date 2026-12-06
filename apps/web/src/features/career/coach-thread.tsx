@@ -22,6 +22,7 @@ import { Popover, PopoverContent, PopoverTrigger } from "@reactive-resume/ui/com
 import { Spinner } from "@reactive-resume/ui/components/spinner";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
+import { useBreakpoint } from "@reactive-resume/ui/hooks/use-breakpoint";
 import { cn } from "@reactive-resume/utils/style";
 import { CoachActionProposal, actionProposalSchema } from "./coach-action-proposal";
 import { useSessionDraft } from "./hooks";
@@ -260,6 +261,7 @@ export function CoachThread(props: CoachThreadProps) {
 				<Composer
 					{...props}
 					streaming={starting}
+					started={false}
 					disabled={props.disabled ?? false}
 					ensureThread={ensureThread}
 					onSend={start}
@@ -287,7 +289,7 @@ function Empty({ render, send }: EmptyProps) {
 }
 
 const contentClass = {
-	page: "mx-auto grid w-full max-w-[720px] content-start gap-6 px-6 py-6",
+	page: "mx-auto grid w-full max-w-[720px] content-start gap-6 px-6 py-6 max-sm:px-4 max-sm:py-5",
 	sheet: "grid content-start gap-4 p-[18px]",
 };
 
@@ -494,6 +496,7 @@ function ChatView(props: ChatViewProps) {
 			<Composer
 				{...props}
 				streaming={streaming}
+				started={messages.length > 0}
 				disabled={readOnly}
 				ensureThread={() => Promise.resolve(threadId)}
 				onSend={send}
@@ -997,6 +1000,8 @@ type Upload = ChatAttachment & { size: number };
 
 type ComposerProps = Pick<CoachThreadProps, "placeholder" | "chips" | "privacy" | "draftKey" | "variant"> & {
 	streaming: boolean;
+	/** The conversation has messages: on a phone the privacy line then folds behind the lock. */
+	started: boolean;
 	disabled: boolean;
 	ensureThread: () => Promise<string>;
 	/** True once the message is on its way; false keeps it in the box. */
@@ -1004,10 +1009,15 @@ type ComposerProps = Pick<CoachThreadProps, "placeholder" | "chips" | "privacy" 
 	onStop: () => void;
 };
 
-/** A two-row box that grows to eight, with the context chips, attach and send (stop while writing). */
+/**
+ * A two-row box that grows to eight, with the context chips, attach and send (stop while writing). On a phone page it is
+ * one row with a 44 px send, and the chips, attach and the privacy lock sit in one sideways row under it.
+ */
 function Composer(props: ComposerProps) {
 	const { i18n } = useLingui();
 	const id = useId();
+	const privacyId = useId();
+	const [privacyOpen, setPrivacyOpen] = useState(false);
 	const draft = useSessionDraft(props.draftKey ? `coach:${props.draftKey}` : null, "", (value) =>
 		typeof value === "string" ? value : undefined,
 	);
@@ -1063,6 +1073,8 @@ function Composer(props: ComposerProps) {
 		}).format(bytes < 1_000_000 ? Math.max(1, Math.round(bytes / 1000)) : bytes / 1_000_000);
 
 	const page = props.variant === "page";
+	const breakpoint = useBreakpoint();
+	const compact = page && breakpoint === "mobile";
 	const sendLabel = props.streaming ? t`Stop` : t`Send`;
 	const quota = useQuery(orpc.quota.status.queryOptions());
 	const balances = useQuery(orpc.billing.balances.queryOptions());
@@ -1070,8 +1082,75 @@ function Composer(props: ComposerProps) {
 	const paidCoach = balances.data?.coach ?? 0;
 	const noCoachLeft = freeCoach !== undefined && freeCoach.remaining === 0 && paidCoach === 0;
 
+	const attachmentChips = attachments.map((attachment) => (
+		<span
+			key={attachment.id}
+			className="inline-flex h-7 max-w-full items-center gap-1 rounded-sm border border-line-2 bg-sunken ps-2 text-xs font-medium"
+		>
+			<Icon name="paperclip" size={16} />
+			<span className="truncate">
+				{attachment.filename} · {size(attachment.size)}
+			</span>
+			<button
+				type="button"
+				aria-label={t`Remove ${attachment.filename}`}
+				onClick={() => setAttachments((current) => current.filter((item) => item.id !== attachment.id))}
+				className="grid size-6 place-items-center rounded-sm text-ink-3 transition-colors duration-quick hover:bg-hover hover:text-ink"
+			>
+				<Icon name="x" size={14} />
+			</button>
+		</span>
+	));
+
+	const attach = (
+		<>
+			<IconButton
+				icon="paperclip"
+				label={t`Attach a file`}
+				size="icon-sm"
+				disabled={props.disabled || uploading}
+				loading={uploading}
+				className={cn("text-ink-2", compact && "touch-target relative shrink-0")}
+				onClick={() => fileInput.current?.click()}
+			/>
+			<input
+				ref={fileInput}
+				type="file"
+				multiple
+				accept=".pdf,.doc,.docx,.txt,.md,.json,image/*"
+				className="hidden"
+				onChange={(event) => void upload(event.target.files)}
+			/>
+		</>
+	);
+
+	const send = (
+		<Tooltip>
+			<TooltipTrigger
+				render={
+					<Button
+						size={compact ? "icon-lg" : "icon-sm"}
+						aria-label={sendLabel}
+						disabled={!props.streaming && (props.disabled || uploading || (!text.trim() && attachments.length === 0))}
+						onClick={props.streaming ? props.onStop : () => void submit()}
+						className={compact ? "shrink-0 rounded-full" : "rounded-lg"}
+					/>
+				}
+			>
+				{/* Stop is the one filled glyph: a solid square. */}
+				<Icon name={props.streaming ? "stop" : "arrow-up"} filled={props.streaming} size={compact ? 20 : 18} />
+			</TooltipTrigger>
+			<TooltipContent>{sendLabel}</TooltipContent>
+		</Tooltip>
+	);
+
+	// Every AI action shows what it sends. On a phone, once the conversation has started, the line folds behind the lock.
+	const folded = compact && props.started;
+
 	return (
-		<div className={page ? "border-t border-line px-6 py-3" : "px-3.5 pt-2 pb-3.5"}>
+		<div
+			className={page ? "border-t border-line px-6 py-3 max-sm:px-3 max-sm:pt-2 max-sm:pb-2.5" : "px-3.5 pt-2 pb-3.5"}
+		>
 			<div className={cn("grid gap-2", page && "mx-auto w-full max-w-[720px]")}>
 				{freeCoach ? (
 					<div className="flex flex-wrap items-center justify-between gap-2 text-[11px] leading-4 text-ink-3">
@@ -1094,7 +1173,12 @@ function Composer(props: ComposerProps) {
 						) : null}
 					</div>
 				) : null}
-				<div className="grid rounded-xl border border-line-2 bg-raised transition-colors duration-quick focus-within:border-accent">
+				<div
+					className={cn(
+						"rounded-xl border border-line-2 bg-raised transition-colors duration-quick focus-within:border-accent",
+						compact ? "flex items-end gap-1 p-1" : "grid",
+					)}
+				>
 					<label htmlFor={id} className="sr-only">
 						<Trans>Message the AI assistant</Trans>
 					</label>
@@ -1114,70 +1198,50 @@ function Composer(props: ComposerProps) {
 								props.onStop();
 							}
 						}}
-						className="field-sizing-content max-h-[200px] min-h-[68px] w-full resize-none bg-transparent px-4 pt-3 pb-1.5 text-base leading-[22px] outline-none placeholder:text-ink-3 disabled:opacity-60 md:text-[15px]"
+						className={cn(
+							"field-sizing-content w-full resize-none bg-transparent text-base leading-[22px] outline-none placeholder:text-ink-3 disabled:opacity-60",
+							compact
+								? "max-h-[132px] min-h-11 min-w-0 flex-1 px-2.5 py-[11px]"
+								: "max-h-[200px] min-h-[68px] px-4 pt-3 pb-1.5 md:text-[15px]",
+						)}
 					/>
-					<div className="flex items-end gap-1.5 px-3 pb-2.5">
-						<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
-							{props.chips}
-							{attachments.map((attachment) => (
-								<span
-									key={attachment.id}
-									className="inline-flex h-7 max-w-full items-center gap-1 rounded-sm border border-line-2 bg-sunken ps-2 text-xs font-medium"
-								>
-									<Icon name="paperclip" size={16} />
-									<span className="truncate">
-										{attachment.filename} · {size(attachment.size)}
-									</span>
-									<button
-										type="button"
-										aria-label={t`Remove ${attachment.filename}`}
-										onClick={() => setAttachments((current) => current.filter((item) => item.id !== attachment.id))}
-										className="grid size-6 place-items-center rounded-sm text-ink-3 transition-colors duration-quick hover:bg-hover hover:text-ink"
-									>
-										<Icon name="x" size={14} />
-									</button>
-								</span>
-							))}
+					{compact ? (
+						send
+					) : (
+						<div className="flex items-end gap-1.5 px-3 pb-2.5">
+							<div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5">
+								{props.chips}
+								{attachmentChips}
+							</div>
+							{attach}
+							{send}
 						</div>
-						<IconButton
-							icon="paperclip"
-							label={t`Attach a file`}
-							size="icon-sm"
-							disabled={props.disabled || uploading}
-							loading={uploading}
-							className="text-ink-2"
-							onClick={() => fileInput.current?.click()}
-						/>
-						<input
-							ref={fileInput}
-							type="file"
-							multiple
-							accept=".pdf,.doc,.docx,.txt,.md,.json,image/*"
-							className="hidden"
-							onChange={(event) => void upload(event.target.files)}
-						/>
-						<Tooltip>
-							<TooltipTrigger
-								render={
-									<Button
-										size="icon-sm"
-										aria-label={sendLabel}
-										disabled={
-											!props.streaming && (props.disabled || uploading || (!text.trim() && attachments.length === 0))
-										}
-										onClick={props.streaming ? props.onStop : () => void submit()}
-										className="rounded-lg"
-									/>
-								}
-							>
-								{/* Stop is the one filled glyph: a solid square. */}
-								<Icon name={props.streaming ? "stop" : "arrow-up"} filled={props.streaming} size={18} />
-							</TooltipTrigger>
-							<TooltipContent>{sendLabel}</TooltipContent>
-						</Tooltip>
-					</div>
+					)}
 				</div>
-				{props.privacy}
+				{compact && (
+					<div className="-ms-3 flex items-center gap-0.5">
+						{/* The chips scroll sideways; the padding keeps their 44 px touch areas inside the scroller. */}
+						<div className="-my-2 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto py-2 ps-3 pe-1 [&>*]:shrink-0 [&>*]:whitespace-nowrap">
+							{props.chips}
+							{attachmentChips}
+						</div>
+						{attach}
+						{folded && (
+							<IconButton
+								icon="lock"
+								label={t`What gets sent`}
+								size="icon-sm"
+								aria-expanded={privacyOpen}
+								aria-controls={privacyId}
+								className="touch-target relative text-ink-3 aria-expanded:text-ink"
+								onClick={() => setPrivacyOpen((open) => !open)}
+							/>
+						)}
+					</div>
+				)}
+				<div id={privacyId} hidden={folded && !privacyOpen}>
+					{props.privacy}
+				</div>
 			</div>
 		</div>
 	);

@@ -113,6 +113,7 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 	const queryClient = useQueryClient();
 	const breakpoint = useBreakpoint();
 	const wide = breakpoint === "desktop" || breakpoint === "wide";
+	const phone = breakpoint === "mobile";
 	const providers = useHasUsableAiProvider();
 	const threads = useQuery(orpc.agent.threads.list.queryOptions());
 	const knowledge = useCoachKnowledge(null);
@@ -313,44 +314,82 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 		</>
 	);
 
-	const header = (messages: readonly UIMessage[]) => (
-		<header className="flex h-12 shrink-0 items-center gap-2 border-b border-line ps-4 pe-2">
-			{!wide && (
-				<IconButton
-					icon="clock-counter-clockwise"
-					label={t`Conversations`}
-					size="icon-sm"
-					className="-ms-2 text-ink-2"
-					onClick={() => setRailOpen(true)}
-				/>
-			)}
-			<Icon name="sparkle" size={20} className="shrink-0 text-accent-text" />
-			<h2 className="me-auto min-w-0 truncate text-sm font-semibold">{titleFor(summary)}</h2>
-			{(usable.length > 0 || summary) && (
-				<ModelChip
-					open={modelMenuOpen}
-					onOpenChange={setModelMenuOpen}
-					providers={usable}
-					current={provider}
-					label={label}
-					onChoose={(id) => void chooseProvider(id)}
-				/>
-			)}
+	// With PortoFit's own AI there is one connection, so the phone bar leaves its chip out.
+	const connectionChip = (usable.length > 0 || summary) && !(phone && isAiManaged(usable)) && (
+		<ModelChip
+			open={modelMenuOpen}
+			onOpenChange={setModelMenuOpen}
+			providers={usable}
+			current={provider}
+			label={label}
+			onChoose={(id) => void chooseProvider(id)}
+		/>
+	);
+
+	// Phones: the chat takes the screen under one thin bar, which also stands in for Prepare's header and tabs.
+	const phoneHeader = (
+		<header className="flex h-12 shrink-0 items-center gap-1 border-b border-line px-1">
+			<Link
+				to="/dashboard/career"
+				aria-label={t`Back to Prepare`}
+				className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "touch-target relative text-ink-2")}
+			>
+				<Icon name="arrow-left" size={20} />
+			</Link>
+			<h1 className="me-auto min-w-0 truncate text-base font-semibold">
+				<Trans>AI Assistant</Trans>
+			</h1>
+			{connectionChip}
 			<IconButton
-				icon="copy"
-				label={t`Copy conversation`}
-				size="icon-sm"
-				className="text-ink-2"
-				disabled={messages.length === 0}
-				onClick={() =>
-					void copyToClipboard(
-						transcriptOf(messages, { user: t`You`, assistant: t`AI Assistant`, sources: t`Sources` }),
-						t`Conversation copied`,
-					)
-				}
+				icon="clock-counter-clockwise"
+				label={t`Conversations`}
+				size="icon"
+				className="touch-target relative text-ink-2"
+				onClick={() => setRailOpen(true)}
 			/>
+			<Link
+				to="/dashboard/career/asisten/{-$conversationId}"
+				params={{ conversationId: undefined }}
+				aria-label={t`New conversation`}
+				className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "touch-target relative text-ink-2")}
+			>
+				<Icon name="note-pencil" size={20} />
+			</Link>
 		</header>
 	);
+
+	const header = (messages: readonly UIMessage[]) =>
+		phone ? (
+			phoneHeader
+		) : (
+			<header className="flex h-12 shrink-0 items-center gap-2 border-b border-line ps-4 pe-2">
+				{!wide && (
+					<IconButton
+						icon="clock-counter-clockwise"
+						label={t`Conversations`}
+						size="icon-sm"
+						className="-ms-2 text-ink-2"
+						onClick={() => setRailOpen(true)}
+					/>
+				)}
+				<Icon name="sparkle" size={20} className="shrink-0 text-accent-text" />
+				<h2 className="me-auto min-w-0 truncate text-sm font-semibold">{titleFor(summary)}</h2>
+				{connectionChip}
+				<IconButton
+					icon="copy"
+					label={t`Copy conversation`}
+					size="icon-sm"
+					className="text-ink-2"
+					disabled={messages.length === 0}
+					onClick={() =>
+						void copyToClipboard(
+							transcriptOf(messages, { user: t`You`, assistant: t`AI Assistant`, sources: t`Sources` }),
+							t`Conversation copied`,
+						)
+					}
+				/>
+			</header>
+		);
 
 	const notSetUp = threads.error instanceof ORPCError && threads.error.code === "PRECONDITION_FAILED";
 	const noProvider = !providers.isUnavailable && !providers.hasUsableProvider;
@@ -367,7 +406,7 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 
 	return (
 		// The card fills what's left of the page height and scrolls inside.
-		<div className="relative min-h-[560px] flex-1">
+		<div className="relative min-h-[560px] flex-1 max-sm:min-h-0">
 			<div className="absolute inset-0 grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
 				{wide ? (
 					rail
@@ -384,7 +423,7 @@ export function CoachPage({ conversationId, offerIds: routeOfferIds }: CoachPage
 
 				<section
 					aria-label={t`AI Assistant`}
-					className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface"
+					className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-xl border border-line bg-surface max-sm:rounded-none max-sm:border-0"
 				>
 					{notSetUp ? (
 						<>
