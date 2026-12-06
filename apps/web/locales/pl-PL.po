@@ -589,10 +589,6 @@ msgstr "{failing, plural, one {# do recenzji} other {# do recenzji}}"
 msgid "{filled} of 5 parts"
 msgstr "{filled} z 5 części"
 
-#: src/features/ats-checker/checker.tsx
-msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {Problem z # może Cię kosztować równowartość.} other {Problemy z # mogą kosztować Cię równo.}}"
-
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
 msgstr "{issues, plural, one {Sprawdź, czy jest coś # do sprawdzenia. Nadal możesz pobrać.} other {Check ma # do przejrzenia. Nadal możesz pobrać.}}"
@@ -1960,10 +1956,6 @@ msgstr "Pojawia się na stronie, gdy ma tytuł."
 msgid "Appears on the page once it has an organization."
 msgstr "Pojawia się na stronie, gdy ma ona organizację."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Systemy śledzenia kandydatów przekształcają PDF w zwykły tekst, zanim ktokolwiek go przeczyta. Moduł sprawdzający robi to samo, korzystając z biblioteki PDF.js w przeglądarce, a następnie ocenia, jaka część Twojego CV przetrwała: od 0 do 100 na podstawie wiarygodności tekstu, a nie szans na zdobycie pracy."
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -2143,10 +2135,6 @@ msgstr "Czy na pewno chcesz zamknąć to okno dialogowe?"
 msgid "Area of study"
 msgstr "Obszar studiów"
 
-#: src/features/ats-checker/checker.tsx
-msgid "As software reads it"
-msgstr "Jak czyta to oprogramowanie"
-
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
 msgid "Ask"
@@ -2238,15 +2226,9 @@ msgstr ""
 msgid "At Sinarpagi Labs, most new teams stalled before they finished setup."
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
 msgstr "Kontroler ATS"
-
-#: src/features/command-palette/pages/navigation.tsx
-msgid "ATS Checker"
-msgstr "Sprawdzanie ATS"
 
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
@@ -2626,10 +2608,6 @@ msgstr ""
 msgid "Can it help me practise interviews?"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Can software read your resume?"
-msgstr "Czy oprogramowanie może odczytać Twoje CV?"
-
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -2770,26 +2748,10 @@ msgstr ""
 msgid "Check"
 msgstr "Kontrola"
 
-#: src/features/command-palette/pages/navigation.tsx
-msgid "Check a PDF"
-msgstr "Sprawdź PDF"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check a sample file"
-msgstr "Sprawdź przykładowy plik"
-
 #: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "Sprawdź ponownie"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check another file"
-msgstr "Sprawdź inny plik"
-
-#: src/features/homepage/check.tsx
-msgid "Check any PDF, no account needed"
-msgstr "Sprawdź dowolny PDF, konto nie jest potrzebne"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2831,10 +2793,6 @@ msgstr "Sprawdź to stanowisko pod kątem Twoich dowodów"
 msgid "Check views"
 msgstr "Sprawdź widoki"
 
-#: src/libs/seo.ts
-msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Sprawdź, czy oprogramowanie może odczytać Twoje CV PDF. Działa całkowicie w przeglądarce, więc Twój plik nigdy nie zostanie przesłany."
-
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
 msgstr "Sprawdź połączenie i spróbuj ponownie."
@@ -2855,18 +2813,9 @@ msgstr "Sprawdź swoją skrzynkę e-mail, aby znaleźć link do zresetowania has
 msgid "Checked by hand"
 msgstr ""
 
-#. placeholder {0}: file.name
-#: src/features/ats-checker/checker.tsx
-msgid "Checking {0}"
-msgstr "Sprawdzam {0}"
-
 #: src/features/career/shared.tsx
 msgid "Checking against Knowledge"
 msgstr "Sprawdzanie z Wiedzą"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Checking layout and content"
-msgstr "Sprawdzanie układu i zawartości"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -3664,10 +3613,6 @@ msgstr "Nie udało się ukryć tego stanowiska."
 msgid "Couldn't import"
 msgstr "Nie udało się zaimportować"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't import the file. Try again from Documents."
-msgstr "Nie udało się zaimportować pliku. Spróbuj ponownie w Dokumentach."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "Nie udało się połączyć aplikacji o pracę."
@@ -3699,10 +3644,6 @@ msgstr ""
 #: src/features/career/knowledge/stories.tsx
 msgid "Couldn't load interviews. Retry"
 msgstr "Nie udało się wczytać rozmów. Spróbuj ponownie"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't load the sample file. Try again."
-msgstr "Nie udało się wczytać przykładowego pliku. Spróbuj ponownie."
 
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't load the trash. Try again."
@@ -4688,10 +4629,6 @@ msgstr "Przeciągnij, aby zmienić położenie i użyj suwaka, aby powiększyć 
 msgid "Drop a file here or browse. PDF, Word, PortoFit or JSON Resume. We fill in every section and flag anything we're unsure of."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Drop a PDF here or choose a file"
-msgstr "Upuść tutaj PDF lub wybierz plik"
-
 #: src/features/documents/documents-page.tsx
 msgid "Drop a PDF, Word or JSON file"
 msgstr "Upuść plik PDF, Word lub JSON"
@@ -5066,16 +5003,12 @@ msgid "Every section already has content. Replace it with your own."
 msgstr ""
 
 #: src/features/homepage/faq.tsx
-msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "Każdy szablon eksportuje tekstowy plik PDF ze słowami w kolejności czytania, czyli tego, czego potrzebują systemy śledzenia kandydatów (ATS) do analizy CV. Aby przetestować dowolny PDF, w tym ten wyprodukowany gdzie indziej, bezpłatny moduł sprawdzający ATS pokazuje ekstrakty tekstowe oprogramowania i informacje o tym, co należy naprawić."
+msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
+msgstr ""
 
 #: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Every term the posting stresses is already there."
-msgstr "Każdy termin, na który zwraca się uwagę w ogłoszeniu o pracę, już tam jest."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -5445,14 +5378,6 @@ msgstr "Popraw datę"
 msgid "Fix the dates"
 msgstr "Popraw daty"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in a few minutes"
-msgstr "Napraw je w ciągu kilku minut"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in the editor"
-msgstr "Napraw je w edytorze"
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
 msgstr "Przed importem popraw te wartości w pliku CSV lub pomiń ich kolumny."
@@ -5621,10 +5546,6 @@ msgstr ""
 #: src/features/career/coach-thread.tsx
 msgid "Free AI Assistant messages are used up."
 msgstr ""
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Bezpłatny moduł sprawdzania CV ATS"
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5831,7 +5752,6 @@ msgstr "Siatka"
 msgid "Happy to walk you through it on our call."
 msgstr "Chętnie omówię to podczas naszej rozmowy."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
 msgstr "Trudne do odczytania przez oprogramowanie"
@@ -6040,10 +5960,6 @@ msgstr "Jak często"
 msgid "How to pay"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "How to show the file"
-msgstr "Jak wyświetlić plik"
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
 msgstr "Jak dobrze pasuję do tej roli?"
@@ -6172,10 +6088,6 @@ msgstr "Importuj kroki"
 msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 msgid "Import your resume, then tailor it to a job"
 msgstr ""
@@ -6202,10 +6114,6 @@ msgstr "Zaimportowano z {imported}."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Importing"
 msgstr "Importowanie"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Importing it into your new resume…"
-msgstr "Importowanie go do nowego CV…"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Improve"
@@ -6543,10 +6451,6 @@ msgstr "Mecz o pracę"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
 msgstr "Ogłoszenie o pracę"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "Ogłoszenie o pracę <0>· opcjonalne, dodaje dopasowanie słowa kluczowego</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -7590,7 +7494,6 @@ msgstr "Większość rekruterów czyta 180–320 słów. Zacieniony pasek pokazu
 msgid "Most systems file candidates by email address."
 msgstr "Większość systemów przesyła kandydatów za pomocą adresu e-mail."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
 msgstr "W większości czytelne"
@@ -8153,7 +8056,6 @@ msgstr "Brak tagów"
 msgid "No terms stood out in this posting."
 msgstr "W tym ogłoszeniu o pracę nie wyróżniały się żadne terminy."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
 msgstr "Z tego pliku nie udało się odczytać tekstu."
@@ -8225,11 +8127,6 @@ msgstr "Nie dla mnie"
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "not found"
 msgstr "nie znaleziono"
-
-#. placeholder {0}: report.jd.missingTerms.join(", ")
-#: src/features/ats-checker/checker.tsx
-msgid "Not found: {0}"
-msgstr "Nie znaleziono: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -8318,10 +8215,6 @@ msgstr "Informacja"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Notes"
 msgstr "Notatki"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Nothing here should cost you a match."
-msgstr "Nic tutaj nie powinno kosztować cię meczu."
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -8566,11 +8459,6 @@ msgstr "Można włączyć tylko dostawców, którzy pomyślnie przejdą test."
 msgid "Only the first {0} pages were checked, so this report does not cover the whole file."
 msgstr "Sprawdzono tylko pierwsze {0} stron, więc ten raport nie obejmuje całego pliku."
 
-#. placeholder {0}: report.document.pageCount
-#: src/features/ats-checker/checker.tsx
-msgid "Only the first {0} pages were checked."
-msgstr "Sprawdzono tylko pierwsze strony {0}."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
 msgstr "Za jednym razem importuje się tylko pierwsze {MAX_IMPORT} wierszy, z pominięciem {overflow}. Podziel plik, aby zaimportować resztę."
@@ -8689,10 +8577,6 @@ msgstr "Wstęp"
 msgid "Opening the editor..."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Opening the file"
-msgstr "Otwieranie pliku"
-
 #: src/routes/dashboard/applications/index.tsx
 msgid "Openings"
 msgstr ""
@@ -8797,10 +8681,6 @@ msgstr ""
 #: src/features/resume/editor/write/entries.tsx
 msgid "Organization"
 msgstr "Organizacja"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Original page"
-msgstr "Oryginalna strona"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -9052,10 +8932,6 @@ msgstr ""
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Wklej ogłoszenie o pracę, aby zobaczyć, które z jego terminów są już w Twoim CV."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -9911,11 +9787,6 @@ msgstr "Przeczytaj informacje o swoim profilu."
 msgid "Readability"
 msgstr "Czytelność"
 
-#. placeholder {0}: report.score
-#: src/features/ats-checker/checker.tsx
-msgid "Readability score: {0} out of 100"
-msgstr "Wynik czytelności: {0} na 100"
-
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Readability score: {score} out of 100"
 msgstr "Wynik czytelności: {score} na 100"
@@ -9954,10 +9825,6 @@ msgstr "Odczytywanie ogłoszenia…"
 msgid "Reading the question"
 msgstr "Czytanie pytania"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Reading the text"
-msgstr "Czytanie tekstu"
-
 #: src/features/career/shared.tsx
 msgid "Reading what you shared"
 msgstr "Czytanie tego, co udostępniono"
@@ -9978,7 +9845,6 @@ msgstr "Czytanie Twojej odpowiedzi"
 msgid "Reading your notes"
 msgstr "Czytanie Twoich notatek"
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
 msgstr "Czyta czysto"
@@ -10693,10 +10559,6 @@ msgstr ""
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume added. Delete it anytime."
 msgstr "Dodano przykładowe CV. Usuń go w dowolnym momencie."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Sample resume.pdf"
-msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Sari"
@@ -11756,10 +11618,6 @@ msgstr "Coś poszło nie tak"
 msgid "Something went wrong while importing. Try again, or start blank."
 msgstr "Coś poszło nie tak podczas importowania. Spróbuj ponownie lub zacznij od pustego pola."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Something went wrong while reading that file. Try again."
-msgstr "Coś poszło nie tak podczas odczytu tego pliku. Spróbuj ponownie."
-
 #: src/features/auth/pages/error.tsx
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "Coś poszło nie tak podczas logowania. Spróbuj ponownie."
@@ -12324,10 +12182,6 @@ msgstr "Szablony"
 msgid "Templates × {templates}"
 msgstr "Szablony × {templates}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Terms from the posting"
-msgstr "Terminy z ogłoszenia o pracę"
-
 #: src/features/homepage/footer.tsx
 msgid "Terms of service"
 msgstr ""
@@ -12428,14 +12282,6 @@ msgstr "Tajski"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file couldn't be read as a PDF."
-msgstr "Nie można odczytać tego pliku jako PDF."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "Ten plik jest zbyt duży, aby go sprawdzić. PDFs do 25 prac MB."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -12768,10 +12614,6 @@ msgstr "Wynik liczy się, jak niezawodnie oprogramowanie odczytuje Twoje CV. Nie
 msgid "The score is capped because of a blocking problem: {0}"
 msgstr "Wynik jest ograniczony z powodu blokującego problemu: {0}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "Wynik odzwierciedla niezawodność wyodrębniania tekstu, a nie szanse."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
 msgstr "Serwis nie odpowiedział na czas."
@@ -13036,10 +12878,6 @@ msgstr "Ten PDF nie ma warstwy tekstowej, więc parser nic z niego nie odczytuje
 #: src/features/resume/import/read-file.ts
 msgid "This PDF is a scanned image. There's no text to read. Try the Word version, or start blank and paste sections in."
 msgstr "Ten PDF to zeskanowany obraz. Nie ma tekstu do przeczytania. Wypróbuj wersję Word lub zacznij od pustego miejsca i wklej sekcje."
-
-#: src/features/ats-checker/checker.tsx
-msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "Ten PDF jest chroniony hasłem. Zapisz niechronioną kopię i spróbuj ponownie."
 
 #: src/features/resume/builder/draft.ts
 msgid "This resume is locked and cannot be updated."
@@ -13325,10 +13163,6 @@ msgstr "Spróbuj ponownie"
 msgid "Try again with this"
 msgstr "Spróbuj ponownie z tym"
 
-#: src/features/homepage/faq.tsx
-msgid "Try the ATS checker"
-msgstr "Wypróbuj moduł sprawdzający ATS"
-
 #: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
@@ -13585,10 +13419,6 @@ msgstr "Do 2 minut. Lub <0>wybierz plik audio</0> do 2 MB."
 msgid "Up to 2 minutes. Your words appear as you speak."
 msgstr "Do 2 minut. Twoje słowa pojawiają się w trakcie mówienia."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "Do 25 MB · sprawdzone w przeglądarce, nigdy nie przesłane"
-
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
 msgstr "Nadchodzące wywiady"
@@ -13638,10 +13468,6 @@ msgstr "Aktualizowanie CV..."
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Upload .csv"
 msgstr "Prześlij plik .csv"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Prześlij plik PDF i zobacz tekst wyodrębniony przez system śledzenia kandydatów: czego brakuje, co jest nie tak i jak to naprawić. Bezpłatnie, nie wymaga konta."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Upload another proof"
@@ -14174,10 +14000,6 @@ msgstr "Ile dziś są warte udziały: cena wykonania, ostatnia wycena, vesting i
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "What it asks for"
 msgstr "O co prosi"
-
-#: src/features/ats-checker/checker.tsx
-msgid "What it checks"
-msgstr "Co sprawdza"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -14756,10 +14578,6 @@ msgstr ""
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Your file"
-msgstr "Twój plik"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."

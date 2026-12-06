@@ -589,10 +589,6 @@ msgstr "{failing, plural, one {# за преглед} other {# за прегле
 msgid "{filled} of 5 parts"
 msgstr "{filled} од 5 делова"
 
-#: src/features/ats-checker/checker.tsx
-msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {Проблем # могао би да вас кошта.} other {Проблеми са # могу да вас коштају.}}"
-
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
 msgstr "{issues, plural, one {Чек има # ствар за преглед. Још увек можете преузети.} other {Чек има # ствари за преглед. Још увек можете преузети.}}"
@@ -1960,10 +1956,6 @@ msgstr "Појављује се на страници када има насло
 msgid "Appears on the page once it has an organization."
 msgstr "Појављује се на страници када има организацију."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Системи за праћење кандидата претварају ваш PDF у обичан текст пре него што га неко прочита. Проверивач ради исто, са библиотеком PDF.js у вашем претраживачу, а затим оцењује колико је вашег резимеа преживело: 0 до 100, од ​​тога колико поуздано излази текст, а не од ваших шанси да добијете посао."
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -2143,10 +2135,6 @@ msgstr "Да ли сте сигурни да желите да затворит�
 msgid "Area of study"
 msgstr "Област студија"
 
-#: src/features/ats-checker/checker.tsx
-msgid "As software reads it"
-msgstr "Како га софтвер чита"
-
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
 msgid "Ask"
@@ -2238,15 +2226,9 @@ msgstr ""
 msgid "At Sinarpagi Labs, most new teams stalled before they finished setup."
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
 msgstr "ATS цхецкер"
-
-#: src/features/command-palette/pages/navigation.tsx
-msgid "ATS Checker"
-msgstr "ATS провера"
 
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
@@ -2626,10 +2608,6 @@ msgstr ""
 msgid "Can it help me practise interviews?"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Can software read your resume?"
-msgstr "Може ли софтвер да прочита ваш резиме?"
-
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -2770,26 +2748,10 @@ msgstr ""
 msgid "Check"
 msgstr "Провера"
 
-#: src/features/command-palette/pages/navigation.tsx
-msgid "Check a PDF"
-msgstr "Проверите PDF"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check a sample file"
-msgstr "Проверите датотеку узорка"
-
 #: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "Провери поново"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check another file"
-msgstr "Проверите другу датотеку"
-
-#: src/features/homepage/check.tsx
-msgid "Check any PDF, no account needed"
-msgstr "Проверите било који PDF, налог није потребан"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2831,10 +2793,6 @@ msgstr "Проверите ову улогу у односу на своје д�
 msgid "Check views"
 msgstr "Проверите приказе"
 
-#: src/libs/seo.ts
-msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Проверите да ли софтвер може да прочита ваш резиме PDF. Покреће се у потпуности у вашем претраживачу, тако да се ваша датотека никада не отпрема."
-
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
 msgstr "Проверите своју везу и покушајте поново."
@@ -2855,18 +2813,9 @@ msgstr "Проверите е-пошту за везу за ресетовање
 msgid "Checked by hand"
 msgstr ""
 
-#. placeholder {0}: file.name
-#: src/features/ats-checker/checker.tsx
-msgid "Checking {0}"
-msgstr "Проверавам {0}"
-
 #: src/features/career/shared.tsx
 msgid "Checking against Knowledge"
 msgstr "Провера у односу на Знање"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Checking layout and content"
-msgstr "Провера изгледа и садржаја"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -3664,10 +3613,6 @@ msgstr "Није могуће сакрити ову улогу."
 msgid "Couldn't import"
 msgstr "Није могуће увести"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't import the file. Try again from Documents."
-msgstr "Није могуће увести датотеку. Покушајте поново из Документи."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "Није могуће повезати пријаву за посао."
@@ -3699,10 +3644,6 @@ msgstr ""
 #: src/features/career/knowledge/stories.tsx
 msgid "Couldn't load interviews. Retry"
 msgstr "Није могуће учитати интервјуе. Покушај поново"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't load the sample file. Try again."
-msgstr "Није могуће учитати датотеку узорка. Покушајте поново."
 
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't load the trash. Try again."
@@ -4688,10 +4629,6 @@ msgstr "Превуците да бисте променили положај и 
 msgid "Drop a file here or browse. PDF, Word, PortoFit or JSON Resume. We fill in every section and flag anything we're unsure of."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Drop a PDF here or choose a file"
-msgstr "Испустите PDF овде или изаберите датотеку"
-
 #: src/features/documents/documents-page.tsx
 msgid "Drop a PDF, Word or JSON file"
 msgstr "Испустите датотеку PDF, Word или JSON"
@@ -5066,16 +5003,12 @@ msgid "Every section already has content. Replace it with your own."
 msgstr ""
 
 #: src/features/homepage/faq.tsx
-msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "Сваки шаблон извози PDF заснован на тексту са речима у редоследу читања, што је оно што системи за праћење кандидата (ATS) требају да рашчлане резиме. Да бисте тестирали било који PDF, укључујући онај направљен негде другде, бесплатна ATS провера показује софтверске екстракте текста и шта треба поправити."
+msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
+msgstr ""
 
 #: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Every term the posting stresses is already there."
-msgstr "Сваки термин који оглас за посао наглашава већ постоји."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -5445,14 +5378,6 @@ msgstr "Поправи датум"
 msgid "Fix the dates"
 msgstr "Поправите датуме"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in a few minutes"
-msgstr "Поправите ово за неколико минута"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in the editor"
-msgstr "Поправи ово у уређивачу"
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
 msgstr "Пре увоза исправите ове вредности у CSV датотеци или изоставите њихове колоне."
@@ -5621,10 +5546,6 @@ msgstr ""
 #: src/features/career/coach-thread.tsx
 msgid "Free AI Assistant messages are used up."
 msgstr ""
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Бесплатна провера резимеа ATS"
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5831,7 +5752,6 @@ msgstr "Мрежа"
 msgid "Happy to walk you through it on our call."
 msgstr "Радо ћу вам то детаљније представити током нашег разговора."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
 msgstr "Тешко за софтвер за читање"
@@ -6040,10 +5960,6 @@ msgstr "Колико често"
 msgid "How to pay"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "How to show the file"
-msgstr "Како приказати датотеку"
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
 msgstr "Колико се добро уклапам у ову улогу?"
@@ -6172,10 +6088,6 @@ msgstr "Увоз корака"
 msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 msgid "Import your resume, then tailor it to a job"
 msgstr ""
@@ -6202,10 +6114,6 @@ msgstr "Увезено са {imported}."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Importing"
 msgstr "Увоз"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Importing it into your new resume…"
-msgstr "Увозите га у ваш нови животопис…"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Improve"
@@ -6543,10 +6451,6 @@ msgstr "Поклапање посла"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
 msgstr "Оглас за посао"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "Оглас за посао <0>· опционо, додаје подударање кључне речи</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -7590,7 +7494,6 @@ msgstr "Већина регрутоваца чита 180–320 речи. Осе�
 msgid "Most systems file candidates by email address."
 msgstr "Већина система подноси кандидате путем адресе е-поште."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
 msgstr "Углавном читљиво"
@@ -8153,7 +8056,6 @@ msgstr "Још нема ознака"
 msgid "No terms stood out in this posting."
 msgstr "Ниједан термин се није истакао у овом огласу за посао."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
 msgstr "Из ове датотеке није могао да се прочита никакав текст."
@@ -8225,11 +8127,6 @@ msgstr "Није за мене"
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "not found"
 msgstr "није пронађено"
-
-#. placeholder {0}: report.jd.missingTerms.join(", ")
-#: src/features/ats-checker/checker.tsx
-msgid "Not found: {0}"
-msgstr "Није пронађено: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -8318,10 +8215,6 @@ msgstr "Информације"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Notes"
 msgstr "Белешке"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Nothing here should cost you a match."
-msgstr "Ништа овде не би требало да вас кошта утакмице."
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -8566,11 +8459,6 @@ msgstr "Могу се укључити само провајдери који п
 msgid "Only the first {0} pages were checked, so this report does not cover the whole file."
 msgstr "Проверено је само првих {0} страница, тако да овај извештај не обухвата целу датотеку."
 
-#. placeholder {0}: report.document.pageCount
-#: src/features/ats-checker/checker.tsx
-msgid "Only the first {0} pages were checked."
-msgstr "Проверене су само прве {0} странице."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
 msgstr "Одједном се увози само првих {MAX_IMPORT} редова, а {overflow} остаје изван. Поделите фајл да бисте увезли остатак."
@@ -8689,10 +8577,6 @@ msgstr "Увод"
 msgid "Opening the editor..."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Opening the file"
-msgstr "Отварање датотеке"
-
 #: src/routes/dashboard/applications/index.tsx
 msgid "Openings"
 msgstr ""
@@ -8797,10 +8681,6 @@ msgstr ""
 #: src/features/resume/editor/write/entries.tsx
 msgid "Organization"
 msgstr "Организација"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Original page"
-msgstr "Оригинална страница"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -9052,10 +8932,6 @@ msgstr ""
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Налепите оглас за посао да видите које од његових термина ваш резиме већ има."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -9911,11 +9787,6 @@ msgstr "Прочитајте информације о свом профилу."
 msgid "Readability"
 msgstr "Читљивост"
 
-#. placeholder {0}: report.score
-#: src/features/ats-checker/checker.tsx
-msgid "Readability score: {0} out of 100"
-msgstr "Оцена читљивости: {0} од 100"
-
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Readability score: {score} out of 100"
 msgstr "Оцена читљивости: {score} од 100"
@@ -9954,10 +9825,6 @@ msgstr "Читање огласа…"
 msgid "Reading the question"
 msgstr "Читање питања"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Reading the text"
-msgstr "Читање текста"
-
 #: src/features/career/shared.tsx
 msgid "Reading what you shared"
 msgstr "Читање онога што сте поделили"
@@ -9978,7 +9845,6 @@ msgstr "Читање вашег одговора"
 msgid "Reading your notes"
 msgstr "Читање ваших белешки"
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
 msgstr "Чита чисто"
@@ -10693,10 +10559,6 @@ msgstr ""
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume added. Delete it anytime."
 msgstr "Додан је узорак резимеа. Избришите га било када."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Sample resume.pdf"
-msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Sari"
@@ -11756,10 +11618,6 @@ msgstr "Нешто је пошло наопако"
 msgid "Something went wrong while importing. Try again, or start blank."
 msgstr "Нешто је пошло наопако при увозу. Покушајте поново или почните празним."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Something went wrong while reading that file. Try again."
-msgstr "Нешто је пошло наопако при читању те датотеке. Покушајте поново."
-
 #: src/features/auth/pages/error.tsx
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "Дошло је до грешке приликом пријављивања. Покушајте поново."
@@ -12324,10 +12182,6 @@ msgstr "Шаблони"
 msgid "Templates × {templates}"
 msgstr "Шаблони × {templates}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Terms from the posting"
-msgstr "Термини из огласа за посао"
-
 #: src/features/homepage/footer.tsx
 msgid "Terms of service"
 msgstr ""
@@ -12428,14 +12282,6 @@ msgstr "Тајландски"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file couldn't be read as a PDF."
-msgstr "Тај фајл није могао да се прочита као PDF."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "Тај фајл је превелик за проверу. PDFs до 25 MB ради."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -12768,10 +12614,6 @@ msgstr "Резултат рачуна колико поуздано софтве
 msgid "The score is capped because of a blocking problem: {0}"
 msgstr "Резултат је ограничен због блокирајућег проблема: {0}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "Резултат одражава колико је текст поуздано извучен, а не ваше шансе."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
 msgstr "Служба није реаговала на време."
@@ -13036,10 +12878,6 @@ msgstr "Овај PDF нема слој текста, тако да парсер 
 #: src/features/resume/import/read-file.ts
 msgid "This PDF is a scanned image. There's no text to read. Try the Word version, or start blank and paste sections in."
 msgstr "Овај PDF је скенирана слика. Нема текста за читање. Испробајте верзију Word или почните празне и налепите одељке."
-
-#: src/features/ats-checker/checker.tsx
-msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "Овај PDF је заштићен лозинком. Сачувајте незаштићену копију и покушајте поново."
 
 #: src/features/resume/builder/draft.ts
 msgid "This resume is locked and cannot be updated."
@@ -13325,10 +13163,6 @@ msgstr "Покушај поново"
 msgid "Try again with this"
 msgstr "Покушај поново са овим"
 
-#: src/features/homepage/faq.tsx
-msgid "Try the ATS checker"
-msgstr "Испробајте ATS цхецкер"
-
 #: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
@@ -13585,10 +13419,6 @@ msgstr "До 2 минута. Или <0>изаберите аудио датот�
 msgid "Up to 2 minutes. Your words appear as you speak."
 msgstr "До 2 минута. Ваше речи се појављују док говорите."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "До 25 MB · проверено у вашем претраживачу, никад отпремљено"
-
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
 msgstr "Предстојећи интервјуи"
@@ -13638,10 +13468,6 @@ msgstr "Ажурирање вашег резимеа..."
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Upload .csv"
 msgstr "Отпремите .csv"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Отпремите PDF и погледајте текст који систем за праћење кандидата издваја: шта недостаје, шта није у реду и како то поправити. Бесплатно, није потребан налог."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Upload another proof"
@@ -14174,10 +14000,6 @@ msgstr "Колико власнички удео вреди данас: цена
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "What it asks for"
 msgstr "Оно што тражи"
-
-#: src/features/ats-checker/checker.tsx
-msgid "What it checks"
-msgstr "Шта проверава"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -14756,10 +14578,6 @@ msgstr ""
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Your file"
-msgstr "Ваш фајл"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."

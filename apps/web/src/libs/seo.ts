@@ -36,13 +36,6 @@ export const getHomepageMeta = () => ({
 	description: t`PortoFit tailors your resume and cover letter to the job you want, shows your match score, then helps you practise the interview. Start free, no ads.`,
 });
 
-/** The ATS checker's title and description in the active locale. The prerendered page and the route share them. */
-export const getAtsCheckerMeta = () => ({
-	title: `${t`Free ATS resume checker`} — ${appName}`,
-	// Keep under ~120 characters so Google's mobile SERP snippet is not truncated at 3 lines.
-	description: t`Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.`,
-});
-
 /** The pricing page's title and description in the active locale. */
 export const getPricingMeta = () => ({
 	title: `${t`Harga`} — ${appName}`,

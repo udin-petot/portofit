@@ -24,21 +24,21 @@ export type ExtractOptions = {
 	operatorBudgetMs?: number;
 };
 
-export class PdfPasswordRequiredError extends Error {
+class PdfPasswordRequiredError extends Error {
 	constructor() {
 		super("This PDF is password protected.");
 		this.name = "PdfPasswordRequiredError";
 	}
 }
 
-export class PdfTooLargeError extends Error {
+class PdfTooLargeError extends Error {
 	constructor(readonly sizeBytes: number) {
 		super("This PDF is too large to check in the browser.");
 		this.name = "PdfTooLargeError";
 	}
 }
 
-export class PdfUnreadableError extends Error {
+class PdfUnreadableError extends Error {
 	constructor(cause?: unknown) {
 		super("This file could not be read as a PDF.");
 		this.name = "PdfUnreadableError";

@@ -53,16 +53,7 @@ const dashboardBootShell = (html: string, heading: string) =>
  * Without an entry here the fallback below returns 404 for the path in production — the dev Vite
  * server serves the shell for anything, so this failure only ever shows up once deployed.
  */
-const indexableAppPaths = new Set([
-	"/ats-checker",
-	"/bantuan",
-	"/harga",
-	"/syarat",
-	"/privasi",
-	"/refund",
-	"/lisensi",
-	"/templates",
-]);
+const indexableAppPaths = new Set(["/bantuan", "/harga", "/syarat", "/privasi", "/refund", "/lisensi", "/templates"]);
 
 /**
  * Addresses people and crawlers guess, and the upstream documentation uses. They used to render an
@@ -88,6 +79,7 @@ const reservedPublicResumeSegments = new Set([
 	"builder",
 	"agent",
 	"templates",
+	// The public ATS checker page is gone, but its address stays out of reach of a username that would take it over.
 	"ats-checker",
 ]);
 
@@ -148,9 +140,6 @@ const ROOT_DESCRIPTION =
 const SHELL_TITLE_ID = "PortoFit — Persiapan kerja dari resume sampai wawancara";
 const SHELL_DESCRIPTION_ID =
 	"PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan incaran, menunjukkan skor kecocokan, lalu membantumu latihan wawancara. Mulai gratis, tanpa iklan.";
-const ATS_CHECKER_TITLE = "Free ATS resume checker — PortoFit";
-const ATS_CHECKER_DESCRIPTION =
-	"Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded.";
 const PRICING_TITLE = "Harga — PortoFit";
 const PRICING_DESCRIPTION =
 	"Paket mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Bayar QRIS, kredit masuk otomatis setelah pembayaran.";
@@ -242,27 +231,6 @@ function supportStructuredData(origin: string): StructuredData {
 					name: item.question,
 					acceptedAnswer: { "@type": "Answer", text: item.answer },
 				})),
-			},
-		],
-	};
-}
-
-function atsCheckerStructuredData(origin: string): StructuredData {
-	return {
-		"@context": "https://schema.org",
-		"@graph": [
-			organization(origin),
-			{
-				"@type": "WebApplication",
-				name: "Pemeriksa resume ATS",
-				url: `${origin}/ats-checker`,
-				description: ATS_CHECKER_DESCRIPTION,
-				applicationCategory: "BusinessApplication",
-				operatingSystem: "Web",
-				isAccessibleForFree: true,
-				offers: { "@type": "Offer", price: "0", priceCurrency: "IDR" },
-				isPartOf: { "@type": "WebSite", "@id": `${origin}/#website`, name: "PortoFit", url: `${origin}/` },
-				provider: { "@id": `${origin}/#organization` },
 			},
 		],
 	};
@@ -468,13 +436,6 @@ const prerenderedPages: Record<
 		image: "/opengraph/banner.jpg",
 		structuredData: homepageStructuredData,
 		fallback: (shell) => shell,
-	},
-	"/ats-checker": {
-		name: "ats-checker",
-		meta: { title: ATS_CHECKER_TITLE, description: ATS_CHECKER_DESCRIPTION },
-		image: "/opengraph/ats-checker.png",
-		structuredData: atsCheckerStructuredData,
-		fallback: (shell) => withMeta(shell, { title: ATS_CHECKER_TITLE, description: ATS_CHECKER_DESCRIPTION }),
 	},
 	// No prerendered file yet: the server serves the app shell with the page's title and description.
 	"/harga": {

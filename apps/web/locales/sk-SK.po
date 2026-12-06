@@ -589,10 +589,6 @@ msgstr "{failing, plural, one {# na preskúmanie} other {# na preskúmanie}}"
 msgid "{filled} of 5 parts"
 msgstr "{filled} z 5 častí"
 
-#: src/features/ats-checker/checker.tsx
-msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {Problém # vás môže stáť zápas.} other {Problémy so # vás môžu stáť zápas.}}"
-
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
 msgstr "{issues, plural, one {Check má # vec na preskúmanie. Stále môžete sťahovať.} other {Check má # veci na kontrolu. Stále môžete sťahovať.}}"
@@ -1960,10 +1956,6 @@ msgstr "Zobrazí sa na stránke, keď má názov."
 msgid "Appears on the page once it has an organization."
 msgstr "Zobrazí sa na stránke, keď má organizáciu."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Systémy sledovania žiadateľov premenia váš PDF na obyčajný text skôr, ako si ho niekto prečíta. Kontrola robí to isté, s knižnicou PDF.js vo vašom prehliadači potom vyhodnotí, koľko z vášho životopisu prežije: 0 až 100 podľa toho, ako spoľahlivo text vychádza, nie podľa vašich šancí získať prácu."
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -2143,10 +2135,6 @@ msgstr "Ste si istí, že chcete zavrieť tento dialóg?"
 msgid "Area of study"
 msgstr "Oblasť štúdia"
 
-#: src/features/ats-checker/checker.tsx
-msgid "As software reads it"
-msgstr "Ako to softvér prečíta"
-
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
 msgid "Ask"
@@ -2238,14 +2226,8 @@ msgstr ""
 msgid "At Sinarpagi Labs, most new teams stalled before they finished setup."
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
-msgstr "Kontrola ATS"
-
-#: src/features/command-palette/pages/navigation.tsx
-msgid "ATS Checker"
 msgstr "Kontrola ATS"
 
 #: src/features/homepage/check.tsx
@@ -2626,10 +2608,6 @@ msgstr ""
 msgid "Can it help me practise interviews?"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Can software read your resume?"
-msgstr "Dokáže softvér prečítať váš životopis?"
-
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -2770,26 +2748,10 @@ msgstr ""
 msgid "Check"
 msgstr "Kontrola"
 
-#: src/features/command-palette/pages/navigation.tsx
-msgid "Check a PDF"
-msgstr "Skontrolujte PDF"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check a sample file"
-msgstr "Skontrolujte vzorový súbor"
-
 #: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "Skontrolovať znova"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check another file"
-msgstr "Skontrolujte iný súbor"
-
-#: src/features/homepage/check.tsx
-msgid "Check any PDF, no account needed"
-msgstr "Skontrolujte akékoľvek PDF, nie je potrebný žiadny účet"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2831,10 +2793,6 @@ msgstr "Porovnajte túto pozíciu so svojimi dôkazmi"
 msgid "Check views"
 msgstr "Skontrolujte zobrazenia"
 
-#: src/libs/seo.ts
-msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Skontrolujte, či softvér dokáže prečítať váš životopis PDF. Beží úplne vo vašom prehliadači, takže váš súbor sa nikdy neodovzdá."
-
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
 msgstr "Skontrolujte pripojenie a skúste to znova."
@@ -2855,18 +2813,9 @@ msgstr "Skontroluj svoj e‑mail, nájdeš tam odkaz na obnovenie hesla."
 msgid "Checked by hand"
 msgstr ""
 
-#. placeholder {0}: file.name
-#: src/features/ats-checker/checker.tsx
-msgid "Checking {0}"
-msgstr "Kontrola {0}"
-
 #: src/features/career/shared.tsx
 msgid "Checking against Knowledge"
 msgstr "Porovnávame so Znalosťami"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Checking layout and content"
-msgstr "Kontrola rozloženia a obsahu"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -3664,10 +3613,6 @@ msgstr "Túto pozíciu sa nepodarilo skryť."
 msgid "Couldn't import"
 msgstr "Nepodarilo sa importovať"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't import the file. Try again from Documents."
-msgstr "Súbor sa nepodarilo importovať. Skúste to znova z aplikácie Dokumenty."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "Nepodarilo sa prepojiť žiadosť o prácu."
@@ -3699,10 +3644,6 @@ msgstr ""
 #: src/features/career/knowledge/stories.tsx
 msgid "Couldn't load interviews. Retry"
 msgstr "Pohovory sa nepodarilo načítať. Skúsiť znova"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't load the sample file. Try again."
-msgstr "Nepodarilo sa načítať vzorový súbor. Skúste to znova."
 
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't load the trash. Try again."
@@ -4688,10 +4629,6 @@ msgstr "Pred nahraním potiahnutím zmeňte polohu a pomocou posúvača priblí�
 msgid "Drop a file here or browse. PDF, Word, PortoFit or JSON Resume. We fill in every section and flag anything we're unsure of."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Drop a PDF here or choose a file"
-msgstr "Sem presuňte PDF alebo vyberte súbor"
-
 #: src/features/documents/documents-page.tsx
 msgid "Drop a PDF, Word or JSON file"
 msgstr "Presuňte súbor PDF, Word alebo JSON"
@@ -5066,16 +5003,12 @@ msgid "Every section already has content. Replace it with your own."
 msgstr ""
 
 #: src/features/homepage/faq.tsx
-msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "Každá šablóna exportuje textový PDF so slovami v poradí čítania, čo je to, čo systémy na sledovanie žiadateľov (ATS) potrebujú na analýzu životopisu. Ak chcete otestovať akýkoľvek PDF, vrátane toho, ktorý bol vyrobený inde, bezplatná kontrola ATS zobrazuje textové softvérové ​​​​výňatky a čo treba opraviť."
+msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
+msgstr ""
 
 #: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Every term the posting stresses is already there."
-msgstr "Každý výraz, ktorý inzerát zdôrazňuje, tam už je."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -5445,14 +5378,6 @@ msgstr "Opravte dátum"
 msgid "Fix the dates"
 msgstr "Opravte dátumy"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in a few minutes"
-msgstr "Opravte ich za pár minút"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in the editor"
-msgstr "Opravte ich v editore"
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
 msgstr "Pred importom opravte tieto hodnoty v CSV alebo vynechajte ich stĺpce."
@@ -5621,10 +5546,6 @@ msgstr ""
 #: src/features/career/coach-thread.tsx
 msgid "Free AI Assistant messages are used up."
 msgstr ""
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Bezplatná kontrola životopisov ATS"
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5831,7 +5752,6 @@ msgstr "Mriežka"
 msgid "Happy to walk you through it on our call."
 msgstr "Na našom hovore vám to podrobne vysvetlím."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
 msgstr "Softvér ťažko čitateľný"
@@ -6040,10 +5960,6 @@ msgstr "Ako často"
 msgid "How to pay"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "How to show the file"
-msgstr "Ako zobraziť súbor"
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
 msgstr "Ako dobre sa hodím k tejto úlohe?"
@@ -6172,10 +6088,6 @@ msgstr "Kroky importu"
 msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 msgid "Import your resume, then tailor it to a job"
 msgstr ""
@@ -6202,10 +6114,6 @@ msgstr "Dovezené z {imported}."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Importing"
 msgstr "Importuje sa"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Importing it into your new resume…"
-msgstr "Importuje sa do vášho nového životopisu…"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Improve"
@@ -6543,10 +6451,6 @@ msgstr "Pracovná zhoda"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
 msgstr "Pracovná ponuka"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "Pracovná ponuka <0>· voliteľná, pridá zhodu kľúčového slova</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -7590,7 +7494,6 @@ msgstr "Väčšina personalistov číta 180 – 320 slov. Tieňovaný pás zobra
 msgid "Most systems file candidates by email address."
 msgstr "Väčšina systémov podáva kandidátov podľa e-mailovej adresy."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
 msgstr "Väčšinou čitateľné"
@@ -8153,7 +8056,6 @@ msgstr "Zatiaľ žiadne tagy"
 msgid "No terms stood out in this posting."
 msgstr "V tejto pracovnej ponuke nevynikli žiadne výrazy."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
 msgstr "Z tohto súboru sa nepodarilo prečítať žiadny text."
@@ -8225,11 +8127,6 @@ msgstr "Nie pre mňa"
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "not found"
 msgstr "nenašiel sa"
-
-#. placeholder {0}: report.jd.missingTerms.join(", ")
-#: src/features/ats-checker/checker.tsx
-msgid "Not found: {0}"
-msgstr "Nenašlo sa: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -8318,10 +8215,6 @@ msgstr "Informácie"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Notes"
 msgstr "Poznámky"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Nothing here should cost you a match."
-msgstr "Nič by vás tu nemalo stáť zápas."
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -8566,11 +8459,6 @@ msgstr "Zapnúť sa dajú iba poskytovatelia, ktorí prejdú testom."
 msgid "Only the first {0} pages were checked, so this report does not cover the whole file."
 msgstr "Skontrolovaných bolo iba prvých {0} strán, takže táto správa nepokrýva celý súbor."
 
-#. placeholder {0}: report.document.pageCount
-#: src/features/ats-checker/checker.tsx
-msgid "Only the first {0} pages were checked."
-msgstr "Boli skontrolované iba prvé strany {0}."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
 msgstr "Naraz sa importuje len prvých {MAX_IMPORT} riadkov, {overflow} zostane bokom. Rozdeľte súbor, aby ste naimportovali zvyšok."
@@ -8689,10 +8577,6 @@ msgstr "Úvod"
 msgid "Opening the editor..."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Opening the file"
-msgstr "Otváranie súboru"
-
 #: src/routes/dashboard/applications/index.tsx
 msgid "Openings"
 msgstr ""
@@ -8797,10 +8681,6 @@ msgstr ""
 #: src/features/resume/editor/write/entries.tsx
 msgid "Organization"
 msgstr "Organizácia"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Original page"
-msgstr "Pôvodná stránka"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -9052,10 +8932,6 @@ msgstr ""
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Prilepte pracovnú ponuku a zistite, ktoré z jej výrazov už váš životopis obsahuje."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -9911,11 +9787,6 @@ msgstr "Prečítajte si informácie o svojom profile."
 msgid "Readability"
 msgstr "Čitateľnosť"
 
-#. placeholder {0}: report.score
-#: src/features/ats-checker/checker.tsx
-msgid "Readability score: {0} out of 100"
-msgstr "Skóre čitateľnosti: {0} zo 100"
-
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Readability score: {score} out of 100"
 msgstr "Skóre čitateľnosti: {score} zo 100"
@@ -9954,10 +9825,6 @@ msgstr "Číta sa inzerát…"
 msgid "Reading the question"
 msgstr "Čítame otázku"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Reading the text"
-msgstr "Čítanie textu"
-
 #: src/features/career/shared.tsx
 msgid "Reading what you shared"
 msgstr "Čítame, čo ste zdieľali"
@@ -9978,7 +9845,6 @@ msgstr "Čítame vašu odpoveď"
 msgid "Reading your notes"
 msgstr "Čítame vaše poznámky"
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
 msgstr "Číta sa čisto"
@@ -10693,10 +10559,6 @@ msgstr ""
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume added. Delete it anytime."
 msgstr "Bol pridaný vzorový životopis. Zmazať ho môžete kedykoľvek."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Sample resume.pdf"
-msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Sari"
@@ -11756,10 +11618,6 @@ msgstr "Niečo sa pokazilo"
 msgid "Something went wrong while importing. Try again, or start blank."
 msgstr "Pri importovaní sa vyskytla chyba. Skúste to znova alebo začnite naprázdno."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Something went wrong while reading that file. Try again."
-msgstr "Pri čítaní tohto súboru sa niečo pokazilo. Skúste to znova."
-
 #: src/features/auth/pages/error.tsx
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "Pri prihlasovaní sa niečo pokazilo. Skúste to prosím znova."
@@ -12324,10 +12182,6 @@ msgstr "Šablóny"
 msgid "Templates × {templates}"
 msgstr "Šablóny × {templates}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Terms from the posting"
-msgstr "Výrazy z pracovnej ponuky"
-
 #: src/features/homepage/footer.tsx
 msgid "Terms of service"
 msgstr ""
@@ -12428,14 +12282,6 @@ msgstr "Thajčina"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file couldn't be read as a PDF."
-msgstr "Tento súbor nebolo možné prečítať ako PDF."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "Tento súbor je príliš veľký na kontrolu. PDFs až 25 MB práce."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -12768,10 +12614,6 @@ msgstr "Skóre počíta, ako spoľahlivo softvér číta váš životopis. Nepre
 msgid "The score is capped because of a blocking problem: {0}"
 msgstr "Skóre je obmedzené kvôli blokujúcemu problému: {0}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "Skóre odráža, ako spoľahlivo je extrahovaný text, nie vaše šance."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
 msgstr "Služba nereagovala včas."
@@ -13036,10 +12878,6 @@ msgstr "Tento PDF nemá žiadnu textovú vrstvu, takže z neho analyzátor nič 
 #: src/features/resume/import/read-file.ts
 msgid "This PDF is a scanned image. There's no text to read. Try the Word version, or start blank and paste sections in."
 msgstr "Tento PDF je naskenovaný obrázok. Nie je tu žiadny text na čítanie. Vyskúšajte verziu Word alebo začnite prázdne a vložte sekcie."
-
-#: src/features/ats-checker/checker.tsx
-msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "Toto PDF je chránené heslom. Uložte nechránenú kópiu a skúste to znova."
 
 #: src/features/resume/builder/draft.ts
 msgid "This resume is locked and cannot be updated."
@@ -13325,10 +13163,6 @@ msgstr "Skúste to znova"
 msgid "Try again with this"
 msgstr "Skúsiť znova s týmto"
 
-#: src/features/homepage/faq.tsx
-msgid "Try the ATS checker"
-msgstr "Vyskúšajte kontrolu ATS"
-
 #: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
@@ -13585,10 +13419,6 @@ msgstr "Až 2 minúty. Alebo <0>vyberte zvukový súbor</0> do 2 MB."
 msgid "Up to 2 minutes. Your words appear as you speak."
 msgstr "Až 2 minúty. Vaše slová sa zobrazujú, ako hovoríte."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "Až 25 MB · skontrolovaných vo vašom prehliadači, nikdy sa neodovzdali"
-
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
 msgstr "Nadchádzajúce rozhovory"
@@ -13638,10 +13468,6 @@ msgstr "Aktualizujem tvoj životopis..."
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Upload .csv"
 msgstr "Nahrajte súbor .csv"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Nahrajte PDF a pozrite si text, ktorý vytiahne systém sledovania žiadateľov: čo chýba, čo je nefunkčné a ako to opraviť. Zadarmo, nie je potrebný žiadny účet."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Upload another proof"
@@ -14174,10 +14000,6 @@ msgstr "Akú hodnotu majú akcie dnes: realizačná cena, posledné ocenenie, ve
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "What it asks for"
 msgstr "Čo žiada"
-
-#: src/features/ats-checker/checker.tsx
-msgid "What it checks"
-msgstr "Čo kontroluje"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -14756,10 +14578,6 @@ msgstr ""
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Your file"
-msgstr "Váš súbor"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."

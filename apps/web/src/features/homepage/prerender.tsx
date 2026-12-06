@@ -1,6 +1,6 @@
 /**
- * Renders the public marketing pages, the landing page and the ATS checker, to HTML, one file per locale, at build time
- * (see `prerenderPages` in vite.config.ts). The server sends the file for the visitor's locale, so every heading and
+ * Renders the public marketing pages, from the landing page to the legal pages, to HTML, one file per locale, at build
+ * time (see `prerenderPages` in vite.config.ts). The server sends the file for the visitor's locale, so every heading and
  * paragraph is in the first response and the page paints before any JavaScript runs; React renders the live page in
  * its place once the route has loaded.
  */
@@ -16,13 +16,11 @@ import { createMemoryHistory, createRootRoute, createRouter, RouterContextProvid
 import { renderToString } from "react-dom/server";
 import { isRTL, locales } from "@reactive-resume/utils/locale";
 import { Homepage } from "./page";
-import { AtsCheckerPage } from "@/features/ats-checker/page";
 import { PricingPage } from "@/features/billing/pricing";
 import { TemplateGallery } from "@/features/templates/gallery";
 import { ThemeProvider } from "@/features/theme/provider";
 import { getLocaleMessages } from "@/libs/locale";
 import {
-	getAtsCheckerMeta,
 	getHomepageMeta,
 	getLicenseMeta,
 	getPricingMeta,
@@ -48,16 +46,6 @@ const pages = {
 	home: { path: "/", meta: getHomepageMeta, render: () => <Homepage /> },
 	// The /_home layout renders the shared header around every marketing page for a signed-out visitor
 	// (routes/_home/route.tsx). The homepage and the gallery ship their own.
-	"ats-checker": {
-		path: "/ats-checker",
-		meta: getAtsCheckerMeta,
-		render: () => (
-			<>
-				<Header />
-				<AtsCheckerPage signedIn={false} />
-			</>
-		),
-	},
 	harga: {
 		path: "/harga",
 		meta: getPricingMeta,

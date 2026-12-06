@@ -1,7 +1,6 @@
 import type { PointerEvent } from "react";
 import { t } from "@lingui/core/macro";
 import { useLingui } from "@lingui/react";
-import { Link } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
@@ -178,15 +177,6 @@ export function Check() {
 							number={sceneNumber(SCENE.check)}
 							title={check}
 							className="min-[900px]:short:hidden hidden min-[900px]:flex"
-							action={
-								<Link
-									to="/ats-checker"
-									className="flex items-center gap-1.5 self-start font-ui text-[15px] font-semibold text-accent-text transition-colors hover:text-accent-hover"
-								>
-									{t`Check any PDF, no account needed`}
-									<Icon name="arrow-right" size={19} />
-								</Link>
-							}
 						>
 							{t`Check reads your resume the way hiring software does and explains what to fix in plain words. It runs in your browser, so the file stays with you: 0 uploads.`}
 						</SceneCaption>

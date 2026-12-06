@@ -589,10 +589,6 @@ msgstr "{failing, plural, one {# 검토} other {# 검토}}"
 msgid "{filled} of 5 parts"
 msgstr "5개 부분 중 {filled}개"
 
-#: src/features/ats-checker/checker.tsx
-msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {# 문제로 인해 일치 비용이 발생할 수 있습니다.} other {# 문제로 인해 일치 비용이 발생할 수 있습니다.}}"
-
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
 msgstr "{issues, plural, one {수표에는 검토할 # 항목이 있습니다. 아직 다운로드할 수 있습니다.} other {수표에는 검토할 # 항목이 있습니다. 아직 다운로드할 수 있습니다.}}"
@@ -1960,10 +1956,6 @@ msgstr "제목이 있으면 페이지에 표시됩니다."
 msgid "Appears on the page once it has an organization."
 msgstr "조직이 있으면 페이지에 표시됩니다."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "지원자 추적 시스템은 누군가가 읽기 전에 PDF를 일반 텍스트로 변환합니다. 검사기는 브라우저에 있는 PDF.js 라이브러리를 사용하여 동일한 작업을 수행한 다음 이력서가 얼마나 남아 있는지 점수를 매깁니다. 즉, 취업 가능성이 아니라 텍스트가 얼마나 안정적으로 나오는지에 따라 0에서 100까지 점수를 매깁니다."
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -2143,10 +2135,6 @@ msgstr "이 대화상자를 닫으시겠습니까?"
 msgid "Area of study"
 msgstr "연구분야"
 
-#: src/features/ats-checker/checker.tsx
-msgid "As software reads it"
-msgstr "소프트웨어가 그것을 읽으면"
-
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
 msgid "Ask"
@@ -2238,15 +2226,9 @@ msgstr ""
 msgid "At Sinarpagi Labs, most new teams stalled before they finished setup."
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
 msgstr "ATS 체커"
-
-#: src/features/command-palette/pages/navigation.tsx
-msgid "ATS Checker"
-msgstr "ATS 검사기"
 
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
@@ -2626,10 +2608,6 @@ msgstr ""
 msgid "Can it help me practise interviews?"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Can software read your resume?"
-msgstr "소프트웨어가 이력서를 읽을 수 있나요?"
-
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -2770,26 +2748,10 @@ msgstr ""
 msgid "Check"
 msgstr "검토"
 
-#: src/features/command-palette/pages/navigation.tsx
-msgid "Check a PDF"
-msgstr "PDF 확인"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check a sample file"
-msgstr "샘플 파일 확인"
-
 #: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "다시 확인"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check another file"
-msgstr "다른 파일 확인"
-
-#: src/features/homepage/check.tsx
-msgid "Check any PDF, no account needed"
-msgstr "PDF를 확인하세요. 계정이 필요하지 않습니다."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2831,10 +2793,6 @@ msgstr "이 직무를 내 근거와 대조해 확인"
 msgid "Check views"
 msgstr "조회수 확인"
 
-#: src/libs/seo.ts
-msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "소프트웨어가 이력서 PDF를 읽을 수 있는지 확인하세요. 브라우저에서 완전히 실행되므로 파일이 업로드되지 않습니다."
-
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
 msgstr "연결을 확인하고 다시 시도하세요."
@@ -2855,18 +2813,9 @@ msgstr "비밀번호를 재설정할 수 있는 링크가 이메일로 전송되
 msgid "Checked by hand"
 msgstr ""
 
-#. placeholder {0}: file.name
-#: src/features/ats-checker/checker.tsx
-msgid "Checking {0}"
-msgstr "{0} 확인 중"
-
 #: src/features/career/shared.tsx
 msgid "Checking against Knowledge"
 msgstr "지식과 대조하는 중"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Checking layout and content"
-msgstr "레이아웃 및 내용 확인"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -3664,10 +3613,6 @@ msgstr "이 직무를 숨길 수 없습니다."
 msgid "Couldn't import"
 msgstr "가져올 수 없습니다."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't import the file. Try again from Documents."
-msgstr "파일을 가져올 수 없습니다. 문서에서 다시 시도하세요."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "채용 지원서를 연결할 수 없습니다."
@@ -3699,10 +3644,6 @@ msgstr ""
 #: src/features/career/knowledge/stories.tsx
 msgid "Couldn't load interviews. Retry"
 msgstr "면접을 불러올 수 없습니다. 다시 시도"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't load the sample file. Try again."
-msgstr "샘플 파일을 로드할 수 없습니다. 다시 시도해 보세요."
 
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't load the trash. Try again."
@@ -4688,10 +4629,6 @@ msgstr "업로드하기 전에 드래그하여 위치를 조정하고 슬라이�
 msgid "Drop a file here or browse. PDF, Word, PortoFit or JSON Resume. We fill in every section and flag anything we're unsure of."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Drop a PDF here or choose a file"
-msgstr "여기에 PDF를 놓거나 파일을 선택하세요"
-
 #: src/features/documents/documents-page.tsx
 msgid "Drop a PDF, Word or JSON file"
 msgstr "PDF, Word 또는 JSON 파일을 삭제하세요."
@@ -5066,16 +5003,12 @@ msgid "Every section already has content. Replace it with your own."
 msgstr ""
 
 #: src/features/homepage/faq.tsx
-msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "모든 템플릿은 읽기 순서대로 단어가 포함된 텍스트 기반 PDF를 내보냅니다. 이는 지원자 추적 시스템(ATS)이 이력서를 구문 분석하는 데 필요한 것입니다. 다른 곳에서 만든 것을 포함하여 PDF를 테스트하기 위해 무료 ATS 검사기는 텍스트 소프트웨어 추출 및 수정 사항을 보여줍니다."
+msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
+msgstr ""
 
 #: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Every term the posting stresses is already there."
-msgstr "채용 공고에서 강조하는 모든 용어는 이미 존재합니다."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -5445,14 +5378,6 @@ msgstr "날짜를 수정하세요"
 msgid "Fix the dates"
 msgstr "날짜를 수정하세요"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in a few minutes"
-msgstr "몇 분 안에 문제를 해결하세요."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in the editor"
-msgstr "편집기에서 이 문제를 수정하세요."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
 msgstr "가져오기 전에 CSV에서 이 값을 수정하거나 해당 열을 제외하세요."
@@ -5621,10 +5546,6 @@ msgstr ""
 #: src/features/career/coach-thread.tsx
 msgid "Free AI Assistant messages are used up."
 msgstr ""
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "무료 ATS 이력서 검사기"
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5831,7 +5752,6 @@ msgstr "그리드"
 msgid "Happy to walk you through it on our call."
 msgstr "통화에서 자세히 설명해 드리겠습니다."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
 msgstr "소프트웨어가 읽기 어려움"
@@ -6040,10 +5960,6 @@ msgstr "빈도"
 msgid "How to pay"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "How to show the file"
-msgstr "파일을 표시하는 방법"
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
 msgstr "나는 이 역할에 얼마나 잘 맞는가?"
@@ -6172,10 +6088,6 @@ msgstr "가져오기 단계"
 msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 msgid "Import your resume, then tailor it to a job"
 msgstr ""
@@ -6202,10 +6114,6 @@ msgstr "{imported}에서 가져왔습니다."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Importing"
 msgstr "가져오기"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Importing it into your new resume…"
-msgstr "새 이력서로 가져오는 중…"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Improve"
@@ -6543,10 +6451,6 @@ msgstr "직업 일치"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
 msgstr "채용 공고"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "채용 공고 <0>· 선택 사항, 키워드 일치 검사를 추가합니다</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -7590,7 +7494,6 @@ msgstr "대부분의 채용 담당자는 180~320단어를 읽습니다. 음영�
 msgid "Most systems file candidates by email address."
 msgstr "대부분의 시스템은 후보자를 이메일 주소로 제출합니다."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
 msgstr "대부분 읽을 수 있음"
@@ -8153,7 +8056,6 @@ msgstr "아직 태그 없음"
 msgid "No terms stood out in this posting."
 msgstr "이 채용 공고에는 눈에 띄는 용어가 없습니다."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
 msgstr "이 파일에서 텍스트를 읽을 수 없습니다."
@@ -8225,11 +8127,6 @@ msgstr "나와 맞지 않음"
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "not found"
 msgstr "찾을 수 없음"
-
-#. placeholder {0}: report.jd.missingTerms.join(", ")
-#: src/features/ats-checker/checker.tsx
-msgid "Not found: {0}"
-msgstr "찾을 수 없음: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -8318,10 +8215,6 @@ msgstr "정보"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Notes"
 msgstr "노트"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Nothing here should cost you a match."
-msgstr "여기서는 일치하는 비용이 들지 않습니다."
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -8566,11 +8459,6 @@ msgstr "테스트를 통과한 공급자만 켤 수 있습니다."
 msgid "Only the first {0} pages were checked, so this report does not cover the whole file."
 msgstr "처음 {0}페이지만 점검했으므로 이 보고서는 전체 파일을 다루지 않습니다."
 
-#. placeholder {0}: report.document.pageCount
-#: src/features/ats-checker/checker.tsx
-msgid "Only the first {0} pages were checked."
-msgstr "첫 번째 {0} 페이지만 확인되었습니다."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
 msgstr "한 번에 처음 {MAX_IMPORT}개 행만 가져오며 {overflow}개는 제외됩니다. 나머지를 가져오려면 파일을 나누세요."
@@ -8689,10 +8577,6 @@ msgstr "오프닝"
 msgid "Opening the editor..."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Opening the file"
-msgstr "파일 열기"
-
 #: src/routes/dashboard/applications/index.tsx
 msgid "Openings"
 msgstr ""
@@ -8797,10 +8681,6 @@ msgstr ""
 #: src/features/resume/editor/write/entries.tsx
 msgid "Organization"
 msgstr "기관"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Original page"
-msgstr "원본 페이지"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -9052,10 +8932,6 @@ msgstr ""
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "이력서에 이미 어떤 용어가 포함되어 있는지 확인하려면 채용 공고를 붙여넣으세요."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -9911,11 +9787,6 @@ msgstr "프로필 정보를 읽습니다."
 msgid "Readability"
 msgstr "가독성"
 
-#. placeholder {0}: report.score
-#: src/features/ats-checker/checker.tsx
-msgid "Readability score: {0} out of 100"
-msgstr "가독성 점수: 100점 만점에 {0}"
-
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Readability score: {score} out of 100"
 msgstr "가독성 점수: 100점 만점에 {score}"
@@ -9954,10 +9825,6 @@ msgstr "공고를 읽는 중…"
 msgid "Reading the question"
 msgstr "질문 읽는 중"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Reading the text"
-msgstr "텍스트 읽기"
-
 #: src/features/career/shared.tsx
 msgid "Reading what you shared"
 msgstr "공유한 내용 읽는 중"
@@ -9978,7 +9845,6 @@ msgstr "답변 읽는 중"
 msgid "Reading your notes"
 msgstr "노트 읽는 중"
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
 msgstr "깔끔하게 읽힌다"
@@ -10693,10 +10559,6 @@ msgstr ""
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume added. Delete it anytime."
 msgstr "샘플 이력서가 추가되었습니다. 언제든지 삭제하세요."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Sample resume.pdf"
-msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Sari"
@@ -11756,10 +11618,6 @@ msgstr "뭔가 잘못됐어요"
 msgid "Something went wrong while importing. Try again, or start blank."
 msgstr "가져오는 중에 문제가 발생했습니다. 다시 시도하거나 공백으로 시작하세요."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Something went wrong while reading that file. Try again."
-msgstr "해당 파일을 읽는 동안 문제가 발생했습니다. 다시 시도해 보세요."
-
 #: src/features/auth/pages/error.tsx
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "로그인하는 중에 문제가 발생했습니다. 다시 시도해 주세요."
@@ -12324,10 +12182,6 @@ msgstr "템플릿"
 msgid "Templates × {templates}"
 msgstr "템플릿 × {templates}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Terms from the posting"
-msgstr "채용 공고의 용어"
-
 #: src/features/homepage/footer.tsx
 msgid "Terms of service"
 msgstr ""
@@ -12428,14 +12282,6 @@ msgstr "태국어"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file couldn't be read as a PDF."
-msgstr "해당 파일을 PDF로 읽을 수 없습니다."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "파일이 너무 커서 확인할 수 없습니다. PDFs 최대 25개의 MB가 작동합니다."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -12768,10 +12614,6 @@ msgstr "점수는 소프트웨어가 이력서를 얼마나 안정적으로 읽�
 msgid "The score is capped because of a blocking problem: {0}"
 msgstr "차단 문제로 인해 점수가 제한됩니다: {0}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "점수는 기회가 아니라 텍스트가 얼마나 안정적으로 추출되는지를 반영합니다."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
 msgstr "서비스가 제 시간에 응답하지 않았습니다."
@@ -13036,10 +12878,6 @@ msgstr "이 PDF에는 텍스트 레이어가 없으므로 파서는 이 레이�
 #: src/features/resume/import/read-file.ts
 msgid "This PDF is a scanned image. There's no text to read. Try the Word version, or start blank and paste sections in."
 msgstr "이 PDF는 스캔한 이미지입니다. 읽을 텍스트가 없습니다. Word 버전을 사용해 보거나 공백으로 시작하여 섹션을 붙여넣으세요."
-
-#: src/features/ats-checker/checker.tsx
-msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "이 PDF는 비밀번호로 보호되어 있습니다. 보호되지 않은 사본을 저장한 뒤 다시 시도하세요."
 
 #: src/features/resume/builder/draft.ts
 msgid "This resume is locked and cannot be updated."
@@ -13325,10 +13163,6 @@ msgstr "다시 시도해 보세요"
 msgid "Try again with this"
 msgstr "이걸로 다시 시도"
 
-#: src/features/homepage/faq.tsx
-msgid "Try the ATS checker"
-msgstr "ATS 검사기를 사용해 보세요"
-
 #: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
@@ -13585,10 +13419,6 @@ msgstr "최대 2분. 또는 2MB 이하의 <0>오디오 파일을 선택하세요
 msgid "Up to 2 minutes. Your words appear as you speak."
 msgstr "최대 2분. 말하는 대로 텍스트가 표시됩니다."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "최대 25개 MB · 브라우저에서 확인했지만 업로드되지 않았습니다."
-
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
 msgstr "다가오는 인터뷰"
@@ -13638,10 +13468,6 @@ msgstr "이력서를 업데이트하는 중입니다..."
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Upload .csv"
 msgstr ".csv 업로드"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "PDF를 업로드하고 지원자 추적 시스템에서 추출한 텍스트(누락된 내용, 잘못된 내용 및 수정 방법)를 확인하세요. 무료이며 계정이 필요하지 않습니다."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Upload another proof"
@@ -14174,10 +14000,6 @@ msgstr "현재 지분 가치는 어떻게 되나요? 행사가, 최근 기업 �
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "What it asks for"
 msgstr "무엇을 요구하는가"
-
-#: src/features/ats-checker/checker.tsx
-msgid "What it checks"
-msgstr "검사 내용"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -14756,10 +14578,6 @@ msgstr ""
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Your file"
-msgstr "귀하의 파일"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."

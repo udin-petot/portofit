@@ -7,14 +7,13 @@
  * interaction: the heavier scenes only render once the app runs, and a desktop visitor who scrolls with the wheel or
  * trackpad never taps, so they reached those scenes empty for up to eight seconds.
  *
- * Pages whose content only exists once the app runs cannot wait that long. Prices come from the server, and the ATS
- * checker's buttons do nothing in static HTML, so a visitor who only scrolled saw "Loading plans…" for eight seconds
- * and a first tap was swallowed. Those pages start the app as soon as the page has loaded, after the stylesheet and
+ * Pages whose content only exists once the app runs cannot wait that long. Prices come from the server, so a visitor who
+ * only scrolled saw "Loading plans…" for eight seconds. Those pages start the app as soon as the page has loaded, after the stylesheet and
  * fonts have painted it, or on an earlier first interaction.
  */
 export type AppLoadTrigger = "interaction" | "load";
 
-const PAGES_THAT_NEED_THE_APP = new Set(["harga", "ats-checker"]);
+const PAGES_THAT_NEED_THE_APP = new Set(["harga"]);
 
 export const APP_LOAD_DELAY_MS = 8000;
 

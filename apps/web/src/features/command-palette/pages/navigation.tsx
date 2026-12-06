@@ -62,15 +62,6 @@ export function NavigationCommandGroup() {
 				</CommandItem>
 
 				<CommandItem
-					keywords={[t`ATS Checker`, t`Check a PDF`]}
-					value="navigation.ats-checker"
-					onSelect={() => onNavigate("/ats-checker")}
-				>
-					<Icon name="seal-check" size={16} />
-					<Trans>ATS Checker</Trans>
-				</CommandItem>
-
-				<CommandItem
 					disabled={!session}
 					keywords={[t`Applications`, t`Jobs`]}
 					value="navigation.applications"

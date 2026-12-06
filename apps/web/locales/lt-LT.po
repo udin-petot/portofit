@@ -589,10 +589,6 @@ msgstr "{failing, plural, one {# peržiūrėti} other {# peržiūrėti}}"
 msgid "{filled} of 5 parts"
 msgstr "{filled} iš 5 dalių"
 
-#: src/features/ats-checker/checker.tsx
-msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {# numeris gali jums kainuoti.} other {# problemos gali jums kainuoti.}}"
-
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
 msgstr "{issues, plural, one {Čekis turi # dalyką, kurį reikia peržiūrėti. Jūs vis dar galite atsisiųsti.} other {Čeke yra # dalykų, kuriuos reikia peržiūrėti. Jūs vis dar galite atsisiųsti.}}"
@@ -1960,10 +1956,6 @@ msgstr "Rodomas puslapyje, kai turi pavadinimą."
 msgid "Appears on the page once it has an organization."
 msgstr "Rodomas puslapyje, kai tik turi organizaciją."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Paraiškos stebėjimo sistemos paverčia jūsų PDF paprastu tekstu, kol kas nors jį neskaito. Tikriklis daro tą patį, naršyklėje turėdamas PDF.js biblioteką, tada įvertina, kiek jūsų gyvenimo aprašymo išliko: nuo 0 iki 100, atsižvelgiant į tai, kaip patikimai pasirodo tekstas, o ne nuo jūsų galimybių gauti darbą."
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -2143,10 +2135,6 @@ msgstr "Ar tikrai norite uždaryti šį langą?"
 msgid "Area of study"
 msgstr "Studijų sritis"
 
-#: src/features/ats-checker/checker.tsx
-msgid "As software reads it"
-msgstr "Kaip programinė įranga ją nuskaito"
-
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
 msgid "Ask"
@@ -2238,15 +2226,9 @@ msgstr ""
 msgid "At Sinarpagi Labs, most new teams stalled before they finished setup."
 msgstr ""
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
 msgstr "ATS tikrintuvas"
-
-#: src/features/command-palette/pages/navigation.tsx
-msgid "ATS Checker"
-msgstr "ATS patikra"
 
 #: src/features/homepage/check.tsx
 msgid "ATS readability"
@@ -2626,10 +2608,6 @@ msgstr ""
 msgid "Can it help me practise interviews?"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Can software read your resume?"
-msgstr "Ar programinė įranga gali nuskaityti jūsų gyvenimo aprašymą?"
-
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -2770,26 +2748,10 @@ msgstr ""
 msgid "Check"
 msgstr "Patikra"
 
-#: src/features/command-palette/pages/navigation.tsx
-msgid "Check a PDF"
-msgstr "Patikrinkite PDF"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check a sample file"
-msgstr "Patikrinkite pavyzdinį failą"
-
 #: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "Tikrinti dar kartą"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check another file"
-msgstr "Patikrinkite kitą failą"
-
-#: src/features/homepage/check.tsx
-msgid "Check any PDF, no account needed"
-msgstr "Patikrinkite bet kurį PDF, paskyros nereikia"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2831,10 +2793,6 @@ msgstr "Patikrinkite šią poziciją pagal savo įrodymus"
 msgid "Check views"
 msgstr "Patikrinkite vaizdus"
 
-#: src/libs/seo.ts
-msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Patikrinkite, ar programinė įranga gali nuskaityti jūsų gyvenimo aprašymą PDF. Visiškai veikia jūsų naršyklėje, todėl failas niekada neįkeliamas."
-
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
 msgstr "Patikrinkite ryšį ir bandykite dar kartą."
@@ -2855,18 +2813,9 @@ msgstr "Patikrinkite el. paštą – ten rasite nuorodą slaptažodžiui atkurti
 msgid "Checked by hand"
 msgstr ""
 
-#. placeholder {0}: file.name
-#: src/features/ats-checker/checker.tsx
-msgid "Checking {0}"
-msgstr "Tikrinama {0}"
-
 #: src/features/career/shared.tsx
 msgid "Checking against Knowledge"
 msgstr "Tikrinama pagal Žinias"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Checking layout and content"
-msgstr "Išdėstymo ir turinio tikrinimas"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -3664,10 +3613,6 @@ msgstr "Nepavyko paslėpti šios pozicijos."
 msgid "Couldn't import"
 msgstr "Nepavyko importuoti"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't import the file. Try again from Documents."
-msgstr "Nepavyko importuoti failo. Bandykite dar kartą iš dokumentų."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "Nepavyko susieti darbo paraiškos."
@@ -3699,10 +3644,6 @@ msgstr ""
 #: src/features/career/knowledge/stories.tsx
 msgid "Couldn't load interviews. Retry"
 msgstr "Nepavyko įkelti pokalbių. Bandyti dar kartą"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't load the sample file. Try again."
-msgstr "Nepavyko įkelti pavyzdinio failo. Bandykite dar kartą."
 
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't load the trash. Try again."
@@ -4688,10 +4629,6 @@ msgstr "Prieš įkeldami, vilkite, kad pakeistumėte padėtį, ir naudokite slan
 msgid "Drop a file here or browse. PDF, Word, PortoFit or JSON Resume. We fill in every section and flag anything we're unsure of."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Drop a PDF here or choose a file"
-msgstr "Numeskite PDF čia arba pasirinkite failą"
-
 #: src/features/documents/documents-page.tsx
 msgid "Drop a PDF, Word or JSON file"
 msgstr "Numeskite PDF, Word arba JSON failą"
@@ -5066,16 +5003,12 @@ msgid "Every section already has content. Replace it with your own."
 msgstr ""
 
 #: src/features/homepage/faq.tsx
-msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "Kiekvienas šablonas eksportuoja tekstinį PDF su žodžiais skaitymo tvarka, todėl pareiškėjų stebėjimo sistemos (ATS) turi išanalizuoti gyvenimo aprašymą. Norint išbandyti bet kurį PDF, įskaitant pagamintą kitur, nemokamas ATS tikrintuvas rodo teksto programinės įrangos ištraukas ir tai, ką reikia pataisyti."
+msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
+msgstr ""
 
 #: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Every term the posting stresses is already there."
-msgstr "Kiekvienas terminas, kurį pabrėžia darbo skelbimas, jau yra."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -5445,14 +5378,6 @@ msgstr "Pataisykite datą"
 msgid "Fix the dates"
 msgstr "Pataisykite datas"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in a few minutes"
-msgstr "Pataisykite juos per kelias minutes"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in the editor"
-msgstr "Pataisykite juos redaktoriuje"
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
 msgstr "Prieš importuodami pataisykite šias reikšmes CSV faile arba praleiskite jų stulpelius."
@@ -5621,10 +5546,6 @@ msgstr ""
 #: src/features/career/coach-thread.tsx
 msgid "Free AI Assistant messages are used up."
 msgstr ""
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Nemokamas ATS CV tikrintuvas"
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5831,7 +5752,6 @@ msgstr "Tinklelis"
 msgid "Happy to walk you through it on our call."
 msgstr "Mielai viską papasakosiu per mūsų skambutį."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
 msgstr "Programinei įrangai sunku skaityti"
@@ -6040,10 +5960,6 @@ msgstr "Kaip dažnai"
 msgid "How to pay"
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "How to show the file"
-msgstr "Kaip parodyti failą"
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
 msgstr "Kaip man tinka šis vaidmuo?"
@@ -6172,10 +6088,6 @@ msgstr "Importavimo veiksmai"
 msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
-msgstr ""
-
 #: src/features/documents/documents-page.tsx
 msgid "Import your resume, then tailor it to a job"
 msgstr ""
@@ -6202,10 +6114,6 @@ msgstr "Importuotas iš {imported}."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Importing"
 msgstr "Importuojama"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Importing it into your new resume…"
-msgstr "Importuojama į naują gyvenimo aprašymą…"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Improve"
@@ -6543,10 +6451,6 @@ msgstr "Darbo rungtynės"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
 msgstr "Darbo skelbimas"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "Darbo skelbimas <0>· neprivalomas, prideda raktinio žodžio atitiktį</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -7590,7 +7494,6 @@ msgstr "Dauguma verbuotojų perskaito 180–320 žodžių. Tamsinta juosta rodo 
 msgid "Most systems file candidates by email address."
 msgstr "Dauguma sistemų pateikia kandidatus pagal el. pašto adresą."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
 msgstr "Dažniausiai skaitomas"
@@ -8153,7 +8056,6 @@ msgstr "Kol kas žymų nėra"
 msgid "No terms stood out in this posting."
 msgstr "Šiame darbo skelbime neišsiskyrė jokie terminai."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
 msgstr "Iš šio failo nepavyko nuskaityti teksto."
@@ -8225,11 +8127,6 @@ msgstr "Ne man"
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "not found"
 msgstr "nerasta"
-
-#. placeholder {0}: report.jd.missingTerms.join(", ")
-#: src/features/ats-checker/checker.tsx
-msgid "Not found: {0}"
-msgstr "Nerasta: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -8318,10 +8215,6 @@ msgstr "Informacija"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Notes"
 msgstr "Pastabos"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Nothing here should cost you a match."
-msgstr "Niekas čia neturėtų jums kainuoti."
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -8566,11 +8459,6 @@ msgstr "Galima įjungti tik testą išlaikiusius teikėjus."
 msgid "Only the first {0} pages were checked, so this report does not cover the whole file."
 msgstr "Patikrinti tik pirmieji {0} puslapiai, todėl ši ataskaita neapima viso failo."
 
-#. placeholder {0}: report.document.pageCount
-#: src/features/ats-checker/checker.tsx
-msgid "Only the first {0} pages were checked."
-msgstr "Buvo patikrinti tik pirmieji {0} puslapiai."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
 msgstr "Vienu kartu importuojamos tik pirmosios {MAX_IMPORT} eilutės, o {overflow} lieka neįtrauktos. Padalykite failą, kad importuotumėte likusias."
@@ -8689,10 +8577,6 @@ msgstr "Įžanga"
 msgid "Opening the editor..."
 msgstr ""
 
-#: src/features/ats-checker/checker.tsx
-msgid "Opening the file"
-msgstr "Failo atidarymas"
-
 #: src/routes/dashboard/applications/index.tsx
 msgid "Openings"
 msgstr ""
@@ -8797,10 +8681,6 @@ msgstr ""
 #: src/features/resume/editor/write/entries.tsx
 msgid "Organization"
 msgstr "Organizacija"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Original page"
-msgstr "Originalus puslapis"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -9052,10 +8932,6 @@ msgstr ""
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Įklijuokite darbo skelbimą, kad pamatytumėte, kurie jo terminai jau yra jūsų gyvenimo aprašyme."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -9911,11 +9787,6 @@ msgstr "Perskaitykite savo profilio informaciją."
 msgid "Readability"
 msgstr "Skaitomumas"
 
-#. placeholder {0}: report.score
-#: src/features/ats-checker/checker.tsx
-msgid "Readability score: {0} out of 100"
-msgstr "Skaitomumo balas: {0} iš 100"
-
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Readability score: {score} out of 100"
 msgstr "Skaitomumo balas: {score} iš 100"
@@ -9954,10 +9825,6 @@ msgstr "Skaitomas skelbimas…"
 msgid "Reading the question"
 msgstr "Skaitomas klausimas"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Reading the text"
-msgstr "Teksto skaitymas"
-
 #: src/features/career/shared.tsx
 msgid "Reading what you shared"
 msgstr "Skaitoma, kuo pasidalijote"
@@ -9978,7 +9845,6 @@ msgstr "Skaitomas jūsų atsakymas"
 msgid "Reading your notes"
 msgstr "Skaitomos jūsų pastabos"
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
 msgstr "Skaito švariai"
@@ -10693,10 +10559,6 @@ msgstr ""
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume added. Delete it anytime."
 msgstr "Pridėtas gyvenimo aprašymo pavyzdys. Ištrinkite jį bet kada."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Sample resume.pdf"
-msgstr ""
 
 #: src/features/homepage/prepare.tsx
 msgid "Sari"
@@ -11756,10 +11618,6 @@ msgstr "Kažkas nutiko ne taip"
 msgid "Something went wrong while importing. Try again, or start blank."
 msgstr "Importuojant įvyko klaida. Bandykite dar kartą arba pradėkite tuščią."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Something went wrong while reading that file. Try again."
-msgstr "Skaitant tą failą kažkas nutiko. Bandykite dar kartą."
-
 #: src/features/auth/pages/error.tsx
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "Jungiant įvyko klaida. Bandykite dar kartą."
@@ -12324,10 +12182,6 @@ msgstr "Šablonai"
 msgid "Templates × {templates}"
 msgstr "Šablonai × {templates}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Terms from the posting"
-msgstr "Sąlygos iš darbo skelbimo"
-
 #: src/features/homepage/footer.tsx
 msgid "Terms of service"
 msgstr ""
@@ -12428,14 +12282,6 @@ msgstr "Tajų"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file couldn't be read as a PDF."
-msgstr "To failo nepavyko nuskaityti kaip PDF."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "Tas failas per didelis, kad jį būtų galima patikrinti. PDFs iki 25 MB darbo."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -12768,10 +12614,6 @@ msgstr "Rezultatas skaičiuoja, kaip patikimai programinė įranga nuskaito jūs
 msgid "The score is capped because of a blocking problem: {0}"
 msgstr "Balas apribotas dėl blokuojančios problemos: {0}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "Rezultatas parodo, kaip patikimai išgaunamas tekstas, o ne jūsų galimybes."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
 msgstr "Tarnyba laiku neatsakė."
@@ -13036,10 +12878,6 @@ msgstr "Šis PDF neturi teksto sluoksnio, todėl analizatorius iš jo nieko nesk
 #: src/features/resume/import/read-file.ts
 msgid "This PDF is a scanned image. There's no text to read. Try the Word version, or start blank and paste sections in."
 msgstr "Šis PDF yra nuskaitytas vaizdas. Nėra teksto, kurį būtų galima skaityti. Išbandykite Word versiją arba pradėkite tuščias ir įklijuokite skyrius."
-
-#: src/features/ats-checker/checker.tsx
-msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "Šis PDF apsaugotas slaptažodžiu. Išsaugokite neapsaugotą kopiją ir bandykite dar kartą."
 
 #: src/features/resume/builder/draft.ts
 msgid "This resume is locked and cannot be updated."
@@ -13325,10 +13163,6 @@ msgstr "Bandykite dar kartą"
 msgid "Try again with this"
 msgstr "Bandyti dar kartą su šiuo"
 
-#: src/features/homepage/faq.tsx
-msgid "Try the ATS checker"
-msgstr "Išbandykite ATS tikrintuvą"
-
 #: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr ""
@@ -13585,10 +13419,6 @@ msgstr "Iki 2 minučių. Arba <0>pasirinkite garso failą</0> iki 2 MB."
 msgid "Up to 2 minutes. Your words appear as you speak."
 msgstr "Iki 2 minučių. Jūsų žodžiai rodomi jums kalbant."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "Iki 25 MB · patikrinta jūsų naršyklėje, niekada neįkelta"
-
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
 msgstr "Būsimi interviu"
@@ -13638,10 +13468,6 @@ msgstr "Atnaujinamas jūsų gyvenimo aprašymas..."
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Upload .csv"
 msgstr "Įkelti .csv"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Įkelkite PDF ir peržiūrėkite tekstą, kurį ištraukia pareiškėjo stebėjimo sistema: ko trūksta, kas neveikia ir kaip tai ištaisyti. Nemokama, nereikia sąskaitos."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Upload another proof"
@@ -14174,10 +14000,6 @@ msgstr "Kiek šiandien vertos akcijos: realizavimo kaina, naujausias vertinimas,
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "What it asks for"
 msgstr "Ko prašo"
-
-#: src/features/ats-checker/checker.tsx
-msgid "What it checks"
-msgstr "Ką tikrina"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -14756,10 +14578,6 @@ msgstr ""
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr ""
-
-#: src/features/ats-checker/checker.tsx
-msgid "Your file"
-msgstr "Jūsų failas"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."

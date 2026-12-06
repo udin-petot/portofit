@@ -590,10 +590,6 @@ msgstr "{failing, plural, one {# untuk ditinjau} other {# untuk ditinjau}}"
 msgid "{filled} of 5 parts"
 msgstr "{filled} dari 5 bagian"
 
-#: src/features/ats-checker/checker.tsx
-msgid "{issues, plural, one {# issue could cost you a match.} other {# issues could cost you a match.}}"
-msgstr "{issues, plural, one {# masalah bisa membuat resume kamu gagal dicocokkan.} other {# masalah bisa membuat resume kamu gagal dicocokkan.}}"
-
 #: src/features/resume/share/download-tab.tsx
 msgid "{issues, plural, one {Check has # thing to review. You can still download.} other {Check has # things to review. You can still download.}}"
 msgstr "{issues, plural, one {Periksa apakah ada hal # untuk ditinjau. Kamu masih dapat mengunduh.} other {Periksa apakah ada # hal untuk ditinjau. Kamu masih dapat mengunduh.}}"
@@ -1961,10 +1957,6 @@ msgstr "Muncul di halaman setelah memiliki judul."
 msgid "Appears on the page once it has an organization."
 msgstr "Muncul di halaman setelah memiliki organisasi."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Applicant tracking systems turn your PDF into plain text before anyone reads it. The checker does the same, with the PDF.js library in your browser, then scores how much of your resume survives: 0 to 100, from how reliably the text comes out, not from your chances of getting the job."
-msgstr "Sistem pelacakan pelamar (ATS) mengubah PDF kamu jadi teks biasa sebelum ada yang membacanya. Pemeriksa ini melakukan hal yang sama dengan pustaka PDF.js di browser kamu, lalu menilai seberapa utuh isi resume kamu: 0 sampai 100, dari seberapa andal teksnya terbaca, bukan dari peluang kamu diterima kerja."
-
 #: src/features/applications/components/interview-dialog.tsx
 #: src/features/billing/pricing.tsx
 #: src/features/career/manual-offer-dialog.tsx
@@ -2144,10 +2136,6 @@ msgstr "Apakah kamu yakin ingin menutup dialog ini?"
 msgid "Area of study"
 msgstr "Bidang studi"
 
-#: src/features/ats-checker/checker.tsx
-msgid "As software reads it"
-msgstr "Seperti yang dibaca sistem"
-
 #: src/features/command-palette/pages/ask.tsx
 #: src/features/resume/editor/write/improve.tsx
 msgid "Ask"
@@ -2239,14 +2227,8 @@ msgstr "Di Sinarpagi Labs, saya memimpin riset untuk desain ulang onboarding kam
 msgid "At Sinarpagi Labs, most new teams stalled before they finished setup."
 msgstr "Di Sinarpagi Labs, sebagian besar tim baru tersendat sebelum menyelesaikan penyiapan."
 
-#: src/features/homepage/footer.tsx
-#: src/features/homepage/header.tsx
 #: src/features/homepage/sections.tsx
 msgid "ATS checker"
-msgstr "Pemeriksa ATS"
-
-#: src/features/command-palette/pages/navigation.tsx
-msgid "ATS Checker"
 msgstr "Pemeriksa ATS"
 
 #: src/features/homepage/check.tsx
@@ -2627,10 +2609,6 @@ msgstr "Bisa impor resume yang sudah ada?"
 msgid "Can it help me practise interviews?"
 msgstr "Bisa bantu latihan wawancara?"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Can software read your resume?"
-msgstr "Apakah resume kamu bisa dibaca sistem ATS?"
-
 #. Secondary action button to close two-factor setup dialog
 #: src/dialogs/auth/enable-two-factor.tsx
 #: src/features/applications/components/application-form-sheet.tsx
@@ -2771,26 +2749,10 @@ msgstr "Chat admin di WhatsApp"
 msgid "Check"
 msgstr "Periksa"
 
-#: src/features/command-palette/pages/navigation.tsx
-msgid "Check a PDF"
-msgstr "Periksa PDF"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check a sample file"
-msgstr "Periksa file sampel"
-
 #: src/features/applications/start/start-page.tsx
 #: src/features/career/workspace/fit.tsx
 msgid "Check again"
 msgstr "Periksa lagi"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Check another file"
-msgstr "Periksa file lain"
-
-#: src/features/homepage/check.tsx
-msgid "Check any PDF, no account needed"
-msgstr "Periksa PDF apa ​​pun, tidak perlu akun"
 
 #: src/features/career/workspace/apply.tsx
 msgid "Check every claim, date and result against your experience."
@@ -2832,10 +2794,6 @@ msgstr "Periksa posisi ini terhadap bukti kamu"
 msgid "Check views"
 msgstr "Periksa tampilan"
 
-#: src/libs/seo.ts
-msgid "Check whether software can read your resume PDF. Runs entirely in your browser, so your file is never uploaded."
-msgstr "Cek apakah PDF resume kamu bisa dibaca sistem ATS. Semuanya berjalan di browser kamu, jadi file tidak pernah diunggah."
-
 #: src/features/documents/library-error.tsx
 msgid "Check your connection and try again."
 msgstr "Periksa koneksi kamu dan coba lagi."
@@ -2856,18 +2814,9 @@ msgstr "Cek email kamu untuk link atur ulang kata sandi."
 msgid "Checked by hand"
 msgstr "Diperiksa manual"
 
-#. placeholder {0}: file.name
-#: src/features/ats-checker/checker.tsx
-msgid "Checking {0}"
-msgstr "Memeriksa {0}"
-
 #: src/features/career/shared.tsx
 msgid "Checking against Knowledge"
 msgstr "Memeriksa dengan Profil Karier"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Checking layout and content"
-msgstr "Memeriksa tata letak dan konten"
 
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Checking the exported PDF…"
@@ -3665,10 +3614,6 @@ msgstr "Tidak dapat menyembunyikan posisi ini."
 msgid "Couldn't import"
 msgstr "Tidak dapat mengimpor"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't import the file. Try again from Documents."
-msgstr "Tidak dapat mengimpor file. Coba lagi dari Dokumen."
-
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Couldn't link the application."
 msgstr "Tidak dapat menautkan lamaran pekerjaan."
@@ -3700,10 +3645,6 @@ msgstr "Gagal memuat insight. Coba lagi."
 #: src/features/career/knowledge/stories.tsx
 msgid "Couldn't load interviews. Retry"
 msgstr "Tidak dapat memuat wawancara. Coba lagi"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Couldn't load the sample file. Try again."
-msgstr "Tidak dapat memuat file sampel. Coba lagi."
 
 #: src/routes/dashboard/applications/trash.tsx
 msgid "Couldn't load the trash. Try again."
@@ -4689,10 +4630,6 @@ msgstr "Seret untuk memposisikan ulang dan gunakan penggeser untuk memperbesar a
 msgid "Drop a file here or browse. PDF, Word, PortoFit or JSON Resume. We fill in every section and flag anything we're unsure of."
 msgstr "Letakkan berkas di sini atau pilih berkas. PDF, Word, PortoFit, atau JSON Resume. Setiap bagian diisi otomatis, bagian yang meragukan ditandai."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Drop a PDF here or choose a file"
-msgstr "Letakkan PDF di sini atau pilih file"
-
 #: src/features/documents/documents-page.tsx
 msgid "Drop a PDF, Word or JSON file"
 msgstr "Jatuhkan file PDF, Word atau JSON"
@@ -5067,16 +5004,12 @@ msgid "Every section already has content. Replace it with your own."
 msgstr "Semua bagian sudah ada isinya. Tinggal diganti dengan isimu sendiri."
 
 #: src/features/homepage/faq.tsx
-msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix."
-msgstr "Setiap templat mengekspor PDF berbasis teks dengan kata-kata dalam urutan bacaan, yang diperlukan oleh sistem pelacakan pelamar (ATS) untuk mengurai resume. Untuk menguji PDF apa ​​pun, termasuk yang dibuat di tempat lain, pemeriksa ATS gratis menunjukkan ekstrak perangkat lunak teks dan apa yang harus diperbaiki."
+msgid "Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix."
+msgstr "Setiap templat mengekspor PDF berbasis teks dengan kata-kata dalam urutan baca, yang dibutuhkan sistem pelacakan pelamar (ATS) untuk membaca resume. Di editor, Periksa menunjukkan teks yang dibaca software dari resume kamu dan apa yang perlu diperbaiki."
 
 #: src/features/templates/gallery.tsx
 msgid "Every template, on one page."
 msgstr "Semua templat, dalam satu halaman."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Every term the posting stresses is already there."
-msgstr "Setiap istilah yang ditekankan dalam lowongan pekerjaan sudah ada."
 
 #: src/features/career/schedule-sheet.tsx
 msgid "Every week"
@@ -5446,14 +5379,6 @@ msgstr "Perbaiki tanggalnya"
 msgid "Fix the dates"
 msgstr "Perbaiki tanggalnya"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in a few minutes"
-msgstr "Perbaiki ini dalam beberapa menit"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Fix these in the editor"
-msgstr "Perbaiki ini di editor"
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Fix these values in the CSV, or leave their columns out, before importing."
 msgstr "Perbaiki nilai-nilai ini di CSV, atau hilangkan kolomnya, sebelum mengimpor."
@@ -5622,10 +5547,6 @@ msgstr "Penggunaan AI gratis kembali penuh setiap Senin pukul 00.00 WIB. Sisa pe
 #: src/features/career/coach-thread.tsx
 msgid "Free AI Assistant messages are used up."
 msgstr "Pesan Asisten AI gratis sudah habis."
-
-#: src/libs/seo.ts
-msgid "Free ATS resume checker"
-msgstr "Pemeriksa resume ATS gratis"
 
 #: src/features/applications/start/start-page.tsx
 msgid "Free match score"
@@ -5832,7 +5753,6 @@ msgstr "Grid"
 msgid "Happy to walk you through it on our call."
 msgstr "Dengan senang hati saya jelaskan di panggilan kita."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Hard for software to read"
 msgstr "Sulit dibaca sistem"
@@ -6041,10 +5961,6 @@ msgstr "Seberapa sering"
 msgid "How to pay"
 msgstr "Cara membayar"
 
-#: src/features/ats-checker/checker.tsx
-msgid "How to show the file"
-msgstr "Tampilan file"
-
 #: src/features/assistant/assistant-panel.tsx
 msgid "How well do I fit this role?"
 msgstr "Seberapa cocok saya dengan peran ini?"
@@ -6173,10 +6089,6 @@ msgstr "Impor langkah-langkah"
 msgid "Import the resume you have, paste a job posting and see how well you match. It takes a few minutes."
 msgstr "Impor resume yang kamu punya, tempel lowongannya, lalu lihat seberapa cocok kamu. Cuma beberapa menit."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Import this file into a free PortoFit. Every issue is waiting for you in Check."
-msgstr "Impor berkas ini ke PortoFit gratis. Semua temuan menantimu di Pemeriksaan."
-
 #: src/features/documents/documents-page.tsx
 msgid "Import your resume, then tailor it to a job"
 msgstr "Impor CV-mu, lalu sesuaikan ke lowongan"
@@ -6203,10 +6115,6 @@ msgstr "Diimpor dari {imported}."
 #: src/features/documents/new-document-dialog.tsx
 msgid "Importing"
 msgstr "Pengimporan"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Importing it into your new resume…"
-msgstr "Mengimpornya ke resume baru kamu…"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Improve"
@@ -6544,10 +6452,6 @@ msgstr "Cocokkan lowongan"
 #: src/features/resume/editor/check/job-match.tsx
 msgid "Job posting"
 msgstr "Lowongan kerja"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Job posting <0>· optional, adds a keyword match</0>"
-msgstr "Lowongan kerja <0>· opsional, untuk mencocokkan kata kunci</0>"
 
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Job posting link"
@@ -7591,7 +7495,6 @@ msgstr "Kebanyakan perekrut membaca 180–320 kata. Pita yang diarsir menunjukka
 msgid "Most systems file candidates by email address."
 msgstr "Sebagian besar sistem menyimpan kandidat berdasarkan alamat email."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Mostly readable"
 msgstr "Sebagian besar terbaca"
@@ -8154,7 +8057,6 @@ msgstr "Belum ada tag"
 msgid "No terms stood out in this posting."
 msgstr "Tidak ada istilah yang menonjol dalam postingan pekerjaan ini."
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/ats-checker/messages.ts
 msgid "No text could be read from this file."
 msgstr "Tidak ada teks yang dapat dibaca dari file ini."
@@ -8226,11 +8128,6 @@ msgstr "Bukan untuk saya"
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "not found"
 msgstr "tidak ditemukan"
-
-#. placeholder {0}: report.jd.missingTerms.join(", ")
-#: src/features/ats-checker/checker.tsx
-msgid "Not found: {0}"
-msgstr "Tidak ditemukan: {0}"
 
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
@@ -8319,10 +8216,6 @@ msgstr "Catatan"
 #: src/routes/builder/$resumeId/-sidebar/right/sections/notes.tsx
 msgid "Notes"
 msgstr "Catatan"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Nothing here should cost you a match."
-msgstr "Tidak ada yang bisa membuat resume kamu gagal dicocokkan."
 
 #: src/features/career/today.tsx
 msgid "Nothing is applied for or created until you choose."
@@ -8567,11 +8460,6 @@ msgstr "Hanya penyedia yang lulus tes yang dapat diaktifkan."
 msgid "Only the first {0} pages were checked, so this report does not cover the whole file."
 msgstr "Hanya {0} halaman pertama yang diperiksa, sehingga laporan ini tidak mencakup seluruh file."
 
-#. placeholder {0}: report.document.pageCount
-#: src/features/ats-checker/checker.tsx
-msgid "Only the first {0} pages were checked."
-msgstr "Hanya {0} halaman pertama yang diperiksa."
-
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Only the first {MAX_IMPORT} rows import at once, leaving out {overflow}. Split the file to import the rest."
 msgstr "Hanya {MAX_IMPORT} baris pertama yang diimpor sekaligus, menyisakan {overflow}. Pecah file untuk mengimpor sisanya."
@@ -8690,10 +8578,6 @@ msgstr "Pembuka"
 msgid "Opening the editor..."
 msgstr "Membuka editor..."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Opening the file"
-msgstr "Membuka file"
-
 #: src/routes/dashboard/applications/index.tsx
 msgid "Openings"
 msgstr "Lowongan"
@@ -8798,10 +8682,6 @@ msgstr "Pesanan"
 #: src/features/resume/editor/write/entries.tsx
 msgid "Organization"
 msgstr "Organisasi"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Original page"
-msgstr "Halaman asli"
 
 #: src/features/resume/editor/write/rich-text-editor.tsx
 msgid "Original table formatting is preserved. This content is read-only because it cannot be edited safely."
@@ -9053,10 +8933,6 @@ msgstr "Tempel tautan atau teks lowongannya. Lowongan disimpan bersama lamaran i
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the posting text below. Fit, the AI assistant and the letter read it, so without it they can only guess."
 msgstr "Tempel teks lowongannya di bawah. Pemeriksaan kecocokan, Asisten AI, dan surat lamaran membaca teks ini, jadi tanpa itu mereka hanya menebak."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Paste the posting to see which of its terms your resume already has."
-msgstr "Tempel lowongannya untuk melihat istilah mana yang sudah ada di resume kamu."
 
 #: src/features/career/workspace/apply.tsx
 msgid "Paste the question from the form"
@@ -9912,11 +9788,6 @@ msgstr "Baca informasi profil kamu."
 msgid "Readability"
 msgstr "Keterbacaan"
 
-#. placeholder {0}: report.score
-#: src/features/ats-checker/checker.tsx
-msgid "Readability score: {0} out of 100"
-msgstr "Skor keterbacaan: {0} dari 100"
-
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Readability score: {score} out of 100"
 msgstr "Skor keterbacaan: {score} dari 100"
@@ -9955,10 +9826,6 @@ msgstr "Membaca lowongan…"
 msgid "Reading the question"
 msgstr "Membaca pertanyaan"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Reading the text"
-msgstr "Membaca teks"
-
 #: src/features/career/shared.tsx
 msgid "Reading what you shared"
 msgstr "Membaca yang kamu bagikan"
@@ -9979,7 +9846,6 @@ msgstr "Membaca jawaban kamu"
 msgid "Reading your notes"
 msgstr "Membaca catatan kamu"
 
-#: src/features/ats-checker/checker.tsx
 #: src/features/resume/editor/check/check-panel.tsx
 msgid "Reads cleanly"
 msgstr "Terbaca rapi"
@@ -10694,10 +10560,6 @@ msgstr "Contoh resume"
 #: src/features/documents/use-start-document.ts
 msgid "Sample resume added. Delete it anytime."
 msgstr "Contoh resume ditambahkan. Hapus kapan saja."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Sample resume.pdf"
-msgstr "Contoh resume.pdf"
 
 #: src/features/homepage/prepare.tsx
 msgid "Sari"
@@ -11757,10 +11619,6 @@ msgstr "Terjadi kesalahan."
 msgid "Something went wrong while importing. Try again, or start blank."
 msgstr "Ada yang tidak beres saat mengimpor. Coba lagi, atau mulai dari awal."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Something went wrong while reading that file. Try again."
-msgstr "Gagal membaca file itu. Coba lagi."
-
 #: src/features/auth/pages/error.tsx
 msgid "Something went wrong while signing you in. Please try again."
 msgstr "Terjadi kesalahan saat memasukkan kamu. Silakan coba lagi."
@@ -12325,10 +12183,6 @@ msgstr "Template"
 msgid "Templates × {templates}"
 msgstr "Templat × {templates}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "Terms from the posting"
-msgstr "Istilah dari lowongan"
-
 #: src/features/homepage/footer.tsx
 msgid "Terms of service"
 msgstr "Syarat layanan"
@@ -12429,14 +12283,6 @@ msgstr "Thai"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr "Terima kasih, Sari. Ini salah satunya: di Sinarpagi Labs saya memimpin desain ulang onboarding, dari 14 wawancara pelanggan hingga penyiapan yang lebih singkat."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file couldn't be read as a PDF."
-msgstr "File itu tidak dapat dibaca sebagai PDF."
-
-#: src/features/ats-checker/checker.tsx
-msgid "That file is too large to check. PDFs up to 25 MB work."
-msgstr "File itu terlalu besar untuk diperiksa. Maksimal 25 MB."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -12769,10 +12615,6 @@ msgstr "Skor tersebut menghitung seberapa andal perangkat lunak membaca resume k
 msgid "The score is capped because of a blocking problem: {0}"
 msgstr "Skor dibatasi karena ada masalah penghalang: {0}"
 
-#: src/features/ats-checker/checker.tsx
-msgid "The score reflects how reliably text is extracted, not your chances."
-msgstr "Skor ini menunjukkan seberapa andal teks terbaca, bukan peluang kamu."
-
 #: src/features/settings/ai/web-access.tsx
 msgid "The service did not respond in time."
 msgstr "Layanan tidak merespons tepat waktu."
@@ -13037,10 +12879,6 @@ msgstr "PDF ini tidak punya lapisan teks, jadi tidak ada yang bisa dibaca."
 #: src/features/resume/import/read-file.ts
 msgid "This PDF is a scanned image. There's no text to read. Try the Word version, or start blank and paste sections in."
 msgstr "PDF ini adalah gambar yang dipindai. Tidak ada teks untuk dibaca. Coba versi Word, atau mulai kosongkan dan tempelkan bagiannya."
-
-#: src/features/ats-checker/checker.tsx
-msgid "This PDF is password protected. Save an unprotected copy and try again."
-msgstr "PDF ini dilindungi kata sandi. Simpan salinan yang tidak dilindungi dan coba lagi."
 
 #: src/features/resume/builder/draft.ts
 msgid "This resume is locked and cannot be updated."
@@ -13326,10 +13164,6 @@ msgstr "Coba lagi"
 msgid "Try again with this"
 msgstr "Coba lagi dengan ini"
 
-#: src/features/homepage/faq.tsx
-msgid "Try the ATS checker"
-msgstr "Coba pemeriksa ATS"
-
 #: src/features/billing/pricing.tsx
 msgid "Try the free flow first: unlimited ATS checks, unlimited resumes, and the weekly AI allowance."
 msgstr "Coba alur gratisnya dulu: cek ATS tanpa batas, CV tanpa batas, dan jatah AI mingguan."
@@ -13586,10 +13420,6 @@ msgstr "Hingga 2 menit. Atau <0>pilih file audio</0> hingga 2 MB."
 msgid "Up to 2 minutes. Your words appear as you speak."
 msgstr "Hingga 2 menit. Kata-kata kamu muncul saat kamu berbicara."
 
-#: src/features/ats-checker/checker.tsx
-msgid "Up to 25 MB · checked in your browser, never uploaded"
-msgstr "Maksimal 25 MB · diperiksa di browser kamu, tidak pernah diunggah"
-
 #: src/features/applications/components/calendar-view.tsx
 msgid "Upcoming interviews"
 msgstr "Wawancara yang akan datang"
@@ -13639,10 +13469,6 @@ msgstr "Memperbarui resume kamu..."
 #: src/features/applications/components/import-applications-sheet.tsx
 msgid "Upload .csv"
 msgstr "Unggah .csv"
-
-#: src/features/ats-checker/checker.tsx
-msgid "Upload a PDF and see the text an applicant tracking system extracts: what's missing, what's out of order, and how to fix it. Free, no account needed."
-msgstr "Unggah PDF dan lihat teks yang diambil sistem pelacakan pelamar: apa yang hilang, apa yang berantakan, dan cara memperbaikinya. Gratis, tanpa akun."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Upload another proof"
@@ -14175,10 +14001,6 @@ msgstr "Berapa nilai ekuitas saat ini: harga strike, valuasi terakhir, vesting, 
 #: src/features/applications/components/application-detail-sheet.tsx
 msgid "What it asks for"
 msgstr "Apa yang dimintanya"
-
-#: src/features/ats-checker/checker.tsx
-msgid "What it checks"
-msgstr "Yang diperiksa"
 
 #: src/features/career/coach-thread.tsx
 msgid "What matters"
@@ -14757,10 +14579,6 @@ msgstr "Pengalaman, cerita, dan preferensi kerjamu bisa dikirim ke koneksi AI sa
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr "Pengalaman, cerita, dan preferensi kerjamu. Asisten AI dan latihan wawancara memakainya."
-
-#: src/features/ats-checker/checker.tsx
-msgid "Your file"
-msgstr "File kamu"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."

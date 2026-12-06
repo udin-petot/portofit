@@ -16,7 +16,6 @@ import { Route as AuthRouteRouteImport } from "./routes/auth/route";
 import { Route as DashboardRouteRouteImport } from "./routes/dashboard/route";
 import { Route as UsernameSlugRouteImport } from "./routes/$username/$slug";
 import { Route as HomeIndexRouteImport } from "./routes/_home/index";
-import { Route as HomeAtsCheckerRouteImport } from "./routes/_home/ats-checker";
 import { Route as HomeBantuanRouteImport } from "./routes/_home/bantuan";
 import { Route as HomeHargaRouteImport } from "./routes/_home/harga";
 import { Route as HomeLisensiRouteImport } from "./routes/_home/lisensi";
@@ -109,11 +108,6 @@ const UsernameSlugRoute = UsernameSlugRouteImport.update({
 const HomeIndexRoute = HomeIndexRouteImport.update({
   id: "/",
   path: "/",
-  getParentRoute: () => HomeRouteRoute,
-} as any);
-const HomeAtsCheckerRoute = HomeAtsCheckerRouteImport.update({
-  id: "/ats-checker",
-  path: "/ats-checker",
   getParentRoute: () => HomeRouteRoute,
 } as any);
 const HomeBantuanRoute = HomeBantuanRouteImport.update({
@@ -442,7 +436,6 @@ export interface FileRoutesByFullPath {
   "/dashboard/career": typeof DashboardCareerRouteRouteWithChildren;
   "/dashboard/settings": typeof DashboardSettingsRouteRouteWithChildren;
   "/$username/$slug": typeof UsernameSlugRoute;
-  "/ats-checker": typeof HomeAtsCheckerRoute;
   "/bantuan": typeof HomeBantuanRoute;
   "/harga": typeof HomeHargaRoute;
   "/lisensi": typeof HomeLisensiRoute;
@@ -503,7 +496,6 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   "/admin": typeof AdminRoute;
   "/$username/$slug": typeof UsernameSlugRoute;
-  "/ats-checker": typeof HomeAtsCheckerRoute;
   "/bantuan": typeof HomeBantuanRoute;
   "/harga": typeof HomeHargaRoute;
   "/lisensi": typeof HomeLisensiRoute;
@@ -572,7 +564,6 @@ export interface FileRoutesById {
   "/dashboard/career": typeof DashboardCareerRouteRouteWithChildren;
   "/dashboard/settings": typeof DashboardSettingsRouteRouteWithChildren;
   "/$username/$slug": typeof UsernameSlugRoute;
-  "/_home/ats-checker": typeof HomeAtsCheckerRoute;
   "/_home/bantuan": typeof HomeBantuanRoute;
   "/_home/harga": typeof HomeHargaRoute;
   "/_home/lisensi": typeof HomeLisensiRoute;
@@ -643,7 +634,6 @@ export interface FileRouteTypes {
     | "/dashboard/career"
     | "/dashboard/settings"
     | "/$username/$slug"
-    | "/ats-checker"
     | "/bantuan"
     | "/harga"
     | "/lisensi"
@@ -704,7 +694,6 @@ export interface FileRouteTypes {
   to:
     | "/admin"
     | "/$username/$slug"
-    | "/ats-checker"
     | "/bantuan"
     | "/harga"
     | "/lisensi"
@@ -772,7 +761,6 @@ export interface FileRouteTypes {
     | "/dashboard/career"
     | "/dashboard/settings"
     | "/$username/$slug"
-    | "/_home/ats-checker"
     | "/_home/bantuan"
     | "/_home/harga"
     | "/_home/lisensi"
@@ -893,13 +881,6 @@ declare module "@tanstack/react-router" {
       path: "/";
       fullPath: "/";
       preLoaderRoute: typeof HomeIndexRouteImport;
-      parentRoute: typeof HomeRouteRoute;
-    };
-    "/_home/ats-checker": {
-      id: "/_home/ats-checker";
-      path: "/ats-checker";
-      fullPath: "/ats-checker";
-      preLoaderRoute: typeof HomeAtsCheckerRouteImport;
       parentRoute: typeof HomeRouteRoute;
     };
     "/_home/bantuan": {
@@ -1319,7 +1300,6 @@ declare module "@tanstack/react-router" {
 }
 
 interface HomeRouteRouteChildren {
-  HomeAtsCheckerRoute: typeof HomeAtsCheckerRoute;
   HomeBantuanRoute: typeof HomeBantuanRoute;
   HomeHargaRoute: typeof HomeHargaRoute;
   HomeLisensiRoute: typeof HomeLisensiRoute;
@@ -1330,7 +1310,6 @@ interface HomeRouteRouteChildren {
 }
 
 const HomeRouteRouteChildren: HomeRouteRouteChildren = {
-  HomeAtsCheckerRoute: HomeAtsCheckerRoute,
   HomeBantuanRoute: HomeBantuanRoute,
   HomeHargaRoute: HomeHargaRoute,
   HomeLisensiRoute: HomeLisensiRoute,

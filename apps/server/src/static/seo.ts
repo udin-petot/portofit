@@ -37,17 +37,7 @@ export function handleRobots(options?: StaticSeoOptions) {
 }
 
 // The indexable pages; everything else is the signed-in app or a public resume, both served noindex.
-const sitemapPaths = [
-	"/",
-	"/harga",
-	"/templates",
-	"/ats-checker",
-	"/bantuan",
-	"/syarat",
-	"/privasi",
-	"/refund",
-	"/lisensi",
-];
+const sitemapPaths = ["/", "/harga", "/templates", "/bantuan", "/syarat", "/privasi", "/refund", "/lisensi"];
 
 export function handleSitemap(options?: StaticSeoOptions) {
 	const baseUrl = appUrl();
@@ -84,7 +74,6 @@ export function handleLlms(options?: StaticSeoOptions) {
 		"## Product",
 		"",
 		`- [Homepage](${baseUrl}/): what PortoFit does, with answers to common questions.`,
-		`- [ATS checker](${baseUrl}/ats-checker): a free tool that shows the text applicant tracking systems extract from a resume PDF and what to fix. It runs in the browser; the file is never uploaded.`,
 		`- [Get started](${baseUrl}/dashboard): create an account and a first resume.`,
 		"",
 		"## Facts",

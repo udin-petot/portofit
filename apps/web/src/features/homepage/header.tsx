@@ -23,7 +23,6 @@ const getPageLinks = () =>
 	[
 		{ href: "/templates", label: t`Templates`, icon: "squares-four" },
 		{ href: "/harga", label: t`Pricing`, icon: "tag" },
-		{ href: "/ats-checker", label: t`ATS checker`, icon: "list-magnifying-glass" },
 	] satisfies { href: string; label: string; icon: IconName }[];
 
 export function LandingHeader() {

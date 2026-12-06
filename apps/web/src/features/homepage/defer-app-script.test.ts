@@ -8,8 +8,8 @@ const shell = [
 ].join("\n");
 
 describe("appLoadTrigger", () => {
-	it.each(["harga", "ats-checker"])("starts the app once %s has loaded, since its content needs it", (page) => {
-		expect(appLoadTrigger(page)).toBe("load");
+	it("starts the app once the pricing page has loaded, since its prices need it", () => {
+		expect(appLoadTrigger("harga")).toBe("load");
 	});
 
 	it.each(["home", "templates", "bantuan", "syarat", "privasi", "refund", "lisensi"])(

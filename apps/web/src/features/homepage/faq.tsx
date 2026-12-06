@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { Link } from "@tanstack/react-router";
 import { cn } from "@reactive-resume/utils/style";
 import { SCENE } from "./scroll";
 import { Doodle, labelClass } from "./ui";
@@ -12,7 +11,7 @@ type Question = {
 	question: string;
 	/** Plain text: it is also the structured data's answer, which has to match what the page shows. */
 	answer: string;
-	link?: { label: string } & ({ href: string } | { to: "/ats-checker" });
+	link?: { label: string; href: string };
 };
 
 function useQuestions(): Question[] {
@@ -41,8 +40,7 @@ function useQuestions(): Question[] {
 		{
 			id: "ats",
 			question: t`Will my resume get past applicant tracking systems?`,
-			answer: t`Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. To test any PDF, including one made elsewhere, the free ATS checker shows the text software extracts and what to fix.`,
-			link: { label: t`Try the ATS checker`, to: "/ats-checker" },
+			answer: t`Every template exports a text-based PDF with the words in reading order, which is what applicant tracking systems (ATS) need to parse a resume. In the editor, Check shows the text software extracts from yours and what to fix.`,
 		},
 		{
 			id: "import",
@@ -126,16 +124,11 @@ function FaqItem({ item, index }: FaqItemProps) {
 					style={{ "--tilt": `${index % 2 === 0 ? -0.5 : 0.4}deg` } as CSSProperties}
 				>
 					<p className="font-display text-[clamp(17px,1.3vw,20px)] leading-normal text-pretty">{item.answer}</p>
-					{item.link &&
-						("to" in item.link ? (
-							<Link to={item.link.to} className={linkClass}>
-								{item.link.label} <span aria-hidden="true">→</span>
-							</Link>
-						) : (
-							<a href={item.link.href} className={linkClass}>
-								{item.link.label} <span aria-hidden="true">→</span>
-							</a>
-						))}
+					{item.link && (
+						<a href={item.link.href} className={linkClass}>
+							{item.link.label} <span aria-hidden="true">→</span>
+						</a>
+					)}
 				</div>
 			</div>
 		</details>

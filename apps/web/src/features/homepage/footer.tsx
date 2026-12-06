@@ -10,10 +10,10 @@ import { labelClass } from "./ui";
 const licenseUrl = "/lisensi";
 const linkClass = "text-ink transition-colors hover:text-accent-text max-sm:flex max-sm:min-h-11 max-sm:items-center";
 
-type FooterLink = { label: string; href: string } | { label: string; to: "/ats-checker" | "/dashboard" };
+type FooterLink = { label: string; href: string } | { label: string; to: "/dashboard" };
 
 /**
- * Three groups of four to five links. There used to be four groups holding five, one, one and six links, so two
+ * Three groups of two to four links. There used to be four groups holding five, one, one and six links, so two
  * columns existed for a single row and the grid stretched them to the height of their neighbour.
  */
 const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
@@ -24,7 +24,6 @@ const getColumns = (): { id: string; title: string; links: FooterLink[] }[] => [
 			{ label: t`Pricing`, href: "/harga" },
 			{ label: t`Templates`, href: "/templates" },
 			{ label: t`Features`, href: "#tailor" },
-			{ label: t`ATS checker`, to: "/ats-checker" },
 			{ label: t`Get started`, to: "/dashboard" },
 		],
 	},

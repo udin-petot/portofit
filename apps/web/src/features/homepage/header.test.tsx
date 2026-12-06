@@ -104,7 +104,6 @@ describe("LandingHeader menu", () => {
 		expect(links).toEqual([
 			["Templates", "/templates"],
 			["Pricing", "/harga"],
-			["ATS checker", "/ats-checker"],
 			["Sign in", "/auth/login"],
 		]);
 	});
