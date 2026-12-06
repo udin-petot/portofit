@@ -36,12 +36,17 @@ for (const viewport of [
 
 		test("leaves no empty block after the accepted line", async ({ page }) => {
 			await page.goto("/");
-			const scene = page.locator("#write");
-			await scene.scrollIntoViewIfNeeded();
+			// The landing page starts the app on a first interaction or after a delay, and the scene's page and comment
+			// only render once it runs. Measure the app's layout, not the static page before it.
+			await expect(page.locator("html.js-live")).toHaveCount(1, { timeout: 15_000 });
 
-			const gap = async () =>
-				scene.evaluate((section) => {
-					const [lines, research] = [section.querySelector("ul"), section.querySelector("ul.list-disc")];
+			// The scene mounts once it is near the viewport, and the app may still replace the page's markup after it
+			// starts. Each check finds the scene afresh, scrolls to it, then measures.
+			const gap = () =>
+				page.evaluate(() => {
+					const section = document.querySelector("#write");
+					section?.scrollIntoView({ block: "start" });
+					const [lines, research] = [section?.querySelector("ul"), section?.querySelector("ul.list-disc")];
 					const comment = lines?.nextElementSibling;
 					const chip = comment?.lastElementChild;
 					if (!lines || !research || !chip) return Number.NaN;
