@@ -45,6 +45,37 @@ describe("career system prompt", () => {
 		expect(careerSystemPromptTemplate).not.toContain("jangan menyebut dirimu sebagai AI atau model");
 	});
 
+	// Decided 2026-12-06: a second eval (12 questions, twice each) still read as machine-written: 10 of 24 answers closed
+	// with an offer wrapped in a question ("Biar aku bantu susun…"), numbered lists carried bold labels, paragraphs opened
+	// with "Kuncinya:" or "Yang perlu dihindari:", "bukan X, tapi Y" came in almost every long answer, drafts opened with
+	// "Berikut", casual answers used semicolons, and "Kamu AI ya?" got a list of capabilities.
+	it("names the offer closers it must not write, so a question can't carry one", () => {
+		expect(careerSystemPromptTemplate).toContain("Biar aku bantu");
+		expect(careerSystemPromptTemplate).toContain("nanti aku bantu");
+		expect(careerSystemPromptTemplate).toMatch(/tanpa alasan atau tawaran sesudahnya/);
+		// After the first fix 5 of 24 answers still tacked "nanti aku bantu …" after the question, so the prompt ends the
+		// style rules with a check of the last sentence.
+		expect(careerSystemPromptTemplate).toMatch(/Sebelum selesai, baca kalimat terakhirmu/);
+		expect(careerSystemPromptTemplate).toMatch(/tidak menjelaskan kenapa kamu bertanya/);
+	});
+
+	it("rules out the list and label habits", () => {
+		expect(careerSystemPromptTemplate).toMatch(/tanpa label tebal/);
+		expect(careerSystemPromptTemplate).toMatch(/Jangan membuka paragraf dengan label/);
+		expect(careerSystemPromptTemplate).toMatch(/"Berikut"/);
+	});
+
+	it("limits the 'bukan X, tapi Y' turn and semicolons, and has none of its own", () => {
+		expect(careerSystemPromptTemplate).toMatch(/bukan X, tapi Y/);
+		expect(careerSystemPromptTemplate).toMatch(/Tanpa titik koma/);
+		// The model copies the prompt's own punctuation, so the prompt writes none.
+		expect(careerSystemPromptTemplate).not.toContain(";");
+	});
+
+	it("answers 'are you an AI' in one sentence without a capability list", () => {
+		expect(careerSystemPromptTemplate).toMatch(/Kalau ditanya apakah kamu AI, jawab iya dalam satu kalimat/);
+	});
+
 	it("keeps the safety rules", () => {
 		for (const rule of [
 			"Jangan mengarang angka, peran, tanggal, kualifikasi, atau pencapaian.",
