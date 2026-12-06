@@ -3,7 +3,9 @@
  *
  * Marketing pages keep the React app out of the first load. The landing page waits for the first interaction or
  * eight seconds: a small vanilla engine drives its scroll story, and hydrating the 64-route app before that cost ~3 s
- * of blocking time on a throttled phone; the prerendered page itself scores in the 90s.
+ * of blocking time on a throttled phone; the prerendered page itself scores in the 90s. The first scroll counts as an
+ * interaction: the heavier scenes only render once the app runs, and a desktop visitor who scrolls with the wheel or
+ * trackpad never taps, so they reached those scenes empty for up to eight seconds.
  *
  * Pages whose content only exists once the app runs cannot wait that long. Prices come from the server, and the ATS
  * checker's buttons do nothing in static HTML, so a visitor who only scrolled saw "Loading plans…" for eight seconds
@@ -33,6 +35,6 @@ export function deferAppScript(html: string, trigger: AppLoadTrigger = "interact
 		.replace(
 			/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
 			(_match, src: string) =>
-				`<script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});${start}})()</script>`,
+				`<script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("scroll",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});${start}})()</script>`,
 		);
 }
