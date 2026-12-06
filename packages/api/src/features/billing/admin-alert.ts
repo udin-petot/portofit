@@ -211,7 +211,10 @@ export async function sendAdminAlerts(now: Date = new Date(), deps?: AdminAlertD
 			send: async (message) => {
 				const { url, init } = buildAlertRequest(config, message);
 				const response = await fetch(url, { ...init, signal: AbortSignal.timeout(15_000) });
-				if (!response.ok) throw new Error(`${config.channel === "telegram" ? "telegram" : config.provider} membalas ${response.status}`);
+				if (!response.ok)
+					throw new Error(
+						`${config.channel === "telegram" ? "telegram" : config.provider} membalas ${response.status}`,
+					);
 			},
 			markSent: async (id, at) => {
 				await db

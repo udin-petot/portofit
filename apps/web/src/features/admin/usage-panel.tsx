@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Icon, type IconName } from "@reactive-resume/ui/components/icon";
 import { SegmentedControl, SegmentedControlItem } from "@reactive-resume/ui/components/segmented-control";
 import { Skeleton } from "@reactive-resume/ui/components/skeleton";
@@ -31,7 +31,6 @@ export function UsagePanel() {
 	const busiestShare = busiest && data && data.total > 0 ? Math.round((busiest.count / data.total) * 100) : 0;
 	const perDay = data && data.daily.length > 0 ? Math.round((data.total / data.daily.length) * 10) / 10 : 0;
 
-
 	return (
 		<div className="grid gap-4">
 			<div className="flex flex-wrap items-center justify-between gap-3">
@@ -56,7 +55,13 @@ export function UsagePanel() {
 			</div>
 
 			<section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" aria-label="Ringkasan pemakaian">
-				<UsageCard label="Total pemakaian" value={String(data?.total ?? 0)} hint="seluruh fitur" icon="chart-line-up" loading={isLoading} />
+				<UsageCard
+					label="Total pemakaian"
+					value={String(data?.total ?? 0)}
+					hint="seluruh fitur"
+					icon="chart-line-up"
+					loading={isLoading}
+				/>
 				<UsageCard
 					label="Fitur terpakai"
 					value={`${used.length} dari ${features.length}`}
@@ -99,7 +104,10 @@ export function UsagePanel() {
 				) : (
 					<ul className="divide-y divide-line">
 						{used.map((feature) => (
-							<li key={feature.feature} className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+							<li
+								key={feature.feature}
+								className="grid gap-2 px-4 py-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center"
+							>
 								<div className="min-w-0">
 									<p className="truncate text-sm text-ink">{feature.label}</p>
 									<p className="text-[11px] tracking-[0.08em] text-ink-3 uppercase">{feature.group}</p>
@@ -113,8 +121,8 @@ export function UsagePanel() {
 											style={{ width: `${Math.max(2, Math.round(feature.share * 100))}%` }}
 										/>
 									</div>
-									<span className="w-12 text-end text-sm tabular-nums text-ink">{feature.count}</span>
-									<span className="w-12 text-end text-xs tabular-nums text-ink-3">
+									<span className="w-12 text-end text-sm text-ink tabular-nums">{feature.count}</span>
+									<span className="w-12 text-end text-xs text-ink-3 tabular-nums">
 										{Math.round(feature.share * 100)}%
 									</span>
 								</div>
@@ -138,11 +146,11 @@ export function UsagePanel() {
 				) : (data?.daily.length ?? 0) === 0 ? (
 					<p className="px-4 py-8 text-center text-sm text-ink-3">Belum ada catatan harian.</p>
 				) : (
-					<ul className="max-h-80 overflow-y-auto divide-y divide-line">
+					<ul className="max-h-80 divide-y divide-line overflow-y-auto">
 						{[...(data?.daily ?? [])].reverse().map((day) => (
 							<li key={day.date} className="flex items-center justify-between gap-3 px-4 py-2 text-sm">
-								<span className="tabular-nums text-ink-2">{formatDay(day.date)}</span>
-								<span className="tabular-nums text-ink">{day.count}</span>
+								<span className="text-ink-2 tabular-nums">{formatDay(day.date)}</span>
+								<span className="text-ink tabular-nums">{day.count}</span>
 							</li>
 						))}
 					</ul>

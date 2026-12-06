@@ -4,9 +4,9 @@ import { protectedProcedure } from "../../context";
 import { coverLetterDto } from "../../dto/cover-letter";
 import { aiRequestRateLimit, resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { paginate } from "../../pagination";
+import { recordUsage } from "../usage/record";
 import { draftLetterBody } from "./draft";
 import { coverLetterService } from "./service";
-import { recordUsage } from "../usage/record";
 import { deleteLetterVersion, getLetterVersion, listLetterVersions, renameLetterVersion } from "./versions";
 
 export const coverLettersRouter = {

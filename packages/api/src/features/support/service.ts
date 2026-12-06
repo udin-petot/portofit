@@ -1,11 +1,11 @@
 import { ORPCError } from "@orpc/server";
-import { and, asc, eq } from "drizzle-orm";
 import { generateText } from "ai";
+import { and, asc, eq } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
 import { supportConversation, supportMessage } from "@reactive-resume/db/schema";
 import { SUPPORT_FAQ, SUPPORT_WHATSAPP_NUMBER } from "@reactive-resume/utils/support-faq";
-import { getModelWithFallback } from "../ai/service";
 import { aiProvidersService } from "../ai-providers/service";
+import { getModelWithFallback } from "../ai/service";
 import { billingService } from "../billing/service";
 import { enforceSupportGuard } from "./guard";
 import { buildEscalationText, isConversationFull } from "./policy";

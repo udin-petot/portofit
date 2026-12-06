@@ -125,7 +125,13 @@ function csvCell(value: string | number | null | undefined) {
 }
 
 export const financeService = {
-	async list(input: { role?: string | null | undefined; from?: Date | undefined; to?: Date | undefined; kind?: FinanceKind | undefined; limit?: number | undefined }) {
+	async list(input: {
+		role?: string | null | undefined;
+		from?: Date | undefined;
+		to?: Date | undefined;
+		kind?: FinanceKind | undefined;
+		limit?: number | undefined;
+	}) {
 		assertAdmin(input.role);
 		const entries = await collectEntries({ from: input.from, to: input.to });
 		const filtered = input.kind ? entries.filter((entry) => entry.kind === input.kind) : entries;

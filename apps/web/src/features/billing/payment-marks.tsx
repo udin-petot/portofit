@@ -1,14 +1,18 @@
 import type { ReactNode } from "react";
 import { cn } from "@reactive-resume/utils/style";
 
-function MarkShell({ tone, className, children }: { tone: string; className?: string | undefined; children: ReactNode }) {
+function MarkShell({
+	tone,
+	className,
+	children,
+}: {
+	tone: string;
+	className?: string | undefined;
+	children: ReactNode;
+}) {
 	return (
 		<span
-			className={cn(
-				"grid size-[88px] animate-mark-settle place-items-center rounded-full sm:size-24",
-				tone,
-				className,
-			)}
+			className={cn("animate-mark-settle grid size-[88px] place-items-center rounded-full sm:size-24", tone, className)}
 		>
 			{children}
 		</span>

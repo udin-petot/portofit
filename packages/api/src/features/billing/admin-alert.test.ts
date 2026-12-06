@@ -1,5 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { buildAlertRequest, buildWhatsAppRequest, formatAdminAlert, normalizePhone, sendAdminAlerts } from "./admin-alert";
+import {
+	buildAlertRequest,
+	buildWhatsAppRequest,
+	formatAdminAlert,
+	normalizePhone,
+	sendAdminAlerts,
+} from "./admin-alert";
 
 const order = {
 	email: "bagus@example.invalid",
@@ -47,10 +53,7 @@ describe("buildWhatsAppRequest", () => {
 	});
 
 	it("memakai Graph API untuk Meta dengan nomor telepon di badan", () => {
-		const request = buildWhatsAppRequest(
-			{ provider: "meta", to: "62812", token: "rahasia", phoneId: "1234" },
-			"halo",
-		);
+		const request = buildWhatsAppRequest({ provider: "meta", to: "62812", token: "rahasia", phoneId: "1234" }, "halo");
 
 		expect(request.url).toBe("https://graph.facebook.com/v21.0/1234/messages");
 		const body = JSON.parse(String(request.init.body));

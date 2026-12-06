@@ -4,10 +4,10 @@ import { resumeDto } from "../../dto/resume";
 import { resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { paginate } from "../../pagination";
 import { documentsService } from "../documents/service";
+import { recordUsage } from "../usage/record";
 import { createResumeData } from "./initial-data";
 import { parseStoredResumeData } from "./resume-data-validation";
 import { resumeService } from "./service";
-import { recordUsage } from "../usage/record";
 
 export const crudRouter = {
 	list: protectedProcedure

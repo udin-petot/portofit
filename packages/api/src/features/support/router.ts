@@ -58,7 +58,5 @@ export const supportRouter = {
 		})
 		.input(z.object({}).optional())
 		.output(supportDto.escalate.output)
-		.handler(({ context }) =>
-			supportService.escalate({ userId: context.user.id, identity: identity(context) }),
-		),
+		.handler(({ context }) => supportService.escalate({ userId: context.user.id, identity: identity(context) })),
 };

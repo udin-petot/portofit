@@ -1,5 +1,5 @@
-import { describe, expect, it, vi } from "vitest";
 import type { billingOrder } from "@reactive-resume/db/schema";
+import { describe, expect, it, vi } from "vitest";
 
 const nextInvoiceNumber = vi.fn();
 
@@ -51,7 +51,11 @@ describe("issueInvoice", () => {
 			select: () => ({ from: () => ({ where: () => ({ limit: async () => [existing] }) }) }),
 		};
 
-		const result = await issueInvoice(tx as never, { order, customer: { name: "Bagus", email: "a@b.c" }, balanceAfter: 4 });
+		const result = await issueInvoice(tx as never, {
+			order,
+			customer: { name: "Bagus", email: "a@b.c" },
+			balanceAfter: 4,
+		});
 
 		expect(result).toBe(existing);
 		expect(nextInvoiceNumber).not.toHaveBeenCalled();

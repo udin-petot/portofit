@@ -76,7 +76,10 @@ export const HumanistPage = ({ page, pageSize, pageMinHeightStyle, showHeader, p
 			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} colors={colors}>
 				{showHeader && <Header styles={styles} />}
 
-				<SemanticRegionView region="main" style={composeStyles(styles.body, styles.sections, { rowGap: metrics.sectionGap })}>
+				<SemanticRegionView
+					region="main"
+					style={composeStyles(styles.body, styles.sections, { rowGap: metrics.sectionGap })}
+				>
 					{sections.map((section) => (
 						<Section key={section} section={section} placement="main" />
 					))}
@@ -99,10 +102,23 @@ const Header = ({ styles }: HumanistHeaderProps) => {
 				<SemanticContactListView style={styles.bandContactList}>
 					<EmailContactItem email={basics.email} style={styles.bandContactItem} textStyle={styles.bandContactText} />
 					<PhoneContactItem phone={basics.phone} style={styles.bandContactItem} textStyle={styles.bandContactText} />
-					<LocationContactItem location={basics.location} style={styles.bandContactItem} textStyle={styles.bandContactText} />
-					<WebsiteContactItem website={basics.website} style={styles.bandContactItem} textStyle={styles.bandContactText} />
+					<LocationContactItem
+						location={basics.location}
+						style={styles.bandContactItem}
+						textStyle={styles.bandContactText}
+					/>
+					<WebsiteContactItem
+						website={basics.website}
+						style={styles.bandContactItem}
+						textStyle={styles.bandContactText}
+					/>
 					{basics.customFields.map((field) => (
-						<CustomFieldContactItem key={field.id} field={field} style={styles.bandContactItem} textStyle={styles.bandContactText} />
+						<CustomFieldContactItem
+							key={field.id}
+							field={field}
+							style={styles.bandContactItem}
+							textStyle={styles.bandContactText}
+						/>
 					))}
 				</SemanticContactListView>
 			</View>

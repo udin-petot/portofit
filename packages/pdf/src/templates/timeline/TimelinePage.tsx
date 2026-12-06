@@ -1,6 +1,11 @@
 import type { TemplatePageProps } from "../../document";
 import type { Style } from "../../forme/style-types";
-import type { TemplateColorRoles, TemplateFeatureStyleSlots, TemplateFeatures, TemplateStyleSlots } from "../shared/types";
+import type {
+	TemplateColorRoles,
+	TemplateFeatureStyleSlots,
+	TemplateFeatures,
+	TemplateStyleSlots,
+} from "../shared/types";
 import { useMemo } from "react";
 import { Page, StyleSheet, View } from "#react-pdf-renderer";
 import { useRender } from "../../context";
@@ -75,7 +80,13 @@ export const TimelinePage = ({ page, pageSize, pageMinHeightStyle, showHeader, p
 			size={semanticPageSize ?? pageSize}
 			style={composeStyles(styles.page, pageMinHeightStyle, semanticPageStyle)}
 		>
-			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} featureStyles={featureStyles} colors={colors} features={timelineFeatures}>
+			<TemplateProvider
+				pageNodeKey={pageNodeKey}
+				styles={styles}
+				featureStyles={featureStyles}
+				colors={colors}
+				features={timelineFeatures}
+			>
 				{showHeader && <Header styles={styles} />}
 
 				<SemanticRegionView region="main" style={composeStyles(styles.sections, { rowGap: metrics.sectionGap })}>
@@ -108,7 +119,12 @@ const Header = ({ styles }: TimelineHeaderProps) => {
 				<LocationContactItem location={basics.location} style={styles.contactItem} textStyle={styles.contactText} />
 				<WebsiteContactItem website={basics.website} style={styles.contactItem} textStyle={styles.contactText} />
 				{basics.customFields.map((field) => (
-					<CustomFieldContactItem key={field.id} field={field} style={styles.contactItem} textStyle={styles.contactText} />
+					<CustomFieldContactItem
+						key={field.id}
+						field={field}
+						style={styles.contactItem}
+						textStyle={styles.contactText}
+					/>
 				))}
 			</SemanticContactListView>
 

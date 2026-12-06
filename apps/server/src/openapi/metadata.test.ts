@@ -66,9 +66,7 @@ describe("handleApiCatalog", () => {
 		const catalog = await response.json();
 
 		expect(response.headers.get("Content-Type")).toContain("application/linkset+json");
-		expect(catalog.linkset.map((link: { anchor: string }) => link.anchor)).toEqual([
-			"https://rxresu.me/api/openapi",
-		]);
+		expect(catalog.linkset.map((link: { anchor: string }) => link.anchor)).toEqual(["https://rxresu.me/api/openapi"]);
 		expect(catalog.linkset[0]["service-desc"][0].href).toBe("https://rxresu.me/openapi.json");
 		expect(await handleApiCatalog({ head: true }).text()).toBe("");
 	});

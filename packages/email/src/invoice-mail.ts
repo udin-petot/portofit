@@ -16,7 +16,17 @@ export type SendInvoiceEmailInput = {
 };
 
 /** Dipakai antrean di paket api, yang tidak membawa React sendiri. */
-export async function sendInvoiceEmail({ to, name, number, total, url, detail, method, paidAt, pdf }: SendInvoiceEmailInput): Promise<void> {
+export async function sendInvoiceEmail({
+	to,
+	name,
+	number,
+	total,
+	url,
+	detail,
+	method,
+	paidAt,
+	pdf,
+}: SendInvoiceEmailInput): Promise<void> {
 	await sendEmail({
 		to,
 		subject: `Invoice ${number} dari PortoFit`,

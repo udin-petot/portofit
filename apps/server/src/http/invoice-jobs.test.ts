@@ -18,7 +18,9 @@ describe("invoice mailer authentication", () => {
 	it("menyembunyikan rute kalau secret belum diatur", async () => {
 		mocks.env.CRON_SECRET = undefined;
 		const { handleInvoiceJobs } = await import("./invoice-jobs");
-		const response = await handleInvoiceJobs(new Request("http://localhost:3000/api/cron/invoice-mailer", { method: "POST" }));
+		const response = await handleInvoiceJobs(
+			new Request("http://localhost:3000/api/cron/invoice-mailer", { method: "POST" }),
+		);
 
 		expect(response.status).toBe(404);
 		expect(mocks.run).not.toHaveBeenCalled();

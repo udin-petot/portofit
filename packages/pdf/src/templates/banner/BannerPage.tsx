@@ -2,11 +2,11 @@ import type { TemplatePageProps } from "../../document";
 import type { Style } from "../../forme/style-types";
 import type { TemplateColorRoles, TemplateStyleSlots } from "../shared/types";
 import { useMemo } from "react";
+import { isDarkColor } from "@reactive-resume/utils/color";
 import { Page, StyleSheet, View } from "#react-pdf-renderer";
 import { useRender } from "../../context";
 import { useRenderedSectionIds, useResolvedNode } from "../../semantic/context";
 import { semanticNodeKeys } from "../../semantic/node-keys";
-import { isDarkColor } from "@reactive-resume/utils/color";
 import {
 	CustomFieldContactItem,
 	EmailContactItem,
@@ -74,7 +74,10 @@ export const BannerPage = ({ page, pageSize, pageMinHeightStyle, showHeader, pag
 			<TemplateProvider pageNodeKey={pageNodeKey} styles={styles} colors={colors}>
 				{showHeader && <Header styles={styles} />}
 
-				<SemanticRegionView region="main" style={composeStyles(styles.body, styles.sections, { rowGap: metrics.sectionGap })}>
+				<SemanticRegionView
+					region="main"
+					style={composeStyles(styles.body, styles.sections, { rowGap: metrics.sectionGap })}
+				>
 					{sections.map((section) => (
 						<Section key={section} section={section} placement="main" />
 					))}
@@ -101,10 +104,23 @@ const Header = ({ styles }: BannerHeaderProps) => {
 			<SemanticContactListView style={styles.bandContactList}>
 				<EmailContactItem email={basics.email} style={styles.bandContactItem} textStyle={styles.bandContactText} />
 				<PhoneContactItem phone={basics.phone} style={styles.bandContactItem} textStyle={styles.bandContactText} />
-				<LocationContactItem location={basics.location} style={styles.bandContactItem} textStyle={styles.bandContactText} />
-				<WebsiteContactItem website={basics.website} style={styles.bandContactItem} textStyle={styles.bandContactText} />
+				<LocationContactItem
+					location={basics.location}
+					style={styles.bandContactItem}
+					textStyle={styles.bandContactText}
+				/>
+				<WebsiteContactItem
+					website={basics.website}
+					style={styles.bandContactItem}
+					textStyle={styles.bandContactText}
+				/>
 				{basics.customFields.map((field) => (
-					<CustomFieldContactItem key={field.id} field={field} style={styles.bandContactItem} textStyle={styles.bandContactText} />
+					<CustomFieldContactItem
+						key={field.id}
+						field={field}
+						style={styles.bandContactItem}
+						textStyle={styles.bandContactText}
+					/>
 				))}
 			</SemanticContactListView>
 		</SemanticHeaderView>

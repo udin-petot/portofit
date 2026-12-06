@@ -1,17 +1,5 @@
 import * as React from "react";
-import {
-	Body,
-	Button,
-	Column,
-	Container,
-	Head,
-	Html,
-	Preview,
-	Row,
-	Section,
-	Tailwind,
-	Text,
-} from "react-email";
+import { Body, Button, Column, Container, Head, Html, Preview, Row, Section, Tailwind, Text } from "react-email";
 
 void React;
 
@@ -72,11 +60,11 @@ export function InvoiceEmail({ name, number, total, url, detail, paidAt, method 
 							<Row>
 								<Column>
 									<Text className="m-0 text-sm font-bold tracking-[0.16em] text-ink">PORTOFIT</Text>
-									<Text className="m-0 mt-1 text-[11px] text-muted">www.portofit.tech</Text>
+									<Text className="text-muted m-0 mt-1 text-[11px]">www.portofit.tech</Text>
 								</Column>
 								<Column align="right">
 									<Text className="m-0 text-[22px] font-bold tracking-[0.14em] text-ink">INVOICE</Text>
-									<Text className="m-0 mt-1 text-xs text-muted">{number}</Text>
+									<Text className="text-muted m-0 mt-1 text-xs">{number}</Text>
 								</Column>
 							</Row>
 						</Section>
@@ -84,21 +72,20 @@ export function InvoiceEmail({ name, number, total, url, detail, paidAt, method 
 						<Section className="px-8 pt-6">
 							<Row>
 								<Column>
-									<Text className="m-0 text-[10px] uppercase tracking-[0.14em] text-muted">Ditagihkan kepada</Text>
+									<Text className="text-muted m-0 text-[10px] tracking-[0.14em] uppercase">Ditagihkan kepada</Text>
 									<Text className="m-0 mt-1 text-sm font-semibold text-ink">{name}</Text>
 								</Column>
 								<Column align="right">
-									<Section className="rounded-full bg-accentSoft px-3 py-1">
-										<Text className="m-0 text-[10px] font-bold tracking-[0.14em] text-accentText">LUNAS</Text>
+									<Section className="bg-accentSoft rounded-full px-3 py-1">
+										<Text className="text-accentText m-0 text-[10px] font-bold tracking-[0.14em]">LUNAS</Text>
 									</Section>
 								</Column>
 							</Row>
 						</Section>
 
 						<Section className="px-8 pt-6">
-							<Text className="m-0 text-sm leading-6 text-muted">
-								Halo {name}, pembayaranmu sudah kami terima. Invoice lengkapnya kami lampirkan sebagai PDF di email
-								ini.
+							<Text className="text-muted m-0 text-sm leading-6">
+								Halo {name}, pembayaranmu sudah kami terima. Invoice lengkapnya kami lampirkan sebagai PDF di email ini.
 							</Text>
 						</Section>
 
@@ -107,7 +94,7 @@ export function InvoiceEmail({ name, number, total, url, detail, paidAt, method 
 								{rows.map((row) => (
 									<Row key={row.label} className="border-b border-solid border-line last:border-0">
 										<Column className="py-2">
-											<Text className="m-0 text-xs uppercase tracking-[0.1em] text-muted">{row.label}</Text>
+											<Text className="text-muted m-0 text-xs tracking-[0.1em] uppercase">{row.label}</Text>
 										</Column>
 										<Column align="right" className="py-2">
 											<Text className="m-0 text-xs font-medium text-ink">{row.value}</Text>
@@ -118,26 +105,26 @@ export function InvoiceEmail({ name, number, total, url, detail, paidAt, method 
 						)}
 
 						<Section className="mt-6 px-8">
-							<Row className="rounded-lg bg-accentSoft px-4 py-3">
+							<Row className="bg-accentSoft rounded-lg px-4 py-3">
 								<Column>
-									<Text className="m-0 text-[10px] font-bold uppercase tracking-[0.14em] text-accentText">
+									<Text className="text-accentText m-0 text-[10px] font-bold tracking-[0.14em] uppercase">
 										Total dibayar
 									</Text>
 								</Column>
 								<Column align="right">
-									<Text className="m-0 text-xl font-bold text-accentText">{total}</Text>
+									<Text className="text-accentText m-0 text-xl font-bold">{total}</Text>
 								</Column>
 							</Row>
 						</Section>
 
-						<Section className="px-8 pb-8 pt-6">
+						<Section className="px-8 pt-6 pb-8">
 							<Button
 								href={url}
 								className="rounded-lg bg-accent px-5 py-3 text-sm font-semibold text-white no-underline"
 							>
 								Buka transaksi
 							</Button>
-							<Text className="m-0 mt-6 text-[11px] leading-5 text-muted">
+							<Text className="text-muted m-0 mt-6 text-[11px] leading-5">
 								Invoice ini bukan faktur pajak. Simpan sebagai bukti pembayaran yang sah. Ada yang ingin ditanyakan?
 								Balas lewat menu Bantuan di dasbor, atau WhatsApp 081939948769.
 							</Text>

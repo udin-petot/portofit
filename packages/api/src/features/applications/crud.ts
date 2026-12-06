@@ -3,8 +3,8 @@ import { protectedProcedure } from "../../context";
 import { applicationDto } from "../../dto/application";
 import { resumeMutationRateLimit } from "../../middleware/rate-limit";
 import { paginate, paginationShape } from "../../pagination";
-import { applicationService } from "./service";
 import { recordUsage } from "../usage/record";
+import { applicationService } from "./service";
 
 export const crudRouter = {
 	list: protectedProcedure
@@ -241,7 +241,8 @@ export const crudRouter = {
 			tags: ["Applications"],
 			operationId: "trashApplication",
 			summary: "Move an application to the trash",
-			description: "Hides an application from lists and insights. It can be restored for 30 days. Requires authentication.",
+			description:
+				"Hides an application from lists and insights. It can be restored for 30 days. Requires authentication.",
 			successDescription: "The application was moved to the trash.",
 		})
 		.input(applicationDto.trash.input)
@@ -317,7 +318,8 @@ export const crudRouter = {
 			tags: ["Applications"],
 			operationId: "bulkTrashApplications",
 			summary: "Move multiple applications to the trash",
-			description: "Hides multiple applications from lists and insights. They can be restored for 30 days. Requires authentication.",
+			description:
+				"Hides multiple applications from lists and insights. They can be restored for 30 days. Requires authentication.",
 			successDescription: "The number of applications moved to the trash.",
 		})
 		.input(applicationDto.bulkTrash.input)

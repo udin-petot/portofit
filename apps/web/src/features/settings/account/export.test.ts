@@ -59,9 +59,7 @@ describe("buildAccountZip", () => {
 		expect(JSON.parse(strFromU8(files["billing/invoices.json"] as Uint8Array))).toEqual([
 			{ id: "invoice-1", number: "PF/2026/000028" },
 		]);
-		expect(JSON.parse(strFromU8(files["billing/ledger.json"] as Uint8Array))).toEqual([
-			{ id: "ledger-1", delta: 3 },
-		]);
+		expect(JSON.parse(strFromU8(files["billing/ledger.json"] as Uint8Array))).toEqual([{ id: "ledger-1", delta: 3 }]);
 	});
 	it("exports individual documents that the importer accepts", () => {
 		const files = unzipSync(

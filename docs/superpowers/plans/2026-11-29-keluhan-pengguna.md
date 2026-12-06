@@ -33,6 +33,7 @@
 ### Task 1: Panduan pembayaran manual
 
 **Files:**
+
 - Create: `apps/web/src/features/billing/payment-steps.tsx`
 - Create: `apps/web/src/features/billing/payment-steps.test.tsx`
 - Modify: `apps/web/src/features/billing/payment-dialog.tsx` (blok `waiting`, sekitar baris 187–254)
@@ -40,33 +41,34 @@
 - Modify: `apps/web/locales/id-ID.po`
 
 **Interfaces:**
+
 - Produces: `export function PaymentSteps(): ReactNode` — daftar bernomor tiga langkah, tanpa props.
 - Consumes: tidak ada.
 
 - [ ] **Step 1: Tulis tes yang gagal untuk `PaymentSteps`**
 
 ```tsx
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it } from "vitest";
 // apps/web/src/features/billing/payment-steps.test.tsx
 // @vitest-environment happy-dom
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
 import { PaymentSteps } from "./payment-steps";
 
 i18n.loadAndActivate({ locale: "id", messages: {} });
 
 describe("PaymentSteps", () => {
-	it("menyebut scan, simpan bukti, lalu unggah", () => {
-		render(
-			<I18nProvider i18n={i18n}>
-				<PaymentSteps />
-			</I18nProvider>,
-		);
-		expect(screen.getByText(/Scan QR di bawah/i)).toBeTruthy();
-		expect(screen.getByText(/simpan bukti bayar/i)).toBeTruthy();
-		expect(screen.getByText(/unggah buktinya/i)).toBeTruthy();
-	});
+  it("menyebut scan, simpan bukti, lalu unggah", () => {
+    render(
+      <I18nProvider i18n={i18n}>
+        <PaymentSteps />
+      </I18nProvider>,
+    );
+    expect(screen.getByText(/Scan QR di bawah/i)).toBeTruthy();
+    expect(screen.getByText(/simpan bukti bayar/i)).toBeTruthy();
+    expect(screen.getByText(/unggah buktinya/i)).toBeTruthy();
+  });
 });
 ```
 
@@ -123,6 +125,7 @@ git commit -m "feat(billing): urutkan langkah bayar manual dan jelaskan pemeriks
 ### Task 2: Verifikasi email wajib
 
 **Files:**
+
 - Modify: `packages/auth/src/config.ts` (sekitar baris 297–355)
 - Create: `apps/web/src/features/auth/components/check-email-panel.tsx`
 - Create: `apps/web/src/features/auth/components/check-email-panel.test.tsx`
@@ -133,6 +136,7 @@ git commit -m "feat(billing): urutkan langkah bayar manual dan jelaskan pemeriks
 - Modify: `apps/web/locales/id-ID.po`
 
 **Interfaces:**
+
 - Produces: `export function CheckEmailPanel({ email, onResend }: { email: string; onResend: () => Promise<void> }): ReactNode` — panel "Cek email" dengan tombol kirim ulang.
 - Consumes: `authClient.signUp.email`, `authClient.signIn.email`, `authClient.sendVerificationEmail` dari `@/libs/auth/client`.
 
@@ -148,29 +152,29 @@ Di `emailAndPassword`: `requireEmailVerification: true`. Di `emailVerification`:
 - [ ] **Step 2: Tulis tes yang gagal untuk `CheckEmailPanel`**
 
 ```tsx
+import { fireEvent, render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 // apps/web/src/features/auth/components/check-email-panel.test.tsx
 // @vitest-environment happy-dom
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import { fireEvent, render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
 import { CheckEmailPanel } from "./check-email-panel";
 
 i18n.loadAndActivate({ locale: "id", messages: {} });
 
 describe("CheckEmailPanel", () => {
-	it("menampilkan alamat dan memanggil kirim ulang", () => {
-		const onResend = vi.fn().mockResolvedValue(undefined);
-		render(
-			<I18nProvider i18n={i18n}>
-				<CheckEmailPanel email="a@b.c" onResend={onResend} />
-			</I18nProvider>,
-		);
-		expect(screen.getByText(/Cek email kamu/i)).toBeTruthy();
-		expect(screen.getByText(/a@b\.c/)).toBeTruthy();
-		fireEvent.click(screen.getByText(/Kirim ulang link/i));
-		expect(onResend).toHaveBeenCalledTimes(1);
-	});
+  it("menampilkan alamat dan memanggil kirim ulang", () => {
+    const onResend = vi.fn().mockResolvedValue(undefined);
+    render(
+      <I18nProvider i18n={i18n}>
+        <CheckEmailPanel email="a@b.c" onResend={onResend} />
+      </I18nProvider>,
+    );
+    expect(screen.getByText(/Cek email kamu/i)).toBeTruthy();
+    expect(screen.getByText(/a@b\.c/)).toBeTruthy();
+    fireEvent.click(screen.getByText(/Kirim ulang link/i));
+    expect(onResend).toHaveBeenCalledTimes(1);
+  });
 });
 ```
 
@@ -232,6 +236,7 @@ git commit -m "feat(auth): wajibkan verifikasi email sebelum masuk"
 ### Task 3: Preview template berbahasa Indonesia
 
 **Files:**
+
 - Create: `packages/pdf/scripts/render-previews.ts`
 - Modify: `packages/pdf/package.json` (script `previews`)
 - Modify: `apps/web/src/routes/templates/$.tsx` (baris 4 dan 59)
@@ -241,6 +246,7 @@ git commit -m "feat(auth): wajibkan verifikasi email sebelum masuk"
 - Test: `packages/pdf/src/preview-sample.test.ts` (baru)
 
 **Interfaces:**
+
 - Produces: `pnpm --filter @reactive-resume/pdf previews -- --out <dir>` menghasilkan 28 PDF.
 - Consumes: `indonesianSampleResumeData`, `renderResume(forme, { data, template, resolveSectionTitle })`, `section-title-catalog.json` locale `id-ID`.
 
@@ -252,9 +258,9 @@ import { describe, expect, it } from "vitest";
 import { indonesianSampleResumeData } from "@reactive-resume/schema/resume/sample-id";
 
 describe("preview sample", () => {
-	it("memakai locale Indonesia dan satu halaman", () => {
-		expect(indonesianSampleResumeData.metadata.page.locale).toBe("id-ID");
-	});
+  it("memakai locale Indonesia dan satu halaman", () => {
+    expect(indonesianSampleResumeData.metadata.page.locale).toBe("id-ID");
+  });
 });
 ```
 
@@ -269,7 +275,8 @@ Skrip membaca `templateSchema.options`, merender setiap template dengan `indones
 
 ```ts
 const idTitles = sectionTitleCatalog["id-ID"] ?? {};
-const resolveSectionTitle = (input) => idTitles[input.defaultEnglishTitle ?? ""] ?? input.defaultEnglishTitle ?? input.sectionId;
+const resolveSectionTitle = (input) =>
+  idTitles[input.defaultEnglishTitle ?? ""] ?? input.defaultEnglishTitle ?? input.sectionId;
 ```
 
 Tulis ke direktori `--out` (default `$TMPDIR/portofit-previews`). Jangan menulis ke repo pada langkah ini.
@@ -310,12 +317,14 @@ git commit -m "feat(templates): preview bahasa Indonesia dari sample yang sama d
 ### Task 4: Performa scroll beranda
 
 **Files:**
+
 - Modify: `apps/web/src/features/homepage/landing.css` (utility `header-taper` sekitar 309–318, `window-shadow` sekitar 321–333)
 - Modify: `apps/web/src/features/homepage/scroll.ts`
 - Create: `tooling/perf/scroll-probe.mjs`
 - Modify: `tooling/package.json` (script `perf:scroll`)
 
 **Interfaces:**
+
 - Produces: `node tooling/perf/scroll-probe.mjs <url>` mencetak `p50`, `p95`, `max` frame dan jumlah long task.
 - Consumes: tidak ada.
 
@@ -329,12 +338,12 @@ Di `landing.css`, tambah:
 
 ```css
 @media (max-width: 1023px) {
-	.window-shadow {
-		display: none;
-	}
-	.header-taper {
-		backdrop-filter: none;
-	}
+  .window-shadow {
+    display: none;
+  }
+  .header-taper {
+    backdrop-filter: none;
+  }
 }
 ```
 

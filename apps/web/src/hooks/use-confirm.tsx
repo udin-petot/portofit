@@ -58,32 +58,32 @@ export function ConfirmDialogProvider({ children }: { children: React.ReactNode 
 			{state.open && (
 				<AlertDialog open onOpenChange={(open) => !open && answer(null)}>
 					<AlertDialogContent>
-					<AlertDialogHeader>
-						<AlertDialogTitle>{state.title}</AlertDialogTitle>
-						<AlertDialogDescription className={cn(!state.description && "sr-only")}>
-							{state.description}
-						</AlertDialogDescription>
-					</AlertDialogHeader>
+						<AlertDialogHeader>
+							<AlertDialogTitle>{state.title}</AlertDialogTitle>
+							<AlertDialogDescription className={cn(!state.description && "sr-only")}>
+								{state.description}
+							</AlertDialogDescription>
+						</AlertDialogHeader>
 
-					{state.withInput && (
-						<Input
-							value={value}
-							aria-label={state.title}
-							onChange={(event) => setValue(event.target.value)}
-							onKeyDown={(event) => {
-								if (isImeComposing(event)) return;
-								if (event.key === "Enter") answer(value);
-							}}
-						/>
-					)}
+						{state.withInput && (
+							<Input
+								value={value}
+								aria-label={state.title}
+								onChange={(event) => setValue(event.target.value)}
+								onKeyDown={(event) => {
+									if (isImeComposing(event)) return;
+									if (event.key === "Enter") answer(value);
+								}}
+							/>
+						)}
 
-					<AlertDialogFooter>
-						<AlertDialogCancel onClick={() => answer(null)}>{state.cancelText ?? t`Cancel`}</AlertDialogCancel>
-						<AlertDialogAction onClick={() => answer(state.withInput ? value : "")}>
-							{state.confirmText ?? t`Confirm`}
-						</AlertDialogAction>
-					</AlertDialogFooter>
-				</AlertDialogContent>
+						<AlertDialogFooter>
+							<AlertDialogCancel onClick={() => answer(null)}>{state.cancelText ?? t`Cancel`}</AlertDialogCancel>
+							<AlertDialogAction onClick={() => answer(state.withInput ? value : "")}>
+								{state.confirmText ?? t`Confirm`}
+							</AlertDialogAction>
+						</AlertDialogFooter>
+					</AlertDialogContent>
 				</AlertDialog>
 			)}
 		</AskContext.Provider>

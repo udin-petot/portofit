@@ -11,13 +11,13 @@ Yang **tidak** diselesaikan gateway: harga, laporan keuangan, refund, dan pencai
 
 ## Yang berubah untuk pembeli
 
-| | sekarang | sesudah |
-|---|---|---|
-| QR | satu gambar QRIS statis untuk semua pesanan | QR per pesanan, dibuat Midtrans |
-| nominal | harga + kode unik 3 digit | harga pas |
-| konfirmasi | unggah bukti, admin cek manual | otomatis lewat webhook |
-| kredit masuk | setelah admin verifikasi | dalam hitungan detik |
-| uang ke rekening | detik | H+2 settle, tarik setelah 3 hari kerja |
+|                  | sekarang                                    | sesudah                                |
+| ---------------- | ------------------------------------------- | -------------------------------------- |
+| QR               | satu gambar QRIS statis untuk semua pesanan | QR per pesanan, dibuat Midtrans        |
+| nominal          | harga + kode unik 3 digit                   | harga pas                              |
+| konfirmasi       | unggah bukti, admin cek manual              | otomatis lewat webhook                 |
+| kredit masuk     | setelah admin verifikasi                    | dalam hitungan detik                   |
+| uang ke rekening | detik                                       | H+2 settle, tarik setelah 3 hari kerja |
 
 Jalur manual **tidak dihapus**. Kalau charge gagal (Midtrans mati, akun belum aktif, atau flag dimatikan), pesanan jatuh ke jalur lama apa adanya: QRIS statis, unggah bukti, admin verifikasi. Keduanya hidup berdampingan dan dibedakan kolom `provider`.
 
@@ -44,13 +44,13 @@ Jalur manual **tidak dihapus**. Kalau charge gagal (Midtrans mati, akun belum ak
 
 ## Aturan status
 
-| notifikasi Midtrans | status pesanan | catatan |
-|---|---|---|
-| `pending` | tetap `menunggu_bayar` | jangan pernah menurunkan status |
-| `settlement` | `lunas` | satu-satunya jalur kredit |
-| `expire` | `hangus` | sama seperti penyapu, idempoten |
-| `deny` / `cancel` / `failure` | `ditolak`, `rejection_reason = "ditolak_provider"` | pembeli membuat pesanan baru untuk mencoba lagi |
-| `settlement` setelah `hangus` | `lunas` | uangnya nyata; menolak memberi kredit berarti menahan uang orang. Dicatat di audit sebagai `late_settlement` |
+| notifikasi Midtrans           | status pesanan                                     | catatan                                                                                                      |
+| ----------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `pending`                     | tetap `menunggu_bayar`                             | jangan pernah menurunkan status                                                                              |
+| `settlement`                  | `lunas`                                            | satu-satunya jalur kredit                                                                                    |
+| `expire`                      | `hangus`                                           | sama seperti penyapu, idempoten                                                                              |
+| `deny` / `cancel` / `failure` | `ditolak`, `rejection_reason = "ditolak_provider"` | pembeli membuat pesanan baru untuk mencoba lagi                                                              |
+| `settlement` setelah `hangus` | `lunas`                                            | uangnya nyata; menolak memberi kredit berarti menahan uang orang. Dicatat di audit sebagai `late_settlement` |
 
 Urutan notifikasi bisa terbalik. Aturan tunggal: **`lunas` tidak pernah diturunkan**, dan setiap transisi memakai `where status in (...)` supaya keputusan yang sudah diambil tidak ditimpa.
 
@@ -75,18 +75,18 @@ create index billing_order_provider_status_index on billing_order (provider, sta
 
 ## Berkas yang disentuh
 
-| berkas | perubahan |
-|---|---|
-| `packages/env/src/server.ts` | `MIDTRANS_ENABLED`, `MIDTRANS_MODE` (`sandbox`/`production`), `MIDTRANS_SERVER_KEY`, `MIDTRANS_SIGNATURE_SECRET` — semuanya opsional; tanpa kunci, aplikasi berjalan seperti sekarang |
-| `packages/db/src/schema/billing.ts` + migrasi | empat kolom di atas |
-| `packages/api/src/features/billing/service.ts` | `settleOrderInTx` — satu jalur kredit untuk tombol Verifikasi admin dan webhook; `createOrder` memanggil `chargeQris` setelah baris dibuat, gagal charge → tetap `provider = 'manual'` dan pesanan lama berjalan |
-| `packages/api/src/features/billing/midtrans.ts` (baru) | klien tipis: `chargeQris`, `getStatus`, `expireTransaction`, `fetchQrImage`, `verifySignature`, `mapStatus`. Semua bisa diuji tanpa jaringan |
-| `apps/server/src/http/midtrans.ts` (baru) | `POST /api/billing/midtrans/notification` — tanpa sesi, body limit 16 KB, selalu jawab 200 setelah signature valid |
-| `apps/server/src/http/app.ts` | daftarkan route di atas |
-| `apps/server/src/http/order-expiry.ts` | setelah menyapu, panggil rekonsiliasi untuk pesanan gateway yang masih `menunggu_bayar` |
-| `apps/web/src/features/billing/qr-morph.tsx` | `src` dari pesanan (`/api/billing/qr/<id>`), bukan `QRIS_IMAGE_PATH`; konstanta tetap dipakai jalur manual |
-| `apps/web/src/features/billing/payment-dialog.tsx` | sembunyikan unggah bukti, teks "bayar sampai tiga digit terakhir", dan baris kode unik saat `provider = 'midtrans'` |
-| `apps/web/src/features/billing/config.ts` | `ORDER_STATUS_TONE` tidak berubah; tambah label alasan `ditolak_provider` |
+| berkas                                                 | perubahan                                                                                                                                                                                                        |
+| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `packages/env/src/server.ts`                           | `MIDTRANS_ENABLED`, `MIDTRANS_MODE` (`sandbox`/`production`), `MIDTRANS_SERVER_KEY`, `MIDTRANS_SIGNATURE_SECRET` — semuanya opsional; tanpa kunci, aplikasi berjalan seperti sekarang                            |
+| `packages/db/src/schema/billing.ts` + migrasi          | empat kolom di atas                                                                                                                                                                                              |
+| `packages/api/src/features/billing/service.ts`         | `settleOrderInTx` — satu jalur kredit untuk tombol Verifikasi admin dan webhook; `createOrder` memanggil `chargeQris` setelah baris dibuat, gagal charge → tetap `provider = 'manual'` dan pesanan lama berjalan |
+| `packages/api/src/features/billing/midtrans.ts` (baru) | klien tipis: `chargeQris`, `getStatus`, `expireTransaction`, `fetchQrImage`, `verifySignature`, `mapStatus`. Semua bisa diuji tanpa jaringan                                                                     |
+| `apps/server/src/http/midtrans.ts` (baru)              | `POST /api/billing/midtrans/notification` — tanpa sesi, body limit 16 KB, selalu jawab 200 setelah signature valid                                                                                               |
+| `apps/server/src/http/app.ts`                          | daftarkan route di atas                                                                                                                                                                                          |
+| `apps/server/src/http/order-expiry.ts`                 | setelah menyapu, panggil rekonsiliasi untuk pesanan gateway yang masih `menunggu_bayar`                                                                                                                          |
+| `apps/web/src/features/billing/qr-morph.tsx`           | `src` dari pesanan (`/api/billing/qr/<id>`), bukan `QRIS_IMAGE_PATH`; konstanta tetap dipakai jalur manual                                                                                                       |
+| `apps/web/src/features/billing/payment-dialog.tsx`     | sembunyikan unggah bukti, teks "bayar sampai tiga digit terakhir", dan baris kode unik saat `provider = 'midtrans'`                                                                                              |
+| `apps/web/src/features/billing/config.ts`              | `ORDER_STATUS_TONE` tidak berubah; tambah label alasan `ditolak_provider`                                                                                                                                        |
 
 `payment-phase.ts`, `expiry.ts`, `sweep.ts`, `credit-summary.ts`, dan seluruh alur kuitansi **tidak berubah**. Statusnya sudah cukup untuk menggambarkan semua keadaan baru.
 
@@ -126,6 +126,7 @@ Periksa berurutan di dashboard (MAP):
 ## Uji
 
 Sandbox (tanpa uang):
+
 - charge Rp5.000 → QR tampil di popup, `provider_order_id` tersimpan
 - simulator settlement → kredit masuk sekali, kuitansi terbit, popup jadi centang
 - simulator expire → `hangus`, email hangus terkirim
@@ -153,14 +154,14 @@ Produksi: satu transaksi Rp5.000 sungguhan dengan akun QA, lalu bandingkan `bill
 
 ## Risiko
 
-| risiko | penanganan |
-|---|---|
-| Akun lama belum lolos aktivasi production | bangun dan uji di sandbox lebih dulu; manual tetap jalan sampai akun hidup |
-| Aktivasi Core API production lambat | manual tetap jalan; rollout fase 3 menunggu, bukan memblokir |
-| Webhook tidak sampai | cron rekonsiliasi memanggil `GET /v2/<order_id>/status` untuk pesanan gateway yang masih menunggu |
-| `order_id` bentrok saat charge ulang | satu pesanan satu `provider_order_id`; charge ulang memakai akhiran `-2`, `-3` dan disimpan sebagai baris baru, bukan menimpa |
-| Popup kehilangan identitas visual | tidak memakai Snap; QR tetap di kotak 240px yang sama, hanya sumber gambarnya berubah |
-| Pembeli memakai tautan QR lama setelah pesanan hangus | Midtrans menolak QR kedaluwarsa; pesanan baru membuat QR baru |
+| risiko                                                | penanganan                                                                                                                    |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Akun lama belum lolos aktivasi production             | bangun dan uji di sandbox lebih dulu; manual tetap jalan sampai akun hidup                                                    |
+| Aktivasi Core API production lambat                   | manual tetap jalan; rollout fase 3 menunggu, bukan memblokir                                                                  |
+| Webhook tidak sampai                                  | cron rekonsiliasi memanggil `GET /v2/<order_id>/status` untuk pesanan gateway yang masih menunggu                             |
+| `order_id` bentrok saat charge ulang                  | satu pesanan satu `provider_order_id`; charge ulang memakai akhiran `-2`, `-3` dan disimpan sebagai baris baru, bukan menimpa |
+| Popup kehilangan identitas visual                     | tidak memakai Snap; QR tetap di kotak 240px yang sama, hanya sumber gambarnya berubah                                         |
+| Pembeli memakai tautan QR lama setelah pesanan hangus | Midtrans menolak QR kedaluwarsa; pesanan baru membuat QR baru                                                                 |
 
 ## Yang sengaja tidak dikerjakan
 

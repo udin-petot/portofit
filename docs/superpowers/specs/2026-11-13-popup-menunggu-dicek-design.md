@@ -10,14 +10,14 @@ Keadaan `menunggu_dicek` di popup pembayaran sekarang cuma ikon jam statis 38px 
 
 Diambil dari popup hidup pada 13 November 2026 dengan pesanan berstatus `menunggu_verifikasi`.
 
-| Hal | Nilai |
-|---|---|
-| Kotak tanda | 240px, ikon 38px di lingkaran 84px |
-| Tinggi dialog desktop | 470px, isi 4 blok bertumpuk |
-| Tinggi lembar ponsel | 678px dari 844px layar |
-| Nama paket muncul | 3 kali (ringkasan, kotak rincian, latar) |
-| Nominal muncul | 2 kali |
-| Label nominal | "Total to pay", padahal bukti sudah dikirim |
+| Hal                   | Nilai                                       |
+| --------------------- | ------------------------------------------- |
+| Kotak tanda           | 240px, ikon 38px di lingkaran 84px          |
+| Tinggi dialog desktop | 470px, isi 4 blok bertumpuk                 |
+| Tinggi lembar ponsel  | 678px dari 844px layar                      |
+| Nama paket muncul     | 3 kali (ringkasan, kotak rincian, latar)    |
+| Nominal muncul        | 2 kali                                      |
+| Label nominal         | "Total to pay", padahal bukti sudah dikirim |
 
 ## Keputusan
 

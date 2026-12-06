@@ -1,7 +1,7 @@
+import type { getModel } from "./service";
 import { z } from "zod";
 import { atsReviewSystemPrompt, atsReviewUserPromptTemplate } from "@reactive-resume/ai/prompts";
 import { generateJson } from "./generate-json";
-import type { getModel } from "./service";
 import { getModelWithFallback } from "./service";
 
 /** Roughly a very long resume. The client truncates the extracted text to this before sending. */

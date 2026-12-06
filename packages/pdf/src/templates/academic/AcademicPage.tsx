@@ -103,7 +103,12 @@ const Header = ({ styles }: AcademicHeaderProps) => {
 				<LocationContactItem location={basics.location} style={styles.contactItem} textStyle={styles.contactText} />
 				<WebsiteContactItem website={basics.website} style={styles.contactItem} textStyle={styles.contactText} />
 				{basics.customFields.map((field) => (
-					<CustomFieldContactItem key={field.id} field={field} style={styles.contactItem} textStyle={styles.contactText} />
+					<CustomFieldContactItem
+						key={field.id}
+						field={field}
+						style={styles.contactItem}
+						textStyle={styles.contactText}
+					/>
 				))}
 			</SemanticContactListView>
 		</SemanticHeaderView>

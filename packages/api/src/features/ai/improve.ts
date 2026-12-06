@@ -1,7 +1,7 @@
+import type { getModel } from "./service";
 import { z } from "zod";
 import { improveSystemPrompt, improveUserPromptTemplate } from "@reactive-resume/ai/prompts";
 import { generateJson } from "./generate-json";
-import type { getModel } from "./service";
 import { getModelWithFallback } from "./service";
 
 const REQUESTS = {

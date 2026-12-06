@@ -10,14 +10,14 @@ Setelah popup pembayaran dipasang, halaman beli kredit berubah bentuk: dari tiga
 
 Angka diambil dari halaman hidup pada 13 November 2026, bukan perkiraan.
 
-| Bagian | 1440px | 1920px | 390px |
-|---|---|---|---|
-| Grid paket | 760px, kiri di 221 | 760px, kiri di 557 | 350px |
-| Blok di bawahnya | 984px | 1032px | 350px |
-| Selisih kanan | 224px | 272px | 0 |
-| Tinggi satu kartu | 334px | 334px | 334px |
-| Strip pesanan aktif | tidak tampil | 140px | tidak tampil |
-| Blok cara bayar | 290px | 290px | 407px |
+| Bagian              | 1440px             | 1920px             | 390px        |
+| ------------------- | ------------------ | ------------------ | ------------ |
+| Grid paket          | 760px, kiri di 221 | 760px, kiri di 557 | 350px        |
+| Blok di bawahnya    | 984px              | 1032px             | 350px        |
+| Selisih kanan       | 224px              | 272px              | 0            |
+| Tinggi satu kartu   | 334px              | 334px              | 334px        |
+| Strip pesanan aktif | tidak tampil       | 140px              | tidak tampil |
+| Blok cara bayar     | 290px              | 290px              | 407px        |
 
 Tiga hal yang salah dari angka itu:
 

@@ -1,5 +1,5 @@
-import { SUPPORT_FAQ } from "@reactive-resume/utils/support-faq";
 import { supportSystemPromptTemplate } from "@reactive-resume/ai/prompts";
+import { SUPPORT_FAQ } from "@reactive-resume/utils/support-faq";
 
 type SupportPrice = { code: string; priceIdr: number };
 

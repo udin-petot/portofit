@@ -18,7 +18,10 @@ export function WaitingClock({ className }: { className?: string }) {
 
 	return (
 		<span
-			className={cn("grid size-[88px] place-items-center rounded-full bg-warn-soft text-warn-text sm:size-24", className)}
+			className={cn(
+				"grid size-[88px] place-items-center rounded-full bg-warn-soft text-warn-text sm:size-24",
+				className,
+			)}
 		>
 			<svg
 				viewBox="0 0 256 256"

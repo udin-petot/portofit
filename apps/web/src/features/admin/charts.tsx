@@ -38,7 +38,11 @@ export function RevenueChart({
 
 	const count = data.length;
 	if (count === 0) {
-		return <div className="flex h-[208px] items-center justify-center text-xs text-ink-3">Belum ada data untuk rentang ini.</div>;
+		return (
+			<div className="flex h-[208px] items-center justify-center text-xs text-ink-3">
+				Belum ada data untuk rentang ini.
+			</div>
+		);
 	}
 
 	const width = 720;
@@ -50,7 +54,9 @@ export function RevenueChart({
 	const x = (index: number) => padding.left + (count <= 1 ? plotWidth / 2 : (index / (count - 1)) * plotWidth);
 	const y = (value: number) => padding.top + (1 - value / max) * plotHeight;
 
-	const line = data.map((point, index) => `${index === 0 ? "M" : "L"} ${x(index).toFixed(2)} ${y(point.value).toFixed(2)}`).join(" ");
+	const line = data
+		.map((point, index) => `${index === 0 ? "M" : "L"} ${x(index).toFixed(2)} ${y(point.value).toFixed(2)}`)
+		.join(" ");
 	const area = `${line} L ${x(count - 1).toFixed(2)} ${(padding.top + plotHeight).toFixed(2)} L ${x(0).toFixed(2)} ${(padding.top + plotHeight).toFixed(2)} Z`;
 
 	const gridValues = [0, 0.5, 1].map((ratio) => max * ratio);
@@ -126,7 +132,14 @@ export function RevenueChart({
 						strokeWidth={1}
 						strokeDasharray="3 3"
 					/>
-					<circle cx={x(hover)} cy={y(hovered.value)} r={3.5} fill="var(--surface)" stroke="var(--accent)" strokeWidth={2} />
+					<circle
+						cx={x(hover)}
+						cy={y(hovered.value)}
+						r={3.5}
+						fill="var(--surface)"
+						stroke="var(--accent)"
+						strokeWidth={2}
+					/>
 					<g>
 						<rect
 							x={tooltipX}
@@ -197,7 +210,12 @@ export function StatusDonut({ segments, caption }: { segments: DonutSegment[]; c
 
 	return (
 		<div className="flex flex-col items-center gap-4">
-			<svg viewBox="0 0 140 140" className="size-[132px] shrink-0" role="img" aria-label={`${caption}: ${total} pesanan.`}>
+			<svg
+				viewBox="0 0 140 140"
+				className="size-[132px] shrink-0"
+				role="img"
+				aria-label={`${caption}: ${total} pesanan.`}
+			>
 				<circle cx={70} cy={70} r={radius} fill="none" stroke="var(--sunken)" strokeWidth={14} />
 				{total > 0
 					? segments.map((segment) => {
@@ -235,12 +253,18 @@ export function StatusDonut({ segments, caption }: { segments: DonutSegment[]; c
 				{segments.map((segment) => (
 					<li key={segment.key} className="flex items-center justify-between gap-2 text-xs">
 						<span className="flex min-w-0 items-start gap-2">
-							<span className="mt-1 size-2 shrink-0 rounded-full" style={{ background: segment.color }} aria-hidden="true" />
+							<span
+								className="mt-1 size-2 shrink-0 rounded-full"
+								style={{ background: segment.color }}
+								aria-hidden="true"
+							/>
 							<span className="text-ink-2">{segment.label}</span>
 						</span>
-						<span className="shrink-0 tabular-nums text-ink">
+						<span className="shrink-0 text-ink tabular-nums">
 							{segment.value}{" "}
-							<span className="text-ink-3">{total > 0 ? `· ${Math.round((segment.value / total) * 100)}%` : "· 0%"}</span>
+							<span className="text-ink-3">
+								{total > 0 ? `· ${Math.round((segment.value / total) * 100)}%` : "· 0%"}
+							</span>
 						</span>
 					</li>
 				))}
@@ -263,7 +287,14 @@ export function Sparkline({ values, height = 30 }: { values: number[]; height?: 
 
 	return (
 		<svg viewBox={`0 0 ${width} ${height}`} className="h-8 w-24" aria-hidden="true">
-			<path d={points.join(" ")} fill="none" stroke="var(--accent)" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" />
+			<path
+				d={points.join(" ")}
+				fill="none"
+				stroke="var(--accent)"
+				strokeWidth={1.75}
+				strokeLinecap="round"
+				strokeLinejoin="round"
+			/>
 		</svg>
 	);
 }
