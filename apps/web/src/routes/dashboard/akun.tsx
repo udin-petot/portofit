@@ -95,6 +95,9 @@ function AccountPage() {
 		const findPlan = (code: string, name: string) =>
 			plans.data?.plans.find((plan) => plan.code === code || plan.name === name);
 
+		// UX-06: the one free application credit a new account gets once its email is verified.
+		if (reason === "welcome") return t`Free credit for new accounts`;
+
 		const coded = /^purchase:(.+)$/.exec(reason);
 		if (coded?.[1]) {
 			const plan = findPlan(coded[1], coded[1]);

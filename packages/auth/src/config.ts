@@ -27,6 +27,16 @@ import { isAllowedOAuthRedirectUri } from "@reactive-resume/utils/url-security.n
 import { createGithubProfileMapper, createProfileMapper, fillSignUpUsername } from "./oauth-profile";
 import { authRateLimitStorage } from "./rate-limit";
 import { getTrustedOrigins } from "./trusted-origins";
+import { grantWelcomeCredit } from "./welcome-credit";
+
+/** UX-06: the welcome credit is idempotent, and a failed grant must never fail the sign-up or verification around it. */
+async function welcomeCredit(user: Parameters<typeof grantWelcomeCredit>[0]) {
+	try {
+		await grantWelcomeCredit(user);
+	} catch (error) {
+		console.error("Welcome credit failed for user", user.id, error);
+	}
+}
 
 const authBaseUrl = env.APP_URL;
 const isRateLimitEnabled = process.env.NODE_ENV === "production" && !env.FLAG_DISABLE_API_RATE_LIMIT;
@@ -193,7 +203,11 @@ const getAuthConfig = () => {
 						const username = `guest-${generateId().slice(-12)}`;
 						return Promise.resolve({ data: { ...user, username, displayUsername: username } });
 					},
+					// A provider sign-up (Google, GitHub, LinkedIn) arrives verified.
+					after: (user) => welcomeCredit(user),
 				},
+				// The emailed link and a provider linked to an unverified account both verify through an update.
+				update: { after: (user) => welcomeCredit(user) },
 			},
 		},
 
@@ -322,6 +336,8 @@ const getAuthConfig = () => {
 						.set({ emailVerified: true, ...(user.emailVerified ? {} : { twoFactorEnabled: false }) })
 						.where(eq(schema.user.id, user.id));
 				});
+				// The update above skips Better Auth's hooks, so a reset that verified the address grants here.
+				await welcomeCredit({ ...user, emailVerified: true });
 			},
 			password: {
 				hash: (password) => hash(password, 10),

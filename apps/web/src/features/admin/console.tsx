@@ -2067,11 +2067,13 @@ function UserLedgerDialog({
 	onClose: () => void;
 }) {
 	const reasonLabel = (reason: string) =>
-		reason.startsWith("purchase:")
-			? `Beli ${reason.slice(9)}`
-			: reason.startsWith("refund:")
-				? `Refund ${reason.slice(7)}`
-				: reason;
+		reason === "welcome"
+			? "Kredit gratis akun baru"
+			: reason.startsWith("purchase:")
+				? `Beli ${reason.slice(9)}`
+				: reason.startsWith("refund:")
+					? `Refund ${reason.slice(7)}`
+					: reason;
 
 	return (
 		<Dialog
