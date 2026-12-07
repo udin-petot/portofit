@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "@/libs/zod-config";
@@ -5,8 +6,10 @@ import z from "zod";
 import { buttonVariants } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { StartPage } from "@/features/applications/start/start-page";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/applications/start")({
+	head: () => ({ meta: [pageTitle(t`Applications`)] }),
 	validateSearch: z.object({ id: z.string().min(1).optional().catch(undefined) }),
 	component: RouteComponent,
 });

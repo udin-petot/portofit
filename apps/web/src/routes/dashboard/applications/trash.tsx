@@ -14,8 +14,10 @@ import {
 } from "@/features/applications/queries";
 import { useConfirm } from "@/hooks/use-confirm";
 import { orpc } from "@/libs/orpc/client";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/applications/trash")({
+	head: () => ({ meta: [pageTitle(t`Trash`)] }),
 	component: TrashPage,
 });
 

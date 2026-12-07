@@ -6,8 +6,10 @@ import { m } from "motion/react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { cn } from "@reactive-resume/utils/style";
 import { D2, EASE } from "@/libs/motion";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/career")({
+	head: () => ({ meta: [pageTitle(t`Prepare`)] }),
 	component: CareerLayout,
 });
 

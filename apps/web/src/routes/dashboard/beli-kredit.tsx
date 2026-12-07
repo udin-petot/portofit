@@ -15,8 +15,10 @@ import { PaymentDialog } from "@/features/billing/payment-dialog";
 import { getPlanCopy } from "@/features/billing/plan-copy";
 import { FreeNote, HowToPay, PlanList } from "@/features/billing/pricing";
 import { orpc } from "@/libs/orpc/client";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/beli-kredit")({
+	head: () => ({ meta: [pageTitle(t`Buy credits`)] }),
 	validateSearch: z.object({ plan: z.string().optional().catch(undefined) }),
 	component: BuyCreditsPage,
 });

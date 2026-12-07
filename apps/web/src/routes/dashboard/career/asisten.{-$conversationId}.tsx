@@ -1,9 +1,12 @@
+import { t } from "@lingui/core/macro";
 import { createFileRoute } from "@tanstack/react-router";
 import "@/libs/zod-config";
 import z from "zod";
 import { CoachPage } from "@/features/career/coach";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/career/asisten/{-$conversationId}")({
+	head: () => ({ meta: [pageTitle(t`AI Assistant`)] }),
 	// `offers`: saved offer ids to add as context ("Plan what to ask" from Offers).
 	validateSearch: z.object({ offers: z.array(z.string()).max(2).optional().catch(undefined) }),
 	component: RouteComponent,

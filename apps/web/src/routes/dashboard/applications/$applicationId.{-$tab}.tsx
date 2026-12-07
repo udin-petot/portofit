@@ -1,10 +1,13 @@
+import { t } from "@lingui/core/macro";
 import { createFileRoute } from "@tanstack/react-router";
 import "@/libs/zod-config";
 import z from "zod";
 import { workspaceTabSchema } from "@reactive-resume/schema/career";
 import { Workspace } from "@/features/career/workspace/shell";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/applications/$applicationId/{-$tab}")({
+	head: () => ({ meta: [pageTitle(t`Applications`)] }),
 	// Sheets and dialogs are URL state, so back, forward, reload and notification links all open them.
 	validateSearch: z.object({
 		// true: the newest conversation about this job; "new": a fresh one; otherwise that conversation's id.

@@ -1,4 +1,5 @@
 import type { DocumentsSearch } from "@/features/documents/documents-page";
+import { t } from "@lingui/core/macro";
 import { createFileRoute, redirect, stripSearchParams } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import z from "zod";
@@ -6,10 +7,12 @@ import "@/libs/zod-config";
 import { templateSchema } from "@reactive-resume/schema/templates";
 import { useDialogStore } from "@/dialogs/store";
 import { DocumentsPage } from "@/features/documents/documents-page";
+import { pageTitle } from "@/libs/seo";
 
 const defaults = { type: "all", q: "", tags: [], public: false, sort: "edited" } satisfies DocumentsSearch;
 
 export const Route = createFileRoute("/dashboard/")({
+	head: () => ({ meta: [pageTitle(t`Documents`)] }),
 	validateSearch: z.object({
 		type: z.enum(["all", "resume", "letter"]).default("all").catch("all"),
 		q: z.string().default("").catch(""),

@@ -38,6 +38,7 @@ import { useNow } from "@/features/career/shared";
 import { NeedsYou, RolesView } from "@/features/career/today";
 import { ENTER_CLASS } from "@/libs/motion";
 import { orpc } from "@/libs/orpc/client";
+import { pageTitle } from "@/libs/seo";
 
 const VIEWS = ["list", "board", "insights", "calendar", "roles"] as const;
 type View = (typeof VIEWS)[number];
@@ -61,6 +62,7 @@ type Search = z.output<typeof searchSchema>;
 const defaultSearch: Search = { q: "", view: "list", closed: false, saved: false, create: false };
 
 export const Route = createFileRoute("/dashboard/applications/")({
+	head: () => ({ meta: [pageTitle(t`Applications`)] }),
 	component: RouteComponent,
 	validateSearch: searchSchema,
 	search: { middlewares: [stripSearchParams(defaultSearch)] },

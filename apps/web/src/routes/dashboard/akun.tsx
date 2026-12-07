@@ -16,8 +16,10 @@ import { getPlanCopy } from "@/features/billing/plan-copy";
 import { useAiSettingsVisible } from "@/features/settings/ai/visibility";
 import { useSignOut } from "@/hooks/use-sign-out";
 import { orpc } from "@/libs/orpc/client";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/akun")({
+	head: () => ({ meta: [pageTitle(t`Account`)] }),
 	component: AccountPage,
 });
 

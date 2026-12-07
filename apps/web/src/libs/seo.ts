@@ -11,6 +11,9 @@ const appName = "PortoFit";
 
 export const createNoindexFollowMeta = () => ({ name: "robots", content: "noindex, follow" });
 
+/** A signed-in page's tab title, so tabs, history and screen readers can tell the pages apart. */
+export const pageTitle = (page: string) => ({ title: `${page} — ${appName}` });
+
 /** JSON for an inline `application/ld+json` script, escaped so no string in it can close the script early. */
 export const serializeJsonLd = (data: Record<string, unknown>) =>
 	JSON.stringify(data).replace(/[<>&\u2028\u2029]/g, (character) => {

@@ -1,3 +1,4 @@
+import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import "@/libs/zod-config";
@@ -5,8 +6,10 @@ import z from "zod";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { OffersPage } from "@/features/career/offers";
+import { pageTitle } from "@/libs/seo";
 
 export const Route = createFileRoute("/dashboard/applications/offers")({
+	head: () => ({ meta: [pageTitle(t`Offers`)] }),
 	validateSearch: z.object({
 		a: z.string().min(1).optional().catch(undefined),
 		b: z.string().min(1).optional().catch(undefined),

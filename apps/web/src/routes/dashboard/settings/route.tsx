@@ -5,6 +5,7 @@ import { createFileRoute, Link, Outlet, useRouterState } from "@tanstack/react-r
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { useAiSettingsVisible } from "@/features/settings/ai/visibility";
 import { popTransition } from "@/features/settings/root";
+import { pageTitle } from "@/libs/seo";
 
 type Page = {
 	to: "/dashboard/settings/account" | "/dashboard/settings/preferences" | "/dashboard/settings/ai";
@@ -21,7 +22,10 @@ const SETTINGS_PAGES: Page[] = [
 
 // The project's own links, kept out of the public marketing pages.
 
-export const Route = createFileRoute("/dashboard/settings")({ component: RouteComponent });
+export const Route = createFileRoute("/dashboard/settings")({
+	head: () => ({ meta: [pageTitle(t`Settings`)] }),
+	component: RouteComponent,
+});
 
 function RouteComponent() {
 	const pathname = useRouterState({ select: (state) => state.location.pathname });
