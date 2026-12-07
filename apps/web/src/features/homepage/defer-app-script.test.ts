@@ -63,6 +63,23 @@ describe("deferAppScript", () => {
 
 			expect(appScripts()).toHaveLength(1);
 		});
+
+		it("notes a static button press for the app to replay, until the app takes over (A-09)", () => {
+			runLoader();
+			document.body.innerHTML = '<nav><button type="button"><span>Prepare</span></button></nav>';
+			const button = document.querySelector("button") as HTMLButtonElement;
+
+			document.querySelector("span")?.click();
+			expect(window.__staticPress?.el).toBe(button);
+
+			delete window.__staticPress;
+			window.__appHandoff = true;
+			button.click();
+			expect(window.__staticPress).toBeUndefined();
+
+			delete window.__appHandoff;
+			document.body.innerHTML = "";
+		});
 	});
 
 	it("starts on the page's load event, or an earlier interaction, for pages that need the app", () => {

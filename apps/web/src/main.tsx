@@ -2,6 +2,7 @@ import { RouterProvider } from "@tanstack/react-router";
 import ReactDOM from "react-dom/client";
 import { trackClientErrors } from "./libs/client-errors";
 import { followReducedMotion } from "./libs/motion";
+import { handOffStaticPage } from "./libs/static-handoff";
 import { ignoreSkippedViewTransitions } from "./libs/view-transitions";
 import { getRouter } from "./router";
 import "./index.css";
@@ -26,6 +27,10 @@ document.head.querySelectorAll('title, meta[name="description"], meta[name="robo
 
 // The server may send the homepage prerendered into #app. React replaces it on its first render, so that render waits
 // for the route to load; otherwise the prerendered page would give way to a loading screen before coming back.
-if (rootElement.hasChildNodes()) await router.load();
+// Rendering in its place throws the static elements away; carry over the visitor's focus and press (A-09).
+if (rootElement.hasChildNodes()) {
+	await router.load();
+	handOffStaticPage(rootElement);
+}
 
 ReactDOM.createRoot(rootElement).render(<RouterProvider router={router} />);

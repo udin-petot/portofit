@@ -23,7 +23,10 @@ export function appLoadTrigger(page: string): AppLoadTrigger {
 	return PAGES_THAT_NEED_THE_APP.has(page) ? "load" : "interaction";
 }
 
-/** Replaces the app's module script with a loader that starts it on the first interaction, or on `trigger`. */
+/**
+ * Replaces the app's module script with a loader that starts it on the first interaction, or on `trigger`. Until the
+ * app takes over, it also notes the last static button pressed, which does nothing yet; the app replays it (A-09).
+ */
 export function deferAppScript(html: string, trigger: AppLoadTrigger = "interaction") {
 	const start =
 		trigger === "load"
@@ -35,6 +38,6 @@ export function deferAppScript(html: string, trigger: AppLoadTrigger = "interact
 		.replace(
 			/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/,
 			(_match, src: string) =>
-				`<script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("scroll",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});${start}})()</script>`,
+				`<script>(()=>{const src="${src}";let loading=false;const load=()=>{if(loading)return;loading=true;const s=document.createElement("script");s.type="module";s.src=src;document.head.append(s)};addEventListener("pointerdown",load,{once:true,passive:true});addEventListener("scroll",load,{once:true,passive:true});addEventListener("keydown",load,{once:true});addEventListener("click",e=>{const b=e.target instanceof Element&&e.target.closest("button");if(b&&!window.__appHandoff)window.__staticPress={el:b,at:Date.now()}},true);${start}})()</script>`,
 		);
 }
