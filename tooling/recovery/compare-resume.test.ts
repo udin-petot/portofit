@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 import { compareResumeRecovery } from "./compare-resume";
 
-const SYNTHETIC_SOURCE_HASH = "eb59024ff3f5612a6446a576196429225add6fd36740474fd4a9b9a68a092e7d";
-const RECOVERED_COPY_HASH = "018f754b86693bf25b45d38c8b2f76cccc8f28d61295e03829cf7292457d1e48";
-const CURRENT_COPY_HASH = "9691213f937189cd5799620f4fbd46412f2ec701093cbedafe12bf9bf6f51a30";
+// Hashes of the canonical form of `defaultResumeData` with the name overridden. They pin the
+// serializer, so they move whenever the default resume data does; recheck with a diff of
+// `packages/schema/src/resume/default.ts` before updating them.
+const SYNTHETIC_SOURCE_HASH = "1d4c53e07b4a6d97bae7e3fb0af58e9db2b457831ff3fcb618e376f4cdc2ecb1";
+const RECOVERED_COPY_HASH = "72cb7dc6823fe4fc1494ec257a7b3589a84c7a5f6f1838f5666d33c106d1e834";
+const CURRENT_COPY_HASH = "2b099d087e4d930b021e2d301e83807fa861869912d9a73c771542993e0f1074";
 
 type RecoveryRequest = {
 	caseId: unknown;
