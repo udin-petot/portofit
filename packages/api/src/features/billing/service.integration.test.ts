@@ -336,4 +336,51 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		expect(row?.status).toBe("lunas");
 		expect(fixture.expireTransaction).not.toHaveBeenCalled();
 	});
+
+	describe("adminListUsers", () => {
+		const credit = (userId: string, kind: "application" | "interview" | "coach", delta: number) =>
+			getDb().insert(tables.billingCreditLedger).values({ userId, kind, delta, reason: "test", balanceAfter: delta });
+
+		it("sums only the users on the page, not the whole ledger", async () => {
+			await getDb().insert(tables.user).values({
+				id: "buyer-3",
+				name: "Third",
+				email: "third@example.test",
+				username: "third",
+				displayUsername: "third",
+			});
+			await credit("buyer-1", "application", 3);
+			await credit("buyer-3", "application", 9);
+
+			const page = await service.adminListUsers({ role: "admin", limit: 1 });
+
+			expect(page.users).toHaveLength(1);
+			const [onlyUser] = page.users;
+			expect(onlyUser?.id).toBe("buyer-3");
+			expect(onlyUser?.balances.application).toBe(9);
+			expect(onlyUser?.balances.interview).toBe(0);
+		});
+
+		it("treats % and _ in the search term as characters, not wildcards", async () => {
+			await getDb().insert(tables.user).values({
+				id: "buyer-4",
+				name: "Percent 100%",
+				email: "percent@example.test",
+				username: "percent",
+				displayUsername: "percent",
+			});
+
+			const percent = await service.adminListUsers({ role: "admin", query: "100%" });
+			expect(percent.users.map((user) => user.id)).toEqual(["buyer-4"]);
+
+			// A bare "%" is a literal percent sign now, so it only finds the name that carries one;
+			// before the escaping it matched every account.
+			const bare = await service.adminListUsers({ role: "admin", query: "%" });
+			expect(bare.users.map((user) => user.id)).toEqual(["buyer-4"]);
+
+			// "_" used to match any single character, so "buyer_" matched every "buyer" username.
+			const underscore = await service.adminListUsers({ role: "admin", query: "buyer_" });
+			expect(underscore.users).toEqual([]);
+		});
+	});
 });

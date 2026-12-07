@@ -19,6 +19,7 @@ import { issueInvoice } from "../invoice/service";
 import { getStorageService, inferContentType } from "../storage/service";
 import { canAcceptProof, computeExpiry } from "./expiry";
 import { closeGatewayTransaction } from "./gateway-close";
+import { likeContains } from "./like-pattern";
 import { chargeQris, fetchQrImage, MidtransError } from "./midtrans";
 import { createQrisTransaction, paywuzFeeIdr, PaywuzError } from "./paywuz";
 import { proofRejection } from "./proof";
@@ -1113,7 +1114,7 @@ export const billingService = {
 	}) {
 		assertAdmin(input.role);
 		const filter = input.query?.trim()
-			? or(ilike(user.email, `%${input.query.trim()}%`), ilike(user.name, `%${input.query.trim()}%`))
+			? or(ilike(user.email, likeContains(input.query.trim())), ilike(user.name, likeContains(input.query.trim())))
 			: undefined;
 		const base = db
 			.select({
@@ -1137,6 +1138,14 @@ export const billingService = {
 						total: sql<number>`coalesce(sum(${billingCreditLedger.delta}), 0)::int`,
 					})
 					.from(billingCreditLedger)
+					// Only the users on this page: summing the whole ledger grows with every account ever
+					// created, for rows the response does not carry.
+					.where(
+						inArray(
+							billingCreditLedger.userId,
+							rows.map((row) => row.id),
+						),
+					)
 					.groupBy(billingCreditLedger.userId, billingCreditLedger.kind)
 			: [];
 
