@@ -54,6 +54,13 @@ const textRuns = (node: HostNode): string[] => [
 const buildIssueFixture = (): ResumeData => {
 	const data = structuredClone(defaultResumeData);
 
+	// The stylesheet below targets icons (`icon { font-size }`, `level icon[role~="active"]`), and new
+	// resumes ship with both icon sets off and the level display hidden; this fixture draws them. The
+	// level is left as circles because the rule lands in the shapes' own style, not an SVG's paint.
+	data.metadata.page.hideIcons = false;
+	data.metadata.page.hideSectionIcons = false;
+	data.metadata.design.level = { type: "circle", icon: "star" };
+
 	data.basics = {
 		...data.basics,
 		name: "Ada Lovelace",

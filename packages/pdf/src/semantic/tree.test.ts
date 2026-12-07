@@ -350,6 +350,11 @@ const buildCompleteFixture = (): ResumeData => {
 			sidebar: ["skills"],
 		},
 	];
+	// New resumes ship with item-level and section icons off, and with the level display hidden; this
+	// fixture checks that every icon and level decoration reaches the tree, so it opts back in.
+	data.metadata.page.hideIcons = false;
+	data.metadata.page.hideSectionIcons = false;
+	data.metadata.design.level = { type: "circle", icon: "star" };
 
 	return data;
 };
