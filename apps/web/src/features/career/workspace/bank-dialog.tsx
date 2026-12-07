@@ -98,7 +98,7 @@ export function BankQuestionDialog({
 								aria-pressed={active}
 								onClick={() => setFilter(category)}
 								className={cn(
-									"h-8 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors",
+									"h-8 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors pointer-coarse:h-11",
 									active
 										? "border-accent bg-accent text-on-accent"
 										: "border-line text-ink-2 hover:bg-sunken hover:text-ink",

@@ -50,7 +50,7 @@ export function BankPage() {
 							aria-pressed={active}
 							onClick={() => setFilter(category)}
 							className={cn(
-								"h-8 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors",
+								"h-8 shrink-0 rounded-full border px-3 text-xs font-medium transition-colors pointer-coarse:h-11",
 								active
 									? "border-accent bg-accent text-on-accent"
 									: "border-line text-ink-2 hover:bg-sunken hover:text-ink",
@@ -127,7 +127,10 @@ export function BankPage() {
 				<span className="min-w-0 flex-1">
 					<Trans>AI feedback needs the posting context. Create an application first, then open the Practise tab.</Trans>
 				</span>
-				<Link to="/dashboard/applications" className="font-medium text-accent-text hover:underline">
+				<Link
+					to="/dashboard/applications"
+					className="inline-flex items-center font-medium text-accent-text hover:underline pointer-coarse:min-h-11"
+				>
 					<Trans>Open applications</Trans>
 				</Link>
 			</div>

@@ -53,3 +53,10 @@ it("shows the whole reason once a question is open", () => {
 	fireEvent.click(first);
 	expect(why()).not.toHaveClass("line-clamp-2");
 });
+
+it("gives the bank's filters and its link a 44 px target on touch screens", () => {
+	mount(<BankPage />);
+
+	for (const pill of screen.getAllByRole("button", { pressed: false })) expect(pill).toHaveClass("pointer-coarse:h-11");
+	expect(screen.getByRole("link", { name: "Open applications" })).toHaveClass("pointer-coarse:min-h-11");
+});
