@@ -10,6 +10,7 @@ import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { publicProcedure, protectedProcedure } from "../../context";
 import { jobTermSchema, pdfCheckSchema } from "../../dto/pdf-check";
 import { pdfAnalysisRateLimit } from "../../middleware/rate-limit";
+import { createConcurrencyGate } from "./analysis-gate";
 import { extractPdf } from "./pdf-analysis";
 import { resumeService } from "./service";
 
@@ -20,6 +21,9 @@ const finding = z.object({
 	key: z.string(),
 	params: z.record(z.string(), z.union([z.string(), z.number()])).optional(),
 });
+
+// One process parses at most two public PDFs at a time; the box also serves the app itself.
+const pdfCheckGate = createConcurrencyGate(2);
 export const checkResume = protectedProcedure
 	.route({
 		method: "GET",
@@ -54,7 +58,7 @@ export const checkPdf = publicProcedure
 		operationId: "createPdfCheck",
 		summary: "Check a PDF for ATS readability",
 		description:
-			"Multipart PDF upload, up to 25 MB. Processes at most 30 pages, reports truncation and skipped checks, and stores nothing. Rate limited per client address. No authentication required.",
+			"Multipart PDF upload, up to 25 MB. Processes at most 30 pages, reports truncation and skipped checks, and stores nothing. Rate limited per client address, and at most a few checks run at once. No authentication required.",
 	})
 	.input(z.object({ file: z.file().max(25_000_000), jobDescription: z.string().max(20_000).optional() }))
 	.output(
@@ -63,12 +67,16 @@ export const checkPdf = publicProcedure
 		}),
 	)
 	.use(pdfAnalysisRateLimit)
-	.handler(async ({ input, signal }) => {
-		const raw = await extractPdf(input.file, signal);
-		return {
-			...analyzePdfResume(raw, input.jobDescription ? { jobDescription: input.jobDescription } : {}),
-			fullText: buildExtractedDocument(raw).fullText,
-		};
+	.handler(({ input, signal }) => {
+		// Each parse holds a 25 MB buffer plus pdf.js's own structures, so a small fixed budget keeps one
+		// caller from turning the public endpoint into a memory amplifier.
+		return pdfCheckGate.run(async () => {
+			const raw = await extractPdf(input.file, signal);
+			return {
+				...analyzePdfResume(raw, input.jobDescription ? { jobDescription: input.jobDescription } : {}),
+				fullText: buildExtractedDocument(raw).fullText,
+			};
+		});
 	});
 
 export const matchResume = protectedProcedure
