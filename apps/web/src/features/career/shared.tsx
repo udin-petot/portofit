@@ -13,6 +13,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@reactive-resume/ui/components/tooltip";
 import { cn } from "@reactive-resume/utils/style";
+import { DEFAULT_TIMEZONE } from "@reactive-resume/utils/timezone";
 import { D2, EASE, EXIT } from "@/libs/motion";
 
 // ---- Time: always in the user's timezone, "Thu 8 Oct, 17:58". Relative time is secondary text. ----
@@ -33,7 +34,7 @@ const capitalize = (text: string) => text.charAt(0).toLocaleUpperCase() + text.s
 export function useCareerTime() {
 	const { i18n } = useLingui();
 	const { session } = useRouteContext({ strict: false });
-	const timeZone = session?.user.timezone ?? "UTC";
+	const timeZone = session?.user.timezone ?? DEFAULT_TIMEZONE;
 	const locale = i18n.locale;
 	const format = (value: Date | string, options: Intl.DateTimeFormatOptions) =>
 		new Intl.DateTimeFormat(locale, { timeZone, ...options }).format(new Date(value));

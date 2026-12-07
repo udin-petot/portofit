@@ -18,6 +18,7 @@ import {
 	type SavedItemData,
 } from "@reactive-resume/schema/career";
 import { generateId } from "@reactive-resume/utils/string";
+import { DEFAULT_TIMEZONE } from "@reactive-resume/utils/timezone";
 import { requestRunCancellation } from "../agent/cancellation";
 import { applicationService, recordSentResume } from "../applications/service";
 import { matchPosting } from "./matching";
@@ -250,7 +251,7 @@ async function knowledgeVersion(input: Owned, reader: typeof db | CareerTransact
 		careerProfileDataSchema.parse(profile?.data ?? {}),
 		facts,
 		stories,
-		owner?.timezone ?? "UTC",
+		owner?.timezone ?? DEFAULT_TIMEZONE,
 	);
 }
 
@@ -500,7 +501,7 @@ export const careerService = {
 			db.select({ timezone: tables.user.timezone }).from(tables.user).where(eq(tables.user.id, input.userId)),
 		]);
 		// The coach reads times in the user's timezone (Settings → Preferences) with the rest of their preferences.
-		const profile = { ...preferences, timezone: owner?.timezone ?? "UTC" };
+		const profile = { ...preferences, timezone: owner?.timezone ?? DEFAULT_TIMEZONE };
 		const knowledgeRevision = knowledgeSignature(preferences, facts, stories, profile.timezone);
 		let resume: { text: string; version: string; submitted: boolean; source: { kind: string; id: string } } | null =
 			null;

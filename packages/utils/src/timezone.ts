@@ -1,5 +1,8 @@
 import z from "zod";
 
+/** Where a new account's schedules and interview times run until the user picks a timezone: PortoFit's users are in Indonesia. */
+export const DEFAULT_TIMEZONE = "Asia/Jakarta";
+
 /** An IANA timezone this runtime knows, such as "Europe/Berlin". */
 export const timezoneSchema = z
 	.string()

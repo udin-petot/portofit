@@ -10,6 +10,7 @@ import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { cn } from "@reactive-resume/utils/style";
+import { DEFAULT_TIMEZONE } from "@reactive-resume/utils/timezone";
 import { SettingsSection } from "./section";
 import { Combobox } from "@/components/ui/combobox";
 import { LocaleCombobox } from "@/features/locale/combobox";
@@ -72,7 +73,7 @@ function TimezoneSetting({ id }: { id: string }) {
 	const router = useRouter();
 	const queryClient = useQueryClient();
 	const { session } = useRouteContext({ strict: false });
-	const saved = session?.user.timezone ?? "UTC";
+	const saved = session?.user.timezone ?? DEFAULT_TIMEZONE;
 	const [value, setValue] = useState(saved);
 	const device = Intl.DateTimeFormat().resolvedOptions().timeZone;
 

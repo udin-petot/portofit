@@ -3,6 +3,7 @@ import type { AnyPgColumn } from "drizzle-orm/pg-core";
 import { sql } from "drizzle-orm";
 import * as pg from "drizzle-orm/pg-core";
 import { generateId } from "@reactive-resume/utils/string";
+import { DEFAULT_TIMEZONE } from "@reactive-resume/utils/timezone";
 
 function lower<T extends AnyPgColumn>(column: T): SQL<T> {
 	return sql`lower(${column})`;
@@ -26,7 +27,7 @@ export const user = pg.pgTable(
 		displayUsername: pg.text("display_username").notNull().unique(),
 		twoFactorEnabled: pg.boolean("two_factor_enabled").notNull().default(false),
 		/** Where the user's times are shown (Settings → Preferences); an IANA name. */
-		timezone: pg.text("timezone").notNull().default("UTC"),
+		timezone: pg.text("timezone").notNull().default(DEFAULT_TIMEZONE),
 		lastActiveAt: pg.timestamp("last_active_at", { withTimezone: true }),
 		role: pg.text("role").default("user"),
 		banned: pg.boolean("banned").default(false),

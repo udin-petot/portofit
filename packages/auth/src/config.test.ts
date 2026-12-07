@@ -24,6 +24,13 @@ describe("email verification", () => {
 	});
 });
 
+describe("account timezone", () => {
+	// PortoFit serves Indonesian job seekers: a new account's 08:00 schedule should run at 08:00 WIB, not 15:00.
+	it("starts new accounts on Asia/Jakarta", () => {
+		expect(auth.options.user?.additionalFields?.timezone?.defaultValue).toBe("Asia/Jakarta");
+	});
+});
+
 describe("session freshness", () => {
 	it("disables the freshness gate so provider unlinking works for week-old sessions", () => {
 		expect(auth.options.session?.freshAge).toBe(0);
