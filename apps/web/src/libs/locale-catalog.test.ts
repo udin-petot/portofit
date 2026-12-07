@@ -73,6 +73,20 @@ describe("id-ID catalog", () => {
 		expect(unnamed).toEqual([]);
 	});
 
+	// Decided 2026-12-07: Settings › AI names the built-in reader "pembaca bawaan"; other strings said "pembaca internal",
+	// and enhanced reading had three stiff names ("tingkatkan bacaan", "disempurnakan", "ditingkatkan").
+	it("names the built-in reader and enhanced reading one way each", () => {
+		const reader = catalog
+			.filter((entry) => /built-in reader/i.test(entry.id) && !/pembaca bawaan/i.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(reader).toEqual([]);
+
+		const enhanced = catalog
+			.filter((entry) => /enhanced reading/i.test(entry.id) && !/pembaca lanjutan/i.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(enhanced).toEqual([]);
+	});
+
 	// Decided 2026-12-05: the job a user is after is the one they "incar", as on the homepage; Prepare also said "kejar".
 	it("names the job a user is after with one verb", () => {
 		const kejar = catalog
