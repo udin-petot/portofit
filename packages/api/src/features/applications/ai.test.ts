@@ -11,6 +11,7 @@ vi.mock("../../context", async () => ({ protectedProcedure: (await import("@orpc
 vi.mock("../../middleware/rate-limit", () => ({ aiRequestRateLimit: ({ next }: { next: () => unknown }) => next() }));
 vi.mock("../ai/service", () => ({ getModel: vi.fn(), getModelWithFallback: vi.fn() }));
 vi.mock("../quota/service", () => ({ quotaService: { consume: vi.fn(), release: vi.fn() } }));
+vi.mock("../billing/service", () => ({ billingService: { consumeCredit: vi.fn(), refundCredit: vi.fn() } }));
 vi.mock("../ai-providers/service", () => ({ aiProvidersService: { getDefaultRunnable: vi.fn() } }));
 vi.mock("../resume/service", () => ({ resumeService: { getById: vi.fn(), create: vi.fn() } }));
 vi.mock("../cover-letters/service", () => ({ coverLetterService: { create: vi.fn() } }));
@@ -29,6 +30,7 @@ const { fetchJobPosting } = await import("./posting");
 const { quotaService } = await import("../quota/service");
 const { applicationService } = await import("./service");
 const { resumeService } = await import("../resume/service");
+const { billingService } = await import("../billing/service");
 
 describe("copilot provider-failure translation", () => {
 	const schema = z.object({ summary: z.string() });
@@ -326,5 +328,75 @@ describe("match score preview", () => {
 		});
 
 		expect(quotaService.consume).not.toHaveBeenCalled();
+	});
+});
+
+// FT-09: tailoring a resume spends one application credit; a tailoring that fails is not a use.
+describe("tailor resume credit", () => {
+	const context = {
+		user: {
+			id: "u1",
+			name: "Test",
+			email: "test@example.com",
+			emailVerified: true,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+		},
+		locale: "en-US" as const,
+		reqHeaders: new Headers(),
+	};
+	const application = {
+		id: "app-1",
+		company: "Acme",
+		role: "Frontend engineer",
+		resumeId: "resume-1",
+		jobDescription: "Frontend engineer, React",
+	};
+
+	beforeEach(() => {
+		vi.mocked(generateText).mockReset();
+		vi.mocked(billingService.consumeCredit).mockReset().mockResolvedValue({ ok: true, remaining: 2 });
+		vi.mocked(billingService.refundCredit).mockReset().mockResolvedValue({ ok: true, balance: 3 });
+		vi.mocked(applicationService.getById).mockResolvedValue(application as never);
+		vi.mocked(resumeService.getById).mockResolvedValue({ id: "resume-1", data: { summary: { content: "" } } } as never);
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue({
+			provider: "openai",
+			model: "gpt-5",
+			apiKey: "test",
+		} as never);
+	});
+
+	it("gives the application credit back when tailoring fails", async () => {
+		vi.mocked(generateText).mockRejectedValue(new Error("provider down"));
+
+		await expect(call(aiRouter.tailorResume, { id: "app-1" }, { context })).rejects.toBeDefined();
+
+		expect(billingService.consumeCredit).toHaveBeenCalledWith(
+			expect.objectContaining({ userId: "u1", kind: "application" }),
+		);
+		expect(billingService.refundCredit).toHaveBeenCalledTimes(1);
+		expect(billingService.refundCredit).toHaveBeenCalledWith(
+			expect.objectContaining({ userId: "u1", kind: "application" }),
+		);
+	});
+
+	it("still fails with the original error when the refund itself fails", async () => {
+		vi.mocked(generateText).mockRejectedValue(new Error("provider down"));
+		vi.mocked(billingService.refundCredit).mockRejectedValue(new Error("db down"));
+		const log = vi.spyOn(console, "error").mockImplementation(() => undefined);
+
+		await expect(call(aiRouter.tailorResume, { id: "app-1" }, { context })).rejects.not.toThrow("db down");
+		expect(log).toHaveBeenCalled();
+		log.mockRestore();
+	});
+
+	it("spends nothing when the application has no posting yet", async () => {
+		vi.mocked(applicationService.getById).mockResolvedValue({ ...application, jobDescription: null } as never);
+
+		await expect(call(aiRouter.tailorResume, { id: "app-1" }, { context })).rejects.toMatchObject({
+			code: "BAD_REQUEST",
+		});
+		expect(billingService.consumeCredit).not.toHaveBeenCalled();
+		expect(billingService.refundCredit).not.toHaveBeenCalled();
 	});
 });

@@ -531,7 +531,21 @@ export const aiRouter = {
 			});
 			recordUsage("tailor_resume");
 
-			return tailorResumeFor(context.user.id, application, context.locale);
+			try {
+				return await tailorResumeFor(context.user.id, application, context.locale);
+			} catch (error) {
+				// Pekerjaan gagal bukan pemakaian: kredit dikembalikan sebelum galat diteruskan, seperti di prepare.
+				await billingService
+					.refundCredit({
+						userId: context.user.id,
+						kind: "application",
+						reason: `Tailor CV gagal — ${application.company} · ${application.role}`.slice(0, 200),
+					})
+					.catch((refundError: unknown) => {
+						console.error("[tailorResume] pengembalian kredit gagal", refundError);
+					});
+				throw error;
+			}
 		}),
 
 	// Satu tombol, satu kredit: CV disesuaikan, surat lamaran, dan skor kecocokan untuk satu lowongan.
