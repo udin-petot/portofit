@@ -62,7 +62,7 @@ function RouteComponent() {
 					<Link
 						to="/dashboard/settings"
 						viewTransition={popTransition}
-						className="mb-4 inline-flex h-9 items-center gap-1 text-sm text-ink-2 sm:hidden"
+						className="mb-4 inline-flex h-11 items-center gap-1 text-sm text-ink-2 sm:hidden"
 					>
 						<Icon name="caret-left" size={20} />
 						<Trans>Settings</Trans>

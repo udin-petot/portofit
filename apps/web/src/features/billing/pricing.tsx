@@ -319,10 +319,16 @@ export function HowToPay({ gateway }: { gateway?: "manual" | "midtrans" | "paywu
 					</a>
 				</p>
 				<p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[13px] text-ink-3">
-					<a href="/syarat" className="underline underline-offset-4 hover:text-accent-text">
+					<a
+						href="/syarat"
+						className="underline underline-offset-4 hover:text-accent-text pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+					>
 						{t`Terms of Service`}
 					</a>
-					<a href="/refund" className="underline underline-offset-4 hover:text-accent-text">
+					<a
+						href="/refund"
+						className="underline underline-offset-4 hover:text-accent-text pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+					>
 						{t`Refund Policy`}
 					</a>
 				</p>

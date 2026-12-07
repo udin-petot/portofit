@@ -50,7 +50,7 @@ export function StartGuide() {
 					type="button"
 					onClick={dismiss}
 					aria-label={t`Dismiss`}
-					className="rounded-md p-1 text-ink-3 transition-colors hover:bg-hover hover:text-ink-2"
+					className="touch-target relative rounded-md p-1 text-ink-3 transition-colors hover:bg-hover hover:text-ink-2"
 				>
 					<Icon name="x-circle" size={18} />
 				</button>
@@ -61,7 +61,7 @@ export function StartGuide() {
 					<li key={step.label} className="flex items-start gap-2">
 						<span
 							className={cn(
-								"mt-px grid size-5 shrink-0 place-items-center rounded-full text-[11px] font-semibold",
+								"mt-px grid size-5 shrink-0 place-items-center rounded-full text-xs font-semibold",
 								step.done ? "bg-accent text-on-accent" : "bg-sunken text-ink-3",
 							)}
 						>

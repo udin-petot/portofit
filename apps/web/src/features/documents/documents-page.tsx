@@ -172,7 +172,8 @@ export function DocumentsPage({ search, onSearchChange }: DocumentsPageProps) {
 									<Kbd>/</Kbd>
 								</InputGroupAddon>
 							</InputGroup>
-							<div className="w-[150px]">
+							{/* Phones set selects in 16 px; at 150 px "Terakhir diedit" was cut short there (D-12). */}
+							<div className="w-[150px] max-sm:w-auto">
 								<NativeSelect
 									aria-label={t`Sort`}
 									value={search.sort}

@@ -226,7 +226,7 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 									const weeks = event.target.valueAsNumber;
 									change({ noticeWeeks: Number.isNaN(weeks) ? null : Math.min(52, Math.max(0, Math.round(weeks))) });
 								}}
-								className="w-12 min-w-0 [appearance:textfield] bg-transparent text-sm outline-none [&::-webkit-inner-spin-button]:appearance-none"
+								className="w-12 min-w-0 [appearance:textfield] self-stretch bg-transparent text-sm outline-none [&::-webkit-inner-spin-button]:appearance-none"
 							/>
 							<span className="text-[13px] text-ink-3">
 								<Trans>weeks</Trans>
@@ -238,7 +238,10 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 				<div className="grid gap-2 text-xs text-ink-3">
 					<p>
 						<Trans>Times are shown in {timeZone}.</Trans>{" "}
-						<Link to="/dashboard/settings/preferences" className="underline underline-offset-2 hover:text-ink">
+						<Link
+							to="/dashboard/settings/preferences"
+							className="underline underline-offset-2 hover:text-ink pointer-coarse:inline-flex pointer-coarse:min-h-11 pointer-coarse:items-center"
+						>
 							<Trans>Change timezone</Trans>
 						</Link>
 					</p>
@@ -253,7 +256,7 @@ const fieldShell =
 	"flex h-9 items-center gap-1.5 rounded-md border border-line-2 bg-raised px-2.5 transition-[border-color,box-shadow] duration-quick focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-soft)] pointer-coarse:h-11";
 
 const bareSelect =
-	"field-sizing-content cursor-pointer appearance-none bg-transparent text-ink-3 outline-none hover:text-ink focus-visible:text-ink";
+	"field-sizing-content cursor-pointer appearance-none self-stretch bg-transparent text-ink-3 outline-none hover:text-ink focus-visible:text-ink";
 
 type ChipFieldProps = { label: string; placeholder: string; value: string[]; onChange: (value: string[]) => void };
 
@@ -283,7 +286,7 @@ function ChipField({ label, placeholder, value, onChange }: ChipFieldProps) {
 			<label htmlFor={id} className="text-xs font-medium text-ink-2">
 				{label}
 			</label>
-			<div className="flex min-h-10 flex-wrap items-center gap-[5px] rounded-md border border-line-2 bg-raised p-[5px] transition-[border-color,box-shadow] duration-quick focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-soft)]">
+			<div className="flex min-h-10 flex-wrap items-center gap-[5px] rounded-md border border-line-2 bg-raised p-[5px] transition-[border-color,box-shadow] duration-quick focus-within:border-accent focus-within:shadow-[0_0_0_3px_var(--accent-soft)] pointer-coarse:min-h-11">
 				{value.map((chip) => (
 					<span
 						key={chip}
@@ -307,7 +310,7 @@ function ChipField({ label, placeholder, value, onChange }: ChipFieldProps) {
 					onChange={(event) => setInput(event.target.value)}
 					onKeyDown={onKeyDown}
 					onBlur={add}
-					className="h-7 min-w-40 flex-1 bg-transparent px-1.5 text-[13px] outline-none placeholder:text-ink-3"
+					className="h-7 min-w-40 flex-1 bg-transparent px-1.5 text-[13px] outline-none placeholder:text-ink-3 pointer-coarse:h-[32px]"
 				/>
 			</div>
 		</div>
@@ -374,7 +377,7 @@ function SalaryField({ id, locale, value, onChange }: SalaryFieldProps) {
 						setInvalid(false);
 						setTyping(null);
 					}}
-					className="w-full min-w-0 flex-1 bg-transparent text-sm outline-none"
+					className="w-full min-w-0 flex-1 self-stretch bg-transparent text-sm outline-none"
 				/>
 				<select
 					aria-label={t`Pay period`}

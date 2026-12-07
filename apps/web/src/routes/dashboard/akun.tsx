@@ -229,7 +229,10 @@ function AccountPage() {
 					<Section
 						title={<Trans>Credit history</Trans>}
 						action={
-							<Link to="/dashboard/transaksi" className="shrink-0 text-[13px] text-ink-2 hover:text-ink">
+							<Link
+								to="/dashboard/transaksi"
+								className="touch-target relative shrink-0 text-[13px] text-ink-2 hover:text-ink"
+							>
 								<Trans>See all orders</Trans>
 							</Link>
 						}
@@ -291,7 +294,10 @@ function AccountPage() {
 					<Section
 						title={<Trans>Orders</Trans>}
 						action={
-							<Link to="/dashboard/transaksi" className="shrink-0 text-[13px] text-ink-2 hover:text-ink">
+							<Link
+								to="/dashboard/transaksi"
+								className="touch-target relative shrink-0 text-[13px] text-ink-2 hover:text-ink"
+							>
 								<Trans>See all</Trans>
 							</Link>
 						}
