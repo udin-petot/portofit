@@ -253,7 +253,8 @@ export function Hero() {
 				>
 					<span className="font-anybody block font-light [font-stretch:calc(110%-var(--e)*10%)]">{headline[0]}</span>
 					<span className="font-anybody block font-stretch-[96%]">{headline[1]}</span>
-					<span className="block font-display text-accent-text italic opacity-[clamp(0,(var(--e)-.4)*3,1)]">
+					{/* Shown from the start: a phone's first screen read "Resume-mu, / disesuaikan" alone (M-05). */}
+					<span className="block font-display text-accent-text italic">
 						{headline[2]} {headline[3]}
 					</span>
 				</div>
