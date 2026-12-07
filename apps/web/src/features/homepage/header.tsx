@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@reactive-resume/ui/components/sheet";
 import { cn } from "@reactive-resume/utils/style";
-import { goToScene, SCENE, useLanding } from "./scroll";
+import { focusScene, goToScene, SCENE, useLanding } from "./scroll";
 import { CtaLink } from "./ui";
 import { useTheme } from "@/features/theme/provider";
 
@@ -75,7 +75,10 @@ export function LandingHeader() {
 							key={scene}
 							type="button"
 							aria-current={active ? "step" : undefined}
-							onClick={() => goToScene(scene, 0.04)}
+							onClick={() => {
+								goToScene(scene, 0.04);
+								focusScene(scene);
+							}}
 							className={cn(
 								"font-martian flex h-[34px] items-center gap-[7px] rounded-full px-[11px] text-xs leading-none font-medium tracking-[.08em] uppercase font-stretch-[87.5%] transition-opacity duration-300",
 								!active && "opacity-65 hover:opacity-100",

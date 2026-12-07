@@ -118,6 +118,24 @@ export function goToScene(index: number, at: number) {
 }
 
 /**
+ * Moves focus to a scene's heading, so the next Tab continues inside the scene the story nav opened (A-08). A far
+ * scene mounts its content only as the scroll nears it (NearGate), so this tries again each frame, for up to 2 s.
+ */
+export function focusScene(index: number) {
+	const deadline = performance.now() + 2000;
+	const attempt = () => {
+		const heading = document.querySelector<HTMLElement>(`[data-scene="${index}"] h2`);
+		if (heading) {
+			heading.tabIndex = -1;
+			heading.focus({ preventScroll: true });
+			if (document.activeElement === heading) return;
+		}
+		if (performance.now() < deadline) requestAnimationFrame(attempt);
+	};
+	attempt();
+}
+
+/**
  * Draws Tailor's threads from each keyword in the posting to its match on the resume, in the threads' SVG space. A
  * thread runs from the posting card's edge to the page's, level with each phrase, so it never crosses the words.
  * Below 900px the card sits above the page and the threads are hidden; the highlights still pair up.
