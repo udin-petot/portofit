@@ -88,6 +88,24 @@ describe("template metadata", () => {
 			smeargle: "Majalah",
 		});
 
+		// The homepage calls the full-width band look "Spanduk"; the editor listed the same template as "Banner", next to
+		// Indonesian names. The six English names now read in Indonesian too; Swiss, Studio and Formal read the same.
+		expect({
+			compact: templates.compact.name,
+			timeline: templates.timeline.name,
+			banner: templates.banner.name,
+			technical: templates.technical.name,
+			academic: templates.academic.name,
+			humanist: templates.humanist.name,
+		}).toEqual({
+			compact: "Ringkas",
+			timeline: "Lini Masa",
+			banner: "Spanduk",
+			technical: "Teknis",
+			academic: "Akademik",
+			humanist: "Humanis",
+		});
+
 		const names = Object.values(templates).map((metadata) => metadata.name);
 		expect(new Set(names).size).toBe(names.length);
 	});
