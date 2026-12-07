@@ -45,4 +45,50 @@ describe("template metadata", () => {
 		for (const id of ["swiss", "compact", "studio", "timeline", "banner", "technical", "academic", "humanist"] as const)
 			expect(templates[id].style).toBe(id);
 	});
+
+	it("shows plain descriptive names, not the ids inherited from upstream", () => {
+		// Ids stay as they are because saved resumes store them; only the name people see changes.
+		expect({
+			azurill: templates.azurill.name,
+			bronzor: templates.bronzor.name,
+			chikorita: templates.chikorita.name,
+			ditgar: templates.ditgar.name,
+			ditto: templates.ditto.name,
+			gengar: templates.gengar.name,
+			glalie: templates.glalie.name,
+			kakuna: templates.kakuna.name,
+			lapras: templates.lapras.name,
+			leafish: templates.leafish.name,
+			meowth: templates.meowth.name,
+			onyx: templates.onyx.name,
+			persian: templates.persian.name,
+			pikachu: templates.pikachu.name,
+			porygon: templates.porygon.name,
+			rhyhorn: templates.rhyhorn.name,
+			scizor: templates.scizor.name,
+			smeargle: templates.smeargle.name,
+		}).toEqual({
+			azurill: "Jejak",
+			bronzor: "Indeks",
+			chikorita: "Panel",
+			ditgar: "Kontras",
+			ditto: "Warta",
+			gengar: "Blok",
+			glalie: "Anggun",
+			kakuna: "Simetris",
+			lapras: "Kotak",
+			leafish: "Teduh",
+			meowth: "Sebaris",
+			onyx: "Polos",
+			persian: "Korporat",
+			pikachu: "Sorot",
+			porygon: "Formulir",
+			rhyhorn: "Lapang",
+			scizor: "Tajam",
+			smeargle: "Majalah",
+		});
+
+		const names = Object.values(templates).map((metadata) => metadata.name);
+		expect(new Set(names).size).toBe(names.length);
+	});
 });
