@@ -91,7 +91,7 @@ export function BankPage() {
 									</span>
 								</span>
 								<span className="text-sm leading-5 font-medium text-ink">{question.text}</span>
-								<span className="line-clamp-2 text-xs leading-5 text-ink-3">{question.why}</span>
+								<span className={cn("text-xs leading-5 text-ink-3", !isOpen && "line-clamp-2")}>{question.why}</span>
 							</button>
 
 							{isOpen && (

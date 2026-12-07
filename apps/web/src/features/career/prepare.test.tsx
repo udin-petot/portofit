@@ -42,3 +42,14 @@ it("words the bank through the translation catalog, not an English-or-Indonesian
 	expect(screen.getByText(/AI feedback needs the posting context/)).toBeVisible();
 	expect(screen.queryByText("Semua")).not.toBeInTheDocument();
 });
+
+it("shows the whole reason once a question is open", () => {
+	mount(<BankPage />);
+	const [first] = screen.getAllByRole("button", { expanded: false });
+	if (!first) throw new Error("The bank has no questions");
+	const why = () => first.querySelector("span.text-ink-3:last-child");
+	expect(why()).toHaveClass("line-clamp-2");
+
+	fireEvent.click(first);
+	expect(why()).not.toHaveClass("line-clamp-2");
+});
