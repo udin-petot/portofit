@@ -932,10 +932,7 @@ function Schedules({ deleted, onOpenSchedule, className }: SchedulesProps) {
 				<Skeleton className="mx-4 mb-3 h-24" />
 			) : rows.length === 0 ? (
 				<p className="border-t border-line px-4 py-3 text-[13px] text-ink-3">
-					<Trans>
-						Nothing scheduled. Add a search to find roles each morning, or preparation to get a briefing before an
-						interview.
-					</Trans>
+					<Trans>Nothing scheduled. Add a search to find roles each morning.</Trans>
 				</p>
 			) : (
 				<AnimatePresence initial={false}>

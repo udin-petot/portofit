@@ -123,4 +123,8 @@ test("the empty openings view says nothing is applied for only once", async ({ a
 	await expect(page.getByRole("button", { name: "Set up automatic search" })).toBeVisible();
 
 	await expect(page.getByText(/until you (?:choose|pick)/)).toHaveCount(1);
+	// The schedules panel keeps every kind, but on Openings its empty line only invites a search.
+	await expect(
+		page.getByText("Nothing scheduled. Add a search to find roles each morning.", { exact: true }),
+	).toBeVisible();
 });
