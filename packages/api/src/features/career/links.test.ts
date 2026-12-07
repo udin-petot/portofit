@@ -32,6 +32,9 @@ describe("coach product guide", () => {
 		expect(prepare).toMatch(/Asisten AI/);
 		expect(prepare).toMatch(/Profil Karier/);
 		expect(prepare).toMatch(/Bank soal \(\/dashboard\/career\/bank\)/);
+		// The overview's three shortcut cards were removed; it lists every upcoming interview instead.
+		expect(prepare).not.toMatch(/tiga tempat persiapan/);
+		expect(prepare).toMatch(/semua wawancara yang akan datang/);
 		expect(CAREER_PRODUCT_GUIDE).not.toMatch(/^- Karier/m);
 	});
 
