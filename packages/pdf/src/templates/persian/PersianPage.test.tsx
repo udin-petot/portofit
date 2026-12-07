@@ -1,5 +1,5 @@
 import type { TextItem } from "pdfjs-dist/types/src/display/api";
-import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
 import { describe, expect, it, vi } from "vitest";
 import * as forme from "@formepdf/core";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
@@ -9,6 +9,10 @@ import { renderResume } from "../../forme/render";
 
 // Layout fixtures use Forme's built-in Times faces; no network font download is needed.
 vi.mock("../../forme/fonts", () => ({ loadFonts: async () => ({ fonts: [], warnings: [], missing: [] }) }));
+
+// pdfjs rejects a standardFontDataUrl that does not end in a slash; fileURLToPath drops it on every platform
+// and Windows turns the rest into a backslash path. Build it the way the other PDF tests do.
+const standardFontDataUrl = `${join(dirname(require.resolve("pdfjs-dist/package.json")), "standard_fonts")}/`;
 
 function fixture() {
 	const data = structuredClone(sampleResumeData);
@@ -44,7 +48,7 @@ async function render(data = fixture()) {
 	expect(result.missingFonts).toEqual([]);
 	const loading = getDocument({
 		data: result.pdf.slice(),
-		standardFontDataUrl: fileURLToPath(new URL("standard_fonts/", import.meta.resolve("pdfjs-dist/package.json"))),
+		standardFontDataUrl,
 	});
 	try {
 		const document = await loading.promise;
