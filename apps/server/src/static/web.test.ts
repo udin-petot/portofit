@@ -116,6 +116,26 @@ describe("web app fallback classification", () => {
 		expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
 	});
 
+	// An unknown page used to answer a bare "Not Found" with no logo and no way back. It now answers 404 with the app,
+	// which shows the branded not-found screen in the visitor's language. A missing file stays a bare 404.
+	it("answers an unknown page with the app's not-found screen", async () => {
+		const response = await handleWebApp(new Request("https://example.com/halaman-tidak-ada"));
+
+		expect(response.status).toBe(404);
+		expect(response.headers.get("Content-Type")).toBe("text/html; charset=UTF-8");
+		expect(response.headers.get("X-Robots-Tag")).toBe("noindex, nofollow");
+		expect(response.headers.get("Content-Security-Policy")).toContain("script-src");
+		expect(await response.text()).toContain("<html>app</html>");
+
+		const head = await handleWebApp(new Request("https://example.com/halaman-tidak-ada", { method: "HEAD" }));
+		expect(head.status).toBe(404);
+		expect(await head.text()).toBe("");
+
+		const asset = await handleWebApp(new Request("https://example.com/missing.js"));
+		expect(asset.status).toBe(404);
+		expect(await asset.text()).toBe("Not Found");
+	});
+
 	// A template preview address used to answer 200 for any name, so a mistyped or removed template read as a page.
 	// It now answers 404, still with the app, which shows "Template not found" and its links.
 	describe("template preview addresses", () => {

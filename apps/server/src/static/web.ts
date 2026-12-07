@@ -401,16 +401,6 @@ function getPageLocale(request: Request) {
 	return { locale: isLocale(saved) ? saved : defaultLocale, requested: false };
 }
 
-function notFoundResponse(options: { head?: boolean; noindex?: boolean } = {}) {
-	const headers = new Headers({ "Content-Type": "text/plain; charset=UTF-8" });
-	if (options.noindex) headers.set("X-Robots-Tag", "noindex, nofollow");
-
-	return new Response(options.head ? null : "Not Found", {
-		status: 404,
-		headers,
-	});
-}
-
 /**
  * The app shell's language, title and description, before the client renders the page. Folded the way the indexed
  * pages are: an English edition gets the English copy, every other language the Indonesian default.
@@ -520,10 +510,18 @@ export async function handleWebApp(request: Request, readFile: ReadWebFile = (pa
 		return new Response(isHead ? null : "Not Found", { status: 404 });
 	}
 
-	const headers = getFallbackResponseHeaders(pathname, nonce);
-	if (!headers) return notFoundResponse({ head: isHead, noindex: true });
+	// An address the app doesn't serve still gets the app, under a 404, so the visitor sees the branded not-found
+	// screen in their language with a way back instead of a bare "Not Found". Crawlers are told to drop it.
+	const knownHeaders = getFallbackResponseHeaders(pathname, nonce);
+	const headers = knownHeaders ?? {
+		"Content-Type": "text/html; charset=UTF-8",
+		"X-Robots-Tag": "noindex, nofollow",
+		"Cache-Control": "no-cache",
+		...BASE_SECURITY_HEADERS,
+		"Content-Security-Policy": contentSecurityPolicy(nonce),
+	};
 
-	const status = isUnknownTemplatePath(pathname) ? 404 : 200;
+	const status = !knownHeaders || isUnknownTemplatePath(pathname) ? 404 : 200;
 	if (isHead) return new Response(null, { status, headers });
 
 	const html = await readFile(indexHtmlPath);

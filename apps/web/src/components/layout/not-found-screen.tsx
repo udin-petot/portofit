@@ -7,7 +7,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 
 export function NotFoundScreen() {
 	return (
-		<div className="mx-auto flex h-svh max-w-md flex-col items-center justify-center gap-y-4">
+		<div className="mx-auto flex h-svh max-w-md flex-col items-center justify-center gap-y-4 px-4">
 			<BrandIcon variant="logo" className="size-12" />
 
 			<Alert>
