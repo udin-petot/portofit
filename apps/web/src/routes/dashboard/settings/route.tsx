@@ -55,9 +55,6 @@ function RouteComponent() {
 						</Link>
 					))}
 				</div>
-				<p className="mt-auto px-2.5 text-xs leading-[18px] text-ink-3 max-lg:hidden">
-					<Trans>PortoFit {__APP_VERSION__} · MIT</Trans>
-				</p>
 			</nav>
 
 			<div className="min-w-0 px-12 pt-8 pb-16 max-lg:px-6 max-sm:px-4 max-sm:pt-4 sm:min-h-0 sm:overflow-y-auto sm:overscroll-contain">
