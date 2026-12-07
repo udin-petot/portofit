@@ -552,7 +552,7 @@ function NewRoles({ ref, now, deleted, onOpenSchedule, className }: NewRolesProp
 				) : (
 					<div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-dashed border-line-2 px-4 py-3.5">
 						<p className="text-sm text-ink-2">
-							<Trans>Save one search and it runs every morning. Nothing is applied for until you pick a role.</Trans>
+							<Trans>Save one search and it runs every morning.</Trans>
 						</p>
 						<Button
 							variant="secondary"

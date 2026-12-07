@@ -116,3 +116,11 @@ test("a role search keeps its country and region", async ({ authPage: page }) =>
 	}[];
 	expect(after[0]).toMatchObject({ country: null, region: "" });
 });
+
+// The empty openings view said "nothing is applied for until you choose" twice, a line apart.
+test("the empty openings view says nothing is applied for only once", async ({ authPage: page }) => {
+	await page.goto("/dashboard/applications?view=roles&locale=en-US");
+	await expect(page.getByRole("button", { name: "Set up automatic search" })).toBeVisible();
+
+	await expect(page.getByText(/until you (?:choose|pick)/)).toHaveCount(1);
+});
