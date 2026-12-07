@@ -234,8 +234,8 @@ function ProposalCard({ reply, application, now, readOnly }: ProposalCardProps) 
 				return {
 					title: t`Follow up on ${when(change.at)}`,
 					detail: change.note
-						? t`Next step: ${change.note}. Adds a reminder to Today.`
-						: t`Adds a reminder to Today if you haven't heard back by then.`,
+						? t`Next step: ${change.note}. Adds a reminder to Needs action.`
+						: t`Adds a reminder to Needs action if you haven't heard back by then.`,
 				};
 			case "offer": {
 				const offer = reply.data.offer;

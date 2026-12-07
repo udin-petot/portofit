@@ -533,7 +533,7 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 									label={<span className="font-semibold">{t`Also email ${user?.email ?? ""}`}</span>}
 									description={
 										verified
-											? t`You'll always see it in Today. Email depends on your server's mail setup.`
+											? t`You'll always see it in Needs action. Email depends on your server's mail setup.`
 											: t`Verify your email in Settings first`
 									}
 									className="rounded-none border-b border-line py-3.5"

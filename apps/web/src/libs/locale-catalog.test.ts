@@ -97,6 +97,14 @@ describe("id-ID catalog", () => {
 		expect(catalog.find((entry) => entry.id === "Role search")?.translation).toBe("Pencarian posisi");
 	});
 
+	// The Today page is gone; reminders and notices land in Lamaran › Perlu tindakan. "Hari ini" stays only as a date.
+	it("sends people to Perlu tindakan, not the old Hari ini page", () => {
+		const oldPage = catalog
+			.filter((entry) => /\b(to|in) Today\b/.test(entry.id) || /\b(ke|di) Hari ini\b/.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(oldPage).toEqual([]);
+	});
+
 	// Decided 2026-12-05: the job a user is after is the one they "incar", as on the homepage; Prepare also said "kejar".
 	it("names the job a user is after with one verb", () => {
 		const kejar = catalog
