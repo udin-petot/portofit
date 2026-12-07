@@ -23,6 +23,9 @@ async function renderRatings({ columns, count, configure }: FixtureOptions) {
 	data.metadata.typography.body.fontFamily = "Helvetica";
 	data.metadata.typography.heading.fontFamily = "Helvetica";
 	data.metadata.page.hideIcons = false;
+	// The default level display is hidden since the circle indicator was retired (#3343 covers the
+	// alignment of the drawn shapes), so this fixture has to ask for circles explicitly.
+	data.metadata.design.level = { type: "circle", icon: "star" };
 	data.metadata.design.colors.primary = "rgba(255, 0, 0, 1)";
 	data.metadata.layout.pages = [{ fullWidth: true, main: ["skills"], sidebar: [] }];
 	data.metadata.stylesheet = { mode: "semantic", source: { languageVersion: 1, text: "@version 1;" } };
