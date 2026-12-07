@@ -5,8 +5,10 @@ type Unknown = "salary" | "office";
 const STOP_WORDS = new Set(["an", "and", "at", "for", "from", "in", "of", "on", "or", "the", "to", "with", "within"]);
 
 // ponytail: shape-based, so "10,000 users" reads as pay; good enough to stop "Salary not listed" showing wrongly.
-const SALARY = /[€$£¥₹]|\b(?:EUR|USD|GBP|CHF|SEK|NOK|DKK|PLN|CAD|AUD|INR|JPY)\b|\b\d{2,3}(?:[.,\s]?\d{3}|\s?k)\b/i;
-const OFFICE = /\b(?:remote|hybrid|office|on-?site|in-person)\b/i;
+// Indonesian postings write pay as "Rp 8 juta", "IDR 10jt", "7,5 jt" or "sesuai UMR/UMK".
+const SALARY =
+	/[€$£¥₹]|\b(?:EUR|USD|GBP|CHF|SEK|NOK|DKK|PLN|CAD|AUD|INR|JPY|IDR|UMR|UMK)\b|\bRp\.?\s?\d|\d\s?(?:jt|juta)\b|\b\d{2,3}(?:[.,\s]?\d{3}|\s?k)\b/i;
+const OFFICE = /\b(?:remote|hybrid|hibrid|office|on-?site|in-person|wf[oha]|kantor|jarak jauh|dari rumah)\b/i;
 
 /** Lower-cased words, with a trailing plural "s" dropped so "customers" finds "customer". */
 const words = (text: string) =>

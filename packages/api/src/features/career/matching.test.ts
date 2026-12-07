@@ -21,6 +21,13 @@ describe("matchOpportunity", () => {
 		["Own the new-customer journey", ["salary", "office"]],
 		["Fully remote team", ["salary"]],
 		["Salary 80 000 EUR", ["office"]],
+		["Gaji Rp 8 juta - 12 juta per bulan. Kerja WFO di kantor Jakarta.", []],
+		["Gaji IDR 10jt, WFH penuh", []],
+		["Gaji Rp8.500.000, hibrid 3 hari", []],
+		["Gaji 7,5 jt/bulan, kerja jarak jauh", []],
+		["Gaji sesuai UMR, kerja dari rumah", []],
+		["Penempatan Bandung, kerja dari kantor 5 hari", ["salary"]],
+		["Gaji kompetitif, tim yang solid", ["salary", "office"]],
 	])("names what %j leaves out", (posting, unknowns) => {
 		expect(matchOpportunity(posting, []).unknowns).toEqual(unknowns);
 	});
