@@ -38,14 +38,24 @@ export const postingSearchResult = z.object({
 	description: z.string().max(5_000).default(""),
 });
 
+/** Where a discovery search looks: Indonesia (optionally one city or province), or anywhere when country is null. */
+export type PostingPlace = { country: "ID" | null; region: string };
+
+// Board pages, in English and Indonesian ("25+ Lowongan …", "(192 Posisi Pekerjaan Terbuka)"), and roles a board marks
+// closed in its title. A single Indonesian posting reads "Lowongan Staff Admin di …", so a plain "Lowongan" stays.
+const BOARD_TITLE =
+	/\bjobs\b|job search|lowongan kerja|lowongan pekerjaan|posisi pekerjaan terbuka|\b\d[\d.,]*\+?\s+lowongan\b|\((?:closed|ditutup)\)/i;
+
 /** Job-specific query intent belongs here, never in the generic retrieval service. */
-export async function searchJobPostings(query: string, context: WebAccessContext) {
-	return (await searchWeb(`${query} job posting`, context))
+export async function searchJobPostings(query: string, context: WebAccessContext, place?: PostingPlace) {
+	const hits =
+		place?.country === "ID"
+			? await searchWeb(`lowongan ${query}${place.region ? ` di ${place.region}` : ""}`, context, { country: "ID" })
+			: await searchWeb(`${query} job posting`, context);
+	return hits
 		.filter(
 			({ url, title }) =>
-				!isListingUrl(url) &&
-				!/\b\d[\d,]*\+?\s+(?:[\w-]+\s+){0,4}jobs\b/i.test(title) &&
-				!/\bjobs\b|job search|lowongan kerja/i.test(title),
+				!isListingUrl(url) && !/\b\d[\d,]*\+?\s+(?:[\w-]+\s+){0,4}jobs\b/i.test(title) && !BOARD_TITLE.test(title),
 		)
 		.map(({ url, title, snippet }) => ({
 			url,
@@ -60,7 +70,12 @@ function isListingUrl(url: string) {
 		const { hostname, pathname } = new URL(url);
 		if (/(^|\.)linkedin\.com$/.test(hostname))
 			return pathname.startsWith("/jobs") && !pathname.startsWith("/jobs/view/");
-		if (/(^|\.)indeed\.com$/.test(hostname)) return pathname.startsWith("/jobs") || new URL(url).searchParams.has("q");
+		if (/(^|\.)indeed\.com$/.test(hostname))
+			return pathname.startsWith("/jobs") || pathname.startsWith("/q-") || new URL(url).searchParams.has("q");
+		// Indonesian boards: only a posting's own address is a posting; every other page there lists roles.
+		if (/(^|\.)jobstreet\.com$/.test(hostname)) return !/^\/(?:[a-z]{2}\/)?job\/\d+/.test(pathname);
+		if (/(^|\.)glints\.com$/.test(hostname)) return !/^\/(?:[a-z]{2}\/)?opportunities\/jobs\//.test(pathname);
+		if (/(^|\.)kalibrr\.com$/.test(hostname)) return !/^\/(?:[a-z]{2}-[a-z]{2}\/)?c\/[^/]+\/jobs\/\d+/i.test(pathname);
 		if (/(^|\.)glassdoor\.[a-z.]+$/.test(hostname)) return pathname.startsWith("/Job/");
 		if (
 			/^(?:jobs\.(?:eu\.)?lever\.co|jobs\.ashbyhq\.com|(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io)$/.test(hostname)
@@ -174,11 +189,14 @@ const POSTING_URLS = [
 	/^https:\/\/([^/.]+)\.jobs\.personio\.(?:de|com)\/job\/\d+/,
 	/^https:\/\/([^/.]+)\.teamtailor\.com\/jobs\/\d+/,
 	/^https:\/\/wellfound\.com\/jobs\/\d+/,
+	/^https:\/\/(?:[a-z]+\.)?jobstreet\.com\/(?:[a-z]{2}\/)?job\/\d+/,
+	/^https:\/\/(?:www\.)?glints\.com\/(?:[a-z]{2}\/)?opportunities\/jobs\/[^/]+\/[\da-f-]{36}/,
+	/^https:\/\/(?:www\.)?kalibrr\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?c\/([^/]+)\/jobs\/\d+/,
 	/^https:\/\/www\.welcometothejungle\.com\/[a-z]{2}\/companies\/([^/]+)\/jobs\//,
 ];
 
 const CLOSED =
-	/no longer accepting applications|(?:job|position|posting|role) (?:is )?no longer (?:available|open)|position has been filled/i;
+	/no longer accepting applications|(?:job|position|posting|role) (?:is )?no longer (?:available|open)|position has been filled|lowongan (?:ini )?(?:sudah |telah )?ditutup|tidak lagi menerima lamaran/i;
 
 /**
  * One role's posting, still open: the page describes exactly one JobPosting, or sits at a posting address. A job
@@ -192,7 +210,7 @@ export async function readOpenPosting(url: string, context: WebAccessContext) {
 	const address = POSTING_URLS.map((pattern) => pattern.exec(resolvedUrl ?? url)).find(Boolean);
 	if (postings.length > 1 || (!page && !address)) return null;
 	if (page?.closesAt && new Date(page.closesAt).getTime() < Date.now()) return null;
-	// ponytail: without JobPosting data, only the page's own words say a role closed; common English phrasings only.
+	// ponytail: without JobPosting data, only the page's own words say a role closed; common English and Indonesian phrasings.
 	if (!page && CLOSED.test(content)) return null;
 	return {
 		page,

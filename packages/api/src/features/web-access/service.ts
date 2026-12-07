@@ -1,6 +1,7 @@
 import type {
 	ProviderRequest,
 	ReadPageResult,
+	SearchOptions,
 	WebAccessConnection,
 	WebAccessContext,
 	WebAccessFailure,
@@ -27,15 +28,16 @@ async function consume(userId: string, signal: AbortSignal) {
 const deadline = (signal?: AbortSignal) =>
 	AbortSignal.any([...(signal ? [signal] : []), AbortSignal.timeout(WEB_ACCESS_DEADLINE_MS)]);
 
-async function externalSearch(query: string, options: ProviderRequest) {
+// ponytail: Firecrawl gets no location; its search location options are unverified here, and the query names the place.
+async function externalSearch(query: string, options: ProviderRequest, search: SearchOptions = {}) {
 	try {
 		switch (options.connection.provider) {
 			case "firecrawl":
 				return await searchFirecrawl(query, options);
 			case "tavily":
-				return await searchTavily(query, options);
+				return await searchTavily(query, options, search);
 			case "exa":
-				return await searchExa(query, options);
+				return await searchExa(query, options, search);
 		}
 	} catch (error) {
 		throw safeFailure(error, options.signal);
@@ -67,7 +69,7 @@ function log(operation: "search" | "read", provider: string, started: number, ou
 	});
 }
 
-export async function searchWeb(query: string, context: WebAccessContext) {
+export async function searchWeb(query: string, context: WebAccessContext, search: SearchOptions = {}) {
 	const signal = deadline(context.signal);
 	const started = Date.now();
 	const provider = context.connection?.provider ?? "builtin";
@@ -76,10 +78,14 @@ export async function searchWeb(query: string, context: WebAccessContext) {
 		if (!context.connection) throw new WebAccessError("unavailable");
 		const input = query.trim();
 		if (!input || input.length > 512) throw new WebAccessError("malformed");
-		const results = await externalSearch(input, {
-			connection: context.connection,
-			signal,
-		});
+		const results = await externalSearch(
+			input,
+			{
+				connection: context.connection,
+				signal,
+			},
+			search,
+		);
 		signal.throwIfAborted();
 		log("search", provider, started, "success");
 		return results;

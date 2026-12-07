@@ -81,3 +81,38 @@ test("old career links open their new places under Applications", async ({ authP
 	await expect(page.getByRole("heading", { name: "Prepare", level: 1 })).toBeVisible();
 	await expect(page.getByRole("link", { name: /Question bank/ }).first()).toBeVisible();
 });
+
+// Role searches used to send the place inside the query to a worldwide search, so Indonesian users got foreign roles.
+// A search now keeps a country (Indonesia unless changed) and an optional region in that country.
+test("a role search keeps its country and region", async ({ authPage: page }) => {
+	const connected = await page.request.put("/api/openapi/integrations/web-access", {
+		data: { provider: "exa", apiKey: "fake-exa-e2e-key" },
+	});
+	await expect(connected).toBeOK();
+
+	await page.goto("/dashboard/applications?view=roles&schedule=new");
+	const sheet = page.getByRole("dialog", { name: "New schedule" });
+	await expect(sheet.getByLabel("Country")).toHaveValue("ID");
+	await sheet.getByLabel("Look for").fill("Staff admin");
+	await sheet.getByLabel("Region").fill("Bandung");
+	await sheet.getByRole("button", { name: "Save schedule" }).click();
+	await expect(sheet).toBeHidden();
+
+	const schedules = await page.request.get("/api/openapi/career/schedules");
+	await expect(schedules).toBeOK();
+	const [saved] = (await schedules.json()) as { id: string; country: string | null; region: string }[];
+	expect(saved).toMatchObject({ country: "ID", region: "Bandung" });
+
+	await page.goto(`/dashboard/applications?view=roles&schedule=${saved?.id}`);
+	const edit = page.getByRole("dialog", { name: "Edit schedule" });
+	await expect(edit.getByLabel("Region")).toHaveValue("Bandung");
+	await edit.getByLabel("Country").selectOption("any");
+	await expect(edit.getByLabel("Region")).toHaveCount(0);
+	await edit.getByRole("button", { name: "Save schedule" }).click();
+	await expect(edit).toBeHidden();
+	const after = (await (await page.request.get("/api/openapi/career/schedules")).json()) as {
+		country: string | null;
+		region: string;
+	}[];
+	expect(after[0]).toMatchObject({ country: null, region: "" });
+});

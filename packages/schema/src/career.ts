@@ -292,6 +292,10 @@ export type CareerNotice = z.infer<typeof careerNoticeSchema>;
 export const careerScheduleInputSchema = careerScopeSchema.extend({
 	kind: z.enum(["discovery", "prepare", "follow-up"]),
 	query: z.string().trim().max(500).default(""),
+	/** Discovery only: "ID" favours Indonesia, null searches anywhere. Kept when left out. */
+	country: z.enum(["ID"]).nullable().optional(),
+	/** Discovery only: a city or province in the country; empty is the whole country. Kept when left out. */
+	region: z.string().trim().max(100).optional(),
 	interviewId: z.string().nullable().default(null),
 	/** Prepare only: when the briefing runs relative to the interview. */
 	lead: z.enum(["24h", "2h", "morning"]).nullable().default(null),

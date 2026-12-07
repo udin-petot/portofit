@@ -1,4 +1,4 @@
-import type { ProviderRequest } from "./contracts";
+import type { ProviderRequest, SearchOptions } from "./contracts";
 import z from "zod";
 import { MAX_CONTENT_CHARS, MAX_PAGE_BYTES, WebAccessError } from "./contracts";
 import { normalizeSearch, parseResponse, postJson } from "./transport";
@@ -10,7 +10,7 @@ const searchItemSchema = z.object({
 	highlights: z.array(z.string()).optional(),
 	text: z.string().optional(),
 });
-export async function searchExa(query: string, { connection, signal }: ProviderRequest) {
+export async function searchExa(query: string, { connection, signal }: ProviderRequest, options: SearchOptions = {}) {
 	const response = parseResponse(
 		searchSchema,
 		await postJson(
@@ -18,7 +18,13 @@ export async function searchExa(query: string, { connection, signal }: ProviderR
 			{
 				authorization: `Bearer ${connection.apiKey ?? ""}`,
 			},
-			{ query, numResults: 5, type: "auto", contents: { highlights: true } },
+			{
+				query,
+				numResults: 5,
+				type: "auto",
+				contents: { highlights: true },
+				...(options.country ? { userLocation: options.country } : {}),
+			},
 			signal,
 		),
 	);

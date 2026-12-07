@@ -94,6 +94,9 @@ const prepareRunAt = (start: Date, lead: Lead, timeZone: string) =>
 type Draft = {
 	kind: Kind;
 	query: string;
+	/** Discovery: Indonesia, optionally narrowed to a region, or any country. */
+	country: "ID" | "any";
+	region: string;
 	every: string;
 	date: string;
 	time: string;
@@ -159,7 +162,9 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 			: fromZoned(toZoned(new Date(now.getTime() + 86_400_000), timeZone).date, "08:00", timeZone);
 		const initial: Draft = {
 			kind: existing ? (existing.kind as Kind) : (KINDS.find((item) => item === kind) ?? "discovery"),
-			query: existing?.query || [...profile.targetRoles, ...profile.locations].join(" · "),
+			query: existing?.query || profile.targetRoles.join(" · "),
+			country: existing && existing.country === null ? "any" : "ID",
+			region: existing ? existing.region : (profile.locations[0] ?? ""),
 			every: String(existing?.intervalDays ?? 1),
 			...toZoned(at, timeZone),
 			interviewId: existing?.interviewId ?? upcoming[0]?.interview.id ?? "",
@@ -218,6 +223,12 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 							? draft.applicationId || null
 							: null,
 				query: draft.kind === "discovery" ? draft.query.trim() : "",
+				...(draft.kind === "discovery"
+					? {
+							country: draft.country === "ID" ? ("ID" as const) : null,
+							region: draft.country === "ID" ? draft.region.trim() : "",
+						}
+					: {}),
 				interviewId: draft.kind === "prepare" ? draft.interviewId || null : null,
 				lead: draft.kind === "prepare" ? draft.lead : null,
 				enabled: draft.enabled,
@@ -294,7 +305,7 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 								<>
 									<Field
 										label={t`Look for`}
-										hint={t`Roles, places and companies. Starts from your preferences.`}
+										hint={t`Roles or companies. Starts from your preferences.`}
 										error={shownError("query")}
 									>
 										{(props) => (
@@ -308,6 +319,39 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 											/>
 										)}
 									</Field>
+									<div className="grid gap-3 sm:grid-cols-2">
+										<Field label={t`Country`}>
+											{(props) => (
+												<NativeSelect
+													{...props}
+													value={draft.country}
+													onChange={(event) => set({ country: event.target.value as Draft["country"] })}
+													className="pointer-coarse:text-base"
+												>
+													<option value="ID">{t`Indonesia`}</option>
+													<option value="any">{t`Any country`}</option>
+												</NativeSelect>
+											)}
+										</Field>
+										{draft.country === "ID" && (
+											<Field label={t`Region`}>
+												{(props) => (
+													<Input
+														{...props}
+														value={draft.region}
+														maxLength={100}
+														onChange={(event) => set({ region: event.target.value })}
+														className="pointer-coarse:text-base"
+													/>
+												)}
+											</Field>
+										)}
+									</div>
+									{draft.country === "ID" && (
+										<p className="-mt-3 text-xs text-ink-3">
+											<Trans>Leave Region empty to search all of Indonesia.</Trans>
+										</p>
+									)}
 									<Segments
 										label={t`How often`}
 										value={draft.every}
@@ -321,8 +365,8 @@ export function ScheduleSheet({ schedule, onScheduleChange, onDelete }: Schedule
 									<p className="flex gap-2.5 rounded-lg bg-info-soft px-3 py-2.5 text-[13px] leading-[19px] text-ink">
 										<Icon name="globe-simple" size={18} className="mt-px shrink-0 text-info-text" />
 										<Trans>
-											Uses the web search service set up in Settings. Results wait in Today for your review;
-											applications and documents are never created for you.
+											Uses the web search service. Results wait in Applications → Openings for your review; applications
+											and documents are never created for you.
 										</Trans>
 									</p>
 								</>

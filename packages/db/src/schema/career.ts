@@ -101,6 +101,10 @@ export const careerSchedule = pg.pgTable(
 		interviewId: pg.text("interview_id"),
 		kind: pg.text("kind").notNull(),
 		query: pg.text("query").notNull().default(""),
+		/** Discovery only: an ISO country the search favours ("ID"), or null for anywhere. */
+		country: pg.text("country").default("ID"),
+		/** Discovery only: a city or province inside the country; empty searches the whole country. */
+		region: pg.text("region").notNull().default(""),
 		/** Prepare only: 24h, 2h or morning (08:00 on the interview day). */
 		lead: pg.text("lead"),
 		/** The interface language when it was saved, so a scheduled briefing is written in it. */

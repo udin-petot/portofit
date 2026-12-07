@@ -62,6 +62,21 @@ describe("readOpenPosting", () => {
 		["a careers page", "https://lumen.example/careers", [], null],
 		["a Lever posting", "https://jobs.lever.co/lumen/0c5b9e8a-3f7e-4a43-9d36-0d4c1b1e2f3a", [], "lumen"],
 		[
+			"a Glints posting",
+			"https://glints.com/id/opportunities/jobs/staff-admin/9686d0d9-b910-4127-acc4-964c276aef2d",
+			[],
+			"",
+		],
+		[
+			"a Kalibrr posting",
+			"https://www.kalibrr.com/c/pt-ravindra-putrapratama/jobs/275861/office-administration",
+			[],
+			"pt ravindra putrapratama",
+		],
+		["a Jobstreet posting", "https://id.jobstreet.com/id/job/80123456", [], ""],
+		["a Jobstreet search page", "https://id.jobstreet.com/id/admin-bandung-jobs", [], null],
+		["a Glints search page", "https://glints.com/id/find-jobs/loker-admin-bandung", [], null],
+		[
 			"a LinkedIn posting",
 			"https://www.linkedin.com/jobs/view/senior-designer-at-simple-club-4264843261",
 			[],
@@ -108,6 +123,45 @@ describe("posting retrieval", () => {
 			{ url: "https://www.linkedin.com/jobs/view/123456", title: "Designer at Acme", description: "" },
 		]);
 	});
+	it("searches Indonesian postings in the asked region and drops local board pages and closed roles", async () => {
+		vi.mocked(searchWeb).mockResolvedValue([
+			{ url: "https://id.jobstreet.com/id/admin-bandung-jobs", title: "Lowongan Kerja Admin Bandung - Jobstreet" },
+			{
+				url: "https://id.indeed.com/q-administrasi-l-bandung-lowongan.html",
+				title: "25+ Lowongan Administrasi, Pekerjaan di Bandung",
+			},
+			{
+				url: "https://id.linkedin.com/jobs/administration-jobs-bandung",
+				title: "Lowongan Administration di Bandung (192 Posisi Pekerjaan Terbuka)",
+			},
+			{
+				url: "https://www.olx.co.id/bandung-kota_g4000018/lowongan_c226",
+				title: "Info Lowongan Pekerjaan Administrasi, Terbaru di Bandung Kota",
+			},
+			{
+				url: "https://glints.com/id/opportunities/jobs/staff-admin/caa10ac1-797a-4e0e-b5a9-0635bf250596",
+				title: "Lowongan Staff Admin di PT. Masplast Poly Film, (Closed)",
+			},
+			{
+				url: "https://glints.com/id/opportunities/jobs/staff-admin/9686d0d9-b910-4127-acc4-964c276aef2d",
+				title: "Lowongan Staff Admin di Khoe Pek Goan Bloemenstad",
+			},
+		]);
+		const context = { userId: "user", connection: null };
+		expect(await searchJobPostings("staff admin", context, { country: "ID", region: "Bandung" })).toEqual([
+			{
+				url: "https://glints.com/id/opportunities/jobs/staff-admin/9686d0d9-b910-4127-acc4-964c276aef2d",
+				title: "Lowongan Staff Admin di Khoe Pek Goan Bloemenstad",
+				description: "",
+			},
+		]);
+		expect(searchWeb).toHaveBeenLastCalledWith("lowongan staff admin di Bandung", context, { country: "ID" });
+		await searchJobPostings("staff admin", context, { country: "ID", region: "" });
+		expect(searchWeb).toHaveBeenLastCalledWith("lowongan staff admin", context, { country: "ID" });
+		await searchJobPostings("designer", context, { country: null, region: "" });
+		expect(searchWeb).toHaveBeenLastCalledWith("designer job posting", context);
+	});
+
 	it.each(["broken JSON", { "@graph": { unrelated: true } }, { "@graph": "not an array" }, null])(
 		"preserves retrieved text when page metadata is malformed: %j",
 		async (metadata) => {

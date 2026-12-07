@@ -231,6 +231,16 @@ describe.each(PROVIDERS)("%s adapter at shared boundary", (provider) => {
 			});
 	});
 
+	it("favours the asked country where the provider supports it, and sends no location otherwise", async () => {
+		await searchWeb("lowongan staff admin Bandung", context(provider), { country: "ID" });
+		await searchWeb("designer", context(provider));
+		if (provider === "exa") expect(requests[0]?.body).toMatchObject({ userLocation: "ID" });
+		if (provider === "tavily") expect(requests[0]?.body).toMatchObject({ country: "indonesia" });
+		if (provider === "firecrawl") expect(requests[0]?.body).not.toHaveProperty("country");
+		expect(requests[1]?.body).not.toHaveProperty("userLocation");
+		expect(requests[1]?.body).not.toHaveProperty("country");
+	});
+
 	it("reads page content with truthful source metadata and explicit truncation", async () => {
 		responseOverride = readResponse(provider, "x".repeat(20_001));
 		const result = await readPage(`${URL}#apply`, context(provider));

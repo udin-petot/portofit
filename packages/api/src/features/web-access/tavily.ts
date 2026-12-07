@@ -1,4 +1,4 @@
-import type { ProviderRequest } from "./contracts";
+import type { ProviderRequest, SearchOptions } from "./contracts";
 import z from "zod";
 import { MAX_PAGE_BYTES, WebAccessError } from "./contracts";
 import { normalizeSearch, parseResponse, postJson } from "./transport";
@@ -9,7 +9,14 @@ const itemSchema = z.object({
 	title: z.string(),
 	content: z.string().optional(),
 });
-export async function searchTavily(query: string, { connection, signal }: ProviderRequest) {
+// Tavily takes a country by its lower-case English name, and only for general searches (its default topic).
+const TAVILY_COUNTRIES = { ID: "indonesia" } as const;
+
+export async function searchTavily(
+	query: string,
+	{ connection, signal }: ProviderRequest,
+	options: SearchOptions = {},
+) {
 	const response = parseResponse(
 		searchSchema,
 		await postJson(
@@ -23,6 +30,7 @@ export async function searchTavily(query: string, { connection, signal }: Provid
 				search_depth: "basic",
 				include_answer: false,
 				include_raw_content: false,
+				...(options.country ? { country: TAVILY_COUNTRIES[options.country] } : {}),
 			},
 			signal,
 		),

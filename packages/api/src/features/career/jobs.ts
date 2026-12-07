@@ -1,3 +1,4 @@
+import type { PostingPlace } from "../applications/posting";
 import type { careerScheduleInputSchema } from "@reactive-resume/schema/career";
 import type z from "zod";
 import { ORPCError } from "@orpc/client";
@@ -150,10 +151,10 @@ type Posting = Awaited<ReturnType<typeof readOpenPosting>>;
  * script-built pages). Only one open role's posting is kept as a role; anything else is remembered as not one, so it is
  * never read again. Untracked roles are rechecked weekly so saved descriptions do not remain stale forever.
  */
-async function discover(userId: string, query: string) {
+async function discover(userId: string, query: string, place: PostingPlace) {
 	const connection = await webAccessService.resolve(userId);
 	const signal = AbortSignal.timeout(90_000);
-	const hits = await searchJobPostings(query, { userId, connection, signal });
+	const hits = await searchJobPostings(query, { userId, connection, signal }, place);
 	const found = new Map<string, (typeof hits)[number]>();
 	for (const hit of hits) {
 		const url = canonicalOpportunityUrl(hit.url);
@@ -317,7 +318,13 @@ async function execute(job: typeof tables.careerJob.$inferSelect) {
 		applicationId: schedule.applicationId,
 		interviewId: schedule.interviewId,
 	});
-	const results = schedule.kind === "discovery" ? await discover(job.userId, schedule.query) : [];
+	const results =
+		schedule.kind === "discovery"
+			? await discover(job.userId, schedule.query, {
+					country: schedule.country === "ID" ? "ID" : null,
+					region: schedule.region,
+				})
+			: [];
 	if (schedule.kind === "prepare") {
 		if (!application || !schedule.interviewId) throw new Error("Preparation application unavailable.");
 		const [saved] = await db

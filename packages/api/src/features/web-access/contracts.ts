@@ -59,3 +59,6 @@ export const MAX_SEARCH_RESULTS = 5;
 export const WEB_ACCESS_DEADLINE_MS = 20_000;
 
 export type ProviderRequest = { connection: WebAccessConnection; signal: AbortSignal };
+
+/** Where results should come from: an ISO 3166-1 alpha-2 country the provider favours, when it can. */
+export type SearchOptions = { country?: "ID" };
