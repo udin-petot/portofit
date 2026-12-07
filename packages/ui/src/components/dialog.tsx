@@ -2,6 +2,7 @@ import type * as React from "react";
 import { Dialog as DialogPrimitive } from "@base-ui/react/dialog";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { useUiLabels } from "@reactive-resume/ui/hooks/use-ui-labels";
 import { cn } from "@reactive-resume/utils/style";
 
 function Dialog({ ...props }: DialogPrimitive.Root.Props) {
@@ -46,10 +47,11 @@ function DialogContent({
 	className,
 	children,
 	showCloseButton = true,
-	closeLabel = "Close",
+	closeLabel,
 	instant = false,
 	...props
 }: DialogContentProps) {
+	const labels = useUiLabels();
 	return (
 		<DialogPortal>
 			<DialogOverlay className={cn(instant && "transition-none")} />
@@ -66,7 +68,7 @@ function DialogContent({
 				{showCloseButton && (
 					<DialogPrimitive.Close
 						data-slot="dialog-close"
-						aria-label={closeLabel}
+						aria-label={closeLabel ?? labels.close}
 						render={<Button variant="ghost" className="absolute inset-e-3 top-3 text-ink-2" size="icon" />}
 					>
 						<Icon name="x" />
@@ -84,13 +86,14 @@ function DialogHeader({ className, ...props }: React.ComponentProps<"div">) {
 function DialogFooter({
 	className,
 	showCloseButton = false,
-	closeLabel = "Close",
+	closeLabel,
 	children,
 	...props
 }: React.ComponentProps<"div"> & {
 	showCloseButton?: boolean;
 	closeLabel?: string;
 }) {
+	const labels = useUiLabels();
 	return (
 		<div
 			data-slot="dialog-footer"
@@ -99,7 +102,9 @@ function DialogFooter({
 		>
 			{children}
 			{showCloseButton && (
-				<DialogPrimitive.Close render={<Button variant="secondary" />}>{closeLabel}</DialogPrimitive.Close>
+				<DialogPrimitive.Close render={<Button variant="secondary" />}>
+					{closeLabel ?? labels.close}
+				</DialogPrimitive.Close>
 			)}
 		</div>
 	);

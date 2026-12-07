@@ -21,6 +21,7 @@ import { Toaster } from "@reactive-resume/ui/components/toast";
 import { TooltipProvider } from "@reactive-resume/ui/components/tooltip";
 import { isRTL } from "@reactive-resume/utils/locale";
 import { BreakpointIndicator } from "@/components/layout/breakpoint-indicator";
+import { TranslatedUiLabels } from "@/components/layout/translated-ui-labels";
 import { DialogManager } from "@/dialogs/manager";
 import { CreditDialog } from "@/features/billing/credit-dialog";
 import { CommandPalette } from "@/features/command-palette";
@@ -73,41 +74,43 @@ function RootComponent() {
 				<MotionConfig reducedMotion="user">
 					<LazyMotion features={domMax}>
 						<I18nProvider i18n={i18n}>
-							<IconContext.Provider value={iconContextValue}>
-								<ThemeProvider theme={theme}>
-									<HotkeysProvider>
-										<DirectionProvider direction={dir}>
-											<TooltipProvider>
-												<ConfirmDialogProvider>
-													<Outlet />
+							<TranslatedUiLabels>
+								<IconContext.Provider value={iconContextValue}>
+									<ThemeProvider theme={theme}>
+										<HotkeysProvider>
+											<DirectionProvider direction={dir}>
+												<TooltipProvider>
+													<ConfirmDialogProvider>
+														<Outlet />
 
-													<DialogManager />
-													<CommandPalette />
-													<Toaster />
-													<CreditDialog />
+														<DialogManager />
+														<CommandPalette />
+														<Toaster />
+														<CreditDialog />
 
-													{import.meta.env.DEV && <BreakpointIndicator />}
-													{import.meta.env.DEV && (
-														<TanStackDevtools
-															config={{ position: "bottom-left" }}
-															plugins={[
-																{
-																	name: "TanStack Query",
-																	render: <ReactQueryDevtoolsPanel />,
-																},
-																{
-																	name: "TanStack Router",
-																	render: <TanStackRouterDevtoolsPanel />,
-																},
-															]}
-														/>
-													)}
-												</ConfirmDialogProvider>
-											</TooltipProvider>
-										</DirectionProvider>
-									</HotkeysProvider>
-								</ThemeProvider>
-							</IconContext.Provider>
+														{import.meta.env.DEV && <BreakpointIndicator />}
+														{import.meta.env.DEV && (
+															<TanStackDevtools
+																config={{ position: "bottom-left" }}
+																plugins={[
+																	{
+																		name: "TanStack Query",
+																		render: <ReactQueryDevtoolsPanel />,
+																	},
+																	{
+																		name: "TanStack Router",
+																		render: <TanStackRouterDevtoolsPanel />,
+																	},
+																]}
+															/>
+														)}
+													</ConfirmDialogProvider>
+												</TooltipProvider>
+											</DirectionProvider>
+										</HotkeysProvider>
+									</ThemeProvider>
+								</IconContext.Provider>
+							</TranslatedUiLabels>
 						</I18nProvider>
 					</LazyMotion>
 				</MotionConfig>

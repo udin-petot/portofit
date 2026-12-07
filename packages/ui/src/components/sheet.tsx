@@ -2,6 +2,7 @@ import type * as React from "react";
 import { Drawer as SheetPrimitive } from "@base-ui/react/drawer";
 import { Button } from "@reactive-resume/ui/components/button";
 import { Icon } from "@reactive-resume/ui/components/icon";
+import { useUiLabels } from "@reactive-resume/ui/hooks/use-ui-labels";
 import { cn } from "@reactive-resume/utils/style";
 
 function Sheet({ ...props }: SheetPrimitive.Root.Props) {
@@ -50,9 +51,10 @@ function SheetContent({
 	children,
 	side = "right",
 	showCloseButton = true,
-	closeLabel = "Close",
+	closeLabel,
 	...props
 }: SheetContentProps) {
+	const labels = useUiLabels();
 	const popup = (
 		<SheetPrimitive.Popup
 			data-slot="sheet-content"
@@ -79,7 +81,7 @@ function SheetContent({
 			{showCloseButton && (
 				<SheetPrimitive.Close
 					data-slot="sheet-close"
-					aria-label={closeLabel}
+					aria-label={closeLabel ?? labels.close}
 					render={<Button variant="ghost" className="absolute inset-e-3 top-3 size-11 text-ink-2" size="icon" />}
 				>
 					<Icon name="x" />

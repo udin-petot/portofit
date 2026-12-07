@@ -1,6 +1,7 @@
 import { Toast as ToastPrimitive } from "@base-ui/react/toast";
 import { Icon } from "@reactive-resume/ui/components/icon";
 import { Spinner } from "@reactive-resume/ui/components/spinner";
+import { useUiLabels } from "@reactive-resume/ui/hooks/use-ui-labels";
 import { cn } from "@reactive-resume/utils/style";
 
 /**
@@ -88,10 +89,11 @@ function ToastAction({ className, ...props }: ToastPrimitive.Action.Props) {
 }
 
 function ToastClose({ className, children, ...props }: ToastPrimitive.Close.Props) {
+	const labels = useUiLabels();
 	return (
 		<ToastPrimitive.Close
 			data-slot="toast-close"
-			aria-label="Close"
+			aria-label={labels.close}
 			className={cn(
 				"-me-2 inline-flex size-7 shrink-0 items-center justify-center rounded-sm opacity-70 transition-opacity hover:opacity-100",
 				className,
