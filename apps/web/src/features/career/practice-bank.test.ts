@@ -20,6 +20,23 @@ describe("practice bank", () => {
 		}
 	});
 
+	it("serves job seekers outside IT, not only engineers", () => {
+		expect(BANK_CATEGORIES.slice(0, 4)).toEqual([
+			"Umum & perilaku",
+			"Fresh graduate & magang",
+			"Administrasi & operasional",
+			"Sales & layanan pelanggan",
+		]);
+		for (const category of ["Fresh graduate & magang", "Administrasi & operasional", "Sales & layanan pelanggan"]) {
+			expect(PRACTICE_BANK.filter((question) => question.category === category)).toHaveLength(4);
+		}
+		expect(PRACTICE_BANK.map((question) => question.id)).toEqual(
+			expect.arrayContaining(["umum-perkenalan", "umum-alasan-resign"]),
+		);
+		expect(BANK_COUNT).toBe(36);
+		expect(bankCategoryLabel("Sales & layanan pelanggan", "en-US")).toBe("Sales & customer service");
+	});
+
 	it("keeps every question usable by the practice session", () => {
 		for (const question of PRACTICE_BANK) {
 			// practiceDraftSchema caps the question at 500 characters.

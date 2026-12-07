@@ -23,7 +23,7 @@ it("shows the question bank as a page, with a rubric that opens in place", () =>
 	mount(<BankPage />);
 
 	expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
-	expect(screen.getByRole("heading", { name: "IT interview question bank" })).toBeVisible();
+	expect(screen.getByRole("heading", { name: "Interview question bank" })).toBeVisible();
 	const [first] = screen.getAllByRole("button", { expanded: false });
 	if (!first) throw new Error("The bank has no questions");
 	fireEvent.click(first);

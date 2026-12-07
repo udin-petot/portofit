@@ -31,17 +31,16 @@ export function BankPage() {
 		>
 			<div className="grid gap-1.5 border-b border-line p-5">
 				<h2 id="bank-title" className="font-display text-xl">
-					<Trans>IT interview question bank</Trans>
+					<Trans>Interview question bank</Trans>
 				</h2>
 				<p className="text-sm text-ink-2">
 					<Trans>
-						{BANK_COUNT} technical and HR interview questions with rubrics. Open one to see what is scored and the
-						follow-up questions.
+						{BANK_COUNT} interview questions with rubrics. Open one to see what is scored and the follow-up questions.
 					</Trans>
 				</p>
 			</div>
 
-			<div className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto border-b border-line px-4 py-3 [&::-webkit-scrollbar]:hidden">
+			<div className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto border-b border-line px-4 py-3 sm:flex-wrap [&::-webkit-scrollbar]:hidden">
 				{[ALL, ...BANK_CATEGORIES].map((category) => {
 					const active = filter === category;
 					const label = category === ALL ? (english ? "All" : "Semua") : bankCategoryLabel(category, locale);

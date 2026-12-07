@@ -2,7 +2,16 @@ import { BANK_CATEGORY_EN, BANK_LEVEL_EN, PRACTICE_BANK_EN } from "./practice-ba
 
 export type BankLevel = "Dasar" | "Menengah" | "Lanjut";
 
-export type BankCategory = "Umum & perilaku" | "Backend" | "Frontend" | "Data" | "QA & testing" | "Negosiasi & karier";
+export type BankCategory =
+	| "Umum & perilaku"
+	| "Fresh graduate & magang"
+	| "Administrasi & operasional"
+	| "Sales & layanan pelanggan"
+	| "Backend"
+	| "Frontend"
+	| "Data"
+	| "QA & testing"
+	| "Negosiasi & karier";
 
 export type BankQuestion = {
 	id: string;
@@ -20,6 +29,9 @@ export type BankQuestion = {
 
 export const BANK_CATEGORIES: BankCategory[] = [
 	"Umum & perilaku",
+	"Fresh graduate & magang",
+	"Administrasi & operasional",
+	"Sales & layanan pelanggan",
 	"Backend",
 	"Frontend",
 	"Data",
@@ -28,7 +40,7 @@ export const BANK_CATEGORIES: BankCategory[] = [
 ];
 
 /**
- * A curated Indonesian IT interview bank. Deliberately deterministic: no AI is needed to show the question or the
+ * A curated Indonesian interview bank: general, new-graduate, admin, sales and service, and IT roles. Deliberately deterministic: no AI is needed to show the question or the
  * rubric, and every entry is a question a real interviewer in Indonesia could ask. Keep entries free of company
  * claims and of numbers we cannot back up.
  */
@@ -111,6 +123,235 @@ export const PRACTICE_BANK: BankQuestion[] = [
 			"Bagian mana dari peran ini yang paling menantang untukmu?",
 			"Apa yang kamu harapkan dari atasan langsung?",
 		],
+	},
+	{
+		id: "umum-perkenalan",
+		category: "Umum & perilaku",
+		level: "Dasar",
+		text: "Perkenalkan dirimu dalam dua menit.",
+		why: "Pembuka yang hampir selalu ada. Menguji apakah kandidat bisa merangkum diri secara relevan dengan posisi, bukan membacakan biodata.",
+		rubric: [
+			"Mulai dari siapa kamu sekarang (pendidikan atau pekerjaan terakhir), bukan dari tempat lahir.",
+			"Memilih dua atau tiga pengalaman yang paling relevan dengan posisi.",
+			"Ada satu hasil atau contoh konkret, bukan daftar sifat ('saya pekerja keras').",
+			"Ditutup dengan alasan singkat kenapa melamar posisi ini.",
+		],
+		followUps: [
+			"Dari yang kamu sebut tadi, mana yang paling relevan untuk posisi ini?",
+			"Apa yang tidak tertulis di CV kamu tapi penting kami tahu?",
+		],
+	},
+	{
+		id: "umum-alasan-resign",
+		category: "Umum & perilaku",
+		level: "Menengah",
+		text: "Kenapa kamu ingin keluar (atau sudah keluar) dari pekerjaan sebelumnya?",
+		why: "Melihat apakah kandidat pergi karena alasan yang masuk akal dan bisa membicarakan tempat lama tanpa menjelekkan.",
+		rubric: [
+			"Alasan disampaikan jujur dan singkat.",
+			"Tidak menjelekkan atasan, rekan, atau perusahaan lama.",
+			"Mengarahkan ke apa yang dicari sekarang, bukan hanya apa yang dihindari.",
+			"Konsisten dengan riwayat di CV (lama bekerja, perpindahan).",
+		],
+		followUps: [
+			"Apa yang akan membuat kamu bertahan lebih lama di tempat baru?",
+			"Kalau atasan lama kami hubungi, apa yang kira-kira akan ia katakan?",
+		],
+	},
+	{
+		id: "fg-tanpa-pengalaman",
+		category: "Fresh graduate & magang",
+		level: "Dasar",
+		text: "Kamu belum punya pengalaman kerja penuh waktu. Kenapa kami harus memilih kamu?",
+		why: "Menguji apakah lulusan baru bisa menunjukkan bukti kemampuan dari organisasi, proyek kuliah, magang, atau kerja paruh waktu.",
+		rubric: [
+			"Mengangkat pengalaman nyata di luar kerja penuh waktu sebagai bukti, bukan minta dimaklumi.",
+			"Menghubungkan pengalaman itu dengan kebutuhan posisi.",
+			"Menunjukkan cara belajar dengan contoh (kursus, sertifikat, proyek mandiri).",
+			"Percaya diri tanpa melebih-lebihkan.",
+		],
+		followUps: [
+			"Hal apa yang menurutmu paling sulit di bulan pertama kerja?",
+			"Bagaimana kamu menyesuaikan diri dengan ritme kerja yang berbeda dari kuliah?",
+		],
+	},
+	{
+		id: "fg-organisasi",
+		category: "Fresh graduate & magang",
+		level: "Dasar",
+		text: "Ceritakan pengalaman organisasi atau kepanitiaan yang paling berkesan. Apa tanggung jawabmu di sana?",
+		why: "Organisasi sering jadi satu-satunya bukti kerja sama tim dan tanggung jawab bagi lulusan baru.",
+		rubric: [
+			"Situasi, tugas, tindakan, dan hasil disampaikan berurutan.",
+			"Peran pribadi jelas, bukan hanya 'kami' sepanjang cerita.",
+			"Ada hasil yang bisa dilihat (acara terlaksana, jumlah peserta, dana terkumpul) tanpa dilebih-lebihkan.",
+			"Menyebut masalah yang muncul dan cara kamu mengatasinya.",
+		],
+		followUps: [
+			"Pernah ada anggota yang tidak menjalankan tugasnya? Apa yang kamu lakukan?",
+			"Kalau diulang, apa yang akan kamu ubah?",
+		],
+	},
+	{
+		id: "fg-titik-lemah-cv",
+		category: "Fresh graduate & magang",
+		level: "Menengah",
+		text: "Ada bagian di CV kamu yang kurang kuat, misalnya IPK atau masa kuliah yang lebih lama. Bagaimana kamu menjelaskannya?",
+		why: "Menguji kejujuran dan kemampuan mengarahkan pembicaraan ke kekuatan tanpa mengelak.",
+		rubric: [
+			"Mengakui secara singkat, tanpa alasan yang berbelit.",
+			"Tidak menyalahkan dosen, kampus, atau keadaan.",
+			"Menunjukkan apa yang kamu lakukan di waktu itu (kerja, organisasi, keluarga, proyek).",
+			"Mengarahkan kembali ke bukti kemampuan yang relevan dengan posisi.",
+		],
+		followUps: [
+			"Apa yang kamu pelajari dari masa itu?",
+			"Bagaimana kami tahu hal yang sama tidak akan memengaruhi pekerjaanmu?",
+		],
+	},
+	{
+		id: "fg-penempatan",
+		category: "Fresh graduate & magang",
+		level: "Menengah",
+		text: "Apakah kamu bersedia ditempatkan di luar kota atau bekerja dengan sistem shift?",
+		why: "Umum di program management trainee, ritel, dan operasional. Perusahaan ingin tahu jawabannya bisa dipegang.",
+		rubric: [
+			"Menjawab jujur sesuai kondisi, bukan mengiyakan lalu mundur setelah diterima.",
+			"Menanyakan detail yang wajar: lokasi, lama penempatan, jadwal shift.",
+			"Kalau ada batasan, menyebut alasan dan menawarkan alternatif.",
+			"Menunjukkan bahwa kamu sudah memikirkan konsekuensinya.",
+		],
+		followUps: [
+			"Kalau penempatan pertama di kota yang tidak kamu pilih, bagaimana?",
+			"Bagaimana kamu menjaga kondisi badan kalau jadwal shift berganti-ganti?",
+		],
+	},
+	{
+		id: "admin-prioritas",
+		category: "Administrasi & operasional",
+		level: "Dasar",
+		text: "Dalam satu hari kamu menerima permintaan dari tiga orang, dan semuanya minta didahulukan. Bagaimana kamu mengatur urutannya?",
+		why: "Pekerjaan admin dan operasional penuh permintaan yang bertabrakan. Menguji cara memprioritaskan dan berkomunikasi.",
+		rubric: [
+			"Menanyakan tenggat dan dampak tiap permintaan sebelum memutuskan.",
+			"Memberi tahu peminta kapan pekerjaannya akan selesai.",
+			"Mencatat semua permintaan supaya tidak ada yang terlupa.",
+			"Melibatkan atasan kalau prioritas benar-benar bentrok.",
+		],
+		followUps: [
+			"Kalau atasan dan rekan senior sama-sama minta didahulukan?",
+			"Alat apa yang kamu pakai untuk mencatat pekerjaan?",
+		],
+	},
+	{
+		id: "admin-salah-data",
+		category: "Administrasi & operasional",
+		level: "Menengah",
+		text: "Kamu menemukan kesalahan input data yang sudah terkirim ke bagian lain. Apa yang kamu lakukan?",
+		why: "Menguji ketelitian, kejujuran, dan kecepatan memperbaiki sebelum kesalahan membesar.",
+		rubric: [
+			"Segera memberi tahu atasan dan penerima data, tidak menunggu ketahuan.",
+			"Memeriksa seberapa jauh dampaknya (laporan, pembayaran, stok).",
+			"Memperbaiki di sumbernya dan mengirim data yang benar dengan penjelasan singkat.",
+			"Menyebut cara mencegah: cek ganda, template, atau validasi.",
+		],
+		followUps: ["Bagaimana kalau kesalahan itu dibuat rekan, bukan kamu?", "Pernah mengalami ini? Ceritakan."],
+	},
+	{
+		id: "admin-spreadsheet",
+		category: "Administrasi & operasional",
+		level: "Dasar",
+		text: "Seberapa jauh kemampuan Excel atau spreadsheet kamu? Beri contoh pekerjaan nyata yang kamu selesaikan dengannya.",
+		why: "'Menguasai Microsoft Office' ada di hampir semua CV. Pewawancara ingin bukti, dan kadang langsung memberi tes praktik.",
+		rubric: [
+			"Contoh pekerjaan nyata: rekap, laporan bulanan, pencocokan data.",
+			"Menyebut fungsi yang benar-benar dipakai (lookup, pivot, filter, format bersyarat).",
+			"Menjelaskan hasilnya, misalnya pekerjaan jadi lebih cepat atau lebih rapi.",
+			"Jujur soal batas kemampuan dan siap dites.",
+		],
+		followUps: [
+			"Bagaimana kamu mencocokkan data dari dua tabel yang berbeda?",
+			"Bagaimana kamu memastikan rumusnya tidak salah?",
+		],
+	},
+	{
+		id: "admin-data-rahasia",
+		category: "Administrasi & operasional",
+		level: "Menengah",
+		text: "Bagaimana kamu menjaga dokumen atau data yang rahasia, misalnya data gaji karyawan atau data pelanggan?",
+		why: "Staf admin, HR, dan keuangan memegang data sensitif. Menguji kebiasaan, bukan hanya niat baik.",
+		rubric: [
+			"Hanya membuka dan membagikan data kepada yang berhak.",
+			"Tidak mengirim data lewat chat atau email pribadi.",
+			"Kebiasaan dasar: kunci layar, folder berizin, dokumen fisik disimpan.",
+			"Tahu harus melapor ke siapa kalau data bocor atau salah kirim.",
+		],
+		followUps: [
+			"Kalau rekan dari divisi lain meminta data itu dengan alasan mendesak?",
+			"Apa yang kamu lakukan kalau salah kirim file ke orang lain?",
+		],
+	},
+	{
+		id: "cs-pelanggan-marah",
+		category: "Sales & layanan pelanggan",
+		level: "Dasar",
+		text: "Pelanggan marah karena pesanannya terlambat dan meminta uang kembali. Bagaimana kamu menanganinya?",
+		why: "Situasi paling umum di layanan pelanggan. Menguji ketenangan, empati, dan kepatuhan pada kebijakan.",
+		rubric: [
+			"Mendengarkan sampai selesai dan mengakui kekecewaan pelanggan.",
+			"Mengecek fakta pesanan sebelum menjanjikan apa pun.",
+			"Menawarkan solusi sesuai kebijakan, tidak berjanji di luar wewenang.",
+			"Menindaklanjuti sampai selesai dan mencatat kasusnya.",
+		],
+		followUps: [
+			"Kalau kebijakan tidak mengizinkan pengembalian dana?",
+			"Kalau pelanggan mengancam menyebarkan di media sosial?",
+		],
+	},
+	{
+		id: "cs-tidak-tahu",
+		category: "Sales & layanan pelanggan",
+		level: "Dasar",
+		text: "Pelanggan menanyakan hal yang kamu tidak tahu jawabannya. Apa yang kamu lakukan?",
+		why: "Menguji kejujuran. Jawaban asal yang salah lebih merugikan daripada 'saya cek dulu'.",
+		rubric: [
+			"Jujur bahwa kamu perlu memastikan, tidak menebak.",
+			"Mencari jawaban dari sumber yang benar: panduan, atasan, rekan yang paham.",
+			"Memberi perkiraan kapan pelanggan akan dikabari.",
+			"Benar-benar kembali menghubungi, lalu mencatat jawabannya untuk lain kali.",
+		],
+		followUps: ["Kalau tidak ada yang tahu jawabannya?", "Bagaimana kamu menahan pelanggan yang tidak mau menunggu?"],
+	},
+	{
+		id: "sales-meyakinkan",
+		category: "Sales & layanan pelanggan",
+		level: "Menengah",
+		text: "Ceritakan saat kamu berhasil meyakinkan orang yang awalnya menolak.",
+		why: "Menguji cara menggali kebutuhan dan menangani keberatan, bukan sekadar pandai bicara.",
+		rubric: [
+			"Mencari tahu dulu alasan penolakannya.",
+			"Menjawab keberatan dengan fakta atau contoh, bukan tekanan.",
+			"Tidak melebih-lebihkan produk atau menjanjikan yang tidak bisa ditepati.",
+			"Hasilnya jelas, dan hubungan tetap baik meski akhirnya tidak jadi.",
+		],
+		followUps: [
+			"Pernah gagal meyakinkan? Apa yang kamu pelajari?",
+			"Kapan kamu memutuskan berhenti mengejar satu calon pembeli?",
+		],
+	},
+	{
+		id: "sales-target",
+		category: "Sales & layanan pelanggan",
+		level: "Menengah",
+		text: "Sudah setengah bulan dan kamu baru mencapai sepertiga target. Apa yang kamu lakukan?",
+		why: "Menguji apakah kandidat membaca angkanya sendiri dan bertindak lebih awal, bukan menunggu akhir bulan.",
+		rubric: [
+			"Membedah penyebab: jumlah calon pembeli kurang, atau banyak yang tidak jadi membeli.",
+			"Rencana harian yang konkret untuk sisa bulan.",
+			"Belajar dari rekan yang hasilnya bagus atau meminta bimbingan.",
+			"Melapor jujur ke atasan sebelum akhir bulan.",
+		],
+		followUps: ["Kalau target terasa tidak realistis sejak awal?", "Pernah tidak mencapai target? Apa yang terjadi?"],
 	},
 	{
 		id: "backend-sql-nosql",

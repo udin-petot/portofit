@@ -60,6 +60,184 @@ export const PRACTICE_BANK_EN: Record<string, Pick<BankQuestion, "text" | "why" 
 		],
 		followUps: ["Which part of this role would challenge you most?", "What do you expect from a direct manager?"],
 	},
+	"umum-perkenalan": {
+		text: "Introduce yourself in two minutes.",
+		why: "Almost every interview opens this way. Tests whether you can sum yourself up for this role instead of reciting your biodata.",
+		rubric: [
+			"Starts from who you are now (latest study or job), not where you were born.",
+			"Picks the two or three experiences most relevant to the role.",
+			"Gives one concrete result or example, not a list of traits ('I'm a hard worker').",
+			"Ends with a short reason for applying to this role.",
+		],
+		followUps: [
+			"Of what you just mentioned, which matters most for this role?",
+			"What isn't on your CV that we should know?",
+		],
+	},
+	"umum-alasan-resign": {
+		text: "Why do you want to leave (or why did you leave) your previous job?",
+		why: "Checks whether you left for a sensible reason and can talk about a past employer without running it down.",
+		rubric: [
+			"Gives an honest, brief reason.",
+			"Doesn't run down the old manager, colleagues, or company.",
+			"Points to what you're looking for now, not only what you're avoiding.",
+			"Stays consistent with your CV (tenure, moves).",
+		],
+		followUps: [
+			"What would make you stay longer at your next job?",
+			"If we called your old manager, what would they say?",
+		],
+	},
+	"fg-tanpa-pengalaman": {
+		text: "You don't have full-time work experience yet. Why should we choose you?",
+		why: "Tests whether a new graduate can show evidence from organisations, university projects, internships, or part-time work.",
+		rubric: [
+			"Uses real experience outside full-time work as evidence, instead of asking for allowance.",
+			"Connects that experience to what the role needs.",
+			"Shows how you learn, with examples (courses, certificates, personal projects).",
+			"Sounds confident without overstating.",
+		],
+		followUps: [
+			"What do you think will be hardest in your first month?",
+			"How will you adjust to a work rhythm that differs from university?",
+		],
+	},
+	"fg-organisasi": {
+		text: "Tell me about the student organisation or event committee that stuck with you most. What were you responsible for?",
+		why: "For new graduates, organisations are often the only evidence of teamwork and responsibility.",
+		rubric: [
+			"Covers situation, task, action, and result in order.",
+			"Makes your own role clear, not just 'we' throughout.",
+			"Names a visible result (event delivered, attendance, funds raised) without exaggerating.",
+			"Mentions a problem that came up and how you handled it.",
+		],
+		followUps: ["Did a member ever not do their part? What did you do?", "If you did it again, what would you change?"],
+	},
+	"fg-titik-lemah-cv": {
+		text: "Part of your CV is weaker, such as your GPA or taking longer to graduate. How do you explain it?",
+		why: "Tests honesty and whether you can steer toward your strengths without dodging.",
+		rubric: [
+			"Acknowledges it briefly, without a tangle of excuses.",
+			"Doesn't blame lecturers, the university, or circumstances.",
+			"Shows what you did during that time (work, organisations, family, projects).",
+			"Steers back to evidence of ability relevant to the role.",
+		],
+		followUps: ["What did you learn from that period?", "How do we know the same thing won't affect your work?"],
+	},
+	"fg-penempatan": {
+		text: "Are you willing to be placed in another city or to work shifts?",
+		why: "Common in management trainee, retail, and operations roles. The company wants an answer it can rely on.",
+		rubric: [
+			"Answers honestly for your situation, rather than agreeing and backing out after the offer.",
+			"Asks reasonable details: location, length of placement, shift schedule.",
+			"If there are limits, gives the reason and offers an alternative.",
+			"Shows you've thought through the consequences.",
+		],
+		followUps: [
+			"What if your first placement is in a city you didn't choose?",
+			"How do you look after yourself when shifts keep changing?",
+		],
+	},
+	"admin-prioritas": {
+		text: "In one day you get requests from three people, and each wants to go first. How do you order them?",
+		why: "Admin and operations work is full of competing requests. Tests how you prioritise and communicate.",
+		rubric: [
+			"Asks for each request's deadline and impact before deciding.",
+			"Tells each requester when their work will be done.",
+			"Keeps a record of every request so nothing is forgotten.",
+			"Brings in the manager when priorities truly clash.",
+		],
+		followUps: [
+			"What if your manager and a senior colleague both want to go first?",
+			"What do you use to track your work?",
+		],
+	},
+	"admin-salah-data": {
+		text: "You find a data entry mistake that has already been sent to another team. What do you do?",
+		why: "Tests accuracy, honesty, and how quickly you fix things before the mistake grows.",
+		rubric: [
+			"Tells the manager and the recipients right away, rather than waiting to be found out.",
+			"Checks how far the impact goes (reports, payments, stock).",
+			"Fixes it at the source and resends correct data with a short explanation.",
+			"Names a way to prevent it: double checks, templates, or validation.",
+		],
+		followUps: ["What if a colleague made the mistake, not you?", "Has this happened to you? Tell me about it."],
+	},
+	"admin-spreadsheet": {
+		text: "How good are you with Excel or spreadsheets? Give an example of real work you finished with them.",
+		why: "'Proficient in Microsoft Office' is on almost every CV. Interviewers want evidence, and sometimes give a practical test on the spot.",
+		rubric: [
+			"Gives a real example: a recap, a monthly report, matching records.",
+			"Names functions you actually use (lookup, pivot, filter, conditional formatting).",
+			"Explains the result, such as the work becoming faster or tidier.",
+			"Is honest about limits and ready to be tested.",
+		],
+		followUps: [
+			"How would you match records from two different tables?",
+			"How do you make sure your formulas are right?",
+		],
+	},
+	"admin-data-rahasia": {
+		text: "How do you protect confidential documents or data, such as employee salaries or customer records?",
+		why: "Admin, HR, and finance staff handle sensitive data. Tests habits, not just good intentions.",
+		rubric: [
+			"Opens and shares data only with people entitled to it.",
+			"Doesn't send data through personal chat or email.",
+			"Keeps basic habits: lock the screen, restricted folders, paper files stored away.",
+			"Knows whom to report to if data leaks or goes to the wrong person.",
+		],
+		followUps: [
+			"What if someone from another division asks for that data, saying it's urgent?",
+			"What do you do if you send a file to the wrong person?",
+		],
+	},
+	"cs-pelanggan-marah": {
+		text: "A customer is angry that their order is late and demands a refund. How do you handle it?",
+		why: "The most common situation in customer service. Tests composure, empathy, and sticking to policy.",
+		rubric: [
+			"Listens to the end and acknowledges the customer's frustration.",
+			"Checks the order facts before promising anything.",
+			"Offers a solution within policy, never promising beyond your authority.",
+			"Follows up until it's resolved and logs the case.",
+		],
+		followUps: [
+			"What if policy doesn't allow a refund?",
+			"What if the customer threatens to post about it on social media?",
+		],
+	},
+	"cs-tidak-tahu": {
+		text: "A customer asks something you don't know the answer to. What do you do?",
+		why: "Tests honesty. A wrong guess does more harm than 'let me check'.",
+		rubric: [
+			"Says honestly that you need to confirm, instead of guessing.",
+			"Finds the answer from the right source: guides, your manager, a colleague who knows.",
+			"Gives an estimate of when the customer will hear back.",
+			"Actually gets back to them, then notes the answer for next time.",
+		],
+		followUps: ["What if nobody knows the answer?", "How do you keep a customer who won't wait?"],
+	},
+	"sales-meyakinkan": {
+		text: "Tell me about a time you won over someone who said no at first.",
+		why: "Tests how you uncover needs and handle objections, not just how smoothly you talk.",
+		rubric: [
+			"Finds out why they said no first.",
+			"Answers objections with facts or examples, not pressure.",
+			"Doesn't oversell the product or promise what can't be delivered.",
+			"Has a clear result, and the relationship stays good even if they didn't buy.",
+		],
+		followUps: ["Have you failed to win someone over? What did you learn?", "When do you stop pursuing a prospect?"],
+	},
+	"sales-target": {
+		text: "Halfway through the month you've reached only a third of your target. What do you do?",
+		why: "Tests whether you read your own numbers and act early instead of waiting for month-end.",
+		rubric: [
+			"Breaks down the cause: too few prospects, or too many who don't buy.",
+			"Makes a concrete daily plan for the rest of the month.",
+			"Learns from colleagues with strong results or asks for coaching.",
+			"Reports honestly to the manager before month-end.",
+		],
+		followUps: ["What if the target felt unrealistic from the start?", "Have you ever missed a target? What happened?"],
+	},
 	"backend-sql-nosql": {
 		text: "Explain the difference between SQL and NoSQL, and when you'd choose each.",
 		why: "Tests your understanding of data models and trade-offs, not memorised database names.",
@@ -269,6 +447,9 @@ export const PRACTICE_BANK_EN: Record<string, Pick<BankQuestion, "text" | "why" 
 
 export const BANK_CATEGORY_EN: Record<BankCategory, string> = {
 	"Umum & perilaku": "General & behavioural",
+	"Fresh graduate & magang": "New graduates & internships",
+	"Administrasi & operasional": "Admin & operations",
+	"Sales & layanan pelanggan": "Sales & customer service",
 	Backend: "Backend",
 	Frontend: "Frontend",
 	Data: "Data",
