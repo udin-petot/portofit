@@ -155,21 +155,6 @@ export const billingRouter = {
 		.output(billingDto.attachProof.output)
 		.handler(({ context, input }) => billingService.attachProof({ ...input, userId: context.user.id })),
 
-	consumeCredit: protectedProcedure
-		.route({
-			method: "POST",
-			path: "/billing/credits/consume",
-			tags: ["Billing"],
-			operationId: "consumeBillingCredit",
-			summary: "Consume one credit",
-			description:
-				"Spends one credit of the given kind. Returns 403 with code CREDIT_REQUIRED when the balance is empty.",
-			successDescription: "The remaining balance.",
-		})
-		.input(billingDto.consumeCredit.input)
-		.output(billingDto.consumeCredit.output)
-		.handler(({ context, input }) => billingService.consumeCredit({ ...input, userId: context.user.id })),
-
 	ledger: protectedProcedure
 		.route({
 			method: "GET",

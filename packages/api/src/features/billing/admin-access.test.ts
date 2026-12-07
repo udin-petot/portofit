@@ -123,3 +123,10 @@ describe("invoice download", () => {
 		expect(mocks.downloadInvoice).toHaveBeenCalledWith({ userId: "actor", invoiceId: "inv-1", allowAny });
 	});
 });
+
+// SEC-04: spending a credit is a side effect of a paid action on the server, never a call a client makes on its own.
+describe("credit spending", () => {
+	it("offers no endpoint that spends a credit directly", () => {
+		expect(billingRouter).not.toHaveProperty("consumeCredit");
+	});
+});

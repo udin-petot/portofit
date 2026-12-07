@@ -149,13 +149,6 @@ export const billingDto = {
 		}),
 		output: orderOutputSchema,
 	},
-	consumeCredit: {
-		input: z.object({
-			kind: creditKindSchema,
-			reason: z.string().min(3).max(200).describe("Keterangan pemakaian, mis. 'Tailor CV ke lowongan Backend PT X'."),
-		}),
-		output: z.object({ ok: z.literal(true), remaining: z.number().int() }),
-	},
 	ledger: {
 		input: z.object({
 			limit: z.number().int().min(1).max(100).optional().describe("Jumlah baris terakhir (default 30)."),
