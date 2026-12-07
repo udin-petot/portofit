@@ -79,3 +79,9 @@ it("matches the place pills exactly, so the router never marks Overview current 
 
 	for (const link of screen.getAllByRole("link")) expect(link).toHaveAttribute("data-exact", "true");
 });
+
+it("leaves the question bank's hint to the page, which already says it once", () => {
+	renderAt("/dashboard/career/bank");
+
+	expect(screen.queryByText(/Interview questions with what is scored/)).toBeNull();
+});

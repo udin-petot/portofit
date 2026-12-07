@@ -52,8 +52,8 @@ function CareerLayout() {
 			to: "/dashboard/career/bank",
 			match: "/dashboard/career/bank",
 			icon: "question",
+			// No hint: the bank page itself says what the questions are and where AI feedback lives.
 			label: t`Question bank`,
-			hint: t`Interview questions with what is scored. Practise with AI feedback inside an application.`,
 		},
 	];
 	const current = places.find((place) => matchRoute({ to: place.match, fuzzy: place.match !== "/dashboard/career/" }));
