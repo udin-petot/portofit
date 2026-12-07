@@ -30,10 +30,11 @@ export type PublicResumePdfDependencies = {
 };
 
 const findResume = async ({ username, slug }: Pick<CreatePublicResumePdfInput, "username" | "slug">) => {
-	const [{ db }, schema, { and, eq, isNull }] = await Promise.all([
+	const [{ db }, schema, { and, eq, isNull }, { ownerIsNotBanned }] = await Promise.all([
 		import("@reactive-resume/db/client"),
 		import("@reactive-resume/db/schema"),
 		import("drizzle-orm"),
+		import("./access-policy"),
 	]);
 	const [resume] = await db
 		.select({
@@ -45,7 +46,15 @@ const findResume = async ({ username, slug }: Pick<CreatePublicResumePdfInput, "
 		})
 		.from(schema.resume)
 		.innerJoin(schema.user, eq(schema.resume.userId, schema.user.id))
-		.where(and(eq(schema.resume.slug, slug), eq(schema.user.username, username), isNull(schema.resume.trashedAt)));
+		.where(
+			and(
+				eq(schema.resume.slug, slug),
+				eq(schema.user.username, username),
+				isNull(schema.resume.trashedAt),
+				// Same gate as the public page: a banned owner's resume stops serving everywhere.
+				ownerIsNotBanned(),
+			),
+		);
 	return resume ?? null;
 };
 

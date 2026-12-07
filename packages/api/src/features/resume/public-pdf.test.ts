@@ -58,6 +58,13 @@ describe("createPublicResumePdf", () => {
 		expect(queries.at(-1)).toContain('"resume"."trashed_at" is null');
 	});
 
+	it("does not serve the PDF of a banned owner", async () => {
+		await expect(createPublicResumePdf(input)).rejects.toMatchObject({ code: "NOT_FOUND" });
+		const query = queries.at(-1) ?? "";
+		expect(query).toContain('"user"."banned" is not true');
+		expect(query).toContain('"user"."ban_expires" <= now()');
+	});
+
 	it("renders on demand with canonical public stylesheet source", async () => {
 		const resume = buildResume();
 		resume.data.basics.name = "Ada Lovelace";
