@@ -220,7 +220,8 @@ export function DocumentCard({
 						{renaming ? (
 							<RenameInput document={document} onDone={() => setRenaming(false)} />
 						) : (
-							<h3 className="truncate text-sm leading-5 font-semibold">{document.name}</h3>
+							// h2: the cards sit straight under the page h1 (D-08).
+							<h2 className="truncate text-sm leading-5 font-semibold">{document.name}</h2>
 						)}
 						<span className="truncate text-xs text-ink-3">{meta}</span>
 						{document.application && (

@@ -11,6 +11,10 @@ export function AccountSettings() {
 	const { session } = useRouteContext({ from: "/dashboard" });
 	return (
 		<>
+			{/* The settings nav already shows which page this is; the h1 names it for screen readers (D-08). */}
+			<h1 className="sr-only">
+				<Trans>Profile and security</Trans>
+			</h1>
 			<ProfileSection session={session} />
 			<SecuritySection />
 			<DataSection />

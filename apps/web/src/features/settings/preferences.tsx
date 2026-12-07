@@ -32,6 +32,10 @@ export function PreferencesSettings() {
 
 	return (
 		<>
+			{/* The settings nav already shows which page this is; the h1 names it for screen readers (D-08). */}
+			<h1 className="sr-only">
+				<Trans>Preferences</Trans>
+			</h1>
 			<SettingsSection title={<Trans>Appearance</Trans>}>
 				<ThemeTiles />
 				<p className="text-xs text-ink-3">

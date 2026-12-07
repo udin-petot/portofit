@@ -79,6 +79,10 @@ function CareerLayout() {
 				<div className="grid min-w-0 gap-1">
 					<h1 className="font-display text-[30px] leading-9 font-medium">
 						{coach ? <Trans>AI Assistant</Trans> : <Trans>Prepare</Trans>}
+						{/* The tabs show the place; the h1 names it too, so each page is told apart by its heading (D-08). */}
+						{current && !coach && current.match !== "/dashboard/career/" ? (
+							<span className="sr-only">: {current.label}</span>
+						) : null}
 					</h1>
 					<p className="text-sm text-ink-2">
 						{coach ? current.hint : <Trans>Practise for interviews and keep your experience in one place.</Trans>}
