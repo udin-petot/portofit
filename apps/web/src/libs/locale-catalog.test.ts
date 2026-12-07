@@ -87,6 +87,16 @@ describe("id-ID catalog", () => {
 		expect(enhanced).toEqual([]);
 	});
 
+	// The schedule form offers "Cari posisi"; its list row and notices used to call the same schedule "Pencarian peluang".
+	it("names the role search after the Cari posisi choice", () => {
+		const peluang = catalog
+			.filter((entry) => /pencarian peluang/i.test(entry.translation))
+			.map((entry) => `${entry.id} => ${entry.translation}`);
+		expect(peluang).toEqual([]);
+		expect(catalog.find((entry) => entry.id === "Find roles")?.translation).toBe("Cari posisi");
+		expect(catalog.find((entry) => entry.id === "Role search")?.translation).toBe("Pencarian posisi");
+	});
+
 	// Decided 2026-12-05: the job a user is after is the one they "incar", as on the homepage; Prepare also said "kejar".
 	it("names the job a user is after with one verb", () => {
 		const kejar = catalog

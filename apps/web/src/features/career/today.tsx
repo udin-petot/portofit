@@ -306,7 +306,7 @@ export function NeedsYou({ now, onReview, hideWhenEmpty = false, className }: Ne
 	const meta = (row: Notification) => {
 		const source =
 			row.notice.type === "opportunities"
-				? t`Opportunity discovery`
+				? t`Role search`
 				: row.notice.type === "briefing"
 					? t`Interview preparation`
 					: applications?.find((application) => application.id === row.applicationId)?.company;

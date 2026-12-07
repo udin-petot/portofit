@@ -41,7 +41,7 @@ const KINDS: readonly Kind[] = ["discovery", "prepare", "follow-up"];
 export function scheduleKind(kind: string): { icon: IconName; title: string } {
 	if (kind === "prepare") return { icon: "graduation-cap", title: t`Interview preparation` };
 	if (kind === "follow-up") return { icon: "bell", title: t`Follow-up reminder` };
-	return { icon: "globe-simple", title: t`Opportunity discovery` };
+	return { icon: "globe-simple", title: t`Role search` };
 }
 
 // ---- Wall-clock time in the Preferences timezone ----
