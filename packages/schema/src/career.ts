@@ -276,8 +276,8 @@ export const generateTaskSchema = z.discriminatedUnion("task", [
 export type GenerateTask = z.infer<typeof generateTaskSchema>;
 
 /**
- * A notification, stored as what happened rather than as words. The server writes its English title and body when it's
- * read, so a later release can show the same notices in the reader's language (and any times in their timezone).
+ * A notification, stored as what happened rather than as words. The server writes its title and body when it's read,
+ * in the reader's language, so the same row reads in Indonesian on an Indonesian screen and in English elsewhere.
  */
 export const careerNoticeSchema = z.discriminatedUnion("type", [
 	z.object({ type: z.literal("opportunities"), count: z.number().int().min(1), query: z.string() }),

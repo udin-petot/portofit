@@ -31,7 +31,7 @@ export const authService = {
 
 	// GDPR-style export of everything the user owns. Selects explicit columns so
 	// secrets (password hashes, tokens, api keys) never leak into the export.
-	exportData: async (input: { userId: string }) => {
+	exportData: async (input: { userId: string; locale?: string | undefined }) => {
 		const [userRecord] = await db
 			.select({
 				id: schema.user.id,
@@ -81,7 +81,7 @@ export const authService = {
 				coverLetters.map(({ id }) => coverLetterService.getById({ id, userId: input.userId })),
 			),
 			applications: applications.map(({ userId: _userId, ...application }) => application),
-			career: await careerService.exportData(input.userId),
+			career: await careerService.exportData(input.userId, input.locale),
 			billing: {
 				orders: orders.orders,
 				invoices,

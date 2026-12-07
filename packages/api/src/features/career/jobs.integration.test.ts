@@ -224,7 +224,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		expect(await jobs.opportunities("alice")).toMatchObject([
 			{ url: "https://example.test/jobs/42", role: "Reliability engineer", company: "ACME" },
 		]);
-		expect(await jobs.notifications("alice")).toHaveLength(1);
+		expect(await jobs.notifications("alice", "en-US")).toHaveLength(1);
 		expect(await getDb().select().from(tables.application)).toEqual([]);
 		expect(await getDb().select().from(tables.careerArtifact)).toEqual([]);
 	});
@@ -244,14 +244,14 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		expect(fixture.read).toHaveBeenCalledTimes(reads);
 		const opportunities = await jobs.opportunities("alice");
 		expect(opportunities).toMatchObject([{ url: "https://example.test/jobs/42", role: "Reliability engineer" }]);
-		expect(await jobs.notifications("alice")).toMatchObject([{ title: "1 new role to review" }]);
+		expect(await jobs.notifications("alice", "en-US")).toMatchObject([{ title: "1 new role to review" }]);
 		const [opportunity] = opportunities;
 		if (!opportunity) throw new Error("Expected a reviewable result.");
 		await jobs.dismissOpportunity("alice", opportunity.id);
 		await schedule();
 		await run();
 		expect(await jobs.opportunities("alice")).toEqual([]);
-		expect(await jobs.notifications("alice")).toHaveLength(1);
+		expect(await jobs.notifications("alice", "en-US")).toHaveLength(1);
 	});
 
 	it.each(["pause", "delete schedule", "delete application"] as const)(
@@ -282,7 +282,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 			await run();
 			expect(fixture.search).toHaveBeenCalledTimes(1);
 			expect(await jobs.opportunities("alice")).toEqual([]);
-			expect(await jobs.notifications("alice")).toEqual([]);
+			expect(await jobs.notifications("alice", "en-US")).toEqual([]);
 			expect(fixture.email).not.toHaveBeenCalled();
 		},
 	);
@@ -315,7 +315,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 				jobId: job?.id,
 			}),
 		);
-		expect(await jobs.notifications("alice")).toMatchObject([
+		expect(await jobs.notifications("alice", "en-US")).toMatchObject([
 			{
 				notice: { type: "briefing", company: "ACME" },
 				applicationId: "alice-app",
@@ -396,7 +396,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 				{ status: "canceled", lease: null, leaseUntil: null },
 				{ status: "canceled", lease: null, leaseUntil: null },
 			]);
-			expect(await jobs.notifications("alice")).toMatchObject(
+			expect(await jobs.notifications("alice", "en-US")).toMatchObject(
 				action === "update"
 					? []
 					: [
@@ -442,7 +442,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		]);
 		await schedule();
 		await run();
-		expect(await jobs.notifications("alice")).toHaveLength(1);
+		expect(await jobs.notifications("alice", "en-US")).toHaveLength(1);
 	});
 
 	it("recovers a crashed lease but reports an exhausted lease only once without another provider call", async () => {
@@ -485,7 +485,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		await run();
 		expect(fixture.search).toHaveBeenCalledTimes(1);
 		expect(await jobs.opportunities("alice")).toHaveLength(1);
-		const notifications = await jobs.notifications("alice");
+		const notifications = await jobs.notifications("alice", "en-US");
 		expect(notifications.filter((item) => item.title === "Career schedule needs attention")).toHaveLength(1);
 		expect(notifications).toHaveLength(2);
 		expect(
@@ -506,7 +506,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		if (!job) throw new Error("Expected durable failed work.");
 		expect(job.status).toBe("queued");
 		expect(job.leaseUntil?.getTime()).toBeGreaterThan(Date.now());
-		expect(await jobs.notifications("alice")).toEqual([]);
+		expect(await jobs.notifications("alice", "en-US")).toEqual([]);
 		for (let attempt = 2; attempt <= 3; attempt++) {
 			// Restore the next retry as elapsed; no fake JS clock can disagree with PostgreSQL.
 			await getDb().update(tables.careerJob).set({ leaseUntil: expired() }).where(eq(tables.careerJob.id, job.id));
@@ -515,7 +515,7 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		await run();
 		expect(fixture.search).toHaveBeenCalledTimes(3);
 		expect(await jobs.opportunities("alice")).toEqual([]);
-		const notifications = await jobs.notifications("alice");
+		const notifications = await jobs.notifications("alice", "en-US");
 		expect(notifications).toMatchObject([
 			{ title: "Career schedule needs attention", url: `/dashboard/applications?view=roles&schedule=${failing.id}` },
 		]);
@@ -546,14 +546,16 @@ describe.skipIf(!databaseUrl)("durable career scheduling", () => {
 		expect(await getDb().select().from(tables.careerOpportunity)).toMatchObject([
 			{ description: "Updated responsibilities" },
 		]);
-		expect((await jobs.notifications("alice")).filter((item) => item.notice.type === "opportunities")).toHaveLength(1);
+		expect(
+			(await jobs.notifications("alice", "en-US")).filter((item) => item.notice.type === "opportunities"),
+		).toHaveLength(1);
 	});
 
 	it("reclaims an abandoned email attempt but never resends a delivered notification", async () => {
 		const saved = await schedule();
 		await getDb().update(tables.careerSchedule).set({ email: true }).where(eq(tables.careerSchedule.id, saved.id));
 		await run();
-		const [notice] = await jobs.notifications("alice");
+		const [notice] = await jobs.notifications("alice", "en-US");
 		if (!notice) throw new Error("Expected a notification.");
 		await getDb()
 			.update(tables.careerNotification)

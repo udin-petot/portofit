@@ -79,7 +79,7 @@ export const careerRouter = {
 		})
 		.input(z.object({}))
 		.output(z.array(careerNotificationSchema))
-		.handler(({ context }) => careerJobs.notifications(context.user.id)),
+		.handler(({ context }) => careerJobs.notifications(context.user.id, context.locale)),
 	markNotificationRead: protectedProcedure
 		.route({
 			method: "POST",

@@ -101,12 +101,13 @@ describe("account backup", () => {
 					}),
 				});
 			}
-			const exported = await authService.exportData({ userId: "owner" });
+			const exported = await authService.exportData({ userId: "owner", locale: "id-ID" });
 			expect(exported).toMatchObject({ coverLetters: [resolved], resumes: [{ id: "resume" }] });
 			// Applications come along, without the owner's id.
 			expect(exported.applications).toEqual([{ id: "application", company: "Lumen", role: "Designer" }]);
 			expect(mocks.predicates).toContainEqual({ column: "coverLetter.userId", value: "owner" });
-			expect(mocks.exportCareer).toHaveBeenCalledExactlyOnceWith("owner");
+			// Career notices in the export read in the language of the request that asked for it.
+			expect(mocks.exportCareer).toHaveBeenCalledExactlyOnceWith("owner", "id-ID");
 			expect(exported.career).toEqual(career);
 			expect(exported.billing).toEqual({ orders: [], invoices: [], ledger: [] });
 		},

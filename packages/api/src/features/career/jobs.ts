@@ -15,7 +15,7 @@ import { webAccessService } from "../web-access/credentials";
 import { generateCareer } from "./generate";
 import { APPLICATIONS_URL, OPENINGS_URL, scheduleUrl } from "./links";
 import { matchPosting } from "./matching";
-import { noticeText } from "./notices";
+import { noticeEmailText, noticeText } from "./notices";
 import { isCareerSchedulingEnabled } from "./runner";
 import { canonicalOpportunityUrl, nextCareerRun, parseListingTitle, plainSnippet, prepareRunAt } from "./scheduling";
 import { careerService, requireCareerApplication } from "./service";
@@ -110,13 +110,13 @@ export const careerJobs = {
 			.delete(tables.careerSchedule)
 			.where(and(eq(tables.careerSchedule.id, id), eq(tables.careerSchedule.userId, userId)));
 	},
-	notifications: async (userId: string) => {
+	notifications: async (userId: string, locale: string) => {
 		const rows = await db
 			.select()
 			.from(tables.careerNotification)
 			.where(eq(tables.careerNotification.userId, userId))
 			.orderBy(desc(tables.careerNotification.createdAt));
-		return rows.map((row) => ({ ...row, ...noticeText(row.notice) }));
+		return rows.map((row) => ({ ...row, ...noticeText(row.notice, locale) }));
 	},
 	markRead: async (userId: string, id: string) => {
 		await db
@@ -454,7 +454,7 @@ async function sendPendingEmail() {
 	for (let i = 0; i < 2; i++) {
 		const notification = await db.transaction(async (tx) => {
 			const [row] = await tx
-				.select({ notification: tables.careerNotification })
+				.select({ notification: tables.careerNotification, locale: tables.careerSchedule.locale })
 				.from(tables.careerNotification)
 				.innerJoin(tables.careerJob, eq(tables.careerNotification.key, tables.careerJob.id))
 				.innerJoin(tables.careerSchedule, eq(tables.careerJob.scheduleId, tables.careerSchedule.id))
@@ -479,7 +479,8 @@ async function sendPendingEmail() {
 				.update(tables.careerNotification)
 				.set({ emailAttemptedAt: new Date() })
 				.where(eq(tables.careerNotification.id, row.notification.id));
-			return row.notification;
+			// The email speaks the language the schedule was saved in; no request is there to ask.
+			return { ...row.notification, locale: row.locale };
 		});
 		if (!notification) break;
 		const [owner] = await db
@@ -490,8 +491,8 @@ async function sendPendingEmail() {
 			try {
 				const sent = await sendCareerNotification({
 					to: owner.email,
-					subject: noticeText(notification.notice).title,
-					text: "You have a career update in PortoFit.",
+					subject: noticeText(notification.notice, notification.locale).title,
+					text: noticeEmailText(notification.locale),
 					url: new URL(notification.url ?? APPLICATIONS_URL, env.APP_URL).toString(),
 					key: notification.key,
 				});

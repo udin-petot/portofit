@@ -143,7 +143,7 @@ export const authRouter = {
 				}),
 			}),
 		)
-		.handler(({ context }) => authService.exportData({ userId: context.user.id })),
+		.handler(({ context }) => authService.exportData({ userId: context.user.id, locale: context.locale })),
 
 	deleteAccount: protectedProcedure
 		.route({

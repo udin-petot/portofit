@@ -17,6 +17,7 @@ import {
 	type OfferTerms,
 	type SavedItemData,
 } from "@reactive-resume/schema/career";
+import { defaultLocale } from "@reactive-resume/utils/locale";
 import { generateId } from "@reactive-resume/utils/string";
 import { DEFAULT_TIMEZONE } from "@reactive-resume/utils/timezone";
 import { requestRunCancellation } from "../agent/cancellation";
@@ -1077,7 +1078,7 @@ export const careerService = {
 			return { applicationId };
 		});
 	},
-	exportData: async (userId: string) => {
+	exportData: async (userId: string, locale: string = defaultLocale) => {
 		const [
 			profile,
 			facts,
@@ -1113,7 +1114,7 @@ export const careerService = {
 			stories,
 			artifacts,
 			schedules,
-			notifications: notifications.map((row) => ({ ...row, ...noticeText(row.notice) })),
+			notifications: notifications.map((row) => ({ ...row, ...noticeText(row.notice, locale) })),
 			threads,
 			messages,
 			attachments,
