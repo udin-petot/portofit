@@ -184,7 +184,7 @@ export const restAliases = {
 			operationId: "createFile",
 			summary: "Upload a file",
 			description:
-				"Send a multipart form with a file field (maximum 10 MiB). Images become public profile pictures; other files remain owner-only. Requires authentication.",
+				"Send a multipart form with a file field (maximum 10 MiB). Accepts images (JPG, PNG, WebP, GIF) and PDFs. Images become public profile pictures; PDFs remain owner-only. Requires authentication.",
 		})
 		.input(z.object({ file: z.file().max(10 * 1024 * 1024) }))
 		.output(uploadFileOutputSchema)

@@ -3,8 +3,9 @@ import z from "zod";
 import { protectedProcedure } from "../../context";
 import { storageDeleteRateLimit, storageUploadRateLimit } from "../../middleware/rate-limit";
 import { getStorageService, isImageFile, processImageForUpload, uploadFile } from "./service";
+import { MAX_UPLOAD_BYTES, uploadRejection } from "./upload-policy";
 
-const fileSchema = z.file().max(10 * 1024 * 1024, "File size must be less than 10MB");
+const fileSchema = z.file().max(MAX_UPLOAD_BYTES, "File size must be less than 10MB");
 
 const filenameSchema = z.object({
 	filename: z.string().min(1).describe("The path or filename of the file to delete."),
@@ -31,7 +32,7 @@ export const storageRouter = {
 			operationId: "uploadFile",
 			summary: "Upload a file",
 			description:
-				"Uploads a file to storage. Images are automatically resized and converted to JPEG format. Maximum file size is 10MB. Requires authentication.",
+				"Uploads a file to storage. Accepts JPG, PNG, WebP, GIF and PDF files up to 10MB. Images are automatically resized and converted to JPEG format. Requires authentication.",
 			successDescription: "The file was uploaded successfully.",
 		})
 		.input(fileSchema)
@@ -53,6 +54,16 @@ export const storageRouter = {
 				data = new Uint8Array(fileBuffer);
 				contentType = originalMimeType;
 			}
+
+			// The router is the only gate before bytes reach storage, so the declared type and the
+			// content both have to be one of the accepted kinds. Size is the upload's own size, since
+			// images are re-encoded before they get here.
+			const rejection = uploadRejection({
+				contentType: originalMimeType,
+				size: file.size,
+				head: data.subarray(0, 1024),
+			});
+			if (rejection) throw new ORPCError("BAD_REQUEST", { message: rejection });
 
 			const result = await uploadFile({ userId: context.user.id, data, contentType });
 
