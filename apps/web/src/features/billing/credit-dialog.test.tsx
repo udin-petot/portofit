@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
@@ -68,4 +68,22 @@ it("names the AI Assistant package from the plan copy, not the stored plan name"
 
 	expect(await screen.findByText(/Paket Asisten AI 20 ·/)).toBeVisible();
 	expect(screen.queryByText(/Paket Coach 20/)).not.toBeInTheDocument();
+});
+
+// UX-06: the application paywall offers the example result before asking for money, folded so the dialog stays short.
+it("offers an example of the files before the application paywall asks for money", async () => {
+	await openPaywall("id-ID", "application");
+
+	const toggle = await screen.findByRole("button", { name: "Lihat contoh hasil" });
+	expect(toggle).toHaveAttribute("aria-expanded", "false");
+	fireEvent.click(toggle);
+	expect(await screen.findByRole("button", { name: "Tutup contoh" })).toHaveAttribute("aria-expanded", "true");
+	expect(await screen.findByRole("heading", { name: "Skor kecocokan" })).toBeVisible();
+});
+
+it.each(["interview", "coach"] as const)("shows no application example on the %s paywall", async (kind) => {
+	await openPaywall("id-ID", kind);
+
+	await screen.findByRole("dialog");
+	expect(screen.queryByRole("button", { name: "Lihat contoh hasil" })).toBeNull();
 });

@@ -10,6 +10,7 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import "@/libs/zod-config";
 import { formatRupiah } from "@/features/billing/config";
 import { Countdown } from "@/features/billing/countdown";
+import { ExampleResult } from "@/features/billing/example-result";
 import { notifyOrderFailed } from "@/features/billing/order-error";
 import { PaymentDialog } from "@/features/billing/payment-dialog";
 import { getPlanCopy } from "@/features/billing/plan-copy";
@@ -131,6 +132,12 @@ function BuyCreditsPage() {
 				) : null}
 
 				<PlanList signedIn onOrder={setOrderId} />
+				<section aria-labelledby="example-result-title">
+					<h2 id="example-result-title" className="text-base font-semibold text-ink">
+						<Trans>Example of one application credit</Trans>
+					</h2>
+					<ExampleResult className="mt-3" />
+				</section>
 				<FreeNote signedIn />
 				<HowToPay gateway={gateway} />
 			</div>

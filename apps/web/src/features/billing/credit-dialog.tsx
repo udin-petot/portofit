@@ -1,6 +1,8 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
 import { Button } from "@reactive-resume/ui/components/button";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@reactive-resume/ui/components/collapsible";
 import {
 	Dialog,
 	DialogContent,
@@ -9,7 +11,10 @@ import {
 	DialogHeader,
 	DialogTitle,
 } from "@reactive-resume/ui/components/dialog";
+import { Icon } from "@reactive-resume/ui/components/icon";
+import { cn } from "@reactive-resume/utils/style";
 import { closeCreditDialog, useCreditGate } from "@/features/billing/credit-gate";
+import { ExampleResult } from "@/features/billing/example-result";
 import { getPlanCopy } from "@/features/billing/plan-copy";
 import { orpc } from "@/libs/orpc/client";
 
@@ -61,6 +66,8 @@ export function CreditDialog() {
 					</DialogDescription>
 				</DialogHeader>
 
+				{current.kind === "application" ? <ExampleToggle /> : null}
+
 				<div className="rounded-lg bg-sunken px-3 py-2.5 text-[13px] leading-5 text-ink-2">
 					<span>
 						{plan ? (
@@ -83,5 +90,26 @@ export function CreditDialog() {
 				</DialogFooter>
 			</DialogContent>
 		</Dialog>
+	);
+}
+
+/** The example result, folded so the paywall stays short on a phone. The popup unmounts on close, so it folds again. */
+function ExampleToggle() {
+	const [open, setOpen] = useState(false);
+
+	return (
+		<Collapsible open={open} onOpenChange={setOpen}>
+			<CollapsibleTrigger className="-my-1 flex h-9 items-center gap-1 text-[13px] font-medium text-accent-text pointer-coarse:h-11">
+				{open ? <Trans>Hide the example</Trans> : <Trans>See an example</Trans>}
+				<Icon
+					name="caret-down"
+					size={16}
+					className={cn("transition-transform duration-standard ease-enter", open && "rotate-180")}
+				/>
+			</CollapsibleTrigger>
+			<CollapsibleContent>
+				<ExampleResult compact className="mt-1" />
+			</CollapsibleContent>
+		</Collapsible>
 	);
 }
