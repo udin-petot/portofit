@@ -25,8 +25,7 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		id: "refund-cara",
 		topic: "refund",
 		question: "Bagaimana cara mengajukan pengembalian dana?",
-		answer:
-			"Kirim pesan WhatsApp ke admin dengan email akun, nomor pesanan atau kode unik, tanggal pembayaran, dan alasan singkat. Sertakan bukti transfer bila diminta.",
+		answer: "Kirim pesan WhatsApp ke admin dengan email akun, nomor pesanan, tanggal pembayaran, dan alasan singkat.",
 	},
 	{
 		id: "refund-lama",
@@ -40,12 +39,6 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		question: "Kredit sudah terpakai tetapi fiturnya gagal, apakah bisa dikembalikan?",
 		answer:
 			"Bisa, kalau kegagalan berasal dari kesalahan sistem. Laporkan nomor pesanan dan waktu kejadian, lalu kredit kembali ke saldo setelah admin memeriksa.",
-	},
-	{
-		id: "refund-lebih",
-		topic: "refund",
-		question: "Saya transfer lebih dari total pesanan, bagaimana?",
-		answer: "Selisihnya dikembalikan setelah pesanan diverifikasi. Sebutkan nomor pesanan saat menghubungi admin.",
 	},
 	{
 		id: "refund-ditolak",
@@ -93,7 +86,7 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		topic: "pembayaran",
 		question: "Berapa lama QR pembayaran berlaku?",
 		answer:
-			"QRIS per pesanan berlaku 60 menit mengikuti penyedia QRIS, dan hitung mundurnya tampil di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Buat pesanan baru untuk mendapatkan QR baru. Pesanan jalur manual (transfer atau QRIS statis) berlaku 30 menit.",
+			"QRIS per pesanan berlaku 60 menit mengikuti penyedia QRIS, dan hitung mundurnya tampil di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Buat pesanan baru untuk mendapatkan QR baru.",
 	},
 	{
 		id: "bayar-otomatis",
@@ -108,27 +101,6 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		question: "Apakah ada biaya tambahan?",
 		answer:
 			"Tidak. Kamu membayar persis nominal paket yang tertera. Biaya layanan QRIS ditanggung PortoFit, bukan ditambahkan ke pembeli.",
-	},
-	{
-		id: "bayar-kode-unik",
-		topic: "pembayaran",
-		question: "Apa itu kode unik tiga angka?",
-		answer:
-			"Kode unik hanya dipakai pada pembayaran manual (transfer atau QRIS statis) supaya mudah dicocokkan di mutasi. Untuk QRIS per pesanan, nominalnya pas sehingga tidak ada kode unik.",
-	},
-	{
-		id: "bayar-verifikasi",
-		topic: "pembayaran",
-		question: "Berapa lama pembayaran diverifikasi?",
-		answer:
-			"QRIS per pesanan diverifikasi sistem secara otomatis. Jalur manual (transfer atau QRIS statis) diperiksa admin pada jam 06.00 sampai 22.00 WIB setelah bukti diunggah.",
-	},
-	{
-		id: "bayar-bukti",
-		topic: "pembayaran",
-		question: "Bukti apa yang perlu diunggah?",
-		answer:
-			"Untuk QRIS per pesanan tidak ada yang perlu diunggah. Bukti transfer hanya diminta pada jalur manual: unggah tangkapan layar yang memperlihatkan nominal, tanggal, dan tujuan transfer.",
 	},
 	{
 		id: "kredit-beda",

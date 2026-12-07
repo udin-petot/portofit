@@ -18,6 +18,15 @@ describe("SUPPORT_FAQ", () => {
 		}
 	});
 
+	// F-11, diputuskan 2026-12-04: jalur bayar manual disembunyikan dari publik. FAQ ini tampil di halaman bantuan dan
+	// jadi dasar jawaban CS, jadi tidak boleh lagi menyuruh orang transfer, mencari kode unik, atau mengunggah bukti.
+	it("hanya menjelaskan QRIS per pesanan, tanpa jalur bayar manual", () => {
+		const manual = SUPPORT_FAQ.filter((item) =>
+			/manual|kode unik|bukti transfer|QRIS statis|saya transfer/i.test(`${item.question} ${item.answer}`),
+		).map((item) => item.id);
+		expect(manual).toEqual([]);
+	});
+
 	it("setiap id unik", () => {
 		expect(new Set(SUPPORT_FAQ.map((item) => item.id)).size).toBe(SUPPORT_FAQ.length);
 	});
