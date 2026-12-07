@@ -168,3 +168,21 @@ it.each(["ai", "page"])(
 		expect((screen.getByRole("button", { name: "Save job" }) as HTMLButtonElement).disabled).toBe(false);
 	},
 );
+
+// The add buttons stayed disabled until role and company were filled, but nothing said those two were the ones it
+// needed: they looked like location and salary, which are optional. They carry the edit form's red mark now.
+it("marks role and company as the fields the add buttons wait for", async () => {
+	const { container } = mount(<AddApplicationDialog open onOpenChange={vi.fn()} onAdded={vi.fn()} />);
+
+	const role = await screen.findByRole("textbox", { name: "Role" });
+	const company = screen.getByRole("textbox", { name: "Company" });
+	expect(role.getAttribute("aria-required")).toBe("true");
+	expect(company.getAttribute("aria-required")).toBe("true");
+	expect(screen.getByRole("textbox", { name: "Location" }).getAttribute("aria-required")).toBeNull();
+	expect(screen.getByRole("textbox", { name: "Salary" }).getAttribute("aria-required")).toBeNull();
+
+	const marks = [...container.ownerDocument.querySelectorAll("label")].filter((label) =>
+		label.querySelector("[aria-hidden='true'].text-danger-text"),
+	);
+	expect(marks.map((label) => label.textContent)).toEqual(["Role *", "Company *"]);
+});

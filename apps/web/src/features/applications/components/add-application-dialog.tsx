@@ -464,14 +464,21 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 				<div className="grid gap-1.5">
 					<Label htmlFor={`${id}-role`}>
 						<Trans>Role</Trans>
+						<RequiredMark />
 					</Label>
-					<Input id={`${id}-role`} value={role} onChange={(event) => setRole(event.target.value)} />
+					<Input id={`${id}-role`} value={role} aria-required onChange={(event) => setRole(event.target.value)} />
 				</div>
 				<div className="grid gap-1.5">
 					<Label htmlFor={`${id}-company`}>
 						<Trans>Company</Trans>
+						<RequiredMark />
 					</Label>
-					<Input id={`${id}-company`} value={company} onChange={(event) => setCompany(event.target.value)} />
+					<Input
+						id={`${id}-company`}
+						value={company}
+						aria-required
+						onChange={(event) => setCompany(event.target.value)}
+					/>
 				</div>
 			</div>
 
@@ -589,6 +596,16 @@ function AddApplicationForm({ initialStage, offerPrepare, onClose, onAdded }: Ad
 				) : null}
 			</DialogFooter>
 		</form>
+	);
+}
+
+/** The edit form's mark for a field the add buttons wait for; the input itself carries aria-required. */
+function RequiredMark() {
+	return (
+		<span aria-hidden="true" className="text-danger-text">
+			{" "}
+			*
+		</span>
 	);
 }
 
