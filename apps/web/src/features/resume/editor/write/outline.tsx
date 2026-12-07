@@ -13,7 +13,6 @@ import { Icon } from "@reactive-resume/ui/components/icon";
 import { useEditorStore } from "../store";
 import { addEntryTo } from "./actions";
 import { EntryCard } from "./entry-card";
-import { GithubImportButton } from "./github-import";
 import { getEntries, getOutlineRows, getSectionKind, getSectionType, moveSection } from "./model";
 import { SectionRow } from "./section-row";
 import { SummaryEditor } from "./summary-editor";
@@ -173,15 +172,6 @@ function OutlineSection({ sectionId, locked, page, onMove }: OutlineSectionProps
 								<Icon name="plus" size={18} />
 								{i18n._(ADD_LABELS[stableSection.type])}
 							</button>
-							{stableSection.type === "projects" ? (
-								<GithubImportButton
-									section={stableSection}
-									className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-sm text-ink-2 transition-colors hover:bg-hover hover:text-ink"
-								>
-									<Icon name="github" size={18} />
-									Impor dari GitHub
-								</GithubImportButton>
-							) : null}
 						</div>
 					)}
 				</>
