@@ -1,5 +1,6 @@
 import { t } from "@lingui/core/macro";
 import { Plural, Trans } from "@lingui/react/macro";
+import { detectPlatform } from "@tanstack/react-hotkeys";
 import { useMutation } from "@tanstack/react-query";
 import { useNavigate, useSearch } from "@tanstack/react-router";
 import { Alert, AlertDescription } from "@reactive-resume/ui/components/alert";
@@ -19,6 +20,7 @@ import {
 	usePatchResume,
 } from "@/features/resume/builder/draft";
 import { getResumeErrorMessage } from "@/libs/error-message";
+import { keyHints } from "@/libs/keyboard";
 import { orpc } from "@/libs/orpc/client";
 
 /**
@@ -47,7 +49,9 @@ export function WritePanel() {
 					<Trans>Sections · print order</Trans>
 					{!locked && (
 						<span className="font-normal tracking-normal normal-case">
-							<Trans>drag · ⌥↑↓</Trans>
+							<Trans>drag</Trans>
+							{/* Phones have no Alt key; there only dragging moves a section. */}
+							<span className="pointer-coarse:hidden"> · {keyHints(detectPlatform()).reorder}</span>
 						</span>
 					)}
 				</p>

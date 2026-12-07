@@ -75,16 +75,17 @@ export function DesignPanel() {
 
 	return (
 		<div>
+			{/* Six groups fit the 400px panel in one row; a longer label or larger text wraps rather than hiding one (D-21). */}
 			<nav
 				aria-label={t`Design groups`}
-				className="sticky top-0 z-10 flex gap-1 overflow-x-auto border-b border-line bg-surface px-3 py-2"
+				className="sticky top-0 z-10 flex flex-wrap gap-1 border-b border-line bg-surface px-2 py-2"
 			>
 				{GROUPS.map((group) => (
 					<button
 						key={group.id}
 						type="button"
 						onClick={() => jumpTo(`design-${group.id}`, advanced)}
-						className="h-8 shrink-0 rounded-full px-3 text-[13px] text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink"
+						className="h-8 shrink-0 rounded-full px-2 text-[13px] text-ink-2 transition-colors duration-quick hover:bg-hover hover:text-ink"
 					>
 						{group.label()}
 					</button>

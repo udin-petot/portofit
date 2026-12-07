@@ -2,7 +2,7 @@ import type { IconName } from "@reactive-resume/ui/components/icon";
 import { Dialog } from "@base-ui/react/dialog";
 import { t } from "@lingui/core/macro";
 import { Trans } from "@lingui/react/macro";
-import { useHotkey } from "@tanstack/react-hotkeys";
+import { detectPlatform, useHotkey } from "@tanstack/react-hotkeys";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useMatchRoute, useRouterState } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
@@ -25,6 +25,7 @@ import { isEditableElementFocused } from "@/features/resume/builder/draft";
 import { SupportLauncher } from "@/features/support/support-launcher";
 import { UserDropdownMenu } from "@/features/user/dropdown-menu";
 import { authClient } from "@/libs/auth/client";
+import { keyHints } from "@/libs/keyboard";
 import { orpc } from "@/libs/orpc/client";
 
 function useNavItems() {
@@ -105,6 +106,7 @@ export function AppShell({ children }: AppShellProps) {
 }
 
 function Sidebar() {
+	const keys = keyHints(detectPlatform());
 	const { items, trash } = useNavItems();
 	const isCurrent = useIsCurrent({ coachApart: true });
 	const openPalette = useCommandPaletteStore((state) => state.setOpen);
@@ -123,15 +125,16 @@ function Sidebar() {
 			<button
 				type="button"
 				aria-label={t`Search or run…`}
-				aria-keyshortcuts="Meta+K"
+				aria-keyshortcuts={keys.paletteAria}
 				onClick={() => openPalette(true)}
-				className="flex h-[34px] items-center gap-2 rounded-lg border border-line bg-bg px-2.5 text-sm text-ink-3 transition-colors duration-quick hover:text-ink-2"
+				className="flex h-[34px] items-center gap-1.5 rounded-lg border border-line bg-bg px-2 text-sm text-ink-3 transition-colors duration-quick hover:text-ink-2"
 			>
 				<Icon name="magnifying-glass" size={18} />
-				<span className="flex-1 text-start">
+				<span className="min-w-0 flex-1 truncate text-start">
 					<Trans>Search or run…</Trans>
 				</span>
-				<Kbd>⌘K</Kbd>
+				{/* Sans, not mono: "Ctrl K" in mono pushed the label off its one line in the 240px sidebar. */}
+				<Kbd className="font-sans">{keys.palette}</Kbd>
 			</button>
 
 			<nav aria-label={t`App`} className="grid gap-0.5">
