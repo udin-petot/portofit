@@ -41,10 +41,14 @@ export const postingSearchResult = z.object({
 /** Where a discovery search looks: Indonesia (optionally one city or province), or anywhere when country is null. */
 export type PostingPlace = { country: "ID" | null; region: string };
 
-// Board pages, in English and Indonesian ("25+ Lowongan …", "(192 Posisi Pekerjaan Terbuka)"), and roles a board marks
-// closed in its title. A single Indonesian posting reads "Lowongan Staff Admin di …", so a plain "Lowongan" stays.
+// Board pages, in English and Indonesian ("25+ Lowongan …", "(192 Posisi Pekerjaan Terbuka)", "Lowongan Kerja Admin
+// Desember 2026"), and roles a board marks closed in its title. A single Indonesian posting also opens with "Lowongan"
+// or "Lowongan Kerja" ("Lowongan Kerja Staff Admin di Bee Cosmetics"), so those words alone say nothing; a board's
+// title dates its list by month and year instead.
 const BOARD_TITLE =
-	/\bjobs\b|job search|lowongan kerja|lowongan pekerjaan|posisi pekerjaan terbuka|\b\d[\d.,]*\+?\s+lowongan\b|\((?:closed|ditutup)\)/i;
+	/\bjobs\b|job search|lowongan pekerjaan|posisi pekerjaan terbuka|\b\d[\d.,]*\+?\s+lowongan\b|\((?:closed|ditutup)\)/i;
+const MONTH_YEAR =
+	/\b(?:jan(?:uari|uary)?|feb(?:ruari|ruary)?|mar(?:et|ch)?|apr(?:il)?|mei|may|jun[ie]?|jul[iy]?|ag(?:ustus|t)|aug(?:ust)?|sep(?:tember)?|o[ck]t(?:ober)?|nov(?:ember)?|de[sc](?:ember)?)\.?\s+20\d{2}\b/i;
 
 /** Job-specific query intent belongs here, never in the generic retrieval service. */
 export async function searchJobPostings(query: string, context: WebAccessContext, place?: PostingPlace) {
@@ -55,7 +59,10 @@ export async function searchJobPostings(query: string, context: WebAccessContext
 	return hits
 		.filter(
 			({ url, title }) =>
-				!isListingUrl(url) && !/\b\d[\d,]*\+?\s+(?:[\w-]+\s+){0,4}jobs\b/i.test(title) && !BOARD_TITLE.test(title),
+				!isListingUrl(url) &&
+				!/\b\d[\d,]*\+?\s+(?:[\w-]+\s+){0,4}jobs\b/i.test(title) &&
+				!BOARD_TITLE.test(title) &&
+				!MONTH_YEAR.test(title),
 		)
 		.map(({ url, title, snippet }) => ({
 			url,
@@ -76,6 +83,7 @@ function isListingUrl(url: string) {
 		if (/(^|\.)jobstreet\.com$/.test(hostname)) return !/^\/(?:[a-z]{2}\/)?job\/\d+/.test(pathname);
 		if (/(^|\.)glints\.com$/.test(hostname)) return !/^\/(?:[a-z]{2}\/)?opportunities\/jobs\//.test(pathname);
 		if (/(^|\.)kalibrr\.com$/.test(hostname)) return !/^\/(?:[a-z]{2}-[a-z]{2}\/)?c\/[^/]+\/jobs\/\d+/i.test(pathname);
+		if (/(^|\.)dealls\.com$/.test(hostname)) return !/^\/loker\/[^/~]+~[^/]+$/.test(pathname);
 		if (/(^|\.)glassdoor\.[a-z.]+$/.test(hostname)) return pathname.startsWith("/Job/");
 		if (
 			/^(?:jobs\.(?:eu\.)?lever\.co|jobs\.ashbyhq\.com|(?:boards|job-boards)(?:\.eu)?\.greenhouse\.io)$/.test(hostname)
@@ -192,6 +200,7 @@ const POSTING_URLS = [
 	/^https:\/\/(?:[a-z]+\.)?jobstreet\.com\/(?:[a-z]{2}\/)?job\/\d+/,
 	/^https:\/\/(?:www\.)?glints\.com\/(?:[a-z]{2}\/)?opportunities\/jobs\/[^/]+\/[\da-f-]{36}/,
 	/^https:\/\/(?:www\.)?kalibrr\.com\/(?:[a-z]{2}-[A-Z]{2}\/)?c\/([^/]+)\/jobs\/\d+/,
+	/^https:\/\/(?:www\.)?dealls\.com\/loker\/[^/~]+~([^/?#]+)$/,
 	/^https:\/\/www\.welcometothejungle\.com\/[a-z]{2}\/companies\/([^/]+)\/jobs\//,
 ];
 

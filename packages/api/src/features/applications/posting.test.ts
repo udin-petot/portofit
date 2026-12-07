@@ -76,6 +76,8 @@ describe("readOpenPosting", () => {
 		["a Jobstreet posting", "https://id.jobstreet.com/id/job/80123456", [], ""],
 		["a Jobstreet search page", "https://id.jobstreet.com/id/admin-bandung-jobs", [], null],
 		["a Glints search page", "https://glints.com/id/find-jobs/loker-admin-bandung", [], null],
+		["a Dealls posting", "https://dealls.com/loker/staff-admin-5~bee-cosmetics-official", [], "bee cosmetics official"],
+		["a Dealls search page", "https://dealls.com/loker/posisi/loker-admin", [], null],
 		[
 			"a LinkedIn posting",
 			"https://www.linkedin.com/jobs/view/senior-designer-at-simple-club-4264843261",
@@ -146,12 +148,26 @@ describe("posting retrieval", () => {
 				url: "https://glints.com/id/opportunities/jobs/staff-admin/9686d0d9-b910-4127-acc4-964c276aef2d",
 				title: "Lowongan Staff Admin di Khoe Pek Goan Bloemenstad",
 			},
+			{ url: "https://dealls.com/loker/posisi/loker-admin", title: "Lowongan Kerja Admin Desember 2026" },
+			{
+				url: "https://www.lokerbandung.id/profesi/administrasi/",
+				title: "Lowongan Kerja Administrasi Bandung Desember 2026 - LokerBandung.id",
+			},
+			{
+				url: "https://dealls.com/loker/staff-admin-5~bee-cosmetics-official",
+				title: "Lowongan Kerja Staff Admin di Bee Cosmetics Official",
+			},
 		]);
 		const context = { userId: "user", connection: null };
 		expect(await searchJobPostings("staff admin", context, { country: "ID", region: "Bandung" })).toEqual([
 			{
 				url: "https://glints.com/id/opportunities/jobs/staff-admin/9686d0d9-b910-4127-acc4-964c276aef2d",
 				title: "Lowongan Staff Admin di Khoe Pek Goan Bloemenstad",
+				description: "",
+			},
+			{
+				url: "https://dealls.com/loker/staff-admin-5~bee-cosmetics-official",
+				title: "Lowongan Kerja Staff Admin di Bee Cosmetics Official",
 				description: "",
 			},
 		]);
