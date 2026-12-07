@@ -796,6 +796,8 @@ function ComingUp({ now, className }: ComingUpProps) {
 	);
 }
 
+type SchedulesProps = { deleted: string[]; onOpenSchedule: (schedule: string) => void; className?: string };
+
 const KIND_ORDER = ["discovery", "prepare", "follow-up"];
 
 function Schedules({ deleted, onOpenSchedule, className }: SchedulesProps) {
