@@ -30,3 +30,15 @@ it("shows the question bank as a page, with a rubric that opens in place", () =>
 	expect(first).toHaveAttribute("aria-expanded", "true");
 	expect(screen.getByText("What's scored")).toBeVisible();
 });
+
+it("words the bank through the translation catalog, not an English-or-Indonesian switch", () => {
+	// A locale without its own copy falls back to the English source, never to hard-coded Indonesian.
+	i18n.loadAndActivate({ locale: "de-DE", messages: {} });
+	mount(<BankPage />);
+
+	expect(screen.getByRole("button", { name: "All" })).toBeVisible();
+	expect(screen.getAllByText("Rubric").length).toBeGreaterThan(0);
+	expect(screen.getByRole("link", { name: "Open applications" })).toBeVisible();
+	expect(screen.getByText(/AI feedback needs the posting context/)).toBeVisible();
+	expect(screen.queryByText("Semua")).not.toBeInTheDocument();
+});

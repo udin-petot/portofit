@@ -37,7 +37,6 @@ export function BankQuestionDialog({
 	const { i18n } = useLingui();
 	const locale = i18n.locale;
 	const bank = practiceBankFor(locale);
-	const english = locale.toLowerCase().startsWith("en");
 	const [filter, setFilter] = useState<Filter>(ALL);
 	const [own, setOwn] = useState("");
 	const list = filter === ALL ? bank : bank.filter((question) => question.category === filter);
@@ -91,7 +90,7 @@ export function BankQuestionDialog({
 				<div className="flex flex-wrap gap-1.5 border-b border-line px-4 py-3">
 					{[ALL, ...BANK_CATEGORIES].map((category) => {
 						const active = filter === category;
-						const label = category === ALL ? (english ? "All" : "Semua") : bankCategoryLabel(category, locale);
+						const label = category === ALL ? <Trans>All</Trans> : bankCategoryLabel(category, locale);
 						return (
 							<button
 								key={category}

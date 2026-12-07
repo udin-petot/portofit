@@ -18,7 +18,6 @@ type Filter = BankCategory | typeof ALL;
 export function BankPage() {
 	const { i18n } = useLingui();
 	const locale = i18n.locale;
-	const english = locale.toLowerCase().startsWith("en");
 	const bank = practiceBankFor(locale);
 	const [filter, setFilter] = useState<Filter>(ALL);
 	const [expanded, setExpanded] = useState<string | null>(null);
@@ -43,7 +42,7 @@ export function BankPage() {
 			<div className="flex [scrollbar-width:none] gap-1.5 overflow-x-auto border-b border-line px-4 py-3 sm:flex-wrap [&::-webkit-scrollbar]:hidden">
 				{[ALL, ...BANK_CATEGORIES].map((category) => {
 					const active = filter === category;
-					const label = category === ALL ? (english ? "All" : "Semua") : bankCategoryLabel(category, locale);
+					const label = category === ALL ? <Trans>All</Trans> : bankCategoryLabel(category, locale);
 					return (
 						<button
 							key={category}
@@ -88,7 +87,7 @@ export function BankPage() {
 									</span>
 									<span className="ms-auto inline-flex items-center gap-1">
 										<Icon name={isOpen ? "minus" : "plus"} size={14} />
-										{isOpen ? (english ? "Close" : "Tutup") : english ? "Rubric" : "Rubrik"}
+										{isOpen ? <Trans>Close</Trans> : <Trans>Rubric</Trans>}
 									</span>
 								</span>
 								<span className="text-sm leading-5 font-medium text-ink">{question.text}</span>
@@ -126,12 +125,10 @@ export function BankPage() {
 			<div className="flex flex-wrap items-center gap-2 border-t border-line px-5 py-3 text-xs text-ink-3">
 				<Icon name="info" size={15} />
 				<span className="min-w-0 flex-1">
-					{english
-						? "AI feedback needs the posting context. Create an application first, then open the Practise tab."
-						: "Umpan balik AI butuh konteks lowongan. Buat lamaran dulu, lalu buka tab Latihan."}
+					<Trans>AI feedback needs the posting context. Create an application first, then open the Practise tab.</Trans>
 				</span>
 				<Link to="/dashboard/applications" className="font-medium text-accent-text hover:underline">
-					{english ? "Open applications" : "Buka lamaran"}
+					<Trans>Open applications</Trans>
 				</Link>
 			</div>
 		</section>
