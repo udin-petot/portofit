@@ -46,10 +46,10 @@ export async function main() {
 	const careerScheduler = startCareerScheduler();
 	const trashScheduler = startTrashScheduler();
 
-	// Penyapu pesanan dan rekonsiliasi gateway. Jadwal luar tidak wajib ada: default-nya berjalan di
-	// proses ini, dan `BILLING_JOBS_INTERNAL=false` mematikannya bagi pemasangan yang memakai cron luar
-	// (`/api/cron/order-expiry`, `/api/cron/midtrans-reconcile`, `/api/cron/paywuz-reconcile`).
-	// Mematikan scheduler tanpa memasang cron luar berarti pesanan tidak pernah hangus dan pembayaran
+	// Penyapu pesanan dan rekonsiliasi gateway. Default-nya MATI (`BILLING_JOBS_INTERNAL` bawaan false):
+	// cron di host memanggil `/api/cron/order-expiry`, `/api/cron/midtrans-reconcile` dan
+	// `/api/cron/paywuz-reconcile` lewat `deploy/cron/portofit-cron.sh`. Setel `BILLING_JOBS_INTERNAL=true`
+	// hanya kalau tidak ada cron di host; tanpa salah satunya pesanan tidak pernah hangus dan pembayaran
 	// yang notifikasinya hilang tidak pernah direkonsiliasi.
 	const billingScheduler = env.BILLING_JOBS_INTERNAL
 		? (await import("@reactive-resume/api/features/billing/jobs")).startBillingJobs(env.BILLING_JOBS_INTERVAL_MINUTES)

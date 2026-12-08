@@ -16,9 +16,10 @@ case "${1:-}" in
 	invoice-mailer) path="/api/cron/invoice-mailer" ;;
 	admin-alerts) path="/api/cron/admin-alerts" ;;
 	midtrans-reconcile) path="/api/cron/midtrans-reconcile" ;;
+	paywuz-reconcile) path="/api/cron/paywuz-reconcile" ;;
 	career) path="/api/career/run" ;;
 	*)
-		echo "usage: $0 order-expiry|invoice-mailer|admin-alerts|midtrans-reconcile|career" >&2
+		echo "usage: $0 order-expiry|invoice-mailer|admin-alerts|midtrans-reconcile|paywuz-reconcile|career" >&2
 		exit 2
 		;;
 esac
