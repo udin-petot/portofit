@@ -35,6 +35,7 @@ import { handleMidtransNotification } from "./midtrans";
 import { handleMidtransReconcile } from "./midtrans-reconcile-jobs";
 import { handleOrderExpiry } from "./order-expiry-jobs";
 import { handlePaywuzNotification } from "./paywuz";
+import { handlePaywuzReconcile } from "./paywuz-reconcile-jobs";
 import { handlePublicResumePdf } from "./public-resume-pdf";
 import { handleResumePdfDownload } from "./resume-pdf";
 
@@ -175,6 +176,7 @@ export function createApp(options: AppOptions = {}) {
 		(c) => handlePaywuzNotification(c.req.raw),
 	);
 	app.on(["GET", "POST"], "/api/cron/midtrans-reconcile", (c) => handleMidtransReconcile(c.req.raw));
+	app.on(["GET", "POST"], "/api/cron/paywuz-reconcile", (c) => handlePaywuzReconcile(c.req.raw));
 	app.get("/api/resumes/:username/:slug/pdf", (c) =>
 		handlePublicResumePdf(c.req.raw, c.req.param("username"), c.req.param("slug"), client(c)),
 	);

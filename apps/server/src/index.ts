@@ -46,8 +46,11 @@ export async function main() {
 	const careerScheduler = startCareerScheduler();
 	const trashScheduler = startTrashScheduler();
 
-	// Penyapu pesanan dan rekonsiliasi gateway. Di VPS jadwal luar tidak ada, jadi default-nya
-	// berjalan di proses ini; BILLING_JOBS_INTERNAL=false mematikannya bila cron luar dipakai.
+	// Penyapu pesanan dan rekonsiliasi gateway. Jadwal luar tidak wajib ada: default-nya berjalan di
+	// proses ini, dan `BILLING_JOBS_INTERNAL=false` mematikannya bagi pemasangan yang memakai cron luar
+	// (`/api/cron/order-expiry`, `/api/cron/midtrans-reconcile`, `/api/cron/paywuz-reconcile`).
+	// Mematikan scheduler tanpa memasang cron luar berarti pesanan tidak pernah hangus dan pembayaran
+	// yang notifikasinya hilang tidak pernah direkonsiliasi.
 	const billingScheduler = env.BILLING_JOBS_INTERNAL
 		? (await import("@reactive-resume/api/features/billing/jobs")).startBillingJobs(env.BILLING_JOBS_INTERVAL_MINUTES)
 		: { stop: () => {} };
