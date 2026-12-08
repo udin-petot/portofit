@@ -40,6 +40,7 @@ import { cn } from "@reactive-resume/utils/style";
 import { formatRupiah, ORDER_STATUS_LABEL } from "../billing/config";
 import { InvoiceSheet } from "../billing/invoice-sheet";
 import { RevenueChart, SignupBars, Sparkline, StatusDonut } from "./charts";
+import { FeedbackView } from "./feedback-view";
 import { FinanceView } from "./finance-view";
 import { planContentsLabel } from "./plan-contents";
 import { UsagePanel } from "./usage-panel";
@@ -55,7 +56,7 @@ type AdminUser = RouterOutput["billing"]["adminUsers"]["users"][number];
 type Plan = RouterOutput["billing"]["plans"]["plans"][number];
 type CreditKind = "application" | "interview" | "coach";
 type PlanKind = CreditKind | "bundle";
-type View = "ringkasan" | "pesanan" | "keuangan" | "pemakaian" | "pengguna" | "paket" | "audit";
+type View = "ringkasan" | "pesanan" | "keuangan" | "pemakaian" | "pengguna" | "paket" | "masukan" | "audit";
 type Days = 7 | 30 | 90;
 
 const NAV: Array<{ key: View; label: string; icon: IconName }> = [
@@ -65,6 +66,7 @@ const NAV: Array<{ key: View; label: string; icon: IconName }> = [
 	{ key: "pemakaian", label: "Pemakaian", icon: "chart-line-up" },
 	{ key: "pengguna", label: "Pengguna", icon: "user-circle" },
 	{ key: "paket", label: "Paket & harga", icon: "tag" },
+	{ key: "masukan", label: "Masukan", icon: "chat-centered-text" },
 	{ key: "audit", label: "Audit", icon: "clock-counter-clockwise" },
 ];
 
@@ -92,6 +94,10 @@ const VIEW_COPY: Record<View, { title: string; description: string }> = {
 	paket: {
 		title: "Paket & harga",
 		description: "Harga baru berlaku untuk pesanan berikutnya; pesanan lama menyimpan harga saat dibeli.",
+	},
+	masukan: {
+		title: "Masukan",
+		description: "Rating setelah download CV dan pesan dari panel Bantuan. Hanya dari pengguna yang login.",
 	},
 	audit: {
 		title: "Audit",
@@ -266,6 +272,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const plans = useQuery(orpc.billing.plans.queryOptions());
 	const audit = useQuery(orpc.billing.adminAudit.queryOptions({ input: { limit: 25 } }));
 	const jobs = useQuery(orpc.billing.adminJobs.queryOptions());
+	const feedback = useQuery(orpc.feedback.adminList.queryOptions({ input: {} }));
 
 	const verify = useMutation(orpc.billing.adminVerifyOrder.mutationOptions());
 	const reject = useMutation(orpc.billing.adminRejectOrder.mutationOptions());
@@ -484,7 +491,13 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 
 	return (
 		<div className="flex min-h-svh bg-bg text-ink">
-			<AdminSidebar view={view} onView={setView} pendingCount={pendingCount} user={user} />
+			<AdminSidebar
+				view={view}
+				onView={setView}
+				pendingCount={pendingCount}
+				unreadFeedback={feedback.data?.unread ?? 0}
+				user={user}
+			/>
 
 			<main className="min-w-0 flex-1">
 				<header className="sticky top-0 z-30 border-b border-line bg-bg/85 backdrop-blur-md">
@@ -496,7 +509,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 							</h1>
 							<p className="mt-0.5 hidden text-xs text-ink-3 sm:block">{copy.description}</p>
 						</div>
-						{view === "pemakaian" ? null : (
+						{view === "pemakaian" || view === "masukan" ? null : (
 							<>
 								<InputGroup className="hidden w-56 md:flex">
 									<InputGroupAddon align="inline-start">
@@ -624,6 +637,8 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 						/>
 					) : null}
 
+					{view === "masukan" ? <FeedbackView /> : null}
+
 					{view === "audit" ? <AuditView entries={auditEntries} loading={audit.isLoading} /> : null}
 				</div>
 			</main>
@@ -680,11 +695,13 @@ function AdminSidebar({
 	view,
 	onView,
 	pendingCount,
+	unreadFeedback,
 	user,
 }: {
 	view: View;
 	onView: (view: View) => void;
 	pendingCount: number;
+	unreadFeedback: number;
 	user: { name: string; email: string };
 }) {
 	return (
@@ -712,6 +729,11 @@ function AdminSidebar({
 						{item.key === "pesanan" && pendingCount > 0 ? (
 							<span className="rounded-full bg-warn-soft px-1.5 text-[11px] font-medium text-warn-text tabular-nums">
 								{pendingCount}
+							</span>
+						) : null}
+						{item.key === "masukan" && unreadFeedback > 0 ? (
+							<span className="rounded-full bg-accent-soft px-1.5 text-[11px] font-medium text-accent-text tabular-nums">
+								{unreadFeedback}
 							</span>
 						) : null}
 					</button>
