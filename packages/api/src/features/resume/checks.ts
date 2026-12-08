@@ -68,8 +68,10 @@ export const checkPdf = publicProcedure
 	)
 	.use(pdfAnalysisRateLimit)
 	.handler(({ input, signal }) => {
-		// Each parse holds a 25 MB buffer plus pdf.js's own structures, so a small fixed budget keeps one
-		// caller from turning the public endpoint into a memory amplifier.
+		// The gate bounds pdf.js parses, whose structures grow well past the file itself. It does not bound
+		// uploads: by the time this runs the multipart body is already in memory, capped per request by the
+		// 40 MiB /api/openapi body limit and per client by the rate limit above. Gating before the body is
+		// read would let two slow uploads hold both slots and lock the checker for everyone.
 		return pdfCheckGate.run(async () => {
 			const raw = await extractPdf(input.file, signal);
 			return {
