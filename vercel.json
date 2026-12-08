@@ -25,7 +25,6 @@
 	"rewrites": [
 		{ "source": "/api/(.*)", "destination": { "service": "backend" } },
 		{ "source": "/uploads/(.*)", "destination": { "service": "backend" } },
-		{ "source": "/mcp(/.*)?", "destination": { "service": "backend" } },
 		{ "source": "/\\.well-known(/.*)?", "destination": { "service": "backend" } },
 		{
 			"source": "/(index\\.html|robots\\.txt|sitemap\\.xml|llms\\.txt|schema\\.json|openapi\\.json)",

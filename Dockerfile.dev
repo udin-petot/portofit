@@ -32,9 +32,7 @@ COPY packages/schema/package.json ./packages/schema/package.json
 COPY packages/ui/package.json ./packages/ui/package.json
 COPY packages/utils/package.json ./packages/utils/package.json
 COPY packages/docx/package.json ./packages/docx/package.json
-COPY packages/mcp/package.json ./packages/mcp/package.json
 COPY packages/resume/package.json ./packages/resume/package.json
-COPY packages/dsh-plugin/package.json ./packages/dsh-plugin/package.json
 COPY tooling/package.json ./tooling/package.json
 
 RUN --mount=type=cache,id=reactive-resume-dev-pnpm-store,target=/pnpm/store,sharing=locked \
