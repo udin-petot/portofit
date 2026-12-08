@@ -7,6 +7,7 @@ import { billingRouter } from "../features/billing/router";
 import { careerRouter } from "../features/career/router";
 import { coverLettersRouter } from "../features/cover-letters/router";
 import { documentsRouter } from "../features/documents/router";
+import { feedbackRouter } from "../features/feedback/router";
 import { financeRouter } from "../features/finance/router";
 import { flagsRouter } from "../features/flags/router";
 import { githubRouter } from "../features/github/router";
@@ -37,6 +38,7 @@ export default {
 	resume: resumeRouter,
 	statistics: statisticsRouter,
 	storage: storageRouter,
+	feedback: feedbackRouter,
 	support: supportRouter,
 	usage: usageRouter,
 	webAccess: webAccessRouter,

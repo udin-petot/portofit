@@ -44,6 +44,8 @@ export const rateLimitConfig = {
 		pdfExport: { maxRequests: 5, window: 60 * 1000 },
 		aiRequest: { maxRequests: 20, window: 60 * 1000 },
 		supportRequest: { maxRequests: 30, window: 60 * 60 * 1000 },
+		// Masukan pengguna: cukup untuk beberapa pesan sejam, tidak cukup untuk membanjiri tab admin.
+		feedbackSubmit: { maxRequests: 10, window: 60 * 60 * 1000 },
 		storageUpload: { maxRequests: 20, window: 60 * 1000 },
 		storageDelete: { maxRequests: 30, window: 60 * 1000 },
 		resumeMutations: { maxRequests: 300, window: 60 * 1000 },

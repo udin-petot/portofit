@@ -49,6 +49,7 @@ const pdfAccountLimiter = createRateLimiter("pdfAccountLimiter", { maxRequests: 
 const resumeDownloadLimiter = createRateLimiter("resumeDownloadLimiter", rateLimitConfig.orpc.pdfExport);
 const aiLimiter = createRateLimiter("aiLimiter", rateLimitConfig.orpc.aiRequest);
 const supportLimiter = createRateLimiter("supportLimiter", rateLimitConfig.orpc.supportRequest);
+const feedbackLimiter = createRateLimiter("feedbackLimiter", rateLimitConfig.orpc.feedbackSubmit);
 const storageUploadLimiter = createRateLimiter("storageUploadLimiter", rateLimitConfig.orpc.storageUpload);
 const storageDeleteLimiter = createRateLimiter("storageDeleteLimiter", rateLimitConfig.orpc.storageDelete);
 const resumeMutationLimiter = createRateLimiter("resumeMutationLimiter", rateLimitConfig.orpc.resumeMutations);
@@ -111,6 +112,11 @@ export const aiRequestRateLimit = createRatelimitMiddleware<ContextWithHeaders, 
 export const supportRequestRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
 	limiter: productionLimiter(supportLimiter),
 	key: ({ context }) => `support-request:${getUserKey(context)}`,
+});
+
+export const feedbackSubmitRateLimit = createRatelimitMiddleware<ContextWithHeaders, unknown>({
+	limiter: productionLimiter(feedbackLimiter),
+	key: ({ context }) => `feedback-submit:${getUserKey(context)}`,
 });
 
 /** Pemeriksa ATS bisa dipakai tanpa akun, jadi kuncinya alamat, bukan akun. */

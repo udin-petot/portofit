@@ -16,6 +16,7 @@ vi.mock("./service", () => ({
 }));
 vi.mock("../finance/service", () => ({ financeService: {} }));
 vi.mock("../usage/service", () => ({ usageService: {} }));
+vi.mock("../feedback/service", () => ({ feedbackService: {} }));
 vi.mock("../invoice/service", () => ({
 	downloadInvoice: mocks.downloadInvoice,
 	issueInvoiceForOrder: vi.fn(),
@@ -28,6 +29,7 @@ const { billingRouter } = await import("./router");
 const { financeRouter } = await import("../finance/router");
 const { invoiceRouter } = await import("../invoice/router");
 const { usageRouter } = await import("../usage/router");
+const { feedbackRouter } = await import("../feedback/router");
 
 type Method = "apiKey" | "bearer" | "session";
 
@@ -55,6 +57,8 @@ const adminProcedures: [string, AnyProcedure][] = [
 	["adminResend", invoiceRouter.adminResend],
 	["adminIssue", invoiceRouter.adminIssue],
 	["usageSummary", usageRouter.summary],
+	["feedbackAdminList", feedbackRouter.adminList],
+	["feedbackAdminMarkRead", feedbackRouter.adminMarkRead],
 ];
 
 beforeEach(() => {
@@ -63,7 +67,7 @@ beforeEach(() => {
 
 describe("admin procedures", () => {
 	it("cover every admin route this test is meant to guard", () => {
-		expect(adminProcedures).toHaveLength(23);
+		expect(adminProcedures).toHaveLength(25);
 	});
 
 	it.each(
