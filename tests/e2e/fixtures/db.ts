@@ -31,3 +31,14 @@ export async function deleteE2EUser(account: E2EAccount) {
 		await pool.end();
 	}
 }
+
+/** The admin console is for the admin role; a spec that reads it promotes its own throwaway account. */
+export async function makeE2EUserAdmin(account: E2EAccount) {
+	const pool = new Pool({ connectionString: getDatabaseUrl() });
+
+	try {
+		await pool.query(`update "user" set role = 'admin' where email = $1`, [account.email]);
+	} finally {
+		await pool.end();
+	}
+}

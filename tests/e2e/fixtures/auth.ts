@@ -109,11 +109,20 @@ export async function newVisitorPage(browser: Browser, baseURL: string) {
 	return context.newPage();
 }
 
+type AuthenticatedContextOptions = {
+	/**
+	 * The builder asks once for a star rating after the first download. Specs that download more than once would
+	 * meet that dialog over their next click, so it starts snoozed ("Not now") unless a spec is about the rating.
+	 */
+	askForRating?: boolean;
+};
+
 export async function createAuthenticatedContext(
 	browser: Browser,
 	request: APIRequestContext,
 	account: E2EAccount,
 	baseURL: string,
+	{ askForRating = false }: AuthenticatedContextOptions = {},
 ): Promise<BrowserContext> {
 	await registerViaApi(request, account, baseURL);
 
@@ -122,6 +131,11 @@ export async function createAuthenticatedContext(
 		storageState: await request.storageState(),
 	});
 	await setEnglishLocale(context, baseURL);
+	if (!askForRating) {
+		await context.addInitScript(() => {
+			window.localStorage.setItem("portofit:feedback-download-snoozed-at", String(Date.now()));
+		});
+	}
 
 	return context;
 }
