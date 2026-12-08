@@ -6,6 +6,7 @@ import { useCallback, useState } from "react";
 import { getResumeExportData } from "@reactive-resume/resume/export-sections";
 import { toast } from "@reactive-resume/ui/components/toast";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
+import { notifyResumeDownloaded } from "@/features/feedback/download-prompt";
 import { getLostCharactersMessage, getReadableErrorMessage } from "@/libs/error-message";
 import { client } from "@/libs/orpc/client";
 import { trackUsage } from "@/libs/usage";
@@ -179,6 +180,7 @@ export function useResumeExport(resume: ExportableResume | undefined, exportOpti
 			const blob = await createExportFile(resume, "docx");
 			downloadWithAnchor(blob, `${getDefaultFileName(resume)}.docx`);
 			trackUsage("resume_export_docx");
+			notifyResumeDownloaded();
 		} catch {
 			toast.add({ type: "error", description: t`Could not generate the DOCX. Please try again.` });
 		}
@@ -203,6 +205,9 @@ export function useResumeExport(resume: ExportableResume | undefined, exportOpti
 			if (exportOptions.publicResumePdf) {
 				// Statistics are best effort and must not delay or fail a completed browser download.
 				void client.resume.statistics.recordDownload(exportOptions.publicResumePdf.publicResume).catch(() => undefined);
+			} else {
+				// Only the author is asked how PortoFit helped; a public page's visitor didn't build this resume.
+				notifyResumeDownloaded();
 			}
 		} catch (error) {
 			toast.add({

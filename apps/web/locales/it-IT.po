@@ -86,6 +86,10 @@ msgstr "“Come hai misurato il redesign dell'onboarding?”"
 msgid "(no header)"
 msgstr "(nessuna intestazione)"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "(optional)"
+msgstr ""
+
 #. placeholder {0}: open.jdCount
 #. placeholder {1}: open.label
 #. placeholder {2}: open.label
@@ -697,6 +701,11 @@ msgstr "{pendingOnPage, plural, one {# modifica proposta in questa pagina · nul
 msgid "{proposed, plural, one {# proposed} other {# proposed}}"
 msgstr "{proposed, plural, one {# proposto} other {# proposto}}"
 
+#. placeholder {0}: ratingLabel(rating)
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{rating} of 5 · {0}"
+msgstr ""
+
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {Sezione #} other {Sezioni #}}"
@@ -779,6 +788,10 @@ msgstr "{value} all'anno"
 #: src/features/career/offers.tsx
 msgid "{value} an hour"
 msgstr "{value} all'ora"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{value} of 5"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -2973,6 +2986,7 @@ msgstr "ID client"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/features/career/workspace/prepare.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 #: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/page-layer.tsx
 #: src/routes/builder/$resumeId/-components/share-sheet.tsx
@@ -3477,6 +3491,10 @@ msgstr "Impossibile preparare il tuo curriculum per la stampa. Riprova."
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Could not save the QR. Try again."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Could not send your feedback. Please try again."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -5498,6 +5516,10 @@ msgstr "Ad esempio: “{0}: ho fatto … presso … nel 2024, e questo ha portat
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "For example: more templates, hard to reorder sections…"
+msgstr ""
+
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "Per LibreOffice e altri editor open source. Il layout è semplificato."
@@ -5850,6 +5872,10 @@ msgstr "Aiutami a trasformare un traguardo in una storia con Situazione, Compito
 msgid "Help translate"
 msgstr "Aiuta a tradurre"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Helpful"
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Hi Alex, great to confirm: you’ll meet our design team today at {time}, by video. Could you bring an example of your onboarding work?"
 msgstr ""
@@ -5982,6 +6008,10 @@ msgstr "Quanti giorni a settimana sono previsti in ufficio?"
 #: src/features/career/offers.tsx
 msgid "How many days of leave come with it?"
 msgstr "Quanti giorni di ferie sono previsti?"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "How much did PortoFit help you make this resume?"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
@@ -6714,7 +6744,7 @@ msgstr "Lingua"
 msgid "Languages"
 msgstr "Lingue"
 
-#. placeholder {0}: monthYear(new Date(password.updatedAt))
+#. placeholder {0}: monthYear(new Date(password.updatedAt), i18n.locale)
 #: src/features/settings/account/security.tsx
 msgid "Last changed in {0}"
 msgstr "Ultima modifica in {0}"
@@ -8179,6 +8209,10 @@ msgstr "Non fa per me"
 msgid "not found"
 msgstr "non trovato"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Not helpful"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
 msgstr "Non ancora presente in nessuna delle due offerte"
@@ -8197,6 +8231,7 @@ msgstr "Non nel tuo curriculum · aggiungi solo se vero"
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/shared.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Not now"
 msgstr "Non ora"
 
@@ -9130,6 +9165,10 @@ msgstr "Foto nascosta dalla pagina."
 msgid "Photo on the page."
 msgstr "Foto sulla pagina."
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Pick 1 to 5 stars"
+msgstr ""
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
@@ -9755,6 +9794,10 @@ msgstr "R"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Raise the design sheet"
 msgstr "Sollevare il foglio di progettazione"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Rating from 1 to 5"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -11161,6 +11204,7 @@ msgstr "Foglio di stile CSS semantico"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Send"
 msgstr "Inviare"
 
@@ -11646,6 +11690,10 @@ msgstr "Salta al contenuto principale"
 msgid "Skip to the page"
 msgstr "Vai alla pagina"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Slightly helpful"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Slovak"
 msgstr "Slovacco"
@@ -11730,6 +11778,10 @@ msgstr "Qualcosa è andato storto. Riprova."
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "Something went wrong. Try again."
 msgstr "Qualcosa è andato storto. Riprova."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Somewhat helpful"
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 msgid "Sort"
@@ -12382,6 +12434,10 @@ msgstr "Thai"
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Thanks, your feedback is in."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -13862,6 +13918,10 @@ msgstr "Versione inviata {date} · Controllare {0}"
 msgid "Versions"
 msgstr "Versioni"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Very helpful"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
 msgstr "È stato recuperato pochissimo testo per così tante pagine."
@@ -14127,6 +14187,10 @@ msgstr "Cosa dovrebbe cambiare?"
 #: src/features/career/schedule-sheet.tsx
 msgid "What should run"
 msgstr "Cosa eseguire"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "What should we fix?"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "What should we work on?"
@@ -14831,6 +14895,10 @@ msgstr "Il tuo curriculum è stato duplicato."
 #: src/dialogs/resume/index.tsx
 msgid "Your resume has been updated."
 msgstr "Il tuo curriculum è stato aggiornato."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Your resume is saved"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."

@@ -16,6 +16,7 @@ import { toast } from "@reactive-resume/ui/components/toast";
 import { downloadWithAnchor } from "@reactive-resume/utils/file";
 import { cn } from "@reactive-resume/utils/style";
 import { applicationsListQueryOptions } from "@/features/applications/queries";
+import { notifyResumeDownloaded } from "@/features/feedback/download-prompt";
 import { createLetterFile, letterFileName } from "@/features/letters/export";
 import { useCurrentResume } from "@/features/resume/builder/draft";
 import { useOpenIssueCount } from "@/features/resume/editor/check/use-check";
@@ -277,6 +278,7 @@ export function DownloadTab({ onReview }: DownloadTabProps) {
 				toast.add({ description: t`Downloaded ${file}` });
 			}
 			setState("done");
+			if (as === "pdf" || as === "docx") notifyResumeDownloaded();
 		} catch (error) {
 			setState("error");
 			toast.add({ type: "error", description: getReadableErrorMessage(error, t`Download failed.`) });

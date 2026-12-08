@@ -86,6 +86,10 @@ msgstr "“Si e matët ridizajnimin e hyrjes?”"
 msgid "(no header)"
 msgstr "(pa kokë)"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "(optional)"
+msgstr ""
+
 #. placeholder {0}: open.jdCount
 #. placeholder {1}: open.label
 #. placeholder {2}: open.label
@@ -697,6 +701,11 @@ msgstr "{pendingOnPage, plural, one {# propozoi modifikim në këtë faqe · asg
 msgid "{proposed, plural, one {# proposed} other {# proposed}}"
 msgstr "{proposed, plural, one {# propozuar} other {# propozuar}}"
 
+#. placeholder {0}: ratingLabel(rating)
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{rating} of 5 · {0}"
+msgstr ""
+
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {Seksioni #} other {Seksionet #}}"
@@ -779,6 +788,10 @@ msgstr "{value} në vit"
 #: src/features/career/offers.tsx
 msgid "{value} an hour"
 msgstr "{value} në orë"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{value} of 5"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -2973,6 +2986,7 @@ msgstr "ID-ja e klientit"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/features/career/workspace/prepare.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 #: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/page-layer.tsx
 #: src/routes/builder/$resumeId/-components/share-sheet.tsx
@@ -3477,6 +3491,10 @@ msgstr "CV-ja juaj nuk u përgatit dot për printim. Ju lutemi provoni përsëri
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Could not save the QR. Try again."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Could not send your feedback. Please try again."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -5498,6 +5516,10 @@ msgstr "Për shembull: “{0}: Në 2024 bëra … te …, dhe kjo çoi në …�
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "For example: more templates, hard to reorder sections…"
+msgstr ""
+
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "Për LibreOffice dhe redaktues të tjerë me burim të hapur. Paraqitja është thjeshtuar."
@@ -5850,6 +5872,10 @@ msgstr "Më ndihmo ta kthej një arritje në një histori me Situatën, Detyrën
 msgid "Help translate"
 msgstr "Ndihmoni përkthimin"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Helpful"
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Hi Alex, great to confirm: you’ll meet our design team today at {time}, by video. Could you bring an example of your onboarding work?"
 msgstr ""
@@ -5982,6 +6008,10 @@ msgstr "Sa ditë në javë pritet të jeni në zyrë?"
 #: src/features/career/offers.tsx
 msgid "How many days of leave come with it?"
 msgstr "Sa ditë pushimi përfshihen?"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "How much did PortoFit help you make this resume?"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
@@ -6714,7 +6744,7 @@ msgstr "Gjuha"
 msgid "Languages"
 msgstr "Gjuhët"
 
-#. placeholder {0}: monthYear(new Date(password.updatedAt))
+#. placeholder {0}: monthYear(new Date(password.updatedAt), i18n.locale)
 #: src/features/settings/account/security.tsx
 msgid "Last changed in {0}"
 msgstr "Ndryshimi i fundit në {0}"
@@ -8179,6 +8209,10 @@ msgstr "Jo për mua"
 msgid "not found"
 msgstr "nuk u gjet"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Not helpful"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
 msgstr "Ende në asnjërën ofertë"
@@ -8197,6 +8231,7 @@ msgstr "Jo në rezymenë tuaj · shtoni vetëm nëse është e vërtetë"
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/shared.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Not now"
 msgstr "Jo tani"
 
@@ -9130,6 +9165,10 @@ msgstr "Foto e fshehur nga faqja."
 msgid "Photo on the page."
 msgstr "Foto në faqe."
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Pick 1 to 5 stars"
+msgstr ""
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
@@ -9755,6 +9794,10 @@ msgstr "R"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Raise the design sheet"
 msgstr "Ngrini fletën e projektimit"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Rating from 1 to 5"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -11161,6 +11204,7 @@ msgstr "Fletë stili semantike CSS"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Send"
 msgstr "Dërgo"
 
@@ -11646,6 +11690,10 @@ msgstr "Kalo te përmbajtja kryesore"
 msgid "Skip to the page"
 msgstr "Kalo te faqja"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Slightly helpful"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Slovak"
 msgstr "Sllovakisht"
@@ -11730,6 +11778,10 @@ msgstr "Diçka shkoi keq. Ju lutemi provoni përsëri."
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "Something went wrong. Try again."
 msgstr "Diçka shkoi keq. Provo sërish."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Somewhat helpful"
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 msgid "Sort"
@@ -12382,6 +12434,10 @@ msgstr "Tajlandisht"
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Thanks, your feedback is in."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -13862,6 +13918,10 @@ msgstr "Versioni i dërguar {date} · Kontrollo {0}"
 msgid "Versions"
 msgstr "Versionet"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Very helpful"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
 msgstr "U rikuperua shumë pak tekst për kaq shumë faqe."
@@ -14127,6 +14187,10 @@ msgstr "Çfarë duhet të ndryshojë?"
 #: src/features/career/schedule-sheet.tsx
 msgid "What should run"
 msgstr "Çfarë duhet të ekzekutohet"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "What should we fix?"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "What should we work on?"
@@ -14831,6 +14895,10 @@ msgstr "CV-ja juaj u dyfishua."
 #: src/dialogs/resume/index.tsx
 msgid "Your resume has been updated."
 msgstr "CV-ja juaj u përditësua."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Your resume is saved"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."

@@ -86,6 +86,10 @@ msgstr "“የኦንቦርዲንግ ዳግም ዲዛይኑን እንዴት ለ�
 msgid "(no header)"
 msgstr "(ራስጌ የለም)"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "(optional)"
+msgstr ""
+
 #. placeholder {0}: open.jdCount
 #. placeholder {1}: open.label
 #. placeholder {2}: open.label
@@ -697,6 +701,11 @@ msgstr "{pendingOnPage, plural, one {# በዚህ ገጽ ላይ እንዲስተ�
 msgid "{proposed, plural, one {# proposed} other {# proposed}}"
 msgstr "{proposed, plural, one {# ሐሳብ አቅርቧል} other {# ሐሳብ አቅርቧል}}"
 
+#. placeholder {0}: ratingLabel(rating)
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{rating} of 5 · {0}"
+msgstr ""
+
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {# ክፍል} other {# ክፍሎች}}"
@@ -779,6 +788,10 @@ msgstr "{value} በዓመት"
 #: src/features/career/offers.tsx
 msgid "{value} an hour"
 msgstr "{value} በሰዓት"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{value} of 5"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -2973,6 +2986,7 @@ msgstr "የደንበኛ መታወቂያ"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/features/career/workspace/prepare.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 #: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/page-layer.tsx
 #: src/routes/builder/$resumeId/-components/share-sheet.tsx
@@ -3477,6 +3491,10 @@ msgstr "የስራ ልምድ ማስረጃዎን ለህትመት ማዘጋጀት �
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Could not save the QR. Try again."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Could not send your feedback. Please try again."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -5498,6 +5516,10 @@ msgstr "ለምሳሌ፦ “{0}: በ2024 በ… … አደረግሁ፣ ይህም 
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "For example: more templates, hard to reorder sections…"
+msgstr ""
+
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "ለLibreOffice እና ለሌሎች ክፍት ምንጭ አርታዒዎች። አቀማመጥ ቀላል ነው።"
@@ -5850,6 +5872,10 @@ msgstr "አንድን ስኬት ወደ ሁኔታ፣ ተግባር፣ እርምጃ�
 msgid "Help translate"
 msgstr "ለመተርጎም ያግዙ"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Helpful"
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Hi Alex, great to confirm: you’ll meet our design team today at {time}, by video. Could you bring an example of your onboarding work?"
 msgstr ""
@@ -5982,6 +6008,10 @@ msgstr "በሳምንት ስንት ቀናት በቢሮ መገኘት ይጠበቃ�
 #: src/features/career/offers.tsx
 msgid "How many days of leave come with it?"
 msgstr "ስንት የእረፍት ቀናት አብረው ይመጣሉ?"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "How much did PortoFit help you make this resume?"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
@@ -6714,7 +6744,7 @@ msgstr "ቋንቋ"
 msgid "Languages"
 msgstr "ቋንቋዎች"
 
-#. placeholder {0}: monthYear(new Date(password.updatedAt))
+#. placeholder {0}: monthYear(new Date(password.updatedAt), i18n.locale)
 #: src/features/settings/account/security.tsx
 msgid "Last changed in {0}"
 msgstr "መጨረሻ የተቀየረው በ{0} ነው።"
@@ -8179,6 +8209,10 @@ msgstr "ለእኔ አይደለም"
 msgid "not found"
 msgstr "አልተገኘም።"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Not helpful"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
 msgstr "እስካሁን በየትኛውም ቅናሽ ውስጥ የለም"
@@ -8197,6 +8231,7 @@ msgstr "በመመዝገቢያዎ ውስጥ የለም · እውነት ከሆነ �
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/shared.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Not now"
 msgstr "አሁን አይደለም"
 
@@ -9130,6 +9165,10 @@ msgstr "ፎቶ ከገጹ ተደብቋል።"
 msgid "Photo on the page."
 msgstr "በገጹ ላይ ፎቶ."
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Pick 1 to 5 stars"
+msgstr ""
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
@@ -9755,6 +9794,10 @@ msgstr "R"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Raise the design sheet"
 msgstr "የንድፍ ሉህ ከፍ ያድርጉት"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Rating from 1 to 5"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -11161,6 +11204,7 @@ msgstr "የትርጓሜ CSS የቅጥ ሉህ"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Send"
 msgstr "ላክ"
 
@@ -11646,6 +11690,10 @@ msgstr "ወደ ዋና ይዘት ዝለል"
 msgid "Skip to the page"
 msgstr "ወደ ገጹ ዝለል"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Slightly helpful"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Slovak"
 msgstr "ስሎቫክኛ"
@@ -11730,6 +11778,10 @@ msgstr "የተሳሳተ ነገር ተፈጥሯል። እባክዎን ደግመ�
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "Something went wrong. Try again."
 msgstr "የሆነ ችግር ተፈጥሯል። እንደገና ይሞክሩ።"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Somewhat helpful"
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 msgid "Sort"
@@ -12382,6 +12434,10 @@ msgstr "ታይኛ"
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Thanks, your feedback is in."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -13862,6 +13918,10 @@ msgstr "ስሪት {date} ተልኳል · {0} ን ያረጋግጡ"
 msgid "Versions"
 msgstr "ስሪቶች"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Very helpful"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
 msgstr "ለዚህ ያህል ገጾች በጣም ትንሽ ጽሁፍ ተመልሷል።"
@@ -14127,6 +14187,10 @@ msgstr "ምን መለወጥ አለበት?"
 #: src/features/career/schedule-sheet.tsx
 msgid "What should run"
 msgstr "ምን ይሠራ"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "What should we fix?"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "What should we work on?"
@@ -14831,6 +14895,10 @@ msgstr "የስራ ልምድ ማስረጃዎ ተባዝቷል።"
 #: src/dialogs/resume/index.tsx
 msgid "Your resume has been updated."
 msgstr "የስራ ልምድ ማስረጃዎ ተዘምኗል።"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Your resume is saved"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."

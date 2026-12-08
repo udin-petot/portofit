@@ -86,6 +86,10 @@ msgstr "“ஆன்போர்டிங் மறுவடிவமைப்�
 msgid "(no header)"
 msgstr "(தலைப்பு இல்லை)"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "(optional)"
+msgstr ""
+
 #. placeholder {0}: open.jdCount
 #. placeholder {1}: open.label
 #. placeholder {2}: open.label
@@ -697,6 +701,11 @@ msgstr "{pendingOnPage, plural, one {# இந்தப் பக்கத்த�
 msgid "{proposed, plural, one {# proposed} other {# proposed}}"
 msgstr "{proposed, plural, one {# முன்மொழியப்பட்டது} other {# முன்மொழியப்பட்டது}}"
 
+#. placeholder {0}: ratingLabel(rating)
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{rating} of 5 · {0}"
+msgstr ""
+
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {# பிரிவு} other {# பிரிவுகள்}}"
@@ -779,6 +788,10 @@ msgstr "ஆண்டுக்கு {value}"
 #: src/features/career/offers.tsx
 msgid "{value} an hour"
 msgstr "மணி நேரத்திற்கு {value}"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{value} of 5"
+msgstr ""
 
 #: src/features/career/workspace/apply.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -2973,6 +2986,7 @@ msgstr "வாடிக்கையாளர் ஐடி"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/features/career/workspace/prepare.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 #: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/page-layer.tsx
 #: src/routes/builder/$resumeId/-components/share-sheet.tsx
@@ -3477,6 +3491,10 @@ msgstr "அச்சிடுவதற்கு உங்கள் ரெஸ்�
 
 #: src/features/billing/payment-dialog.tsx
 msgid "Could not save the QR. Try again."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Could not send your feedback. Please try again."
 msgstr ""
 
 #: src/dialogs/auth/enable-two-factor.tsx
@@ -5498,6 +5516,10 @@ msgstr "எடுத்துக்காட்டாக: “{0}: 2024-இல்
 msgid "For example: 10% of salary when the team hits its target"
 msgstr ""
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "For example: more templates, hard to reorder sections…"
+msgstr ""
+
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "LibreOffice மற்றும் பிற திறந்த மூல எடிட்டர்களுக்கு. தளவமைப்பு எளிமைப்படுத்தப்பட்டுள்ளது."
@@ -5850,6 +5872,10 @@ msgstr "ஒரு சாதனையை சூழ்நிலை, பணி, ச
 msgid "Help translate"
 msgstr "மொழிபெயர்க்க உதவுங்கள்"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Helpful"
+msgstr ""
+
 #: src/features/homepage/prepare.tsx
 msgid "Hi Alex, great to confirm: you’ll meet our design team today at {time}, by video. Could you bring an example of your onboarding work?"
 msgstr ""
@@ -5982,6 +6008,10 @@ msgstr "வாரத்தில் எத்தனை நாட்கள் அ
 #: src/features/career/offers.tsx
 msgid "How many days of leave come with it?"
 msgstr "எத்தனை நாட்கள் விடுப்பு கிடைக்கும்?"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "How much did PortoFit help you make this resume?"
+msgstr ""
 
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
@@ -6714,7 +6744,7 @@ msgstr "மொழி"
 msgid "Languages"
 msgstr "மொழிகள்"
 
-#. placeholder {0}: monthYear(new Date(password.updatedAt))
+#. placeholder {0}: monthYear(new Date(password.updatedAt), i18n.locale)
 #: src/features/settings/account/security.tsx
 msgid "Last changed in {0}"
 msgstr "கடைசியாக {0} இல் மாற்றப்பட்டது"
@@ -8179,6 +8209,10 @@ msgstr "எனக்கு ஏற்றதல்ல"
 msgid "not found"
 msgstr "காணப்படவில்லை"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Not helpful"
+msgstr ""
+
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
 msgstr "இன்னும் எந்தச் சலுகையிலும் இல்லை"
@@ -8197,6 +8231,7 @@ msgstr "உங்கள் ரெஸ்யூமில் இல்லை · உ
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/shared.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Not now"
 msgstr "இப்போது வேண்டாம்"
 
@@ -9130,6 +9165,10 @@ msgstr "பக்கத்தில் இருந்து புகைப்�
 msgid "Photo on the page."
 msgstr "பக்கத்தில் புகைப்படம்."
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Pick 1 to 5 stars"
+msgstr ""
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr ""
@@ -9755,6 +9794,10 @@ msgstr "R"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Raise the design sheet"
 msgstr "வடிவமைப்பு தாளை உயர்த்தவும்"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Rating from 1 to 5"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -11161,6 +11204,7 @@ msgstr "செமாண்டிக் CSS ஸ்டைல்ஷீட்"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Send"
 msgstr "அனுப்பு"
 
@@ -11646,6 +11690,10 @@ msgstr "முக்கிய உள்ளடக்கத்துக்கு �
 msgid "Skip to the page"
 msgstr "பக்கத்திற்கு செல்க"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Slightly helpful"
+msgstr ""
+
 #: src/libs/locale.ts
 msgid "Slovak"
 msgstr "ஸ்லோவாக்"
@@ -11730,6 +11778,10 @@ msgstr "ஏதோ தவறு நடந்துள்ளது. தயவு�
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "Something went wrong. Try again."
 msgstr "ஏதோ தவறாகிவிட்டது. மீண்டும் முயற்சிக்கவும்."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Somewhat helpful"
+msgstr ""
 
 #: src/features/documents/documents-page.tsx
 msgid "Sort"
@@ -12382,6 +12434,10 @@ msgstr "தாய்"
 
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
+msgstr ""
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Thanks, your feedback is in."
 msgstr ""
 
 #: src/features/applications/components/add-application-dialog.tsx
@@ -13862,6 +13918,10 @@ msgstr "அனுப்பிய பதிப்பு {date} · {0} ஐச் �
 msgid "Versions"
 msgstr "பதிப்புகள்"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Very helpful"
+msgstr ""
+
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
 msgstr "இத்தனை பக்கங்களுக்கு மிகக் குறைவான உரையே மீட்கப்பட்டது."
@@ -14127,6 +14187,10 @@ msgstr "எதை மாற்ற வேண்டும்?"
 #: src/features/career/schedule-sheet.tsx
 msgid "What should run"
 msgstr "என்ன இயங்க வேண்டும்"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "What should we fix?"
+msgstr ""
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "What should we work on?"
@@ -14831,6 +14895,10 @@ msgstr "உங்கள் ரெஸ்யூம் நகலெடுக்க�
 #: src/dialogs/resume/index.tsx
 msgid "Your resume has been updated."
 msgstr "உங்கள் ரெஸ்யூம் புதுப்பிக்கப்பட்டது."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Your resume is saved"
+msgstr ""
 
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."

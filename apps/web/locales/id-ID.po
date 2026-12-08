@@ -87,6 +87,10 @@ msgstr "“Bagaimana kamu mengukur desain ulang onboarding?”"
 msgid "(no header)"
 msgstr "(tidak ada tajuk)"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "(optional)"
+msgstr "(opsional)"
+
 #. placeholder {0}: open.jdCount
 #. placeholder {1}: open.label
 #. placeholder {2}: open.label
@@ -698,6 +702,11 @@ msgstr "{pendingOnPage, plural, one {# usulan edit di halaman ini · tidak ada p
 msgid "{proposed, plural, one {# proposed} other {# proposed}}"
 msgstr "{proposed, plural, one {# diusulkan} other {# diusulkan}}"
 
+#. placeholder {0}: ratingLabel(rating)
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{rating} of 5 · {0}"
+msgstr "{rating} dari 5 · {0}"
+
 #: src/features/resume/editor/write/write-panel.tsx
 msgid "{sections, plural, one {# section} other {# sections}}"
 msgstr "{sections, plural, one {Bagian #} other {Bagian #}}"
@@ -780,6 +789,10 @@ msgstr "{value} per tahun"
 #: src/features/career/offers.tsx
 msgid "{value} an hour"
 msgstr "{value} per jam"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "{value} of 5"
+msgstr "{value} dari 5"
 
 #: src/features/career/workspace/apply.tsx
 #: src/routes/builder/letter/-components/write-panel.tsx
@@ -2974,6 +2987,7 @@ msgstr "ID Klien"
 #: src/features/career/schedule-sheet.tsx
 #: src/features/career/workspace/coach-sheet.tsx
 #: src/features/career/workspace/prepare.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 #: src/features/homepage/header.tsx
 #: src/features/resume/editor/check/page-layer.tsx
 #: src/routes/builder/$resumeId/-components/share-sheet.tsx
@@ -3479,6 +3493,10 @@ msgstr "Tidak dapat menyiapkan resume kamu untuk dicetak. Silakan coba lagi."
 #: src/features/billing/payment-dialog.tsx
 msgid "Could not save the QR. Try again."
 msgstr "Gagal menyimpan QR. Coba lagi."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Could not send your feedback. Please try again."
+msgstr "Masukan belum terkirim. Coba lagi."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -5499,6 +5517,10 @@ msgstr "Contoh: “{0}: Saya melakukan … di … pada 2024, dan hasilnya …”
 msgid "For example: 10% of salary when the team hits its target"
 msgstr "Contoh: 10% gaji kalau tim mencapai target"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "For example: more templates, hard to reorder sections…"
+msgstr "Misalnya: template kurang, susah atur urutan bagian…"
+
 #: src/features/resume/share/download-tab.tsx
 msgid "For LibreOffice and other open-source editors. Layout is simplified."
 msgstr "Untuk LibreOffice dan editor sumber terbuka lainnya. Tata letak disederhanakan."
@@ -5851,6 +5873,10 @@ msgstr "Bantu saya mengubah pencapaian menjadi cerita Situasi, Tugas, Tindakan, 
 msgid "Help translate"
 msgstr "Bantu terjemahkan"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Helpful"
+msgstr "membantu"
+
 #: src/features/homepage/prepare.tsx
 msgid "Hi Alex, great to confirm: you’ll meet our design team today at {time}, by video. Could you bring an example of your onboarding work?"
 msgstr "Halo Alex, senang bisa mengonfirmasi: Kamu akan bertemu tim desain kami hari ini pukul {time}, lewat video. Bisakah kamu membawa contoh pekerjaan onboarding kamu?"
@@ -5983,6 +6009,10 @@ msgstr "Berapa hari seminggu harus di kantor?"
 #: src/features/career/offers.tsx
 msgid "How many days of leave come with it?"
 msgstr "Berapa hari cuti yang didapat?"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "How much did PortoFit help you make this resume?"
+msgstr "Seberapa membantu PortoFit waktu bikin CV ini?"
 
 #: src/features/career/schedule-sheet.tsx
 msgid "How often"
@@ -6715,7 +6745,7 @@ msgstr "Bahasa"
 msgid "Languages"
 msgstr "Bahasa"
 
-#. placeholder {0}: monthYear(new Date(password.updatedAt))
+#. placeholder {0}: monthYear(new Date(password.updatedAt), i18n.locale)
 #: src/features/settings/account/security.tsx
 msgid "Last changed in {0}"
 msgstr "Terakhir diubah di {0}"
@@ -8180,6 +8210,10 @@ msgstr "Bukan untuk saya"
 msgid "not found"
 msgstr "tidak ditemukan"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Not helpful"
+msgstr "tidak membantu"
+
 #: src/features/career/offers.tsx
 msgid "Not in either offer yet"
 msgstr "Belum ada di kedua penawaran"
@@ -8198,6 +8232,7 @@ msgstr "Tidak ada dalam resume kamu · tambahkan hanya jika benar"
 
 #: src/features/billing/credit-dialog.tsx
 #: src/features/career/shared.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Not now"
 msgstr "Nanti"
 
@@ -9131,6 +9166,10 @@ msgstr "Foto disembunyikan dari halaman."
 msgid "Photo on the page."
 msgstr "Foto di halaman."
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Pick 1 to 5 stars"
+msgstr "Pilih 1 sampai 5 bintang"
+
 #: src/features/applications/components/application-form-sheet.tsx
 msgid "Pick a resume from PortoFit (recommended)"
 msgstr "Pilih resume dari PortoFit (disarankan)"
@@ -9756,6 +9795,10 @@ msgstr "R"
 #: src/routes/builder/$resumeId/-components/design-panel.tsx
 msgid "Raise the design sheet"
 msgstr "Angkat lembar desain"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Rating from 1 to 5"
+msgstr "Nilai 1 sampai 5"
 
 #: src/features/ats-checker/messages.ts
 msgid "Re-export from a single-column layout, then copy the text out and check it reads top to bottom."
@@ -11162,6 +11205,7 @@ msgstr "Lembar gaya CSS semantik"
 
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
+#: src/features/feedback/download-rating-dialog.tsx
 msgid "Send"
 msgstr "Kirim"
 
@@ -11647,6 +11691,10 @@ msgstr "Lewati ke konten utama"
 msgid "Skip to the page"
 msgstr "Lewati ke halaman"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Slightly helpful"
+msgstr "kurang membantu"
+
 #: src/libs/locale.ts
 msgid "Slovak"
 msgstr "Slovak"
@@ -11731,6 +11779,10 @@ msgstr "Terjadi sesuatu yang salah. Silakan coba lagi."
 #: src/routes/builder/letter/-components/share-sheet.tsx
 msgid "Something went wrong. Try again."
 msgstr "Ada yang tidak beres. Coba lagi."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Somewhat helpful"
+msgstr "lumayan membantu"
 
 #: src/features/documents/documents-page.tsx
 msgid "Sort"
@@ -12384,6 +12436,10 @@ msgstr "Thai"
 #: src/features/homepage/remember.tsx
 msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesign, from 14 customer interviews to a shorter setup."
 msgstr "Terima kasih, Sari. Ini salah satunya: di Sinarpagi Labs saya memimpin desain ulang onboarding, dari 14 wawancara pelanggan hingga penyiapan yang lebih singkat."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Thanks, your feedback is in."
+msgstr "Makasih, masukanmu sudah masuk."
 
 #: src/features/applications/components/add-application-dialog.tsx
 msgid "That link couldn't be read. Paste the posting text instead."
@@ -13863,6 +13919,10 @@ msgstr "Versi terkirim {date} · Centang {0}"
 msgid "Versions"
 msgstr "Versi"
 
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Very helpful"
+msgstr "sangat membantu"
+
 #: src/features/ats-checker/messages.ts
 msgid "Very little text was recovered for this many pages."
 msgstr "Teks yang terbaca terlalu sedikit untuk jumlah halaman ini."
@@ -14128,6 +14188,10 @@ msgstr "Apa yang harus diubah?"
 #: src/features/career/schedule-sheet.tsx
 msgid "What should run"
 msgstr "Apa yang dijalankan"
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "What should we fix?"
+msgstr "Apa yang perlu dibenahi?"
 
 #: src/features/assistant/assistant-panel.tsx
 msgid "What should we work on?"
@@ -14832,6 +14896,10 @@ msgstr "Resume kamu telah diduplikasi."
 #: src/dialogs/resume/index.tsx
 msgid "Your resume has been updated."
 msgstr "Resume kamu telah diperbarui."
+
+#: src/features/feedback/download-rating-dialog.tsx
+msgid "Your resume is saved"
+msgstr "CV-mu sudah tersimpan"
 
 #: src/features/ats-checker/messages.ts
 msgid "Your resume uses \"I\" and \"my\"."

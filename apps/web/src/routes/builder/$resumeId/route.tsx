@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import "@/libs/zod-config";
 import z from "zod";
 import { EditorShell } from "./-components/editor-shell";
+import { DownloadRatingPrompt } from "@/features/feedback/download-rating-dialog";
 import { useBuilderResumeUpdateSubscription, useResumeCleanup, useResumeStore } from "@/features/resume/builder/draft";
 import { EDITOR_MODES } from "@/features/resume/editor/store";
 import { orpc } from "@/libs/orpc/client";
@@ -79,5 +80,10 @@ function RouteComponent() {
 
 	if (!isInitialized) return null;
 
-	return <EditorShell />;
+	return (
+		<>
+			<EditorShell />
+			<DownloadRatingPrompt />
+		</>
+	);
 }
