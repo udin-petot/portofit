@@ -1,5 +1,4 @@
 import type { ProxyOptions } from "vite";
-import { readFileSync } from "node:fs";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { lingui } from "@lingui/vite-plugin";
@@ -11,9 +10,6 @@ import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
 import { appLoadTrigger, deferAppScript } from "./src/features/homepage/defer-app-script";
 
-const rootPackageJsonPath = new URL("../../package.json", import.meta.url);
-const rootPackageJson = JSON.parse(readFileSync(rootPackageJsonPath, "utf-8")) as { version: string | undefined };
-const appVersion = JSON.stringify(rootPackageJson.version ?? "0.0.0");
 const workspaceRoot = fileURLToPath(new URL("../..", import.meta.url));
 
 const webRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -111,9 +107,7 @@ export default defineConfig({
 		tsconfigPaths: true,
 	},
 
-	define: {
-		__APP_VERSION__: appVersion,
-	},
+	define: {},
 
 	// `vite build` builds the app, then the marketing pages' server entry, then prerenders the pages with it.
 	builder: {
