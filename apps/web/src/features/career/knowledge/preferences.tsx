@@ -188,20 +188,21 @@ function PreferencesForm({ initial }: PreferencesFormProps) {
 							onValueChange={(value) => change({ maxOfficeDays: value === "any" ? null : Number(value) })}
 							className="flex w-full"
 						>
-							<SegmentedControlItem value="any" className="touch-target relative w-21! flex-none! px-2">
+							<SegmentedControlItem value="any" className="touch-target relative flex-none! px-2">
 								<Trans>Any</Trans>
 							</SegmentedControlItem>
 							{[0, 1, 2, 3, 4, 5].map((days) => (
 								<SegmentedControlItem
 									key={days}
 									value={String(days)}
-									// Every item is flex-1 from the component, so all seven split the row equally (42 px) and
-									// "Jarak jauh" — 62 px of text — spilled over the next slot and hid the 1. Give the two word
-									// labels their own width and pin the digits, with the important modifier because flex-1
-									// comes later in the stylesheet and would otherwise win.
+									// The two word labels take the width of their text; the five digits split what is left.
+									// Equal slots let "Jarak jauh" spill over the 1, and fixed widths broke on touch screens,
+									// where the component's 44 px minimum pushed the 4 and 5 off the card at 390 px. The
+									// digits drop that minimum (min-w-0, important so it beats pointer-coarse:min-w-11) and
+									// keep a 44 px tap through the touch-target overlay instead.
 									className={cn(
-										"touch-target relative flex-none! px-0 data-checked:bg-transparent data-checked:shadow-none",
-										days === 0 ? "w-19!" : "w-7!",
+										"touch-target relative px-0 data-checked:bg-transparent data-checked:shadow-none",
+										days === 0 ? "flex-none! px-2" : "min-w-0!",
 									)}
 								>
 									{draft.maxOfficeDays === days && (
