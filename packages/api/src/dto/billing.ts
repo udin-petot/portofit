@@ -339,7 +339,7 @@ export const billingDto = {
 			code: z.string().min(1).max(64),
 			name: z.string().min(1).max(120).optional(),
 			description: z.string().max(500).nullable().optional(),
-			priceIdr: z.number().int().min(0).max(10_000_000).optional(),
+			priceIdr: z.number().int().min(1, "Harga harus lebih dari nol.").max(10_000_000).optional(),
 			compareAtIdr: z.number().int().min(0).max(10_000_000).nullable().optional(),
 			credits: z.number().int().min(1).max(1000).optional(),
 			creditKind: z
