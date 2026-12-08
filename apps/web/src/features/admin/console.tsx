@@ -41,7 +41,9 @@ import { formatRupiah, ORDER_STATUS_LABEL } from "../billing/config";
 import { InvoiceSheet } from "../billing/invoice-sheet";
 import { RevenueChart, SignupBars, Sparkline, StatusDonut } from "./charts";
 import { FinanceView } from "./finance-view";
+import { planContentsLabel } from "./plan-contents";
 import { UsagePanel } from "./usage-panel";
+import { useConfirm } from "@/hooks/use-confirm";
 import { getOrpcErrorMessage } from "@/libs/error-message";
 import { orpc } from "@/libs/orpc/client";
 
@@ -265,6 +267,7 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const reject = useMutation(orpc.billing.adminRejectOrder.mutationOptions());
 	const adjust = useMutation(orpc.billing.adminAdjustCredits.mutationOptions());
 	const updatePlan = useMutation(orpc.billing.adminUpdatePlan.mutationOptions());
+	const confirm = useConfirm();
 	const runJob = useMutation(orpc.billing.adminRunJob.mutationOptions());
 	const refund = useMutation(orpc.billing.adminRefundOrder.mutationOptions());
 	const issueInvoice = useMutation(orpc.invoice.adminIssue.mutationOptions());
@@ -407,12 +410,23 @@ export function AdminConsolePage({ user }: { user: { name: string; email: string
 	const savePlan = async (plan: Plan) => {
 		const digits = (priceDraft[plan.code] ?? String(plan.priceIdr)).replace(/\D/g, "");
 		const value = Number(digits);
-		if (!digits || !Number.isFinite(value) || value < 0) {
-			toast.add({ type: "error", description: "Harga harus angka nol atau lebih." });
+		if (!digits || !Number.isFinite(value)) {
+			toast.add({ type: "error", description: "Harga harus angka." });
 			return;
 		}
+		// A plan sold for Rp 0 hands over credits for free; that is a deliberate decision, not a typo.
+		if (value <= 0) {
+			toast.add({ type: "error", description: "Harga harus lebih dari nol. Paket gratis tidak dijual di sini." });
+			return;
+		}
+		const next = Math.round(value);
+		const confirmed = await confirm(
+			`Ubah harga ${plan.name} dari ${formatRupiah(plan.priceIdr)} menjadi ${formatRupiah(next)}? Pesanan lama tidak berubah.`,
+			{ confirmText: "Ubah harga" },
+		);
+		if (!confirmed) return;
 		try {
-			await updatePlan.mutateAsync({ code: plan.code, priceIdr: Math.round(value) });
+			await updatePlan.mutateAsync({ code: plan.code, priceIdr: next });
 			setPriceDraft((previous) => {
 				const next = { ...previous };
 				delete next[plan.code];
@@ -1499,7 +1513,7 @@ function PlansView({
 								<h2 className="text-sm font-semibold text-ink">{plan.name}</h2>
 								<p className="mt-0.5 text-xs text-ink-3">{KIND_LABEL[plan.kind]}</p>
 							</div>
-							<Badge variant="outline">{plan.credits} kredit</Badge>
+							<Badge variant="outline">{planContentsLabel(plan)}</Badge>
 						</div>
 						<div className="grid gap-2 p-4">
 							<Label htmlFor={`price-${plan.code}`} className="text-xs text-ink-2">
@@ -1528,7 +1542,7 @@ function PlansView({
 								</Button>
 							</div>
 							<p className="text-[11px] text-ink-3">
-								Dibayar: {formatRupiah(plan.priceIdr)} + kode unik. Perubahan tidak mengubah pesanan lama.
+								Dibayar: {formatRupiah(plan.priceIdr)}. Perubahan tidak mengubah pesanan lama.
 							</p>
 						</div>
 					</Panel>
