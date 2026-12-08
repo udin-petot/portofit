@@ -126,6 +126,23 @@ async function sumCredits(tx: Tx | typeof db, userId: string, kind: CreditKind) 
 	return row?.total ?? 0;
 }
 
+/**
+ * Saldo per jenis untuk user yang diminta saja. Tanpa batas ini query menjumlah seluruh ledger semua akun,
+ * yang tumbuh dengan setiap akun, untuk baris yang tidak ikut dikirim.
+ */
+export function ledgerTotalsOf(tx: Tx | typeof db, userIds: string[]) {
+	if (userIds.length === 0) return Promise.resolve([]);
+	return tx
+		.select({
+			userId: billingCreditLedger.userId,
+			kind: billingCreditLedger.kind,
+			total: sql<number>`coalesce(sum(${billingCreditLedger.delta}), 0)::int`,
+		})
+		.from(billingCreditLedger)
+		.where(inArray(billingCreditLedger.userId, userIds))
+		.groupBy(billingCreditLedger.userId, billingCreditLedger.kind);
+}
+
 /** Isi katalog satu paket; paket lama tanpa baris item dibaca dari kolom kind/credits. */
 async function planItemsOf(
 	tx: Tx | typeof db,
@@ -1130,24 +1147,10 @@ export const billingService = {
 			.limit(input.limit ?? 50);
 		const rows = filter ? await base.where(filter) : await base;
 
-		const totals = rows.length
-			? await db
-					.select({
-						userId: billingCreditLedger.userId,
-						kind: billingCreditLedger.kind,
-						total: sql<number>`coalesce(sum(${billingCreditLedger.delta}), 0)::int`,
-					})
-					.from(billingCreditLedger)
-					// Only the users on this page: summing the whole ledger grows with every account ever
-					// created, for rows the response does not carry.
-					.where(
-						inArray(
-							billingCreditLedger.userId,
-							rows.map((row) => row.id),
-						),
-					)
-					.groupBy(billingCreditLedger.userId, billingCreditLedger.kind)
-			: [];
+		const totals = await ledgerTotalsOf(
+			db,
+			rows.map((row) => row.id),
+		);
 
 		return {
 			users: rows.map((row) => {

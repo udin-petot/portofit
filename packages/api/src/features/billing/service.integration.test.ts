@@ -58,6 +58,7 @@ const PNG = Buffer.from("89504e470d0a1a0a", "hex");
 // Postgres sungguhan, opt-in. Semua tabel dan FK datang dari migrasi yang dikirim, di skema unik.
 describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 	let service: typeof import("./service").billingService;
+	let ledgerTotalsOf: typeof import("./service").ledgerTotalsOf;
 	let admin: Pool;
 	let pool: Pool;
 	const schemaName = `billing_test_${randomUUID().replaceAll("-", "")}`;
@@ -83,7 +84,7 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 			const migration = await readFile(file, "utf8");
 			await pool.query(migration.replaceAll('"public".', ""));
 		}
-		service = (await import("./service")).billingService;
+		({ billingService: service, ledgerTotalsOf } = await import("./service"));
 	}, 60_000);
 
 	afterAll(async () => {
@@ -536,6 +537,32 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 			expect(onlyUser?.id).toBe("buyer-3");
 			expect(onlyUser?.balances.application).toBe(9);
 			expect(onlyUser?.balances.interview).toBe(0);
+		});
+
+		// The page above is right with or without a scope on the ledger query, because the response only
+		// carries its own users. This pins the scope itself: totals are read for the ids asked, nothing else.
+		it("reads ledger totals only for the users it is given", async () => {
+			await getDb().insert(tables.user).values({
+				id: "buyer-2",
+				name: "Second",
+				email: "second@example.test",
+				username: "second",
+				displayUsername: "second",
+			});
+			await credit("buyer-1", "application", 3);
+			await credit("buyer-1", "coach", 4);
+			await credit("buyer-2", "application", 7);
+
+			const totals = await ledgerTotalsOf(getDb(), ["buyer-1"]);
+
+			expect(totals).toHaveLength(2);
+			expect(totals).toEqual(
+				expect.arrayContaining([
+					{ userId: "buyer-1", kind: "application", total: 3 },
+					{ userId: "buyer-1", kind: "coach", total: 4 },
+				]),
+			);
+			expect(await ledgerTotalsOf(getDb(), [])).toEqual([]);
 		});
 
 		it("treats % and _ in the search term as characters, not wildcards", async () => {
