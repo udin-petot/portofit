@@ -4,7 +4,7 @@ import { Pool } from "pg";
 
 /**
  * Applies every migration to an empty database the way `pnpm db:migrate` does, without the
- * `--ignore-conflicts` escape hatch CI uses. That flag hid a snapshot fork: two sibling snapshots each
+ * `--ignore-conflicts` escape hatch CI used to pass. That flag hid a snapshot fork: two sibling snapshots each
  * declared `ai_quota_usage`, so drizzle read the order as non-commutative and refused a fresh install.
  *
  * Needs a Postgres server it may create a database on:
