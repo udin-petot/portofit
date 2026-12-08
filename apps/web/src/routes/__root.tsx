@@ -25,7 +25,6 @@ import { TranslatedUiLabels } from "@/components/layout/translated-ui-labels";
 import { DialogManager } from "@/dialogs/manager";
 import { CreditDialog } from "@/features/billing/credit-dialog";
 import { CommandPalette } from "@/features/command-palette";
-import { useDocumentWebMcpTools } from "@/features/documents/webmcp";
 import { ThemeProvider } from "@/features/theme/provider";
 import { ConfirmDialogProvider } from "@/hooks/use-confirm";
 import { loadRootContext } from "@/libs/root-context";
@@ -54,11 +53,8 @@ export const Route = createRootRouteWithContext<RouterContext>()({
 });
 
 function RootComponent() {
-	const { theme, locale, queryClient, session } = Route.useRouteContext();
+	const { theme, locale, queryClient } = Route.useRouteContext();
 	const dir = isRTL(locale) ? "rtl" : "ltr";
-
-	// WebMCP: browser agents can list and open the signed-in user's documents from any page.
-	useDocumentWebMcpTools(session !== null);
 
 	// The theme class is owned by ThemeProvider, which also follows the system appearance.
 	useEffect(() => {
