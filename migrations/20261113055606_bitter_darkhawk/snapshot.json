@@ -3,7 +3,7 @@
   "dialect": "postgres",
   "id": "e3a6e427-260a-4cdc-a073-5f07e3d1bb54",
   "prevIds": [
-    "288b49d5-e0cc-4094-8bfd-6f9c369495ef"
+    "b709e311-d678-43ed-93b4-522f4ddffaf5"
   ],
   "ddl": [
     {
@@ -261,12 +261,6 @@
     {
       "isRlsEnabled": false,
       "name": "cover_letter_version",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "ai_quota_usage",
       "entityType": "tables",
       "schema": "public"
     },
@@ -7114,97 +7108,6 @@
       "name": "id",
       "entityType": "columns",
       "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "user_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "feature",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "period_start",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "integer",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "0",
-      "generated": null,
-      "identity": null,
-      "name": "used",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "created_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "now()",
-      "generated": null,
-      "identity": null,
-      "name": "updated_at",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "type": "text",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
       "table": "interview_session"
     },
     {
@@ -9841,41 +9744,6 @@
           "opclass": null
         },
         {
-          "value": "feature",
-          "isExpression": false,
-          "asc": true,
-          "nullsFirst": false,
-          "opclass": null
-        },
-        {
-          "value": "period_start",
-          "isExpression": false,
-          "asc": true,
-          "nullsFirst": false,
-          "opclass": null
-        }
-      ],
-      "isUnique": true,
-      "where": null,
-      "with": "",
-      "method": "btree",
-      "concurrently": false,
-      "name": "ai_quota_usage_user_feature_period_index",
-      "entityType": "indexes",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "nameExplicit": true,
-      "columns": [
-        {
-          "value": "user_id",
-          "isExpression": false,
-          "asc": true,
-          "nullsFirst": false,
-          "opclass": null
-        },
-        {
           "value": "interview_id",
           "isExpression": false,
           "asc": true,
@@ -11508,23 +11376,6 @@
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "CASCADE",
-      "name": "ai_quota_usage_user_id_user_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "ai_quota_usage"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "user_id"
-      ],
-      "schemaTo": "public",
-      "tableTo": "user",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "CASCADE",
       "name": "interview_session_user_id_user_id_fkey",
       "entityType": "fks",
       "schema": "public",
@@ -12145,16 +11996,6 @@
       "name": "cover_letter_version_pkey",
       "schema": "public",
       "table": "cover_letter_version",
-      "entityType": "pks"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "ai_quota_usage_pkey",
-      "schema": "public",
-      "table": "ai_quota_usage",
       "entityType": "pks"
     },
     {
