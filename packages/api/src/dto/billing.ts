@@ -345,7 +345,9 @@ export const billingDto = {
 			creditKind: z
 				.enum(["application", "interview", "coach"])
 				.optional()
-				.describe("On a bundle, which credit row `credits` changes. Defaults to the plan's own kind."),
+				.describe(
+					"Which credit row `credits` changes. Required on a bundle, and must be a kind the bundle already gives; a single-kind plan only accepts its own kind.",
+				),
 			active: z.boolean().optional(),
 			sortOrder: z.number().int().min(0).max(999).optional(),
 		}),

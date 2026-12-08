@@ -1438,6 +1438,16 @@ export const billingService = {
 			const [plan] = await tx.select().from(billingPlan).where(eq(billingPlan.code, input.code)).for("update");
 			if (!plan) throw new ORPCError("NOT_FOUND", { message: "Paket tidak ditemukan." });
 
+			// A credit change has to name a row the plan already gives. A bundle has no single kind of its own
+			// ("bundle" is not a credit), and a single-kind plan only gives its own kind.
+			const isBundle = plan.kind === "bundle";
+			if (input.credits !== undefined && isBundle && input.creditKind === undefined) {
+				throw new ORPCError("BAD_REQUEST", { message: "Pilih jenis kredit yang diubah di paket bundel ini." });
+			}
+			if (input.credits !== undefined && !isBundle && input.creditKind && input.creditKind !== plan.kind) {
+				throw new ORPCError("BAD_REQUEST", { message: "Paket ini hanya memberi satu jenis kredit." });
+			}
+
 			const [row] = await tx.update(billingPlan).set(patch).where(eq(billingPlan.id, plan.id)).returning();
 			if (!row) throw new ORPCError("NOT_FOUND", { message: "Paket tidak ditemukan." });
 
@@ -1451,8 +1461,12 @@ export const billingService = {
 					.set({ credits: input.credits })
 					.where(and(eq(billingPlanItem.planId, plan.id), eq(billingPlanItem.kind, kind)))
 					.returning({ id: billingPlanItem.id });
-				// A plan without rows keeps reading billingPlan.credits, so the column above is the source.
 				if (moved.length === 0) {
+					// Editing a bundle never adds a kind it did not give before.
+					if (isBundle) {
+						throw new ORPCError("BAD_REQUEST", { message: "Paket bundel ini tidak memberi kredit jenis itu." });
+					}
+					// A single-kind plan with no rows yet gets its first one, so the catalog and the column agree.
 					await tx.insert(billingPlanItem).values({ planId: plan.id, kind, credits: input.credits });
 				}
 			}

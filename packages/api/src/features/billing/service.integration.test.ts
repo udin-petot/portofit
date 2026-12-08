@@ -452,6 +452,66 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 			expect(updated.credits).toBe(7);
 			expect(updated.items).toEqual([{ kind: "application", credits: 7 }]);
 		});
+
+		describe("refuses a credit change it cannot place", () => {
+			beforeEach(async () => {
+				await getDb().insert(tables.billingPlan).values({
+					id: "plan-pair",
+					code: "pasangan",
+					name: "Pasangan",
+					kind: "bundle",
+					priceIdr: 40_000,
+					credits: 1,
+					active: true,
+				});
+				await getDb()
+					.insert(tables.billingPlanItem)
+					.values([
+						{ id: "p-app", planId: "plan-pair", kind: "application", credits: 3 },
+						{ id: "p-int", planId: "plan-pair", kind: "interview", credits: 2 },
+					]);
+			});
+
+			const unchanged = [
+				{ kind: "application", credits: 3 },
+				{ kind: "interview", credits: 2 },
+			];
+
+			// Without a kind, a bundle's own kind ("bundle") used to land in the catalog as a credit row.
+			it("on a bundle without a kind", async () => {
+				await expect(
+					service.adminUpdatePlan({ role: "admin", actorId: "actor-1", code: "pasangan", credits: 9 }),
+				).rejects.toMatchObject({ code: "BAD_REQUEST" });
+				expect(await readItems("plan-pair")).toEqual(expect.arrayContaining(unchanged));
+				expect(await readItems("plan-pair")).toHaveLength(2);
+			});
+
+			it("on a bundle, for a kind the bundle does not give", async () => {
+				await expect(
+					service.adminUpdatePlan({
+						role: "admin",
+						actorId: "actor-1",
+						code: "pasangan",
+						credits: 9,
+						creditKind: "coach",
+					}),
+				).rejects.toMatchObject({ code: "BAD_REQUEST" });
+				expect(await readItems("plan-pair")).toHaveLength(2);
+			});
+
+			it("on a single-kind plan, for another kind", async () => {
+				await expect(
+					service.adminUpdatePlan({
+						role: "admin",
+						actorId: "actor-1",
+						code: "starter",
+						credits: 9,
+						creditKind: "coach",
+					}),
+				).rejects.toMatchObject({ code: "BAD_REQUEST" });
+				expect(await readItems("plan-1")).toEqual([{ kind: "application", credits: 1 }]);
+			});
+		});
 	});
 
 	describe("adminListUsers", () => {
