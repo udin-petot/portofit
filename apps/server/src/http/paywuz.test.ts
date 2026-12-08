@@ -8,9 +8,13 @@ const mocks = vi.hoisted(() => ({
 	orderByProviderId: vi.fn(),
 	settleOrder: vi.fn(),
 	markRejectedByProvider: vi.fn(),
+	recordGatewayAnomaly: vi.fn().mockResolvedValue(undefined),
 }));
 
 vi.mock("@reactive-resume/env/server", () => ({ env: mocks.env }));
+vi.mock("@reactive-resume/api/features/billing/admin-alert", () => ({
+	recordGatewayAnomaly: mocks.recordGatewayAnomaly,
+}));
 vi.mock("@reactive-resume/api/features/billing/service", () => ({
 	billingService: {
 		orderByProviderId: mocks.orderByProviderId,
@@ -97,7 +101,7 @@ describe("pemrosesan notifikasi", () => {
 	it("melunasi pesanan pada settlement", async () => {
 		const response = await handlePaywuzNotification(post(body()));
 		expect(response.status).toBe(200);
-		expect(mocks.settleOrder).toHaveBeenCalledWith({ orderId: "order-1", transactionId: "tx-1" });
+		expect(mocks.settleOrder).toHaveBeenCalledWith({ orderId: "order-1", transactionId: "tx-1", gateway: "paywuz" });
 	});
 
 	it("menolak pesanan pada cancelled", async () => {
@@ -115,7 +119,32 @@ describe("pemrosesan notifikasi", () => {
 	it("menerima nominal pembeli dari totalPayment saat merchant menanggung biaya", async () => {
 		const response = await handlePaywuzNotification(post(body({ amount: 9640, totalPayment: 12000 })));
 		expect(response.status).toBe(200);
-		expect(mocks.settleOrder).toHaveBeenCalledWith({ orderId: "order-1", transactionId: "tx-1" });
+		expect(mocks.settleOrder).toHaveBeenCalledWith({ orderId: "order-1", transactionId: "tx-1", gateway: "paywuz" });
+	});
+
+	it("records an unknown order for admins instead of only logging it", async () => {
+		mocks.orderByProviderId.mockResolvedValue(null);
+		await handlePaywuzNotification(post(body()));
+		expect(mocks.recordGatewayAnomaly).toHaveBeenCalledWith(
+			expect.objectContaining({ gateway: "paywuz", action: "gateway.unknown_order", providerOrderId: "PF-order-1" }),
+		);
+	});
+
+	it("records an amount mismatch for admins, with both numbers", async () => {
+		await handlePaywuzNotification(post(body({ totalPayment: 11000 })));
+		expect(mocks.recordGatewayAnomaly).toHaveBeenCalledWith(
+			expect.objectContaining({
+				gateway: "paywuz",
+				action: "gateway.amount_mismatch",
+				detail: expect.objectContaining({ expectedIdr: 12000, reportedIdr: 11000 }),
+			}),
+		);
+		expect(mocks.settleOrder).not.toHaveBeenCalled();
+	});
+
+	it("leaves the audit alone when the notification is healthy", async () => {
+		await handlePaywuzNotification(post(body()));
+		expect(mocks.recordGatewayAnomaly).not.toHaveBeenCalled();
 	});
 
 	it("mengabaikan pesanan yang tidak dikenal tanpa mengulang kiriman", async () => {

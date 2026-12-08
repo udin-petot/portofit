@@ -1,3 +1,4 @@
+import { recordGatewayAnomaly } from "@reactive-resume/api/features/billing/admin-alert";
 import { mapStatus, verifyWebhookSignature } from "@reactive-resume/api/features/billing/paywuz";
 import { billingService } from "@reactive-resume/api/features/billing/service";
 import { env } from "@reactive-resume/env/server";
@@ -54,7 +55,15 @@ export async function handlePaywuzNotification(request: Request): Promise<Respon
 	const event = request.headers.get("x-paywuz-event") ?? status;
 	const order = await billingService.orderByProviderId(orderId);
 	if (!order) {
+		// An order id we never issued is either a misconfigured merchant or someone probing; either way an
+		// admin has to be able to see it, not just whoever reads the log at the time.
 		console.error("[paywuz] notifikasi untuk order_id yang tidak dikenal", { orderId, event });
+		await recordGatewayAnomaly({
+			gateway: "paywuz",
+			action: "gateway.unknown_order",
+			providerOrderId: orderId,
+			detail: { status, event, transactionId: text(payload.id) },
+		}).catch(() => {});
 		return new Response(null, { status: 200, headers });
 	}
 
@@ -73,12 +82,24 @@ export async function handlePaywuzNotification(request: Request): Promise<Respon
 			totalPayment: payload.totalPayment,
 			expected: order.totalIdr,
 		});
+		await recordGatewayAnomaly({
+			gateway: "paywuz",
+			action: "gateway.amount_mismatch",
+			providerOrderId: orderId,
+			detail: {
+				expectedIdr: order.totalIdr,
+				reportedIdr: paid,
+				amount: payload.amount,
+				totalPayment: payload.totalPayment,
+				transactionId: text(payload.id),
+			},
+		}).catch(() => {});
 		return new Response(null, { status: 200, headers });
 	}
 
 	const mapped = mapStatus(status);
 	if (mapped === "lunas") {
-		await billingService.settleOrder({ orderId: order.id, transactionId: text(payload.id) });
+		await billingService.settleOrder({ orderId: order.id, transactionId: text(payload.id), gateway: "paywuz" });
 	} else if (mapped === "ditolak") {
 		await billingService.markRejectedByProvider(orderId);
 	} else if (mapped === null) {

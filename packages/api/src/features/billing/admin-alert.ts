@@ -1,6 +1,6 @@
 import { and, asc, eq, lt } from "drizzle-orm";
 import { db } from "@reactive-resume/db/client";
-import { billingAdminAlert, billingOrder, user } from "@reactive-resume/db/schema";
+import { adminAudit, billingAdminAlert, billingOrder, user } from "@reactive-resume/db/schema";
 import { env } from "@reactive-resume/env/server";
 
 /** Jenis kejadian yang layak dikirim ke WhatsApp admin. */
@@ -174,6 +174,29 @@ export type AdminAlertDeps = {
 };
 
 export type AdminAlertResult = { configured: boolean; sent: number; failed: number };
+
+/**
+ * Kejadian webhook yang tidak boleh ditelan diam-diam: notifikasi untuk pesanan yang tidak ada, atau nominal
+ * yang tidak sama dengan total pesanan. Disimpan di `admin_audit` karena tidak selalu ada baris pesanan
+ * untuk digantungkan, dan karena jejak ini memang untuk dibaca admin, bukan dikirim ke WhatsApp.
+ */
+export type GatewayAnomaly = {
+	gateway: "paywuz" | "midtrans";
+	action: "gateway.unknown_order" | "gateway.amount_mismatch";
+	/** ID pesanan dari gateway; belum tentu ada di database. */
+	providerOrderId: string;
+	detail: Record<string, unknown>;
+};
+
+export async function recordGatewayAnomaly(anomaly: GatewayAnomaly): Promise<void> {
+	await db.insert(adminAudit).values({
+		actorId: null,
+		action: anomaly.action,
+		targetType: "billing_order",
+		targetId: anomaly.providerOrderId,
+		detail: { gateway: anomaly.gateway, ...anomaly.detail },
+	});
+}
 
 /**
  * Mengirim antrean pemberitahuan ke WhatsApp admin. Dipanggil cron tiap menit.
