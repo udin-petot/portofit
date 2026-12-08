@@ -1,6 +1,6 @@
 import type { AuthProvider } from "@reactive-resume/auth/types";
 import { t } from "@lingui/core/macro";
-import { Trans } from "@lingui/react/macro";
+import { Trans, useLingui } from "@lingui/react/macro";
 import { Link } from "@tanstack/react-router";
 import { Button, buttonVariants } from "@reactive-resume/ui/components/button";
 import { Switch } from "@reactive-resume/ui/components/switch";
@@ -11,9 +11,15 @@ import { authClient } from "@/libs/auth/client";
 
 const SOCIAL: AuthProvider[] = ["google", "github", "custom"];
 
-const monthYear = (date: Date) => date.toLocaleDateString(undefined, { month: "long", year: "numeric" });
+/**
+ * Nama bulan mengikuti bahasa yang sedang dipakai aplikasi, bukan bahasa sistem operasi: dengan
+ * `undefined`, mesin berbahasa Inggris menulis "December 2026" di halaman berbahasa Indonesia.
+ */
+export const monthYear = (date: Date, locale: string) =>
+	date.toLocaleDateString(locale, { month: "long", year: "numeric" });
 
 export function SecuritySection() {
+	const { i18n } = useLingui();
 	const openDialog = useDialogStore((state) => state.openDialog);
 	const { hasAccount, getAccountByProviderId } = useAuthAccounts();
 	const { enabledProviders } = useEnabledProviders();
@@ -30,7 +36,7 @@ export function SecuritySection() {
 				title={<Trans>Password</Trans>}
 				description={
 					password ? (
-						<Trans>Last changed in {monthYear(new Date(password.updatedAt))}</Trans>
+						<Trans>Last changed in {monthYear(new Date(password.updatedAt), i18n.locale)}</Trans>
 					) : (
 						<Trans>Change your password</Trans>
 					)
