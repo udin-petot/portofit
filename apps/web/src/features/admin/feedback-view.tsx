@@ -135,10 +135,11 @@ export function FeedbackView() {
 						value={filter}
 						onValueChange={(value) => setFilter(value as Filter)}
 						aria-label="Saring masukan"
-						className="max-w-full overflow-x-auto"
+						className="max-w-full [scrollbar-width:none] overflow-x-auto"
 					>
+						{/* Four labels don't fit 390 px side by side: each keeps its width and the track scrolls. */}
 						{FILTERS.map((item) => (
-							<SegmentedControlItem key={item.key} value={item.key} className="px-2.5 text-xs pointer-coarse:h-11">
+							<SegmentedControlItem key={item.key} value={item.key} className="flex-none px-2.5 text-xs">
 								{item.label}
 							</SegmentedControlItem>
 						))}
