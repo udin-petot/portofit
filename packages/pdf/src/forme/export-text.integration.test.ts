@@ -34,10 +34,9 @@ async function pdfText(bytes: Uint8Array) {
 				// keep the source marks and joiners.
 				.replace(/[\u202A-\u202E]/g, "")
 				.replace(/\s+/g, " ");
-		// The extractors disagree on glyph order: the default reads in visual order (right for RTL), and
-		// "-raw" in content-stream order (right for joined emoji clusters). Both are faithful readings of
-		// the same PDF, so a case passes when either reading carries the source text unchanged.
-		return [read(), read(["-raw"])];
+		// The default reading is the one every case must pass. "-raw" (content-stream order) is kept only for
+		// the joined emoji cluster below; see JOINED_EMOJI.
+		return { visual: read(), raw: read(["-raw"]) };
 	} finally {
 		rmSync(dir, { recursive: true, force: true });
 	}
@@ -51,6 +50,11 @@ async function exportText(html: string, font = "Noto Sans", locale = "en-US") {
 	return pdfText(new Uint8Array(await file.arrayBuffer()));
 }
 
+// xpdf (the Windows build) splits zero-width-joiner emoji clusters in its default visual-order reading,
+// while its "-raw" reading keeps them; for Hebrew and Arabic it is the other way round, so "-raw" cannot
+// replace the default. Only this case may pass on the content-stream reading.
+const JOINED_EMOJI = "Family 👨‍👩‍👧‍👦 love 👩‍❤️‍💋‍👩 ❤️";
+
 it.each([
 	["שלום עולם ניסיון עבודה", "Noto Sans Hebrew", "he-IL"],
 	["שָׁלוֹם עוֹלָם", "Noto Sans Hebrew", "he-IL"],
@@ -60,27 +64,28 @@ it.each([
 	["प्रशिक्षण क्षेत्र दृष्टि क्षत्रिय", "Noto Sans Devanagari", "hi-IN"],
 	["日本語の履歴書 職務経験", "Noto Sans JP", "ja-JP"],
 	["Hello 💻 engineer 🚀 coding 😀", "Noto Sans", "en-US"],
-	["Family 👨‍👩‍👧‍👦 love 👩‍❤️‍💋‍👩 ❤️", "Noto Sans", "en-US"],
+	[JOINED_EMOJI, "Noto Sans", "en-US"],
 	["LessPass 6.1k⭐★ rated ★★★☆☆", "IBM Plex Sans", "en-US"],
 ] as const)("preserves exported Unicode text: %s", { timeout: 60_000 }, async (text, font, locale) => {
-	const readings = await exportText(`<p>${text}</p>`, font, locale);
-	expect(readings.some((reading) => reading.includes(text))).toBe(true);
+	const { visual, raw } = await exportText(`<p>${text}</p>`, font, locale);
+	const accepted = text === JOINED_EMOJI ? [visual, raw] : [visual];
+	expect(accepted).toContainEqual(expect.stringContaining(text));
 });
 
 it.each(["span", "em", "a"])(
 	"preserves word separators inside unmarked inline %s",
 	{ timeout: 60_000 },
 	async (tag) => {
-		const readings = await exportText(
+		const { visual } = await exportText(
 			`<p>Hello<${tag}${tag === "a" ? ' href="https://example.com"' : ""}> world</${tag}></p>`,
 		);
-		expect(readings.some((reading) => reading.includes("Hello world"))).toBe(true);
+		expect(visual).toContain("Hello world");
 	},
 );
 
 it('exports characters no font can draw as "?" and names them', { timeout: 60_000 }, async () => {
-	const readings = await exportText("<p>Unsupported \u{10FFFF}</p>");
-	expect(readings.some((reading) => reading.includes("Unsupported ?"))).toBe(true);
+	const { visual } = await exportText("<p>Unsupported \u{10FFFF}</p>");
+	expect(visual).toContain("Unsupported ?");
 	const result = await act(() => renderResume(forme, { data: summaryResume("<p>Unsupported \u{10FFFF}</p>") }));
 	expect(lostCharacters(result.warnings)).toEqual([expect.stringContaining("U+10FFFF")]);
 });
