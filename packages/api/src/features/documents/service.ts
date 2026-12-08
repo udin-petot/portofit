@@ -12,7 +12,7 @@ import { TRASH_RETENTION_MS } from "./retention";
 type DocumentType = DocumentSummary["type"];
 type DocumentRef = { userId: string; type: DocumentType; id: string };
 
-// Resumes keep their existing error code, which API and MCP clients already handle.
+// Resumes keep their existing error code, which API clients already handle.
 const locked = (type: DocumentType) =>
 	type === "resume"
 		? new ORPCError("RESUME_LOCKED", { status: 403 })

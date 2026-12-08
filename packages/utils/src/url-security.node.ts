@@ -268,8 +268,8 @@ export function isAllowedOAuthRedirectUri(input: string, trustedOrigins: string[
 	if (parsed.protocol === "http:") return hostname === "localhost" || hostname === "127.0.0.1" || hostname === "::1";
 	if (parsed.protocol !== "https:") return false;
 
-	// Dynamic client registration must accept callbacks from clients we have never seen (Claude,
-	// other MCP hosts). Consent plus exact-match redirect comparison at authorization time is the
+	// Dynamic client registration must accept callbacks from clients we have never seen (desktop
+	// and hosted agents). Consent plus exact-match redirect comparison at authorization time is the
 	// real gate; an origin allowlist here only breaks DCR. Private/loopback https hosts stay out so
 	// a registration cannot point our redirects at an internal network.
 	return !isPrivateOrLoopbackHost(hostname);

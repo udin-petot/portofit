@@ -42,15 +42,9 @@ const authBaseUrl = env.APP_URL;
 const isRateLimitEnabled = process.env.NODE_ENV === "production" && !env.FLAG_DISABLE_API_RATE_LIMIT;
 
 const oauthAudienceBase = authBaseUrl.replace(/\/$/, "");
-// These identify the same account-wide API/MCP resource, not separate permission
-// tiers. Protected-resource metadata advertises the root; MCP clients may also
-// select the mounted endpoint or normalize either URI with a trailing slash.
-const OAUTH_AUDIENCES = [
-	oauthAudienceBase,
-	`${oauthAudienceBase}/`,
-	`${oauthAudienceBase}/mcp`,
-	`${oauthAudienceBase}/mcp/`,
-];
+// The account-wide API resource, with and without the trailing slash clients may add. The
+// retired /mcp resource is no longer accepted: PortoFit does not serve it.
+const OAUTH_AUDIENCES = [oauthAudienceBase, `${oauthAudienceBase}/`];
 
 export async function verifyOAuthToken(token: string): Promise<JWTPayload> {
 	// Use the same in-process verification on Docker and Vercel. Access tokens must
@@ -480,7 +474,7 @@ const getAuthConfig = () => {
 				resources: OAUTH_AUDIENCES,
 				clientRegistrationDefaultResources: OAUTH_AUDIENCES,
 				allowDynamicClientRegistration: true,
-				// Required for MCP client onboarding (RFC 7591). Redirect URI validation
+				// Lets API clients register themselves (RFC 7591). Redirect URI validation
 				// and explicit user consent protect access by dynamically registered clients.
 				allowUnauthenticatedClientRegistration: true,
 				rateLimit: oauthProviderRateLimit,

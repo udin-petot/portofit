@@ -122,7 +122,7 @@ export async function generateOpenApiSpec({ appUrl, version }: GenerateOpenApiSp
 					type: "http",
 					scheme: "bearer",
 					bearerFormat: "JWT",
-					description: "An OAuth access token issued by this instance for its API/MCP resource.",
+					description: "An OAuth access token issued by this instance for its API resource.",
 				},
 				cookieAuth: {
 					type: "apiKey",

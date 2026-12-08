@@ -25,7 +25,7 @@ async function markEmailVerified(email: string) {
 	}
 }
 
-describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
+describe.skipIf(!databaseURL)("OAuth flow with PostgreSQL", () => {
 	it("registers public clients, resumes login, and exchanges a resource-bound PKCE code", async () => {
 		if (!databaseURL) return;
 		process.env.DATABASE_URL = databaseURL;
@@ -54,7 +54,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			request("oauth2/register", {
 				client_name: "Denied resource",
 				redirect_uris: [redirectURI],
-				resources: ["https://untrusted.example/mcp"],
+				resources: ["https://untrusted.example"],
 			}),
 		);
 		expect(deniedRegistration.status).toBe(400);
@@ -68,7 +68,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 			scope: "openid profile offline_access",
 			code_challenge: createHash("sha256").update(verifier).digest("base64url"),
 			code_challenge_method: "S256",
-			resource: `${origin}/mcp`,
+			resource: origin,
 			state: "opaque-state",
 		});
 		const authorize = await handleAuth(new Request(`${origin}/api/auth/oauth2/authorize?${query}`));
@@ -167,7 +167,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 					code: code ?? "",
 					redirect_uri: redirectURI,
 					code_verifier: verifier,
-					resource: `${origin}/mcp`,
+					resource: origin,
 				}),
 			});
 		const tokenResponse = await handleAuth(tokenRequest());
@@ -176,7 +176,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 		expect(token.access_token).toBeTruthy();
 		expect(token.refresh_token).toBeTruthy();
 		const claims = JSON.parse(Buffer.from(token.access_token.split(".")[1], "base64url").toString());
-		expect([claims.aud].flat()).toContain(`${origin}/mcp`);
+		expect([claims.aud].flat()).toContain(origin);
 		expect((await handleAuth(tokenRequest())).status).toBe(400);
 	}, 30_000);
 	it.each(["login", "max-age", "create"])(
@@ -221,7 +221,7 @@ describe.skipIf(!databaseURL)("MCP OAuth flow with PostgreSQL", () => {
 				redirect_uri: "http://127.0.0.1:33921/callback",
 				response_type: "code",
 				scope: "openid profile",
-				resource: `${origin}/mcp`,
+				resource: origin,
 				code_challenge: createHash("sha256").update(randomBytes(32)).digest("base64url"),
 				code_challenge_method: "S256",
 				...(mode === "max-age" ? { max_age: "0" } : { prompt: mode }),

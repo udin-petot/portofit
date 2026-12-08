@@ -213,7 +213,7 @@ export function createApp(options: AppOptions = {}) {
 	app.on(["GET", "HEAD"], "/llms.txt", (c) => handleLlms({ head: c.req.method === "HEAD" }));
 
 	// Compresses only the web app's files and HTML shells: every route registered above answers before reaching
-	// it, so API, MCP, and upload streams are never buffered or re-encoded. Where a CDN serves the static files
+	// it, so API and upload streams are never buffered or re-encoded. Where a CDN serves the static files
 	// (Vercel), it also compresses at its edge.
 	if (options.serveStatic !== false) app.use("/*", compress());
 

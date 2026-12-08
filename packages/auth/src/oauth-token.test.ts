@@ -108,7 +108,7 @@ it.each([
 		})
 			.setProtectedHeader({ alg: "EdDSA", kid: "test" })
 			.setIssuer("https://resume.example/api/auth")
-			.setAudience("https://resume.example/mcp")
+			.setAudience("https://resume.example")
 			.setSubject("owner")
 			.setIssuedAt(issuedAt)
 			.setExpirationTime("5m")
@@ -122,3 +122,45 @@ it.each([
 		}
 	},
 );
+
+// PortoFit no longer serves /mcp, so a token minted for that resource is not good for the API either.
+it.each(["https://resume.example/mcp", "https://resume.example/mcp/"])(
+	"rejects a token issued for the retired %s resource",
+	async (audience) => {
+		const issuedAt = Math.floor(Date.now() / 1000);
+		for (const record of [
+			{ disabled: false },
+			{ id: "session" },
+			{ id: "current", scopes: ["profile", "api:read"], createdAt: new Date(0) },
+		])
+			mocks.select.mockReturnValueOnce({ from: () => ({ where: () => ({ limit: async () => [record] }) }) });
+		const token = await new SignJWT({ azp: "client", sid: "session", scope: "api:read", rr_grant_id: "current" })
+			.setProtectedHeader({ alg: "EdDSA", kid: "test" })
+			.setIssuer("https://resume.example/api/auth")
+			.setAudience(audience)
+			.setSubject("owner")
+			.setIssuedAt(issuedAt)
+			.setExpirationTime("5m")
+			.sign(privateKey);
+		await expect(verifyOAuthToken(token)).rejects.toThrow();
+	},
+);
+
+it("accepts the same token issued for the API origin", async () => {
+	const issuedAt = Math.floor(Date.now() / 1000);
+	for (const record of [
+		{ disabled: false },
+		{ id: "session" },
+		{ id: "current", scopes: ["profile", "api:read"], createdAt: new Date(0) },
+	])
+		mocks.select.mockReturnValueOnce({ from: () => ({ where: () => ({ limit: async () => [record] }) }) });
+	const token = await new SignJWT({ azp: "client", sid: "session", scope: "api:read", rr_grant_id: "current" })
+		.setProtectedHeader({ alg: "EdDSA", kid: "test" })
+		.setIssuer("https://resume.example/api/auth")
+		.setAudience("https://resume.example")
+		.setSubject("owner")
+		.setIssuedAt(issuedAt)
+		.setExpirationTime("5m")
+		.sign(privateKey);
+	await expect(verifyOAuthToken(token)).resolves.toMatchObject({ sub: "owner" });
+});
