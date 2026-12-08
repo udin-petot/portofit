@@ -1419,6 +1419,8 @@ export const billingService = {
 		credits?: number | undefined;
 		active?: boolean | undefined;
 		sortOrder?: number | undefined;
+		/** Which credit row `credits` moves on a bundle; the plan's own kind is the default. */
+		creditKind?: CreditKind | undefined;
 	}) {
 		assertAdmin(input.role);
 		const patch = {
@@ -1432,7 +1434,31 @@ export const billingService = {
 		};
 		if (Object.keys(patch).length === 0) throw new ORPCError("BAD_REQUEST", { message: "Tidak ada perubahan." });
 
-		const [updated] = await db.update(billingPlan).set(patch).where(eq(billingPlan.code, input.code)).returning();
+		const [updated] = await db.transaction(async (tx) => {
+			const [plan] = await tx.select().from(billingPlan).where(eq(billingPlan.code, input.code)).for("update");
+			if (!plan) throw new ORPCError("NOT_FOUND", { message: "Paket tidak ditemukan." });
+
+			const [row] = await tx.update(billingPlan).set(patch).where(eq(billingPlan.id, plan.id)).returning();
+			if (!row) throw new ORPCError("NOT_FOUND", { message: "Paket tidak ditemukan." });
+
+			// The catalog reads billingPlanItem whenever rows exist, so changing only billingPlan.credits
+			// left every plan advertising its old amount. Move the row the admin meant, and leave the other
+			// kinds of a bundle alone.
+			if (input.credits !== undefined) {
+				const kind = input.creditKind ?? (plan.kind as CreditKind);
+				const moved = await tx
+					.update(billingPlanItem)
+					.set({ credits: input.credits })
+					.where(and(eq(billingPlanItem.planId, plan.id), eq(billingPlanItem.kind, kind)))
+					.returning({ id: billingPlanItem.id });
+				// A plan without rows keeps reading billingPlan.credits, so the column above is the source.
+				if (moved.length === 0) {
+					await tx.insert(billingPlanItem).values({ planId: plan.id, kind, credits: input.credits });
+				}
+			}
+
+			return [row];
+		});
 		if (!updated) throw new ORPCError("NOT_FOUND", { message: "Paket tidak ditemukan." });
 
 		await db.insert(adminAudit).values({

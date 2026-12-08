@@ -337,6 +337,93 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		expect(fixture.expireTransaction).not.toHaveBeenCalled();
 	});
 
+	describe("adminUpdatePlan credits", () => {
+		beforeEach(async () => {
+			// admin_audit.actor_id has a foreign key, so the actor is a real account.
+			await getDb().insert(tables.user).values({
+				id: "actor-1",
+				name: "Admin",
+				email: "admin@example.test",
+				username: "admin",
+				displayUsername: "admin",
+				role: "admin",
+			});
+		});
+
+		const readItems = (planId: string) =>
+			getDb()
+				.select({ kind: tables.billingPlanItem.kind, credits: tables.billingPlanItem.credits })
+				.from(tables.billingPlanItem)
+				.where(eq(tables.billingPlanItem.planId, planId));
+
+		it("moves the plan's own credit rows, so the catalog stops advertising the old amount", async () => {
+			await service.adminUpdatePlan({ role: "admin", actorId: "actor-1", code: "starter", credits: 4 });
+
+			expect(await readItems("plan-1")).toEqual([{ kind: "application", credits: 4 }]);
+			const catalog = await service.listPlans();
+			expect(catalog.plans.find((plan) => plan.code === "starter")?.items).toEqual([
+				{ kind: "application", credits: 4 },
+			]);
+		});
+
+		it("changes only the named kind on a bundle and leaves the rest alone", async () => {
+			await getDb().insert(tables.billingPlan).values({
+				id: "plan-bundle",
+				code: "karier-lengkap",
+				name: "Karier Lengkap",
+				kind: "bundle",
+				priceIdr: 50_000,
+				credits: 1,
+				active: true,
+			});
+			await getDb()
+				.insert(tables.billingPlanItem)
+				.values([
+					{ id: "b-app", planId: "plan-bundle", kind: "application", credits: 3 },
+					{ id: "b-int", planId: "plan-bundle", kind: "interview", credits: 2 },
+					{ id: "b-coach", planId: "plan-bundle", kind: "coach", credits: 30 },
+				]);
+
+			await service.adminUpdatePlan({
+				role: "admin",
+				actorId: "actor-1",
+				code: "karier-lengkap",
+				credits: 5,
+				creditKind: "interview",
+			});
+
+			expect(await readItems("plan-bundle")).toEqual(
+				expect.arrayContaining([
+					{ kind: "application", credits: 3 },
+					{ kind: "interview", credits: 5 },
+					{ kind: "coach", credits: 30 },
+				]),
+			);
+		});
+
+		it("still edits a plan that has no credit rows, the way it always did", async () => {
+			await getDb().insert(tables.billingPlan).values({
+				id: "plan-legacy",
+				code: "legacy",
+				name: "Legacy",
+				kind: "application",
+				priceIdr: 5_000,
+				credits: 1,
+				active: true,
+			});
+
+			const updated = await service.adminUpdatePlan({
+				role: "admin",
+				actorId: "actor-1",
+				code: "legacy",
+				credits: 7,
+			});
+
+			expect(updated.credits).toBe(7);
+			expect(updated.items).toEqual([{ kind: "application", credits: 7 }]);
+		});
+	});
+
 	describe("adminListUsers", () => {
 		const credit = (userId: string, kind: "application" | "interview" | "coach", delta: number) =>
 			getDb().insert(tables.billingCreditLedger).values({ userId, kind, delta, reason: "test", balanceAfter: delta });

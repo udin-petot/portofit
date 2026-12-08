@@ -342,6 +342,10 @@ export const billingDto = {
 			priceIdr: z.number().int().min(0).max(10_000_000).optional(),
 			compareAtIdr: z.number().int().min(0).max(10_000_000).nullable().optional(),
 			credits: z.number().int().min(1).max(1000).optional(),
+			creditKind: z
+				.enum(["application", "interview", "coach"])
+				.optional()
+				.describe("On a bundle, which credit row `credits` changes. Defaults to the plan's own kind."),
 			active: z.boolean().optional(),
 			sortOrder: z.number().int().min(0).max(999).optional(),
 		}),
