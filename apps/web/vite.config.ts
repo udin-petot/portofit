@@ -107,8 +107,6 @@ export default defineConfig({
 		tsconfigPaths: true,
 	},
 
-	define: {},
-
 	// `vite build` builds the app, then the marketing pages' server entry, then prerenders the pages with it.
 	builder: {
 		buildApp: async (builder) => {
