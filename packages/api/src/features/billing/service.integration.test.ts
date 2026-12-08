@@ -337,6 +337,36 @@ describe.skipIf(!databaseUrl)("billing service dengan gateway", () => {
 		expect(fixture.expireTransaction).not.toHaveBeenCalled();
 	});
 
+	describe("gateway settlement audit", () => {
+		it("names the gateway that actually reported the payment", async () => {
+			await getDb().insert(tables.user).values({
+				id: "actor-1",
+				name: "Admin",
+				email: "admin@example.test",
+				username: "admin",
+				displayUsername: "admin",
+				role: "admin",
+			});
+			const paywuzOrder = await service.createOrder("buyer-1", { planCode: "starter" });
+			await service.settleOrder({ orderId: paywuzOrder.id, transactionId: "pw-1", gateway: "paywuz" });
+
+			const [paywuzAudit] = await getDb()
+				.select()
+				.from(tables.adminAudit)
+				.where(eq(tables.adminAudit.targetId, paywuzOrder.id));
+			expect(paywuzAudit?.detail).toMatchObject({ source: "paywuz", transactionId: "pw-1" });
+
+			const midtransOrder = await service.createOrder("buyer-1", { planCode: "starter" });
+			await service.settleOrder({ orderId: midtransOrder.id, transactionId: "mt-1", gateway: "midtrans" });
+
+			const [midtransAudit] = await getDb()
+				.select()
+				.from(tables.adminAudit)
+				.where(eq(tables.adminAudit.targetId, midtransOrder.id));
+			expect(midtransAudit?.detail).toMatchObject({ source: "midtrans" });
+		});
+	});
+
 	describe("adminUpdatePlan credits", () => {
 		beforeEach(async () => {
 			// admin_audit.actor_id has a foreign key, so the actor is a real account.

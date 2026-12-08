@@ -225,7 +225,7 @@ function csvCell(value: string | number | null | undefined) {
 	return /[",\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
 }
 
-type SettleSource = "admin" | "midtrans";
+type SettleSource = "admin" | "midtrans" | "paywuz";
 
 type SettleInput = {
 	orderId: string;
@@ -321,9 +321,9 @@ async function settleOrderInTx(tx: Tx, input: SettleInput) {
 			kind: order.kind,
 			items,
 			balances: Object.fromEntries(balances),
-			...(input.source === "midtrans"
+			...(input.source === "midtrans" || input.source === "paywuz"
 				? {
-						source: "midtrans",
+						source: input.source,
 						transactionId: input.transactionId ?? null,
 						previousStatus,
 						// Uang yang masuk setelah pesanan hangus tetap dihormati, tapi harus kelihatan di audit.
@@ -983,15 +983,15 @@ export const billingService = {
 	},
 
 	/**
-	 * Dipakai webhook Midtrans. Idempoten: notifikasi yang sama datang dua kali tidak menambah kredit dua kali.
-	 * Settlement yang telat (pesanan sudah hangus) tetap diterima karena uangnya sudah masuk.
+	 * Dipakai webhook gateway (Midtrans dan Paywuz). Idempoten: notifikasi yang sama datang dua kali tidak
+	 * menambah kredit dua kali. Settlement yang telat (pesanan sudah hangus) tetap diterima karena uangnya sudah masuk.
 	 */
-	settleOrder(input: { orderId: string; transactionId?: string | null | undefined }) {
+	settleOrder(input: { orderId: string; transactionId?: string | null | undefined; gateway?: "midtrans" | "paywuz" }) {
 		return db.transaction(async (tx) => {
 			const result = await settleOrderInTx(tx, {
 				orderId: input.orderId,
 				actorId: null,
-				source: "midtrans",
+				source: input.gateway ?? "midtrans",
 				transactionId: input.transactionId ?? null,
 			});
 			return { settled: result.settled, order: toOrderDto(result.order, result.items) };

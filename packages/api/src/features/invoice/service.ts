@@ -40,7 +40,7 @@ export function buildInvoiceSnapshot(
 		uniqueCode: order.uniqueCode,
 		totalIdr: order.totalIdr,
 		paymentMethod: order.paymentMethod,
-		provider: order.provider === "midtrans" ? "midtrans" : "manual",
+		provider: order.provider === "midtrans" || order.provider === "paywuz" ? order.provider : "manual",
 		paidAt: (order.verifiedAt ?? order.updatedAt).toISOString(),
 		balanceAfter,
 	};

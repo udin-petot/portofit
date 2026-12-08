@@ -18,7 +18,7 @@ export type InvoiceSnapshot = {
 	totalIdr: number;
 	paymentMethod: string;
 	/** Jalur pembayaran saat kuitansi terbit; kosong untuk kuitansi lama sebelum gateway ada. */
-	provider?: "manual" | "midtrans";
+	provider?: "manual" | "midtrans" | "paywuz";
 	paidAt: string;
 	balanceAfter: number;
 };

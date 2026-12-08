@@ -43,7 +43,7 @@ function defaultDeps(): PaywuzReconcileDeps {
 			const remote = await getTransactionStatus(providerOrderId);
 			return { status: remote.status, totalPayment: remote.totalPayment, transactionId: remote.id };
 		},
-		settle: (input) => billingService.settleOrder(input),
+		settle: (input) => billingService.settleOrder({ ...input, gateway: "paywuz" }),
 		reject: (providerOrderId) => billingService.markRejectedByProvider(providerOrderId),
 		onProblem: (message, detail) => console.error(`[paywuz] ${message}`, detail),
 	};

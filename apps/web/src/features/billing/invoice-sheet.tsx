@@ -121,7 +121,7 @@ export function InvoiceSheet({ invoiceId, onClose, onResend }: InvoiceSheetProps
 										<Trans>Payment</Trans>
 									</p>
 									<p className="mt-1 text-[12px] font-semibold uppercase">{data.snapshot.paymentMethod}</p>
-									{data.snapshot.provider === "midtrans" ? null : (
+									{data.snapshot.provider === "midtrans" || data.snapshot.provider === "paywuz" ? null : (
 										<p className="text-[11px] text-[#6B6A60]">
 											<Trans>Checked by hand</Trans>
 										</p>

@@ -23,6 +23,19 @@ const order = {
 } as OrderRow;
 
 describe("buildInvoiceSnapshot", () => {
+	it("keeps a gateway's own name instead of filing it as a manual transfer", () => {
+		expect(
+			buildInvoiceSnapshot({ ...order, provider: "paywuz" } as OrderRow, { name: "Bagus", email: "a@b.c" }, 4).provider,
+		).toBe("paywuz");
+		expect(
+			buildInvoiceSnapshot({ ...order, provider: "midtrans" } as OrderRow, { name: "Bagus", email: "a@b.c" }, 4)
+				.provider,
+		).toBe("midtrans");
+		expect(
+			buildInvoiceSnapshot({ ...order, provider: "manual" } as OrderRow, { name: "Bagus", email: "a@b.c" }, 4).provider,
+		).toBe("manual");
+	});
+
 	it("menyalin angka yang dibayar dan identitas pembeli", () => {
 		const snapshot = buildInvoiceSnapshot(order, { name: "Bagus", email: "a@b.c" }, 4);
 
