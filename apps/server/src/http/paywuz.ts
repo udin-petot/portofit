@@ -85,6 +85,7 @@ export async function handlePaywuzNotification(request: Request): Promise<Respon
 		await recordGatewayAnomaly({
 			gateway: "paywuz",
 			action: "gateway.amount_mismatch",
+			orderId: order.id,
 			providerOrderId: orderId,
 			detail: {
 				expectedIdr: order.totalIdr,

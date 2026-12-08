@@ -185,16 +185,28 @@ export type GatewayAnomaly = {
 	action: "gateway.unknown_order" | "gateway.amount_mismatch";
 	/** ID pesanan dari gateway; belum tentu ada di database. */
 	providerOrderId: string;
+	/** ID pesanan kita, kalau notifikasinya cocok dengan pesanan yang ada. */
+	orderId?: string | undefined;
 	detail: Record<string, unknown>;
 };
+
+/**
+ * Baris audit `billing_order` lain memakai ID pesanan kita, jadi anomali pada pesanan yang ada ikut kunci
+ * yang sama supaya pencarian per pesanan menemukannya. ID yang tidak pernah kita terbitkan dicatat sebagai
+ * `gateway_order`, bukan disamarkan jadi salah satu pesanan kita.
+ */
+export function anomalyTarget(anomaly: GatewayAnomaly) {
+	return anomaly.orderId
+		? { targetType: "billing_order", targetId: anomaly.orderId }
+		: { targetType: "gateway_order", targetId: anomaly.providerOrderId };
+}
 
 export async function recordGatewayAnomaly(anomaly: GatewayAnomaly): Promise<void> {
 	await db.insert(adminAudit).values({
 		actorId: null,
 		action: anomaly.action,
-		targetType: "billing_order",
-		targetId: anomaly.providerOrderId,
-		detail: { gateway: anomaly.gateway, ...anomaly.detail },
+		...anomalyTarget(anomaly),
+		detail: { gateway: anomaly.gateway, providerOrderId: anomaly.providerOrderId, ...anomaly.detail },
 	});
 }
 

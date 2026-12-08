@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+	anomalyTarget,
 	buildAlertRequest,
 	buildWhatsAppRequest,
 	formatAdminAlert,
@@ -30,6 +31,27 @@ describe("formatAdminAlert", () => {
 
 	it("menulis pembeli tanpa email sebagai tidak diketahui, bukan undefined", () => {
 		expect(formatAdminAlert({ ...order, email: null })).toContain("Pembeli: tidak diketahui");
+	});
+});
+
+describe("anomalyTarget", () => {
+	// Every other billing_order audit row is keyed by our own order id, so a search by order finds it.
+	it("files an anomaly on a known order under that order's own id", () => {
+		expect(
+			anomalyTarget({
+				gateway: "paywuz",
+				action: "gateway.amount_mismatch",
+				orderId: "order-1",
+				providerOrderId: "PF-order-1",
+				detail: {},
+			}),
+		).toEqual({ targetType: "billing_order", targetId: "order-1" });
+	});
+
+	it("files an order id we never issued as a gateway order, not as one of ours", () => {
+		expect(
+			anomalyTarget({ gateway: "paywuz", action: "gateway.unknown_order", providerOrderId: "PF-x", detail: {} }),
+		).toEqual({ targetType: "gateway_order", targetId: "PF-x" });
 	});
 });
 

@@ -136,6 +136,8 @@ describe("pemrosesan notifikasi", () => {
 			expect.objectContaining({
 				gateway: "paywuz",
 				action: "gateway.amount_mismatch",
+				orderId: "order-1",
+				providerOrderId: "PF-order-1",
 				detail: expect.objectContaining({ expectedIdr: 12000, reportedIdr: 11000 }),
 			}),
 		);
