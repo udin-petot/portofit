@@ -1,9 +1,18 @@
 // @vitest-environment happy-dom
-import { render, screen } from "@testing-library/react";
-import { beforeAll, describe, expect, it } from "vitest";
+import { fireEvent, render, screen } from "@testing-library/react";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
 import { SupportLauncher } from "./support-launcher";
+
+vi.mock("./chat-panel", () => ({ SupportChat: () => <p>chat</p> }));
+vi.mock("@/features/feedback/feedback-form", () => ({
+	FeedbackForm: ({ onDone }: { onDone: () => void }) => (
+		<button type="button" onClick={onDone}>
+			form
+		</button>
+	),
+}));
 
 const renderLauncher = () =>
 	render(
@@ -24,5 +33,17 @@ describe("SupportLauncher", () => {
 		expect(button.className).toContain("max-sm:px-0");
 		// The label is hidden visually on a phone only; it still names the button.
 		expect(button.querySelector('[data-slot="support-label"]')?.className).toBe("max-sm:sr-only");
+	});
+
+	it("opens a feedback form from the help panel and comes back to the chat", async () => {
+		renderLauncher();
+		fireEvent.click(screen.getByRole("button", { name: "Help" }));
+		fireEvent.click(screen.getByRole("button", { name: "Send feedback" }));
+		expect(await screen.findByRole("button", { name: "form" })).toBeTruthy();
+		expect(screen.getByRole("heading", { name: "Send feedback" })).toBeTruthy();
+
+		fireEvent.click(screen.getByRole("button", { name: "Back to chat" }));
+		expect(await screen.findByText("chat")).toBeTruthy();
+		expect(screen.getByRole("heading", { name: "Help" })).toBeTruthy();
 	});
 });

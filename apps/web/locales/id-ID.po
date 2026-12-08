@@ -2338,6 +2338,10 @@ msgstr "Kembali ke lamaran"
 msgid "Back to authentication settings"
 msgstr "Kembali ke pengaturan autentikasi"
 
+#: src/features/support/support-launcher.tsx
+msgid "Back to chat"
+msgstr "Kembali ke chat"
+
 #: src/features/career/workspace/shell.tsx
 msgid "Back to current"
 msgstr "Kembali ke versi saat ini"
@@ -3497,6 +3501,10 @@ msgstr "Gagal menyimpan QR. Coba lagi."
 #: src/features/feedback/download-rating-dialog.tsx
 msgid "Could not send your feedback. Please try again."
 msgstr "Masukan belum terkirim. Coba lagi."
+
+#: src/features/feedback/feedback-form.tsx
+msgid "Could not send your feedback. Your text is still here, try again."
+msgstr "Masukan belum terkirim. Teksmu masih ada, coba kirim lagi."
 
 #: src/dialogs/auth/enable-two-factor.tsx
 msgid "Could not set up two-factor authentication."
@@ -5817,6 +5825,10 @@ msgstr "Punya lowongan incaran? <0>Siapkan lamaran</0>"
 msgid "Have a resume already? <0>Import it</0>"
 msgstr "Sudah punya resume? <0>Impor </0>"
 
+#: src/features/support/support-launcher.tsx
+msgid "Have a suggestion or a problem?"
+msgstr "Punya saran atau masalah?"
+
 #: src/features/resume/stylesheet/targets.ts
 msgid "Header"
 msgstr "Tajuk"
@@ -6699,6 +6711,10 @@ msgstr "Kata Kunci"
 #: src/libs/locale.ts
 msgid "Khmer"
 msgstr "Khmer"
+
+#: src/features/feedback/feedback-form.tsx
+msgid "Kind"
+msgstr "Jenis"
 
 #: src/features/letters/compose.ts
 msgid "Kind regards,"
@@ -8781,6 +8797,7 @@ msgid "Original table formatting is preserved. This content is read-only because
 msgstr "Format tabel asli dipertahankan. Konten ini bersifat read-only karena tidak dapat diedit dengan aman."
 
 #: src/features/applications/components/interview-dialog.tsx
+#: src/features/feedback/feedback-form.tsx
 #: src/routes/dashboard/-components/app-shell.tsx
 msgid "Other"
 msgstr "Lainnya"
@@ -9844,6 +9861,10 @@ msgstr "Baca dan balas pesan perusahaan, lalu catat apa yang berubah."
 #: src/features/career/workspace/prepare.tsx
 msgid "Read briefing"
 msgstr "Baca briefing"
+
+#: src/features/support/support-launcher.tsx
+msgid "Read by the people who build PortoFit"
+msgstr "Dibaca langsung oleh pembuat PortoFit"
 
 #: src/features/career/workspace/messages.tsx
 #: src/features/homepage/prepare.tsx
@@ -11206,6 +11227,7 @@ msgstr "Lembar gaya CSS semantik"
 #: src/features/assistant/conversation.tsx
 #: src/features/career/coach-thread.tsx
 #: src/features/feedback/download-rating-dialog.tsx
+#: src/features/feedback/feedback-form.tsx
 msgid "Send"
 msgstr "Kirim"
 
@@ -11221,6 +11243,10 @@ msgstr "Kirim tindak lanjut singkat"
 #: src/features/billing/invoice-sheet.tsx
 msgid "Send again"
 msgstr "Kirim ulang"
+
+#: src/features/support/support-launcher.tsx
+msgid "Send feedback"
+msgstr "Kirim masukan"
 
 #. Primary action button label on forgot-password form
 #: src/features/auth/pages/forgot-password.tsx
@@ -11780,6 +11806,10 @@ msgstr "Terjadi sesuatu yang salah. Silakan coba lagi."
 msgid "Something went wrong. Try again."
 msgstr "Ada yang tidak beres. Coba lagi."
 
+#: src/features/feedback/feedback-form.tsx
+msgid "Something's wrong"
+msgstr "Ada masalah"
+
 #: src/features/feedback/download-rating-dialog.tsx
 msgid "Somewhat helpful"
 msgstr "lumayan membantu"
@@ -12110,6 +12140,10 @@ msgstr "Disarankan dari sumber dan pekerjaan. Ubah kapan saja."
 msgid "Suggested reply · edit before sending"
 msgstr "Saran balasan · edit sebelum mengirim"
 
+#: src/features/feedback/feedback-form.tsx
+msgid "Suggestion"
+msgstr "Saran"
+
 #: src/features/settings/ai/providers.tsx
 msgid "Suggestions from <0>models.dev</0>. You can also enter any model ID."
 msgstr "Saran dari <0>models.dev</0>. Kamu juga dapat memasukkan ID model apa pun."
@@ -12300,6 +12334,10 @@ msgstr "Ceritakan tentang pekerjaan yang kamu banggakan."
 msgid "Tell me about a product improvement you led. What was your contribution, and how did you measure success?"
 msgstr "Ceritakan tentang peningkatan produk yang kamu pimpin. Apa kontribusi kamu, dan bagaimana kamu mengukur keberhasilan?"
 
+#: src/features/feedback/feedback-form.tsx
+msgid "Tell us what happened or what you'd like added."
+msgstr "Ceritakan apa yang kamu alami atau mau ditambah."
+
 #: src/libs/locale.ts
 msgid "Telugu"
 msgstr "Telugu"
@@ -12438,6 +12476,7 @@ msgid "Thanks, Sari. Here’s one: at Sinarpagi Labs I led the onboarding redesi
 msgstr "Terima kasih, Sari. Ini salah satunya: di Sinarpagi Labs saya memimpin desain ulang onboarding, dari 14 wawancara pelanggan hingga penyiapan yang lebih singkat."
 
 #: src/features/feedback/download-rating-dialog.tsx
+#: src/features/feedback/feedback-form.tsx
 msgid "Thanks, your feedback is in."
 msgstr "Makasih, masukanmu sudah masuk."
 
@@ -12661,6 +12700,10 @@ msgstr "Halaman tersebut tidak memiliki detail pekerjaan untuk dibaca. Isi peran
 #: src/components/layout/not-found-screen.tsx
 msgid "The page you're looking for may have been moved or no longer exists."
 msgstr "Halaman yang kamu cari mungkin telah dipindahkan atau sudah tidak ada lagi."
+
+#: src/features/feedback/feedback-form.tsx
+msgid "The page you're on is sent along so the problem is easy to check. Your resume is not."
+msgstr "Halaman ini ikut terkirim supaya masalahnya gampang dicek. Isi CV-mu tidak ikut."
 
 #: src/features/resume/editor/check/parser-view.tsx
 msgid "The page's PDF couldn't be read. Edit anything to render it again."
@@ -14746,6 +14789,10 @@ msgstr "Pengalaman, cerita, dan preferensi kerjamu bisa dikirim ke koneksi AI sa
 #: src/routes/dashboard/career/route.tsx
 msgid "Your experience, stories and work preferences. The AI assistant and interview practice use them."
 msgstr "Pengalaman, cerita, dan preferensi kerjamu. Asisten AI dan latihan wawancara memakainya."
+
+#: src/features/feedback/feedback-form.tsx
+msgid "Your feedback"
+msgstr "Masukanmu"
 
 #: src/features/documents/start-guide.tsx
 msgid "Your first resume is done. Two steps left."
