@@ -13,7 +13,21 @@ export const askUserQuestionInputSchema = z.object({
 export const searchWebInputSchema = z.object({
 	query: z.string().trim().min(1).max(500),
 });
-export const readPageInputSchema = z.object({ url: z.url().max(2_048) });
+/** An http(s) URL as a plain string: `z.url()` adds `format`, which Zhipu/GLM gateways reject when compiling tool grammars. */
+export const readPageInputSchema = z.object({
+	url: z
+		.string()
+		.trim()
+		.max(2_048)
+		.refine((value) => {
+			try {
+				const parsed = new URL(value);
+				return parsed.protocol === "http:" || parsed.protocol === "https:";
+			} catch {
+				return false;
+			}
+		}, "Use an http or https URL."),
+});
 export const searchWebOutputSchema = z.array(
 	z.object({
 		url: z.string(),

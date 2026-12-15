@@ -1,6 +1,15 @@
 import type { UIMessage } from "ai";
 import { expect, it } from "vitest";
-import { agentWebSources } from "./agent-tool-contracts";
+import z from "zod";
+import { agentWebSources, readPageInputSchema } from "./agent-tool-contracts";
+
+it("keeps read_page's URL schema free of JSON-schema format so gateways can compile the tool grammar", () => {
+	const json = z.toJSONSchema(readPageInputSchema) as unknown as { properties: { url: { format?: string } } };
+	expect(json.properties.url.format).toBeUndefined();
+	expect(readPageInputSchema.safeParse({ url: " https://example.com/job " }).success).toBe(true);
+	expect(readPageInputSchema.safeParse({ url: "javascript:alert(1)" }).success).toBe(false);
+	expect(readPageInputSchema.safeParse({ url: "not a url" }).success).toBe(false);
+});
 
 it("preserves deduplicated retrieved sources after serialization and ignores failed tools and invented links", () => {
 	const message: UIMessage = {
