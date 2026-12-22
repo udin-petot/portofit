@@ -28,6 +28,9 @@ const creditLine = (kind: string, credits: number) => {
 	return `${credits} ${kind}`;
 };
 
+/** The plan with the most paid orders. Update it when the sales in the admin panel say otherwise. */
+const MOST_POPULAR_PLAN = "coach-20";
+
 export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 	const navigate = useNavigate();
 	const { i18n } = useLingui();
@@ -131,37 +134,21 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 	/** A bundle as a tier card: name, one line on who it is for, price, the button, then what is inside. */
 	const tier = (plan: (typeof plans)[number]) => {
 		const copy = getPlanCopy(plan as PlanLike, english);
-		const featured = plan.code === "karier-lengkap";
 
 		return (
-			<article
-				key={plan.code}
-				className={cn(
-					"flex flex-col overflow-hidden rounded-2xl border bg-surface",
-					featured
-						? "border-accent shadow-[0_12px_32px_-16px_rgb(0_0_0/0.25)] max-sm:order-first"
-						: "border-line sm:mt-7",
-				)}
-			>
-				{featured ? (
-					<p className="bg-accent py-1.5 text-center text-xs font-semibold text-on-accent">
-						<Trans>Most popular</Trans>
-					</p>
-				) : null}
-				<div className="flex flex-1 flex-col p-6">
-					<h3 className="text-xl font-semibold text-ink">{copy.name}</h3>
-					{copy.tagline ? <p className="mt-1 text-sm text-ink-2">{copy.tagline}</p> : null}
-					<div className="mt-5">{priceBlock(plan, "lg")}</div>
-					{buyButton(plan, copy.name, featured, "mt-5 w-full")}
-					<ul className="mt-6 grid gap-2.5 border-t border-line pt-5 text-sm text-ink-2">
-						{contentsOf(plan).map((item) => (
-							<li key={item.kind} className="flex items-center gap-2.5">
-								<Icon name="check" size={16} className="shrink-0 text-accent-text" />
-								{item.label}
-							</li>
-						))}
-					</ul>
-				</div>
+			<article key={plan.code} className="flex flex-col rounded-2xl border border-line bg-surface p-6">
+				<h3 className="text-xl font-semibold text-ink">{copy.name}</h3>
+				{copy.tagline ? <p className="mt-1 text-sm text-ink-2">{copy.tagline}</p> : null}
+				<div className="mt-5">{priceBlock(plan, "lg")}</div>
+				{buyButton(plan, copy.name, false, "mt-5 w-full")}
+				<ul className="mt-6 grid gap-2.5 border-t border-line pt-5 text-sm text-ink-2">
+					{contentsOf(plan).map((item) => (
+						<li key={item.kind} className="flex items-center gap-2.5">
+							<Icon name="check" size={16} className="shrink-0 text-accent-text" />
+							{item.label}
+						</li>
+					))}
+				</ul>
 			</article>
 		);
 	};
@@ -169,10 +156,24 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 	/** A single-feature pack or single credit: same parts as a tier, smaller, for someone who needs one thing. */
 	const small = (plan: (typeof plans)[number]) => {
 		const copy = getPlanCopy(plan as PlanLike, english);
+		const popular = plan.code === MOST_POPULAR_PLAN;
 
 		return (
-			<article key={plan.code} className="flex flex-col rounded-xl border border-line bg-surface p-4">
-				<h3 className="text-[15px] font-semibold text-ink">{copy.name}</h3>
+			<article
+				key={plan.code}
+				className={cn(
+					"flex flex-col rounded-xl border bg-surface p-4",
+					popular ? "border-accent max-sm:order-first" : "border-line",
+				)}
+			>
+				<div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
+					<h3 className="text-[15px] font-semibold text-ink">{copy.name}</h3>
+					{popular ? (
+						<p className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">
+							<Trans>Most popular</Trans>
+						</p>
+					) : null}
+				</div>
 				<p className="mt-1 text-[13px] text-ink-2">
 					{contentsOf(plan)
 						.map((item) => item.label)
@@ -180,7 +181,7 @@ export function PlanList({ signedIn, onOrder }: PricingPageProps) {
 				</p>
 				<div className="mt-auto flex items-end justify-between gap-3 pt-4">
 					{priceBlock(plan, "sm")}
-					{buyButton(plan, copy.name, false, "sm:h-9")}
+					{buyButton(plan, copy.name, popular, "sm:h-9")}
 				</div>
 			</article>
 		);

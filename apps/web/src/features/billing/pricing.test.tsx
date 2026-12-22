@@ -112,6 +112,15 @@ describe("PlanList tier cards", () => {
 						description: null,
 						items: [{ kind: "application", credits: 1 }],
 					},
+					{
+						code: "coach-20",
+						name: "Paket Coach 20",
+						kind: "coach",
+						priceIdr: 12_000,
+						compareAtIdr: null,
+						description: null,
+						items: [{ kind: "coach", credits: 20 }],
+					},
 				],
 			},
 			isLoading: false,
@@ -123,7 +132,7 @@ describe("PlanList tier cards", () => {
 
 			expect(screen.getByRole("button", { name: "Buy Complete Career Bundle" })).toBeTruthy();
 			expect(screen.getByRole("button", { name: "Buy Resume + Cover Letter per Application" })).toBeTruthy();
-			expect(screen.getByText("Most popular")).toBeTruthy();
+			expect(screen.getByText("Most popular").closest("article")?.textContent).toContain("AI Assistant 20 Messages");
 			expect(screen.queryByText(/Save \d+%/)).toBeNull();
 			expect(screen.queryByText(/68\.000/)).toBeNull();
 		} finally {
