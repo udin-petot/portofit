@@ -18,13 +18,15 @@ describe("SUPPORT_FAQ", () => {
 		}
 	});
 
-	// F-11, diputuskan 2026-12-04: jalur bayar manual disembunyikan dari publik. FAQ ini tampil di halaman bantuan dan
-	// jadi dasar jawaban CS, jadi tidak boleh lagi menyuruh orang transfer, mencari kode unik, atau mengunggah bukti.
-	it("hanya menjelaskan QRIS per pesanan, tanpa jalur bayar manual", () => {
-		const manual = SUPPORT_FAQ.filter((item) =>
-			/manual|kode unik|bukti transfer|QRIS statis|saya transfer/i.test(`${item.question} ${item.answer}`),
-		).map((item) => item.id);
-		expect(manual).toEqual([]);
+	// 2026-12-22: gateway berhenti 18 Desember dan pembayaran kembali lewat unggah bukti, sementara FAQ masih menjanjikan
+	// kredit otomatis. Jalur bayar bisa berganti lagi, jadi jawaban harus benar di kedua jalur.
+	it("tidak menjanjikan satu jalur bayar saja", () => {
+		const text = faqByTopic("pembayaran")
+			.map((item) => item.answer)
+			.join(" ");
+		expect(text).not.toMatch(/tidak perlu mengunggah bukti|60 menit|di bawah satu menit/i);
+		expect(text).toMatch(/unggah/i);
+		expect(text).toContain("06.00 sampai 22.00 WIB");
 	});
 
 	it("setiap id unik", () => {

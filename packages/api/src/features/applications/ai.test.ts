@@ -2,6 +2,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { call } from "@orpc/server";
 import { APICallError, generateText, RetryError } from "ai";
 import { z } from "zod";
+import { letterDraftSystemPrompt } from "@reactive-resume/ai/prompts";
+import { defaultResumeData } from "@reactive-resume/schema/resume/default";
 
 vi.mock("ai", async (importOriginal) => ({
 	...(await importOriginal<typeof import("ai")>()),
@@ -31,6 +33,7 @@ const { quotaService } = await import("../quota/service");
 const { applicationService } = await import("./service");
 const { resumeService } = await import("../resume/service");
 const { billingService } = await import("../billing/service");
+const { coverLetterService } = await import("../cover-letters/service");
 
 describe("copilot provider-failure translation", () => {
 	const schema = z.object({ summary: z.string() });
@@ -398,5 +401,58 @@ describe("tailor resume credit", () => {
 		});
 		expect(billingService.consumeCredit).not.toHaveBeenCalled();
 		expect(billingService.refundCredit).not.toHaveBeenCalled();
+	});
+});
+
+// Found 2026-12-22: the prepared letter claimed Excel skills only the posting mentioned, and carried its own letterhead
+// on top of the one the page draws. The letter editor's prompt already rules out both, so both paths share it.
+describe("prepared documents", () => {
+	const context = {
+		user: {
+			id: "u1",
+			name: "Test",
+			email: "test@example.com",
+			emailVerified: true,
+			createdAt: new Date(),
+			updatedAt: new Date(),
+		},
+		locale: "id-ID" as const,
+		reqHeaders: new Headers(),
+	};
+
+	beforeEach(() => {
+		vi.mocked(generateText).mockReset();
+		vi.mocked(coverLetterService.create)
+			.mockReset()
+			.mockResolvedValue({ id: "letter-1" } as never);
+		vi.mocked(applicationService.getById).mockResolvedValue({
+			id: "app-1",
+			company: "Acme",
+			role: "Staf Administrasi",
+			location: "Yogyakarta",
+			resumeId: "resume-1",
+			jobDescription: "Mahir VLOOKUP",
+		} as never);
+		vi.mocked(resumeService.getById).mockResolvedValue({ id: "resume-1", data: defaultResumeData } as never);
+		vi.mocked(aiProvidersService.getDefaultRunnable).mockResolvedValue({ provider: "openai", model: "gpt-5" } as never);
+	});
+
+	it("writes the letter with the letter editor's rules", async () => {
+		vi.mocked(generateText).mockResolvedValue({ text: "Isi surat." } as never);
+
+		await call(aiRouter.draftMessage, { id: "app-1", kind: "cover-letter" }, { context });
+
+		expect(vi.mocked(generateText).mock.calls[0]?.[0]).toMatchObject({ system: letterDraftSystemPrompt });
+		expect(JSON.stringify(vi.mocked(generateText).mock.calls[0]?.[0].messages)).toContain("Mahir VLOOKUP");
+	});
+
+	it("asks for the match reasons in the posting's language", async () => {
+		vi.mocked(generateText).mockResolvedValue({ text: '{"score":72,"gaps":[],"strengths":[]}' } as never);
+
+		await call(aiRouter.matchScore, { id: "app-1" }, { context });
+
+		expect(JSON.stringify(vi.mocked(generateText).mock.calls[0]?.[0].messages)).toContain(
+			"in the language of the job description",
+		);
 	});
 });

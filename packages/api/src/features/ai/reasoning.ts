@@ -18,3 +18,11 @@ export function agentReasoningOptions(input: AgentReasoningInput) {
 
 	return { openaiCompatible: { reasoningEffort: input.effort } };
 }
+
+/**
+ * Reasoning for one-shot tasks (review, letters, matching, parsing), which never need the agent's effort. Left at the
+ * model's default, GLM 5.3 Flash can spend its whole output allowance thinking and return an empty reply.
+ */
+export function taskReasoningOptions(input: AgentReasoningInput) {
+	return agentReasoningOptions({ ...input, effort: input.effort && "low" });
+}

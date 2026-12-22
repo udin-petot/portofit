@@ -42,7 +42,7 @@ export const getHomepageMeta = () => ({
 /** The pricing page's title and description in the active locale. */
 export const getPricingMeta = () => ({
 	title: `${t`Harga`} — ${appName}`,
-	description: t`Paket PortoFit mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Cek ATS gratis. Bayar QRIS, kredit masuk otomatis.`,
+	description: t`Paket PortoFit mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Cek ATS gratis. Bayar sekali pakai QRIS.`,
 });
 
 /** The public template gallery's title and description. */

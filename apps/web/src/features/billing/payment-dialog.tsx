@@ -329,8 +329,10 @@ export function PaymentDialog({ orderId, onClose, onRestart }: PaymentDialogProp
 					<Trans>
 						Paying from this phone? Save the image, then in your e-wallet or mobile banking choose scan from gallery.
 					</Trans>
-				) : (
+				) : gateway ? (
 					<Trans>Scan it with a bank or e-wallet app. The status changes by itself once you pay.</Trans>
+				) : (
+					<Trans>Scan the QR with a bank or e-wallet app that supports QRIS.</Trans>
 				)}
 			</p>
 

@@ -153,7 +153,7 @@ const SHELL_DESCRIPTION_ID =
 	"PortoFit menyesuaikan resume dan surat lamaranmu ke lowongan incaran, menunjukkan skor kecocokan, lalu membantumu latihan wawancara. Mulai gratis, tanpa iklan.";
 const PRICING_TITLE = "Harga — PortoFit";
 const PRICING_DESCRIPTION =
-	"Paket mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Bayar QRIS, kredit masuk otomatis setelah pembayaran.";
+	"Paket mulai Rp10.000: resume dan surat lamaran per lamaran, sesi latihan wawancara, sampai bundel karier Rp49.000. Bayar sekali pakai QRIS.";
 const TERMS_TITLE = "Syarat Layanan PortoFit";
 const TERMS_DESCRIPTION =
 	"Aturan pemakaian PortoFit: akun, konten, kredit dan pembayaran, batas pemakaian AI, serta tanggung jawab pengguna.";

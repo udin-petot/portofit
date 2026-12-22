@@ -14,7 +14,16 @@ import { createOpenAICompatible } from "@ai-sdk/openai-compatible";
 import { createPerplexity } from "@ai-sdk/perplexity";
 import { createTogetherAI } from "@ai-sdk/togetherai";
 import { createXai } from "@ai-sdk/xai";
-import { APICallError, createGateway, generateText, LoadAPIKeyError, NoSuchModelError } from "ai";
+import { ORPCError } from "@orpc/client";
+import {
+	APICallError,
+	createGateway,
+	defaultSettingsMiddleware,
+	generateText,
+	LoadAPIKeyError,
+	NoSuchModelError,
+	wrapLanguageModel,
+} from "ai";
 import { createOllama } from "ollama-ai-provider-v2";
 import { match } from "ts-pattern";
 import { z } from "zod";
@@ -28,9 +37,13 @@ import { buildAiExtractionTemplate } from "@reactive-resume/ai/resume/extraction
 import { sanitizeAndParseResumeJson } from "@reactive-resume/ai/resume/sanitize";
 import { AI_PROVIDER_DEFAULT_BASE_URLS, AI_PROVIDER_DISPLAY_NAMES, aiProviderSchema } from "@reactive-resume/ai/types";
 import { env } from "@reactive-resume/env/server";
+import { documentToLines } from "@reactive-resume/import/pdf-lines";
 import { ZipEntryTooLargeError, unzipEntries } from "@reactive-resume/import/zip";
+import { buildExtractedDocument } from "@reactive-resume/resume/ats-pdf";
+import { extractPdf } from "../resume/pdf-analysis";
 import { isDirectOpenAIProvider } from "./capabilities";
 import { withModelFallback } from "./fallback";
+import { taskReasoningOptions } from "./reasoning";
 import { aiTransport, resolveAiBaseUrl } from "./url-policy";
 
 const aiExtractionTemplate = buildAiExtractionTemplate();
@@ -307,31 +320,55 @@ function buildResumeParsingMessages({ userPrompt, file, mediaType }: BuildResume
 	];
 }
 
-function buildResumeParsingTextMessages({ userPrompt, text }: { userPrompt: string; text: string }): ModelMessage[] {
+function buildResumeParsingTextMessages({
+	userPrompt,
+	source,
+	text,
+}: {
+	userPrompt: string;
+	source: "Microsoft Word file" | "PDF";
+	text: string;
+}): ModelMessage[] {
 	return [
 		{
 			role: "user",
 			content: [
 				{
 					type: "text",
-					text: `${userPrompt}\n\nThe Microsoft Word file has been converted to plain text below.\n\n${text}`,
+					text: `${userPrompt}\n\nThe ${source} has been converted to plain text below.\n\n${text}`,
 				},
 			],
 		},
 	];
 }
 
+async function extractPdfText(file: z.infer<typeof fileInputSchema>): Promise<string> {
+	const raw = await extractPdf(new File([Buffer.from(file.data, "base64")], file.name), undefined, 0);
+	const text = documentToLines(buildExtractedDocument(raw)).join("\n").trim();
+	if (!text) throw new ORPCError("BAD_REQUEST", { message: "This PDF has no text to read." });
+	return text;
+}
+
 async function parsePdf(input: ParsePdfInput): Promise<ResumeData> {
 	const model = getModelWithFallback(input);
+	// Gateways behind the openai-compatible provider differ on file parts (Yeta answers 400), so they get the text.
+	const messages =
+		input.provider === "openai-compatible"
+			? buildResumeParsingTextMessages({
+					userPrompt: pdfParserUserPrompt,
+					source: "PDF",
+					text: await extractPdfText(input.file),
+				})
+			: buildResumeParsingMessages({
+					userPrompt: pdfParserUserPrompt,
+					file: input.file,
+					mediaType: "application/pdf",
+				});
 
 	const result = await generateText({
 		model,
 		system: buildResumeParsingSystemPrompt(pdfParserSystemPrompt),
-		messages: buildResumeParsingMessages({
-			userPrompt: pdfParserUserPrompt,
-			file: input.file,
-			mediaType: "application/pdf",
-		}),
+		messages,
 	}).catch((error: unknown) => logAndRethrow("Failed to generate the text with the model", error));
 
 	return parseAndValidateResumeJson(result.text);
@@ -395,7 +432,11 @@ async function parseDocx(input: ParseDocxInput): Promise<ResumeData> {
 	const model = getModelWithFallback(input);
 	const messages =
 		input.mediaType === "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
-			? buildResumeParsingTextMessages({ userPrompt: docxParserUserPrompt, text: extractDocxText(input.file) })
+			? buildResumeParsingTextMessages({
+					userPrompt: docxParserUserPrompt,
+					source: "Microsoft Word file",
+					text: extractDocxText(input.file),
+				})
 			: buildResumeParsingMessages({
 					userPrompt: docxParserUserPrompt,
 					file: input.file,
@@ -417,12 +458,28 @@ export const aiService = {
 	testConnection,
 };
 
+/** getModel with the short reasoning one-shot tasks use, where the server's model takes the setting. */
+function getTaskModel(input: GetModelInput): ReturnType<typeof getModel> {
+	const model = getModel(input);
+	const providerOptions = taskReasoningOptions({
+		serverProvider: env.AI_PROVIDER,
+		provider: input.provider,
+		effort: env.AI_REASONING_EFFORT,
+	});
+	if (!providerOptions) return model;
+
+	return wrapLanguageModel({
+		model,
+		middleware: defaultSettingsMiddleware({ settings: { providerOptions } }),
+	}) as unknown as ReturnType<typeof getModel>;
+}
+
 /** The same fallback chain for features that call getModel directly (review, letters, matching, support). */
 export function getModelWithFallback(input: GetModelInput): ReturnType<typeof getModel> {
 	const ids = fallbackModelIds(input.model);
-	if (ids.length === 0) return getModel(input);
+	if (ids.length === 0) return getTaskModel(input);
 
-	const models = [getModel(input), ...ids.map((model) => getModel({ ...input, model }))];
+	const models = [getTaskModel(input), ...ids.map((model) => getTaskModel({ ...input, model }))];
 	const firstTokenMs = env.AI_FALLBACK_FIRST_TOKEN_MS ?? 20_000;
 
 	return withModelFallback(models, {

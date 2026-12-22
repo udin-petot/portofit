@@ -2,7 +2,9 @@ import type { Locale } from "@reactive-resume/utils/locale";
 import { ORPCError } from "@orpc/client";
 import { APICallError, generateText, RetryError } from "ai";
 import z from "zod";
+import { letterDraftSystemPrompt } from "@reactive-resume/ai/prompts";
 import { coverLetterTextToHtml } from "@reactive-resume/resume/cover-letter";
+import { buildMarkdown } from "@reactive-resume/resume/markdown";
 import { postingSourceSchema } from "@reactive-resume/schema/applications/data";
 import { generateId, slugify } from "@reactive-resume/utils/string";
 import { protectedProcedure } from "../../context";
@@ -11,6 +13,7 @@ import { aiProvidersService } from "../ai-providers/service";
 import { generateJson as sharedGenerateJson } from "../ai/generate-json";
 import { getModelWithFallback } from "../ai/service";
 import { billingService } from "../billing/service";
+import { buildLetterDraftPrompt } from "../cover-letters/draft";
 import { coverLetterService } from "../cover-letters/service";
 import { quotaService } from "../quota/service";
 import { resumeService } from "../resume/service";
@@ -83,9 +86,17 @@ export async function generateJson<T>(
 }
 
 /** Exported for tests: provider-failure translation shared by every copilot procedure. */
-export async function generatePlainText(model: Awaited<ReturnType<typeof resolveModel>>, prompt: string) {
+export async function generatePlainText(
+	model: Awaited<ReturnType<typeof resolveModel>>,
+	prompt: string,
+	system?: string,
+) {
 	try {
-		const { text } = await generateText({ model, messages: [{ role: "user", content: prompt }] });
+		const { text } = await generateText({
+			model,
+			...(system ? { system } : {}),
+			messages: [{ role: "user", content: prompt }],
+		});
 		return text.trim();
 	} catch (error) {
 		if (isAiProviderGatewayError(error)) throwAiProviderGatewayError(error);
@@ -203,7 +214,7 @@ async function scoreMatch(userId: string, application: LoadedApplication) {
 	const result = await generateJson(
 		model,
 		{
-			prompt: `Compare this resume against the job description. Return ONLY JSON with keys score (integer 0-100 fit), gaps (array of short missing-qualification strings), strengths (array of short matching-strength strings).\n\nRESUME:\n${JSON.stringify(resume.data)}\n\nJOB DESCRIPTION:\n${application.jobDescription}`,
+			prompt: `Compare this resume against the job description. Return ONLY JSON with keys score (integer 0-100 fit), gaps (array of short missing-qualification strings), strengths (array of short matching-strength strings). Write every gap and strength in the language of the job description.\n\nRESUME:\n${JSON.stringify(resume.data)}\n\nJOB DESCRIPTION:\n${application.jobDescription}`,
 		},
 		matchScoreOutput,
 	);
@@ -254,11 +265,16 @@ async function writeCoverLetter(userId: string, application: LoadedApplication, 
 	const model = await resolveModel(userId);
 	const resume = resumeId ? await resumeService.getById({ id: resumeId, userId }).catch(() => null) : null;
 
-	const context_ = `ROLE: ${application.role} at ${application.company}${application.location ? ` (${application.location})` : ""}\nSENT: ${new Date(application.appliedAt).toISOString().slice(0, 10)}\n${application.jobDescription ? `JOB DESCRIPTION:\n${application.jobDescription}\n` : ""}${resume ? `CANDIDATE RESUME:\n${JSON.stringify(resume.data)}` : ""}`;
-
+	// The page adds the letterhead, greeting and sign-off, so this shares the letter editor's rules: body only, facts only.
 	const text = await generatePlainText(
 		model,
-		`Write a concise, specific cover letter (250-350 words, no placeholders like [Name]) for this application, drawing on the resume. Return only the letter text.\n\n${context_}`,
+		buildLetterDraftPrompt({
+			variant: "draft",
+			job: `${application.role} at ${application.company}`,
+			posting: application.jobDescription ?? undefined,
+			resume: resume ? buildMarkdown(resume.data) : undefined,
+		}),
+		letterDraftSystemPrompt,
 	);
 
 	const letter = await coverLetterService.create({

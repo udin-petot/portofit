@@ -79,28 +79,28 @@ export const SUPPORT_FAQ: readonly SupportFaq[] = [
 		topic: "pembayaran",
 		question: "Bagaimana cara membayar paket?",
 		answer:
-			"Pembayaran memakai QRIS. Klik Beli, lalu pindai QR yang muncul dengan aplikasi bank atau dompet digital apa pun yang mendukung QRIS. Tidak perlu mengunggah bukti. Kredit masuk otomatis setelah pembayaran diterima.",
+			"Pembayaran memakai QRIS. Klik Beli, pindai QR yang muncul dengan aplikasi bank atau dompet digital, lalu bayar persis nominal di jendela pembayaran. Kalau jendela itu meminta bukti bayar, unggah buktinya di sana.",
 	},
 	{
 		id: "bayar-qr",
 		topic: "pembayaran",
 		question: "Berapa lama QR pembayaran berlaku?",
 		answer:
-			"QRIS per pesanan berlaku 60 menit mengikuti penyedia QRIS, dan hitung mundurnya tampil di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan tidak ada dana yang terpotong. Buat pesanan baru untuk mendapatkan QR baru.",
+			"Batas waktunya tampil sebagai hitung mundur di jendela pembayaran. Kalau lewat batas itu, pesanan hangus sendiri dan kamu bisa membuat pesanan baru. Kalau kamu sudah telanjur membayar, kirim nomor pesanan lewat WhatsApp supaya admin bisa mengeceknya.",
 	},
 	{
 		id: "bayar-otomatis",
 		topic: "pembayaran",
 		question: "Apakah kredit langsung masuk setelah bayar?",
 		answer:
-			"Ya. Untuk QRIS, kredit masuk otomatis begitu pembayaran dikonfirmasi, biasanya di bawah satu menit. Kalau lebih dari lima menit belum masuk, kirim nomor pesanan (PF-…) lewat WhatsApp supaya bisa dicek.",
+			"Kalau jendela pembayaran meminta bukti, kredit masuk setelah admin memeriksa buktinya, pukul 06.00 sampai 22.00 WIB. Bukti yang masuk di luar jam itu dicek pagi berikutnya. Kalau tidak diminta bukti, kredit masuk otomatis setelah pembayaran diterima.",
 	},
 	{
 		id: "bayar-biaya",
 		topic: "pembayaran",
 		question: "Apakah ada biaya tambahan?",
 		answer:
-			"Tidak. Kamu membayar persis nominal paket yang tertera. Biaya layanan QRIS ditanggung PortoFit, bukan ditambahkan ke pembeli.",
+			"Tidak ada biaya layanan QRIS untuk pembeli. Kalau pembayaran diperiksa admin, nominalnya ditambah kode unik paling banyak tiga digit supaya pesananmu mudah dikenali.",
 	},
 	{
 		id: "kredit-beda",
